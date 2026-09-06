@@ -1,0 +1,362 @@
+[
+  {
+    "path": "/",
+    "width": 320,
+    "documentWidth": 305,
+    "h1": "Know the real costbefore you decide.",
+    "overflow": false,
+    "viewportWidth": 320
+  },
+  {
+    "path": "/",
+    "width": 375,
+    "documentWidth": 360,
+    "h1": "Know the real costbefore you decide.",
+    "overflow": false,
+    "viewportWidth": 375
+  },
+  {
+    "path": "/",
+    "width": 390,
+    "documentWidth": 375,
+    "h1": "Know the real costbefore you decide.",
+    "overflow": false,
+    "viewportWidth": 390
+  },
+  {
+    "path": "/",
+    "width": 430,
+    "documentWidth": 415,
+    "h1": "Know the real costbefore you decide.",
+    "overflow": false,
+    "viewportWidth": 430
+  },
+  {
+    "path": "/",
+    "width": 768,
+    "documentWidth": 753,
+    "h1": "Know the real costbefore you decide.",
+    "overflow": false,
+    "viewportWidth": 768
+  },
+  {
+    "path": "/",
+    "width": 1024,
+    "documentWidth": 1009,
+    "h1": "Know the real costbefore you decide.",
+    "overflow": false,
+    "viewportWidth": 1024
+  },
+  {
+    "path": "/",
+    "width": 1280,
+    "documentWidth": 1265,
+    "h1": "Know the real costbefore you decide.",
+    "overflow": false,
+    "viewportWidth": 1280
+  },
+  {
+    "path": "/",
+    "width": 1440,
+    "documentWidth": 1425,
+    "h1": "Know the real costbefore you decide.",
+    "overflow": false,
+    "viewportWidth": 1440
+  },
+  {
+    "path": "/",
+    "width": 1920,
+    "documentWidth": 1905,
+    "h1": "Know the real costbefore you decide.",
+    "overflow": false,
+    "viewportWidth": 1920
+  },
+  {
+    "path": "/tools/car-repair-vs-replace",
+    "width": 320,
+    "documentWidth": 305,
+    "h1": "Car repair vs. replace calculator",
+    "overflow": false,
+    "viewportWidth": 320
+  },
+  {
+    "path": "/tools/car-repair-vs-replace",
+    "width": 375,
+    "documentWidth": 360,
+    "h1": "Car repair vs. replace calculator",
+    "overflow": false,
+    "viewportWidth": 375
+  },
+  {
+    "path": "/tools/car-repair-vs-replace",
+    "width": 390,
+    "documentWidth": 375,
+    "h1": "Car repair vs. replace calculator",
+    "overflow": false,
+    "viewportWidth": 390
+  },
+  {
+    "path": "/tools/car-repair-vs-replace",
+    "width": 430,
+    "documentWidth": 415,
+    "h1": "Car repair vs. replace calculator",
+    "overflow": false,
+    "viewportWidth": 430
+  },
+  {
+    "path": "/tools/car-repair-vs-replace",
+    "width": 768,
+    "documentWidth": 753,
+    "h1": "Car repair vs. replace calculator",
+    "overflow": false,
+    "viewportWidth": 768
+  },
+  {
+    "path": "/tools/car-repair-vs-replace",
+    "width": 1024,
+    "documentWidth": 1009,
+    "h1": "Car repair vs. replace calculator",
+    "overflow": false,
+    "viewportWidth": 1024
+  },
+  {
+    "path": "/tools/car-repair-vs-replace",
+    "width": 1280,
+    "documentWidth": 1265,
+    "h1": "Car repair vs. replace calculator",
+    "overflow": false,
+    "viewportWidth": 1280
+  },
+  {
+    "path": "/tools/car-repair-vs-replace",
+    "width": 1440,
+    "documentWidth": 1425,
+    "h1": "Car repair vs. replace calculator",
+    "overflow": false,
+    "viewportWidth": 1440
+  },
+  {
+    "path": "/tools/car-repair-vs-replace",
+    "width": 1920,
+    "documentWidth": 1905,
+    "h1": "Car repair vs. replace calculator",
+    "overflow": false,
+    "viewportWidth": 1920
+  },
+  {
+    "path": "/tools/rent-affordability-move-in",
+    "width": 320,
+    "documentWidth": 305,
+    "h1": "Rent & move-in costs calculator",
+    "overflow": false,
+    "viewportWidth": 320
+  },
+  {
+    "path": "/tools/rent-affordability-move-in",
+    "width": 375,
+    "documentWidth": 360,
+    "h1": "Rent & move-in costs calculator",
+    "overflow": false,
+    "viewportWidth": 375
+  },
+  {
+    "path": "/tools/rent-affordability-move-in",
+    "width": 390,
+    "documentWidth": 375,
+    "h1": "Rent & move-in costs calculator",
+    "overflow": false,
+    "viewportWidth": 390
+  },
+  {
+    "path": "/tools/rent-affordability-move-in",
+    "width": 430,
+    "documentWidth": 415,
+    "h1": "Rent & move-in costs calculator",
+    "overflow": false,
+    "viewportWidth": 430
+  },
+  {
+    "path": "/tools/rent-affordability-move-in",
+    "width": 768,
+    "documentWidth": 753,
+    "h1": "Rent & move-in costs calculator",
+    "overflow": false,
+    "viewportWidth": 768
+  },
+  {
+    "path": "/tools/rent-affordability-move-in",
+    "width": 1024,
+    "documentWidth": 1009,
+    "h1": "Rent & move-in costs calculator",
+    "overflow": false,
+    "viewportWidth": 1024
+  },
+  {
+    "path": "/tools/rent-affordability-move-in",
+    "width": 1280,
+    "documentWidth": 1265,
+    "h1": "Rent & move-in costs calculator",
+    "overflow": false,
+    "viewportWidth": 1280
+  },
+  {
+    "path": "/tools/rent-affordability-move-in",
+    "width": 1440,
+    "documentWidth": 1425,
+    "h1": "Rent & move-in costs calculator",
+    "overflow": false,
+    "viewportWidth": 1440
+  },
+  {
+    "path": "/tools/rent-affordability-move-in",
+    "width": 1920,
+    "documentWidth": 1905,
+    "h1": "Rent & move-in costs calculator",
+    "overflow": false,
+    "viewportWidth": 1920
+  },
+  {
+    "path": "/tools/appliance-electricity-cost",
+    "width": 320,
+    "documentWidth": 305,
+    "h1": "Appliance electricity cost calculator",
+    "overflow": false,
+    "viewportWidth": 320
+  },
+  {
+    "path": "/tools/appliance-electricity-cost",
+    "width": 375,
+    "documentWidth": 360,
+    "h1": "Appliance electricity cost calculator",
+    "overflow": false,
+    "viewportWidth": 375
+  },
+  {
+    "path": "/tools/appliance-electricity-cost",
+    "width": 390,
+    "documentWidth": 375,
+    "h1": "Appliance electricity cost calculator",
+    "overflow": false,
+    "viewportWidth": 390
+  },
+  {
+    "path": "/tools/appliance-electricity-cost",
+    "width": 430,
+    "documentWidth": 415,
+    "h1": "Appliance electricity cost calculator",
+    "overflow": false,
+    "viewportWidth": 430
+  },
+  {
+    "path": "/tools/appliance-electricity-cost",
+    "width": 768,
+    "documentWidth": 753,
+    "h1": "Appliance electricity cost calculator",
+    "overflow": false,
+    "viewportWidth": 768
+  },
+  {
+    "path": "/tools/appliance-electricity-cost",
+    "width": 1024,
+    "documentWidth": 1009,
+    "h1": "Appliance electricity cost calculator",
+    "overflow": false,
+    "viewportWidth": 1024
+  },
+  {
+    "path": "/tools/appliance-electricity-cost",
+    "width": 1280,
+    "documentWidth": 1265,
+    "h1": "Appliance electricity cost calculator",
+    "overflow": false,
+    "viewportWidth": 1280
+  },
+  {
+    "path": "/tools/appliance-electricity-cost",
+    "width": 1440,
+    "documentWidth": 1425,
+    "h1": "Appliance electricity cost calculator",
+    "overflow": false,
+    "viewportWidth": 1440
+  },
+  {
+    "path": "/tools/appliance-electricity-cost",
+    "width": 1920,
+    "documentWidth": 1905,
+    "h1": "Appliance electricity cost calculator",
+    "overflow": false,
+    "viewportWidth": 1920
+  },
+  {
+    "path": "/tools/commute-cost",
+    "width": 320,
+    "documentWidth": 305,
+    "h1": "Commute & RTO costs calculator",
+    "overflow": false,
+    "viewportWidth": 320
+  },
+  {
+    "path": "/tools/commute-cost",
+    "width": 375,
+    "documentWidth": 360,
+    "h1": "Commute & RTO costs calculator",
+    "overflow": false,
+    "viewportWidth": 375
+  },
+  {
+    "path": "/tools/commute-cost",
+    "width": 390,
+    "documentWidth": 375,
+    "h1": "Commute & RTO costs calculator",
+    "overflow": false,
+    "viewportWidth": 390
+  },
+  {
+    "path": "/tools/commute-cost",
+    "width": 430,
+    "documentWidth": 415,
+    "h1": "Commute & RTO costs calculator",
+    "overflow": false,
+    "viewportWidth": 430
+  },
+  {
+    "path": "/tools/commute-cost",
+    "width": 768,
+    "documentWidth": 753,
+    "h1": "Commute & RTO costs calculator",
+    "overflow": false,
+    "viewportWidth": 768
+  },
+  {
+    "path": "/tools/commute-cost",
+    "width": 1024,
+    "documentWidth": 1009,
+    "h1": "Commute & RTO costs calculator",
+    "overflow": false,
+    "viewportWidth": 1024
+  },
+  {
+    "path": "/tools/commute-cost",
+    "width": 1280,
+    "documentWidth": 1265,
+    "h1": "Commute & RTO costs calculator",
+    "overflow": false,
+    "viewportWidth": 1280
+  },
+  {
+    "path": "/tools/commute-cost",
+    "width": 1440,
+    "documentWidth": 1425,
+    "h1": "Commute & RTO costs calculator",
+    "overflow": false,
+    "viewportWidth": 1440
+  },
+  {
+    "path": "/tools/commute-cost",
+    "width": 1920,
+    "documentWidth": 1905,
+    "h1": "Commute & RTO costs calculator",
+    "overflow": false,
+    "viewportWidth": 1920
+  }
+]

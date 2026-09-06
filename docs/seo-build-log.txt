@@ -1,0 +1,113 @@
+
+> us-decision-tools@0.1.0 build
+> vinext build
+
+
+  vinext build  (Vite 8.2.2)
+
+[1/5] analyze client references...
+transforming...
+[vite:css][postcss] @import statements must precede all other statements (besides @charset or empty @layer) and be consecutive
+4  |  @source '../components/ui/checkbox.tsx';
+5  |  @source '../components/ui/table.tsx';
+6  |  @import "shadcn/tailwind.css";
+   |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7  |  @theme inline {
+8  |    --color-background: var(--background);
+✓ 390 modules transformed.
+rendering chunks...
+✓ built in 5.95s
+[PLUGIN_TIMINGS] Plugin hooks ran for 5.2s of this 5.9s build (88%).
+The slowest hooks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - vite:css transform (28%, 1.7s, 1 call)
+Additional hook time came from the hooks below and from hooks under 1s.
+6 hooks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - rsc:virtual-client-package resolveId (1278 calls)
+  - alias resolveId (1361 calls)
+  - vinext:og-inline-fetch-assets resolveId (1247 calls)
+  … and 3 more
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[2/5] analyze server references...
+transforming...
+✓ 384 modules transformed.
+rendering chunks...
+✓ built in 5.29s
+[PLUGIN_TIMINGS] Plugin hooks ran for 4.8s of this 5.2s build (92%).
+The slowest hooks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - vinext:typeof-window-scan transform (23%, 1.2s, 37 calls)
+Additional hook time came from the hooks below and from hooks under 1s.
+2 hooks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - vinext:og-inline-fetch-assets resolveId (926 calls)
+  - alias resolveId (1036 calls)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[3/5] build rsc environment...
+transforming...
+[vite:css][postcss] @import statements must precede all other statements (besides @charset or empty @layer) and be consecutive
+4  |  @source '../components/ui/checkbox.tsx';
+5  |  @source '../components/ui/table.tsx';
+6  |  @import "shadcn/tailwind.css";
+   |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7  |  @theme inline {
+8  |    --color-background: var(--background);
+✓ 382 modules transformed.
+rendering chunks...
+computing gzip size...
+✓ built in 3.18s
+[PLUGIN_TIMINGS] Plugin hooks ran for 2.5s of this 3.1s build (80%).
+7 hooks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - rsc:virtual-client-package resolveId (1228 calls)
+  - alias resolveId (1322 calls)
+  - vinext:og-inline-fetch-assets resolveId (1198 calls)
+  … and 4 more
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[4/5] build client environment...
+transforming...
+✓ 2148 modules transformed.
+rendering chunks...
+computing gzip size...
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 14.86s
+[PLUGIN_TIMINGS] Plugin hooks ran for 8.3s of this 14.8s build (56%).
+The slowest hooks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - vinext:middleware-server-only resolveId (9%, 1.3s, 6387 calls)
+Additional hook time came from the hooks below and from hooks under 1s.
+2 hooks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - vinext:og-inline-fetch-assets resolveId (6248 calls)
+  - alias resolveId (6363 calls)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[5/5] build ssr environment...
+transforming...
+✓ 382 modules transformed.
+rendering chunks...
+computing gzip size...
+✓ built in 4.28s
+[PLUGIN_TIMINGS] Plugin hooks ran for 3.3s of this 4.2s build (78%).
+2 hooks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - vinext:og-inline-fetch-assets resolveId (887 calls)
+  - alias resolveId (999 calls)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[0m
+  Route (app)
+  ┌ ? /
+  ├ ƒ /:page
+  ├ ? /methodology
+  ├ ƒ /methodology/:slug
+  ├ ? /tools
+  └ ƒ /tools/:slug
+
+  ƒ Dynamic  ? Unknown
+
+  ? Some routes could not be classified. vinext currently uses static analysis
+    and cannot detect dynamic API usage (headers(), cookies(), etc.) at build time.
+    Automatic classification will be improved in a future release.
+
+  Build complete. Run `vinext start` to start the production server.

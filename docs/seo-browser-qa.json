@@ -1,0 +1,696 @@
+{
+  "timestamp": "2026-09-06T07:26:43.521Z",
+  "method": "One isolated headless Microsoft Edge session; bundled Playwright; no installation",
+  "accessibility": [
+    {
+      "url": "/",
+      "violations": [],
+      "passes": 15,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:26:48.331Z"
+    },
+    {
+      "url": "/tools",
+      "violations": [],
+      "passes": 15,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:26:51.823Z"
+    },
+    {
+      "url": "/tools/car-repair-vs-replace",
+      "violations": [],
+      "passes": 27,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:26:55.308Z"
+    },
+    {
+      "url": "/tools/rent-affordability-move-in",
+      "violations": [],
+      "passes": 28,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:26:58.837Z"
+    },
+    {
+      "url": "/tools/appliance-electricity-cost",
+      "violations": [],
+      "passes": 28,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:02.218Z"
+    },
+    {
+      "url": "/tools/commute-cost",
+      "violations": [],
+      "passes": 28,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:05.656Z"
+    },
+    {
+      "url": "/methodology",
+      "violations": [],
+      "passes": 15,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:08.548Z"
+    },
+    {
+      "url": "/methodology/car-repair-vs-replace",
+      "violations": [],
+      "passes": 15,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:10.618Z"
+    },
+    {
+      "url": "/methodology/rent-affordability",
+      "violations": [],
+      "passes": 15,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:12.715Z"
+    },
+    {
+      "url": "/methodology/appliance-electricity",
+      "violations": [],
+      "passes": 15,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:14.788Z"
+    },
+    {
+      "url": "/methodology/commute",
+      "violations": [],
+      "passes": 15,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:16.897Z"
+    },
+    {
+      "url": "/sources",
+      "violations": [],
+      "passes": 15,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:19.520Z"
+    },
+    {
+      "url": "/about",
+      "violations": [],
+      "passes": 15,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:22.113Z"
+    },
+    {
+      "url": "/contact",
+      "violations": [],
+      "passes": 21,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:24.247Z"
+    },
+    {
+      "url": "/editorial-policy",
+      "violations": [],
+      "passes": 15,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:26.932Z"
+    },
+    {
+      "url": "/corrections-policy",
+      "violations": [],
+      "passes": 15,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:29.025Z"
+    },
+    {
+      "url": "/privacy",
+      "violations": [],
+      "passes": 17,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:31.193Z"
+    },
+    {
+      "url": "/terms",
+      "violations": [],
+      "passes": 15,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:33.770Z"
+    },
+    {
+      "url": "/disclaimer",
+      "violations": [],
+      "passes": 15,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:36.300Z"
+    },
+    {
+      "url": "/accessibility",
+      "violations": [],
+      "passes": 15,
+      "incomplete": [],
+      "timestamp": "2026-09-06T07:27:38.344Z"
+    }
+  ],
+  "responsive": [
+    {
+      "path": "/",
+      "width": 320,
+      "scroll": 320,
+      "body": 320,
+      "passed": true
+    },
+    {
+      "path": "/",
+      "width": 375,
+      "scroll": 375,
+      "body": 375,
+      "passed": true
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "scroll": 390,
+      "body": 390,
+      "passed": true
+    },
+    {
+      "path": "/",
+      "width": 430,
+      "scroll": 430,
+      "body": 430,
+      "passed": true
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "scroll": 768,
+      "body": 768,
+      "passed": true
+    },
+    {
+      "path": "/",
+      "width": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "passed": true
+    },
+    {
+      "path": "/",
+      "width": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "passed": true
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "passed": true
+    },
+    {
+      "path": "/",
+      "width": 1920,
+      "scroll": 1920,
+      "body": 1920,
+      "passed": true
+    },
+    {
+      "path": "/tools",
+      "width": 320,
+      "scroll": 320,
+      "body": 320,
+      "passed": true
+    },
+    {
+      "path": "/tools",
+      "width": 375,
+      "scroll": 375,
+      "body": 375,
+      "passed": true
+    },
+    {
+      "path": "/tools",
+      "width": 390,
+      "scroll": 390,
+      "body": 390,
+      "passed": true
+    },
+    {
+      "path": "/tools",
+      "width": 430,
+      "scroll": 430,
+      "body": 430,
+      "passed": true
+    },
+    {
+      "path": "/tools",
+      "width": 768,
+      "scroll": 768,
+      "body": 768,
+      "passed": true
+    },
+    {
+      "path": "/tools",
+      "width": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "passed": true
+    },
+    {
+      "path": "/tools",
+      "width": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "passed": true
+    },
+    {
+      "path": "/tools",
+      "width": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "passed": true
+    },
+    {
+      "path": "/tools",
+      "width": 1920,
+      "scroll": 1920,
+      "body": 1920,
+      "passed": true
+    },
+    {
+      "path": "/tools/car-repair-vs-replace",
+      "width": 320,
+      "scroll": 320,
+      "body": 320,
+      "passed": true
+    },
+    {
+      "path": "/tools/car-repair-vs-replace",
+      "width": 375,
+      "scroll": 375,
+      "body": 375,
+      "passed": true
+    },
+    {
+      "path": "/tools/car-repair-vs-replace",
+      "width": 390,
+      "scroll": 390,
+      "body": 390,
+      "passed": true
+    },
+    {
+      "path": "/tools/car-repair-vs-replace",
+      "width": 430,
+      "scroll": 430,
+      "body": 430,
+      "passed": true
+    },
+    {
+      "path": "/tools/car-repair-vs-replace",
+      "width": 768,
+      "scroll": 768,
+      "body": 768,
+      "passed": true
+    },
+    {
+      "path": "/tools/car-repair-vs-replace",
+      "width": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "passed": true
+    },
+    {
+      "path": "/tools/car-repair-vs-replace",
+      "width": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "passed": true
+    },
+    {
+      "path": "/tools/car-repair-vs-replace",
+      "width": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "passed": true
+    },
+    {
+      "path": "/tools/car-repair-vs-replace",
+      "width": 1920,
+      "scroll": 1920,
+      "body": 1920,
+      "passed": true
+    },
+    {
+      "path": "/tools/rent-affordability-move-in",
+      "width": 320,
+      "scroll": 320,
+      "body": 320,
+      "passed": true
+    },
+    {
+      "path": "/tools/rent-affordability-move-in",
+      "width": 375,
+      "scroll": 375,
+      "body": 375,
+      "passed": true
+    },
+    {
+      "path": "/tools/rent-affordability-move-in",
+      "width": 390,
+      "scroll": 390,
+      "body": 390,
+      "passed": true
+    },
+    {
+      "path": "/tools/rent-affordability-move-in",
+      "width": 430,
+      "scroll": 430,
+      "body": 430,
+      "passed": true
+    },
+    {
+      "path": "/tools/rent-affordability-move-in",
+      "width": 768,
+      "scroll": 768,
+      "body": 768,
+      "passed": true
+    },
+    {
+      "path": "/tools/rent-affordability-move-in",
+      "width": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "passed": true
+    },
+    {
+      "path": "/tools/rent-affordability-move-in",
+      "width": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "passed": true
+    },
+    {
+      "path": "/tools/rent-affordability-move-in",
+      "width": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "passed": true
+    },
+    {
+      "path": "/tools/rent-affordability-move-in",
+      "width": 1920,
+      "scroll": 1920,
+      "body": 1920,
+      "passed": true
+    },
+    {
+      "path": "/tools/appliance-electricity-cost",
+      "width": 320,
+      "scroll": 320,
+      "body": 320,
+      "passed": true
+    },
+    {
+      "path": "/tools/appliance-electricity-cost",
+      "width": 375,
+      "scroll": 375,
+      "body": 375,
+      "passed": true
+    },
+    {
+      "path": "/tools/appliance-electricity-cost",
+      "width": 390,
+      "scroll": 390,
+      "body": 390,
+      "passed": true
+    },
+    {
+      "path": "/tools/appliance-electricity-cost",
+      "width": 430,
+      "scroll": 430,
+      "body": 430,
+      "passed": true
+    },
+    {
+      "path": "/tools/appliance-electricity-cost",
+      "width": 768,
+      "scroll": 768,
+      "body": 768,
+      "passed": true
+    },
+    {
+      "path": "/tools/appliance-electricity-cost",
+      "width": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "passed": true
+    },
+    {
+      "path": "/tools/appliance-electricity-cost",
+      "width": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "passed": true
+    },
+    {
+      "path": "/tools/appliance-electricity-cost",
+      "width": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "passed": true
+    },
+    {
+      "path": "/tools/appliance-electricity-cost",
+      "width": 1920,
+      "scroll": 1920,
+      "body": 1920,
+      "passed": true
+    },
+    {
+      "path": "/tools/commute-cost",
+      "width": 320,
+      "scroll": 320,
+      "body": 320,
+      "passed": true
+    },
+    {
+      "path": "/tools/commute-cost",
+      "width": 375,
+      "scroll": 375,
+      "body": 375,
+      "passed": true
+    },
+    {
+      "path": "/tools/commute-cost",
+      "width": 390,
+      "scroll": 390,
+      "body": 390,
+      "passed": true
+    },
+    {
+      "path": "/tools/commute-cost",
+      "width": 430,
+      "scroll": 430,
+      "body": 430,
+      "passed": true
+    },
+    {
+      "path": "/tools/commute-cost",
+      "width": 768,
+      "scroll": 768,
+      "body": 768,
+      "passed": true
+    },
+    {
+      "path": "/tools/commute-cost",
+      "width": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "passed": true
+    },
+    {
+      "path": "/tools/commute-cost",
+      "width": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "passed": true
+    },
+    {
+      "path": "/tools/commute-cost",
+      "width": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "passed": true
+    },
+    {
+      "path": "/tools/commute-cost",
+      "width": 1920,
+      "scroll": 1920,
+      "body": 1920,
+      "passed": true
+    },
+    {
+      "path": "/contact",
+      "width": 320,
+      "scroll": 320,
+      "body": 320,
+      "passed": true
+    },
+    {
+      "path": "/contact",
+      "width": 375,
+      "scroll": 375,
+      "body": 375,
+      "passed": true
+    },
+    {
+      "path": "/contact",
+      "width": 390,
+      "scroll": 390,
+      "body": 390,
+      "passed": true
+    },
+    {
+      "path": "/contact",
+      "width": 430,
+      "scroll": 430,
+      "body": 430,
+      "passed": true
+    },
+    {
+      "path": "/contact",
+      "width": 768,
+      "scroll": 768,
+      "body": 768,
+      "passed": true
+    },
+    {
+      "path": "/contact",
+      "width": 1024,
+      "scroll": 1024,
+      "body": 1024,
+      "passed": true
+    },
+    {
+      "path": "/contact",
+      "width": 1280,
+      "scroll": 1280,
+      "body": 1280,
+      "passed": true
+    },
+    {
+      "path": "/contact",
+      "width": 1440,
+      "scroll": 1440,
+      "body": 1440,
+      "passed": true
+    },
+    {
+      "path": "/contact",
+      "width": 1920,
+      "scroll": 1920,
+      "body": 1920,
+      "passed": true
+    }
+  ],
+  "interactions": [
+    {
+      "name": "Example jump /tools/car-repair-vs-replace",
+      "passed": true
+    },
+    {
+      "name": "FAQ opens /tools/car-repair-vs-replace",
+      "passed": true
+    },
+    {
+      "name": "Calculator jump /tools/car-repair-vs-replace",
+      "passed": true
+    },
+    {
+      "name": "Example jump /tools/rent-affordability-move-in",
+      "passed": true
+    },
+    {
+      "name": "FAQ opens /tools/rent-affordability-move-in",
+      "passed": true
+    },
+    {
+      "name": "Calculator jump /tools/rent-affordability-move-in",
+      "passed": true
+    },
+    {
+      "name": "Example jump /tools/appliance-electricity-cost",
+      "passed": true
+    },
+    {
+      "name": "FAQ opens /tools/appliance-electricity-cost",
+      "passed": true
+    },
+    {
+      "name": "Calculator jump /tools/appliance-electricity-cost",
+      "passed": true
+    },
+    {
+      "name": "Example jump /tools/commute-cost",
+      "passed": true
+    },
+    {
+      "name": "FAQ opens /tools/commute-cost",
+      "passed": true
+    },
+    {
+      "name": "Calculator jump /tools/commute-cost",
+      "passed": true
+    },
+    {
+      "name": "Car repair recalculation",
+      "passed": true
+    },
+    {
+      "name": "Saved scenario survives reload",
+      "passed": true
+    },
+    {
+      "name": "Saved scenario loads input",
+      "passed": true
+    },
+    {
+      "name": "Rent salary example matches calculator",
+      "passed": true
+    },
+    {
+      "name": "Move-in worked example is visible in HTML",
+      "passed": true
+    },
+    {
+      "name": "Energy operating-hours example matches calculator",
+      "passed": true
+    },
+    {
+      "name": "Invalid input has focused error summary",
+      "passed": true,
+      "detail": "Focus is scheduled on the next animation frame."
+    },
+    {
+      "name": "Dated EIA state source rate",
+      "passed": true
+    },
+    {
+      "name": "Five office days recalculation",
+      "passed": true
+    },
+    {
+      "name": "Remote zero-day recalculation",
+      "passed": true
+    },
+    {
+      "name": "Contact form has fields and disabled sending",
+      "passed": true
+    },
+    {
+      "name": "Keyboard skip link",
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "failures": [],
+  "browser": "152.0.4191.66",
+  "initialFindings": [
+    "Invalid input has focused error summary",
+    "Runner: locator.inputValue: Error: strict mode violation: getByLabel('Electricity rate', { exact: true }) resolved to 2 elements:\n    1) <input min=\"0\" max=\"1000\" step=\"any\" name=\"rate\" type=\"number\" value=\"18.34\" id=\"_R_rbahbi_\" inputmode=\"decimal\" aria-invalid=\"false\" aria-describedby=\"_R_rbahbi_-help\"/> aka getByRole('spinbutton', { name: 'Electricity rate' })\n    2) <select id=\"_R_1sahbi_\" class=\"choice-trigger\">\u00e2\u20ac\u00a6</select> aka locator('[id=\"_R_1sahbi_\"]')\n\nCall log:\n\u001b[2m  - waiting for getByLabel('Electricity rate', { exact: true })\u001b[22m\n\n    at <qa-workspace>\\work\\seo-browser-qa.mjs:74:93"
+  ],
+  "followUp": "The browser exposed a real validation-focus race. Error markup now commits synchronously before summary focus. Retested successfully. Also corrected an ambiguous QA selector and captured example sections after scrolling settled."
+}

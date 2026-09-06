@@ -1,0 +1,8 @@
+{
+  "skipLink": {
+    "focus": "MAIN",
+    "id": "main"
+  },
+  "mobileResultFocus": "result-panel",
+  "invalidInputFocus": "error-summary"
+}

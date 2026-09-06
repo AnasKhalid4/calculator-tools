@@ -1,0 +1,142 @@
+[
+  {
+    "incomplete": [],
+    "passes": 16,
+    "timestamp": "2026-09-05T19:42:20.510Z",
+    "url": "/tools",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 26,
+    "timestamp": "2026-09-05T19:42:23.353Z",
+    "url": "/tools/car-repair-vs-replace",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 27,
+    "timestamp": "2026-09-05T19:42:25.935Z",
+    "url": "/tools/rent-affordability-move-in",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 29,
+    "timestamp": "2026-09-05T19:42:28.482Z",
+    "url": "/tools/appliance-electricity-cost",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 29,
+    "timestamp": "2026-09-05T19:42:31.104Z",
+    "url": "/tools/commute-cost",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 16,
+    "timestamp": "2026-09-05T19:42:43.766Z",
+    "url": "/methodology/car-repair-vs-replace",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 16,
+    "timestamp": "2026-09-05T19:42:45.978Z",
+    "url": "/methodology/rent-affordability",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 16,
+    "timestamp": "2026-09-05T19:42:48.205Z",
+    "url": "/methodology/appliance-electricity",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 16,
+    "timestamp": "2026-09-05T19:42:50.412Z",
+    "url": "/methodology/commute",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 16,
+    "timestamp": "2026-09-05T19:43:04.297Z",
+    "url": "/sources",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 16,
+    "timestamp": "2026-09-05T19:43:06.501Z",
+    "url": "/about",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 16,
+    "timestamp": "2026-09-05T19:43:10.978Z",
+    "url": "/editorial-policy",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 16,
+    "timestamp": "2026-09-05T19:43:13.196Z",
+    "url": "/corrections-policy",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 18,
+    "timestamp": "2026-09-05T19:43:15.462Z",
+    "url": "/privacy",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 16,
+    "timestamp": "2026-09-05T19:43:17.686Z",
+    "url": "/terms",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 16,
+    "timestamp": "2026-09-05T19:43:19.895Z",
+    "url": "/disclaimer",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 16,
+    "timestamp": "2026-09-05T19:43:22.122Z",
+    "url": "/accessibility",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 16,
+    "timestamp": "2026-09-05T19:47:03.151Z",
+    "url": "/methodology",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 22,
+    "timestamp": "2026-09-05T19:52:10.436Z",
+    "url": "/contact",
+    "violations": []
+  },
+  {
+    "incomplete": [],
+    "passes": 16,
+    "timestamp": "2026-09-05T19:52:15.215Z",
+    "url": "/",
+    "violations": []
+  }
+]

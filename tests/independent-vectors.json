@@ -1,0 +1,112 @@
+{
+  "car": {
+    "oldFuel": "1680.0",
+    "newFuel": "1312.5",
+    "repairKeepCost": "13640.0",
+    "replaceCost": "17237.5",
+    "repairAdvantage": "3597.5"
+  },
+  "loanZero": {
+    "payment": "500",
+    "interestThroughHorizon": "0",
+    "remainingBalance": "6000",
+    "fullTermInterest": "0"
+  },
+  "loanSixPercent": {
+    "payment": "386.656030588558367670608740842450327192128964",
+    "interestThroughHorizon": "2643.68539319694022658590266386977377566986923",
+    "remainingBalance": "8724.06829200883899044398799354156199675322660",
+    "fullTermInterest": "3199.3618353135020602365244505470196315277378"
+  },
+  "rent": {
+    "grossMonthly": "6000",
+    "thirtyPercentHousing": "1800.0",
+    "moveIn": "5700",
+    "leapFebruary15To29": "931.034482758620689655172413793103448275862068",
+    "commonFebruary15To28": "900.000000000000000000000000000000000000000000",
+    "april16To30": "900",
+    "july16To31": "929.032258064516129032258064516129032258064517"
+  },
+  "electricityExplicit": {
+    "monthlyKWh": "225.0",
+    "monthlyCost": "41.49000",
+    "annualCost": "497.88000"
+  },
+  "electricityWeekly": {
+    "annualKWh": "417.42000",
+    "annualCost": "83.484000"
+  },
+  "electricityEnergyGuide": {
+    "annualCost": "101.4200",
+    "monthlyCost": "8.45166666666666666666666666666666666666666667",
+    "twoUnitsAnnualCost": "202.8400"
+  },
+  "commute": [
+    {
+      "daysPerWeek": 0,
+      "officeDays": 0,
+      "miles": 0,
+      "fuel": "0.0",
+      "direct": "0.0",
+      "monthly": "0.0",
+      "hours": "0",
+      "timeValue": "0",
+      "combined": "0.0"
+    },
+    {
+      "daysPerWeek": 1,
+      "officeDays": 48,
+      "miles": 1440,
+      "fuel": "168.0",
+      "direct": "984.0",
+      "monthly": "82.0",
+      "hours": "56",
+      "timeValue": "1680",
+      "combined": "2664.0"
+    },
+    {
+      "daysPerWeek": 2,
+      "officeDays": 96,
+      "miles": 2880,
+      "fuel": "336.0",
+      "direct": "1968.0",
+      "monthly": "164.0",
+      "hours": "112",
+      "timeValue": "3360",
+      "combined": "5328.0"
+    },
+    {
+      "daysPerWeek": 3,
+      "officeDays": 144,
+      "miles": 4320,
+      "fuel": "504.0",
+      "direct": "2952.0",
+      "monthly": "246.0",
+      "hours": "168",
+      "timeValue": "5040",
+      "combined": "7992.0"
+    },
+    {
+      "daysPerWeek": 4,
+      "officeDays": 192,
+      "miles": 5760,
+      "fuel": "672.0",
+      "direct": "3936.0",
+      "monthly": "328.0",
+      "hours": "224",
+      "timeValue": "6720",
+      "combined": "10656.0"
+    },
+    {
+      "daysPerWeek": 5,
+      "officeDays": 240,
+      "miles": 7200,
+      "fuel": "840.0",
+      "direct": "4920.0",
+      "monthly": "410.0",
+      "hours": "280",
+      "timeValue": "8400",
+      "combined": "13320.0"
+    }
+  ]
+}

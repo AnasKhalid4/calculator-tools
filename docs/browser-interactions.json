@@ -1,0 +1,30 @@
+{
+  "productionOrigin": "http://localhost:3001",
+  "calculatorFixtures": [
+    "car3597.50",
+    "rent5700",
+    "electricity41.49monthly_101.42annual",
+    "commute2952_4920_zero"
+  ],
+  "productionCar": {
+    "base": 3597.5,
+    "repair5000": 1597.5,
+    "financedPrincipal": 18800,
+    "horizonInterest": 2485.06,
+    "monthlyPayment": 363.46
+  },
+  "save": true,
+  "compare": true,
+  "reloadPersistence": true,
+  "load": true,
+  "remove": true,
+  "undo": true,
+  "copy": true,
+  "qaScenariosRemoved": true,
+  "extremeMobileNoOverflow": true,
+  "mobileResultFocus": true,
+  "invalidInputErrorFocus": true,
+  "contactEmptyValidation": true,
+  "localReportCopy": true,
+  "privacyClearCancel": true
+}

@@ -1,0 +1,100 @@
+import Link from "next/link";
+import { RecentCalculations } from "@/components/local-data";
+import { JsonLd, siteOrigin, pageMetadata } from "@/lib/seo";
+import { ToolDirectory } from "@/components/tool-directory";
+import { TrustRow, Arrow } from "@/components/brand";
+export const metadata = pageMetadata(
+  "RealCostTools | Free U.S. Car, Rent, Energy & Commute Calculators",
+  "Free U.S. calculators for car repair vs. replacement, rent affordability, appliance electricity, and commuting. Compare costs, inspect formulas, and save scenarios.",
+  "/",
+);
+export default function Home() {
+  return (
+    <main id="main" tabIndex={-1}>
+      <div className="shell">
+        <section className="home-intro">
+          <div>
+            <p className="eyebrow">FREE U.S. COST CALCULATORS</p>
+            <h1>
+              Know the real cost
+              <br />
+              before you <em>decide.</em>
+            </h1>
+            <p className="intro-copy">
+              Compare car repairs, rent affordability, electricity, and commuting.
+              <br className="desktop-break" /> Your numbers. U.S. dollars. A clearer next step.
+            </p>
+            <TrustRow />
+          </div>
+          <aside className="intro-note">
+            <span className="note-rule" />
+            <p>
+              Good decisions start
+              <br />
+              with better questions.
+            </p>
+            <span>We’ll help with the math.</span>
+          </aside>
+        </section>
+        <section aria-label="Decision calculators">
+          <div className="section-label">
+            <span>FIND YOUR STARTING POINT</span>
+            <span>FOUR TOOLS. ONE CLEARER PICTURE.</span>
+          </div>
+          <ToolDirectory />
+        </section>
+        <RecentCalculations />
+        <section className="transparency">
+          <div>
+            <p className="eyebrow">NOT A BLACK BOX</p>
+            <h2>
+              Numbers you
+              <br />
+              can inspect.
+            </h2>
+            <Link className="text-link" href="/methodology">
+              See how the math works <Arrow />
+            </Link>
+          </div>
+          <div className="principles">
+            <div>
+              <span>01</span>
+              <h3>The whole picture</h3>
+              <p>
+                Look beyond the sticker price. See recurring costs, upfront expenses, and the
+                assumptions behind both.
+              </p>
+            </div>
+            <div>
+              <span>02</span>
+              <h3>Your inputs, your control</h3>
+              <p>
+                Adjust what matters. Compare another scenario. Save it on this device, without an
+                account.
+              </p>
+            </div>
+            <div>
+              <span>03</span>
+              <h3>Clarity over certainty</h3>
+              <p>
+                Every formula is explained. Benchmarks are labeled. An estimate helps you decide; it
+                doesn’t decide for you.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <JsonLd
+        value={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "RealCostTools",
+          url: siteOrigin,
+          description:
+            "Free U.S. calculators for car repair, rent affordability, appliance electricity, and commuting costs.",
+          inLanguage: "en-US",
+        }}
+      />
+    </main>
+  );
+}

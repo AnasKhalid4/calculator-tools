@@ -1,0 +1,1493 @@
+{
+  "numTotalTestSuites": 14,
+  "numPassedTestSuites": 14,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 109,
+  "numPassedTests": 109,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1788680160766,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison matches every PDF golden value",
+          "status": "passed",
+          "title": "matches every PDF golden value",
+          "duration": 21.19010000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison computes zero APR without dividing by zero",
+          "status": "passed",
+          "title": "computes zero APR without dividing by zero",
+          "duration": 1.5234000000000378,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison uses horizon interest, not total term interest",
+          "status": "passed",
+          "title": "uses horizon interest, not total term interest",
+          "duration": 3.816400000000044,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison does not add loan principal twice",
+          "status": "passed",
+          "title": "does not add loan principal twice",
+          "duration": 3.604400000000055,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison allows no sale value without Infinity",
+          "status": "passed",
+          "title": "allows no sale value without Infinity",
+          "duration": 1.4279000000000224,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison warns on short expected life",
+          "status": "passed",
+          "title": "warns on short expected life",
+          "duration": 1.0190999999999804,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison handles a payment equivalent",
+          "status": "passed",
+          "title": "handles a payment equivalent",
+          "duration": 0.9872000000000298,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison rejects overfunded financing",
+          "status": "passed",
+          "title": "rejects overfunded financing",
+          "duration": 2.701000000000022,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison preserves meaningful negative comparison costs",
+          "status": "passed",
+          "title": "preserves meaningful negative comparison costs",
+          "duration": 1.5202000000000453,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison rejects bad MPG 0",
+          "status": "passed",
+          "title": "rejects bad MPG 0",
+          "duration": 2.657699999999977,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison rejects bad MPG -1",
+          "status": "passed",
+          "title": "rejects bad MPG -1",
+          "duration": 0.948699999999917,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison rejects bad MPG Infinity",
+          "status": "passed",
+          "title": "rejects bad MPG Infinity",
+          "duration": 0.709699999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison rejects bad MPG NaN",
+          "status": "passed",
+          "title": "rejects bad MPG NaN",
+          "duration": 0.3772999999999911,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison handles zero principal and horizon beyond term",
+          "status": "passed",
+          "title": "handles zero principal and horizon beyond term",
+          "duration": 0.6723000000000638,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison validates standalone loan",
+          "status": "passed",
+          "title": "validates standalone loan",
+          "duration": 0.3711999999999307,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison validates standalone loan",
+          "status": "passed",
+          "title": "validates standalone loan",
+          "duration": 0.22519999999997253,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison validates standalone loan",
+          "status": "passed",
+          "title": "validates standalone loan",
+          "duration": 0.23939999999993233,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "car comparison"
+          ],
+          "fullName": "car comparison is monotonic as repairs increase",
+          "status": "passed",
+          "title": "is monotonic as repairs increase",
+          "duration": 28.580799999999954,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in matches the PDF $5700 fixture",
+          "status": "passed",
+          "title": "matches the PDF $5700 fixture",
+          "duration": 6.64790000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in converts monthly and hourly income",
+          "status": "passed",
+          "title": "converts monthly and hourly income",
+          "duration": 0.8419000000000096,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in does not invent take-home pay",
+          "status": "passed",
+          "title": "does not invent take-home pay",
+          "duration": 0.40840000000002874,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in distinguishes zero take-home and retains a shortfall",
+          "status": "passed",
+          "title": "distinguishes zero take-home and retains a shortfall",
+          "duration": 0.42480000000000473,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in subtracts all monthly commitments exactly once",
+          "status": "passed",
+          "title": "subtracts all monthly commitments exactly once",
+          "duration": 0.42190000000005057,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in uses actual calendar days 2028-02-15",
+          "status": "passed",
+          "title": "uses actual calendar days 2028-02-15",
+          "duration": 1.5411000000000286,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in uses actual calendar days 2027-02-15",
+          "status": "passed",
+          "title": "uses actual calendar days 2027-02-15",
+          "duration": 0.30349999999998545,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in uses actual calendar days 2026-04-16",
+          "status": "passed",
+          "title": "uses actual calendar days 2026-04-16",
+          "duration": 0.21000000000003638,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in uses actual calendar days 2026-07-16",
+          "status": "passed",
+          "title": "uses actual calendar days 2026-07-16",
+          "duration": 0.1953000000000884,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in uses a documented 30-day month including month-end",
+          "status": "passed",
+          "title": "uses a documented 30-day month including month-end",
+          "duration": 0.2566999999999098,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in supports full month and zero custom amount",
+          "status": "passed",
+          "title": "supports full month and zero custom amount",
+          "duration": 0.17799999999999727,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in rejects impossible dates",
+          "status": "passed",
+          "title": "rejects impossible dates",
+          "duration": 1.0404000000000906,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in caps cash due at zero and reports unused credits",
+          "status": "passed",
+          "title": "caps cash due at zero and reports unused credits",
+          "duration": 0.45689999999990505,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in does not divide by zero income",
+          "status": "passed",
+          "title": "does not divide by zero income",
+          "duration": 1.1162999999999101,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in reports housing costs already exceeding benchmark",
+          "status": "passed",
+          "title": "reports housing costs already exceeding benchmark",
+          "duration": 0.6736000000000786,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "rent and move-in"
+          ],
+          "fullName": "rent and move-in is monotonic with income",
+          "status": "passed",
+          "title": "is monotonic with income",
+          "duration": 49.74170000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "electricity"
+          ],
+          "fullName": "electricity matches explicit monthly PDF fixture",
+          "status": "passed",
+          "title": "matches explicit monthly PDF fixture",
+          "duration": 4.915300000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "electricity"
+          ],
+          "fullName": "electricity matches EnergyGuide fixture and multiplies quantity",
+          "status": "passed",
+          "title": "matches EnergyGuide fixture and multiplies quantity",
+          "duration": 0.4288999999999987,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "electricity"
+          ],
+          "fullName": "electricity annualizes weekly schedules using 365.2425 days",
+          "status": "passed",
+          "title": "annualizes weekly schedules using 365.2425 days",
+          "duration": 0.44489999999996144,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "electricity"
+          ],
+          "fullName": "electricity combines and sorts household items",
+          "status": "passed",
+          "title": "combines and sorts household items",
+          "duration": 1.098700000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "electricity"
+          ],
+          "fullName": "electricity zero use and zero rate are valid",
+          "status": "passed",
+          "title": "zero use and zero rate are valid",
+          "duration": 0.502800000000093,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "electricity"
+          ],
+          "fullName": "electricity has no NaN percentage when all use is zero",
+          "status": "passed",
+          "title": "has no NaN percentage when all use is zero",
+          "duration": 0.33399999999994634,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "electricity"
+          ],
+          "fullName": "electricity compares an alternative without purchase advice",
+          "status": "passed",
+          "title": "compares an alternative without purchase advice",
+          "duration": 0.6213000000000193,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "electricity"
+          ],
+          "fullName": "electricity rejects invalid daily hours 25",
+          "status": "passed",
+          "title": "rejects invalid daily hours 25",
+          "duration": 0.6689000000000078,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "electricity"
+          ],
+          "fullName": "electricity rejects invalid daily hours -1",
+          "status": "passed",
+          "title": "rejects invalid daily hours -1",
+          "duration": 0.3512000000000626,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "electricity"
+          ],
+          "fullName": "electricity rejects invalid daily hours Infinity",
+          "status": "passed",
+          "title": "rejects invalid daily hours Infinity",
+          "duration": 0.4916999999999234,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "electricity"
+          ],
+          "fullName": "electricity rejects an empty household",
+          "status": "passed",
+          "title": "rejects an empty household",
+          "duration": 0.49329999999997654,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "electricity"
+          ],
+          "fullName": "electricity cost is monotonic with watts and rate",
+          "status": "passed",
+          "title": "cost is monotonic with watts and rate",
+          "duration": 13.412199999999984,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "electricity"
+          ],
+          "fullName": "electricity contains complete dated EIA snapshot",
+          "status": "passed",
+          "title": "contains complete dated EIA snapshot",
+          "duration": 2.019900000000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "commute"
+          ],
+          "fullName": "commute matches every PDF golden output",
+          "status": "passed",
+          "title": "matches every PDF golden output",
+          "duration": 3.1177999999999884,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "commute"
+          ],
+          "fullName": "commute matches the five-day comparison",
+          "status": "passed",
+          "title": "matches the five-day comparison",
+          "duration": 0.633199999999988,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "commute"
+          ],
+          "fullName": "commute supports zero office days and zero time value",
+          "status": "passed",
+          "title": "supports zero office days and zero time value",
+          "duration": 0.7119000000000142,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "commute"
+          ],
+          "fullName": "commute caps reimbursement at actual modeled expense",
+          "status": "passed",
+          "title": "caps reimbursement at actual modeled expense",
+          "duration": 0.4591000000000349,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "commute"
+          ],
+          "fullName": "commute keeps fixed annual benefits consistent across schedules",
+          "status": "passed",
+          "title": "keeps fixed annual benefits consistent across schedules",
+          "duration": 0.5330000000000155,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "commute"
+          ],
+          "fullName": "commute computes transit and take-home job-offer difference",
+          "status": "passed",
+          "title": "computes transit and take-home job-offer difference",
+          "duration": 0.5009000000000015,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "commute"
+          ],
+          "fullName": "commute rejects invalid MPG 0",
+          "status": "passed",
+          "title": "rejects invalid MPG 0",
+          "duration": 0.8240999999999303,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "commute"
+          ],
+          "fullName": "commute rejects invalid MPG -1",
+          "status": "passed",
+          "title": "rejects invalid MPG -1",
+          "duration": 0.6480000000000246,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "commute"
+          ],
+          "fullName": "commute rejects invalid MPG NaN",
+          "status": "passed",
+          "title": "rejects invalid MPG NaN",
+          "duration": 0.4574000000000069,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "commute"
+          ],
+          "fullName": "commute rejects invalid MPG Infinity",
+          "status": "passed",
+          "title": "rejects invalid MPG Infinity",
+          "duration": 0.4029000000000451,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "commute"
+          ],
+          "fullName": "commute direct cost and time do not decrease with office days",
+          "status": "passed",
+          "title": "direct cost and time do not decrease with office days",
+          "duration": 0.7697999999999183,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1788680164911,
+      "endTime": 1788680165086.7698,
+      "status": "passed",
+      "message": "",
+      "name": "<project-root>/tests/calculations.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "accessible form field"
+          ],
+          "fullName": "accessible form field keeps a visible label associated with its control",
+          "status": "passed",
+          "title": "keeps a visible label associated with its control",
+          "duration": 61.9058,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "accessible form field"
+          ],
+          "fullName": "accessible form field associates an inline error with the input",
+          "status": "passed",
+          "title": "associates an inline error with the input",
+          "duration": 168.95229999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "accessible form field"
+          ],
+          "fullName": "accessible form field preserves a blank optional input instead of silently converting it to zero",
+          "status": "passed",
+          "title": "preserves a blank optional input instead of silently converting it to zero",
+          "duration": 12.83179999999993,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "accessible form field"
+          ],
+          "fullName": "accessible form field uses the source hint as its accessible description",
+          "status": "passed",
+          "title": "uses the source hint as its accessible description",
+          "duration": 12.221700000000055,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1788680163838,
+      "endTime": 1788680164094.2217,
+      "status": "passed",
+      "message": "",
+      "name": "<project-root>/tests/components.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "mode changes and extreme numeric input"
+          ],
+          "fullName": "mode changes and extreme numeric input does not validate a hidden APR in cash mode",
+          "status": "passed",
+          "title": "does not validate a hidden APR in cash mode",
+          "duration": 10.838899999999967,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "mode changes and extreme numeric input"
+          ],
+          "fullName": "mode changes and extreme numeric input still validates active financing",
+          "status": "passed",
+          "title": "still validates active financing",
+          "duration": 1.6785999999999603,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "mode changes and extreme numeric input"
+          ],
+          "fullName": "mode changes and extreme numeric input ignores hidden hourly and proration drafts in rent",
+          "status": "passed",
+          "title": "ignores hidden hourly and proration drafts in rent",
+          "duration": 4.660200000000032,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "mode changes and extreme numeric input"
+          ],
+          "fullName": "mode changes and extreme numeric input keeps active hourly validation",
+          "status": "passed",
+          "title": "keeps active hourly validation",
+          "duration": 0.8140999999999394,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "mode changes and extreme numeric input"
+          ],
+          "fullName": "mode changes and extreme numeric input keeps blank net income distinct from zero",
+          "status": "passed",
+          "title": "keeps blank net income distinct from zero",
+          "duration": 0.6014999999999873,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "mode changes and extreme numeric input"
+          ],
+          "fullName": "mode changes and extreme numeric input ignores hidden watts when using an annual label",
+          "status": "passed",
+          "title": "ignores hidden watts when using an annual label",
+          "duration": 3.4680000000000746,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "mode changes and extreme numeric input"
+          ],
+          "fullName": "mode changes and extreme numeric input ignores inactive electricity schedules",
+          "status": "passed",
+          "title": "ignores inactive electricity schedules",
+          "duration": 1.4218999999999369,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "mode changes and extreme numeric input"
+          ],
+          "fullName": "mode changes and extreme numeric input handles near-zero APR using the stable limit",
+          "status": "passed",
+          "title": "handles near-zero APR using the stable limit",
+          "duration": 5.1947999999999865,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "mode changes and extreme numeric input"
+          ],
+          "fullName": "mode changes and extreme numeric input rejects microscopic MPG values that could overflow outputs",
+          "status": "passed",
+          "title": "rejects microscopic MPG values that could overflow outputs",
+          "duration": 6.135499999999979,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "finite secondary ratios"
+          ],
+          "fullName": "finite secondary ratios does not overflow car ratios at microscopic sale/payment values",
+          "status": "passed",
+          "title": "does not overflow car ratios at microscopic sale/payment values",
+          "duration": 2.8297000000000025,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "finite secondary ratios"
+          ],
+          "fullName": "finite secondary ratios clamps residual sensitivity to zero resale value",
+          "status": "passed",
+          "title": "clamps residual sensitivity to zero resale value",
+          "duration": 2.7472999999999956,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "finite secondary ratios"
+          ],
+          "fullName": "finite secondary ratios does not overflow rent housing share at microscopic income",
+          "status": "passed",
+          "title": "does not overflow rent housing share at microscopic income",
+          "duration": 2.8551000000001068,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "finite secondary ratios"
+          ],
+          "fullName": "finite secondary ratios does not overflow savings percentage at microscopic appliance use",
+          "status": "passed",
+          "title": "does not overflow savings percentage at microscopic appliance use",
+          "duration": 6.866499999999974,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1788680165637,
+      "endTime": 1788680165688.8665,
+      "status": "passed",
+      "message": "",
+      "name": "<project-root>/tests/normalization.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration normalizes the owner's HTTPS origin and permits explicit indexing",
+          "status": "passed",
+          "title": "normalizes the owner's HTTPS origin and permits explicit indexing",
+          "duration": 5.697999999999979,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration does not index nonproduction origin undefined",
+          "status": "passed",
+          "title": "does not index nonproduction origin undefined",
+          "duration": 0.6917000000000257,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration does not index nonproduction origin ",
+          "status": "passed",
+          "title": "does not index nonproduction origin ",
+          "duration": 0.3128000000000384,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration does not index nonproduction origin http://realcosttools.online",
+          "status": "passed",
+          "title": "does not index nonproduction origin http://realcosttools.online",
+          "duration": 0.4508000000000152,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration does not index nonproduction origin https://localhost",
+          "status": "passed",
+          "title": "does not index nonproduction origin https://localhost",
+          "duration": 0.2979000000000269,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration does not index nonproduction origin https://preview.localhost",
+          "status": "passed",
+          "title": "does not index nonproduction origin https://preview.localhost",
+          "duration": 0.3702999999999861,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration does not index nonproduction origin https://127.0.0.1",
+          "status": "passed",
+          "title": "does not index nonproduction origin https://127.0.0.1",
+          "duration": 0.42849999999998545,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration does not index nonproduction origin https://192.168.1.2",
+          "status": "passed",
+          "title": "does not index nonproduction origin https://192.168.1.2",
+          "duration": 0.28839999999996735,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration does not index nonproduction origin https://[::1]",
+          "status": "passed",
+          "title": "does not index nonproduction origin https://[::1]",
+          "duration": 1.0968000000000302,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration does not index nonproduction origin https://demo.local",
+          "status": "passed",
+          "title": "does not index nonproduction origin https://demo.local",
+          "duration": 0.3967000000000098,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration does not index nonproduction origin https://example.com",
+          "status": "passed",
+          "title": "does not index nonproduction origin https://example.com",
+          "duration": 0.5681999999999903,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration does not index nonproduction origin https://preview.test",
+          "status": "passed",
+          "title": "does not index nonproduction origin https://preview.test",
+          "duration": 0.2230000000000132,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration does not index nonproduction origin https://realcosttools.online:3001",
+          "status": "passed",
+          "title": "does not index nonproduction origin https://realcosttools.online:3001",
+          "duration": 0.19020000000000437,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration rejects a malformed canonical origin not a url",
+          "status": "passed",
+          "title": "rejects a malformed canonical origin not a url",
+          "duration": 0.4685000000000059,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration rejects a malformed canonical origin ftp://realcosttools.online",
+          "status": "passed",
+          "title": "rejects a malformed canonical origin ftp://realcosttools.online",
+          "duration": 0.5226999999999862,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration rejects a malformed canonical origin https://user:pass@realcosttools.online",
+          "status": "passed",
+          "title": "rejects a malformed canonical origin https://user:pass@realcosttools.online",
+          "duration": 0.8520000000000323,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration rejects a malformed canonical origin https://realcosttools.online/tools",
+          "status": "passed",
+          "title": "rejects a malformed canonical origin https://realcosttools.online/tools",
+          "duration": 0.287900000000036,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration rejects a malformed canonical origin https://realcosttools.online?x=1",
+          "status": "passed",
+          "title": "rejects a malformed canonical origin https://realcosttools.online?x=1",
+          "duration": 0.219600000000014,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration rejects a malformed canonical origin https://realcosttools.online#main",
+          "status": "passed",
+          "title": "rejects a malformed canonical origin https://realcosttools.online#main",
+          "duration": 0.21440000000001191,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration requires explicit opt-in instead of undefined",
+          "status": "passed",
+          "title": "requires explicit opt-in instead of undefined",
+          "duration": 0.26029999999997244,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration requires explicit opt-in instead of false",
+          "status": "passed",
+          "title": "requires explicit opt-in instead of false",
+          "duration": 0.141399999999976,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration requires explicit opt-in instead of TRUE",
+          "status": "passed",
+          "title": "requires explicit opt-in instead of TRUE",
+          "duration": 0.12810000000001764,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration requires explicit opt-in instead of 1",
+          "status": "passed",
+          "title": "requires explicit opt-in instead of 1",
+          "duration": 0.1268000000000029,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration rejects an external canonical path https://other.site",
+          "status": "passed",
+          "title": "rejects an external canonical path https://other.site",
+          "duration": 2.0271999999999935,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration rejects an external canonical path //other.site",
+          "status": "passed",
+          "title": "rejects an external canonical path //other.site",
+          "duration": 0.4749999999999659,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration rejects an external canonical path /\\other.site",
+          "status": "passed",
+          "title": "rejects an external canonical path /\\other.site",
+          "duration": 0.4375,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "canonical and indexing configuration"
+          ],
+          "fullName": "canonical and indexing configuration allows production query crawling and blocks the preview",
+          "status": "passed",
+          "title": "allows production query crawling and blocks the preview",
+          "duration": 0.7736000000000445,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1788680166875,
+      "endTime": 1788680166894.7737,
+      "status": "passed",
+      "message": "",
+      "name": "<project-root>/tests/seo-config.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "privacy and storage validation"
+          ],
+          "fullName": "privacy and storage validation handles missing, corrupt, and incompatible storage",
+          "status": "passed",
+          "title": "handles missing, corrupt, and incompatible storage",
+          "duration": 13.605400000000031,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "privacy and storage validation"
+          ],
+          "fullName": "privacy and storage validation round-trips a complete scenario",
+          "status": "passed",
+          "title": "round-trips a complete scenario",
+          "duration": 5.622299999999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "privacy and storage validation"
+          ],
+          "fullName": "privacy and storage validation rejects malformed saved calculator input",
+          "status": "passed",
+          "title": "rejects malformed saved calculator input",
+          "duration": 1.3771000000000413,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "privacy and storage validation"
+          ],
+          "fullName": "privacy and storage validation preserves valid entries alongside invalid ones",
+          "status": "passed",
+          "title": "preserves valid entries alongside invalid ones",
+          "duration": 2.4302999999999884,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "privacy and storage validation"
+          ],
+          "fullName": "privacy and storage validation rejects mismatched tool payloads",
+          "status": "passed",
+          "title": "rejects mismatched tool payloads",
+          "duration": 4.741700000000037,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "privacy and storage validation"
+          ],
+          "fullName": "privacy and storage validation rejects excessive payloads",
+          "status": "passed",
+          "title": "rejects excessive payloads",
+          "duration": 1.4248999999999796,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "privacy and storage validation"
+          ],
+          "fullName": "privacy and storage validation discards unknown keys from saved inputs",
+          "status": "passed",
+          "title": "discards unknown keys from saved inputs",
+          "duration": 1.7145000000000437,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1788680166368,
+      "endTime": 1788680166399.7146,
+      "status": "passed",
+      "message": "",
+      "name": "<project-root>/tests/storage.test.ts"
+    }
+  ]
+}
