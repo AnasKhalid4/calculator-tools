@@ -1,9 +1,9 @@
 @import "tailwindcss" source(none);
+@import "shadcn/tailwind.css";
 @source '../app';
 @source '../components/calculator';
 @source '../components/ui/checkbox.tsx';
 @source '../components/ui/table.tsx';
-@import "shadcn/tailwind.css";
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
