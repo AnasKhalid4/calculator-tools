@@ -49,5 +49,6 @@ export function calculateCar(input: CarInput) {
       )
       .toNumber(),
     lifeWarning: d.life < d.years,
+    comparisonValid: d.life >= d.years,
   };
 }

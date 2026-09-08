@@ -173,7 +173,7 @@ export const guides: Guide[] = [
         id: "fair-horizon",
         heading: "A fair comparison needs a realistic time period",
         paragraphs: [
-          "If the repaired car is expected to last one year, a three-year keep-versus-replace comparison is incomplete unless it also accounts for transportation after that first year. The current model does not add that later replacement automatically. Shorten the horizon or use a fuller model before relying on the preference shown.",
+          "If the repaired car is expected to last one year, a three-year keep-versus-replace comparison is incomplete unless it also accounts for transportation after that first year. The calculator labels this comparison incomplete and withholds a cheaper-option recommendation and sensitivity results. It does not add that later replacement automatically. Shorten the horizon or use a fuller model that includes later transportation.",
           "The current comparison also assumes no outstanding principal balance on the existing vehicle. If you still owe principal, account for that debt consistently in a fuller model. Do not simply subtract the payoff from the sale-value input: that can make the two alternatives inconsistent.",
           "Safety, mechanical condition, recurring disruption and dependable transportation remain separate considerations. An apparently cheaper modeled option is not a diagnosis or a guarantee that the car will last.",
         ],

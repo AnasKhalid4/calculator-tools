@@ -1,4 +1,5 @@
 import { resolveSiteConfig } from "../lib/site-config.mjs";
+import identity from "../data/public-site.json" with { type: "json" };
 const config = resolveSiteConfig(
   process.env.NEXT_PUBLIC_SITE_URL,
   process.env.NEXT_PUBLIC_ALLOW_INDEXING,
@@ -6,12 +7,19 @@ const config = resolveSiteConfig(
 );
 const blocked = [...config.issues];
 const followUp = [];
-if (!process.env.NEXT_PUBLIC_OPERATOR_NAME?.trim())
+if (!identity.operatorName?.trim())
   followUp.push(
     "A public operator identity has not been provided. RealCostTools is the brand, not a verified legal entity.",
   );
-if (!process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim())
-  followUp.push("Contact form is a demo by owner request; it does not deliver messages.");
+if (!identity.contactEmail?.trim())
+  followUp.push("A public contact inbox has not been configured.");
+if (
+  process.env.NEXT_PUBLIC_ANALYTICS_ENABLED !== "true" ||
+  !/^G-[A-Z0-9]{6,20}$/.test(process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID ?? "")
+)
+  followUp.push(
+    "GA4 usage collection is not configured. Search Console remains a separate source of search performance data.",
+  );
 console.log(
   JSON.stringify(
     {

@@ -4,7 +4,7 @@ import { editorialPages } from "@/lib/editorial";
 import { sourceRegistry } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { ClearStorage } from "@/components/local-data";
-import { ContactDraft } from "@/components/contact-draft";
+import { ContactDetails } from "@/components/contact-details";
 export function generateStaticParams() {
   return [...Object.keys(editorialPages), "sources"].map((page) => ({ page }));
 }
@@ -87,13 +87,35 @@ export default async function EditorialPage({ params }: { params: Promise<{ page
             ))
           )}
           {page === "privacy" && <ClearStorage />}
-          {page === "contact" && <ContactDraft />}
+          {page === "privacy" && (
+            <p className="small">
+              Provider information:{" "}
+              <a href="https://policies.google.com/privacy" rel="noreferrer" target="_blank">
+                Google Privacy Policy
+              </a>
+              .
+            </p>
+          )}
+          {page === "contact" && <ContactDetails />}
           {page === "corrections-policy" && (
             <Link href="/contact" className="text-link">
               Prepare a correction report ↗
             </Link>
           )}
-          <p className="review-date">Reviewed September 5, 2026.</p>
+          <p className="review-date">
+            Reviewed September{" "}
+            {[
+              "about",
+              "contact",
+              "corrections-policy",
+              "privacy",
+              "accessibility",
+              "editorial-policy",
+            ].includes(page)
+              ? "8"
+              : "5"}
+            , 2026.
+          </p>
         </article>
         <nav className="editorial-nav" aria-label="Trust and policies">
           <Link href="/about">About the project</Link>

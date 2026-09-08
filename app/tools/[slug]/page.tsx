@@ -1,5 +1,6 @@
 import { AdSlot } from "@/components/ad-slot";
 import Link from "next/link";
+import { RelatedToolLink } from "@/components/related-tool-link";
 import { notFound } from "next/navigation";
 import { tools } from "@/lib/catalog";
 import { toolContent, sourceRegistry } from "@/lib/content";
@@ -80,7 +81,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             <h3>A worked example</h3>
             <p>With the illustrative inputs used when this tool first opens:</p>
             <strong>
-              {example.label}: {money(example.primary, 2)} {example.unit}
+              {example.label}
+              {example.primary === null ? "" : `: ${money(example.primary, 2)} ${example.unit}`}
             </strong>
             {example.math.map((p) => (
               <p className="math-example" key={p}>
@@ -128,7 +130,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             ))}
           </div>
           <p className="review-date">
-            Methodology reviewed September 5, 2026.{" "}
+            Methodology reviewed September {t.id === "car" ? "8" : "5"}, 2026.{" "}
             <Link href={"/methodology/" + t.methodology}>{t.title} methodology</Link> ·{" "}
             <Link href="/corrections-policy">Report a correction</Link>
           </p>
@@ -144,10 +146,10 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           <span className="eyebrow">THE NEXT USEFUL QUESTION</span>
           <ToolIcon id={related.id} />
           <h2>{content.relatedCopy}</h2>
-          <Link className="text-link" href={"/tools/" + related.slug}>
+          <RelatedToolLink from={t.id} to={related.id} href={"/tools/" + related.slug}>
             {searchContent[related.id].heading}
             <Arrow />
-          </Link>
+          </RelatedToolLink>
         </aside>
       </div>
       <AdSlot placement="after-content" />

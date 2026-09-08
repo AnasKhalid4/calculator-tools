@@ -1,5 +1,5 @@
-const operator = process.env.NEXT_PUBLIC_OPERATOR_NAME?.trim();
-const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+import { operatorName as operator, contactEmail as email } from "./public-contact";
+import { analyticsConfigured } from "./analytics-config";
 export const editorialPages: Record<
   string,
   { title: string; description: string; sections: { heading: string; paragraphs: string[] }[] }
@@ -25,11 +25,11 @@ export const editorialPages: Record<
       {
         heading: "Who is responsible",
         paragraphs: [
-          operator
-            ? "This project is operated by " +
-              operator +
-              ". No expert credentials, partnerships, or professional endorsements are claimed."
-            : "This is an independent project. No expert credentials, reviewers, partnerships, or professional endorsements are claimed. RealCostTools is the website brand. A public operator name has not yet been provided, and the contact form is currently a demo.",
+          "This project is operated by " +
+            operator +
+            ". Questions and correction reports can be sent to " +
+            email +
+            ". No expert credentials, partnerships, or professional endorsements are claimed.",
         ],
       },
     ],
@@ -61,7 +61,11 @@ export const editorialPages: Record<
       {
         heading: "Commercial independence",
         paragraphs: [
-          "Advertising and remote analytics are disabled in this release. If advertising is introduced later, placements must remain distinct from controls and results, and privacy disclosures must be updated first. Rankings, traffic, and rich search results are not guaranteed.",
+          "Advertising is disabled. " +
+            (analyticsConfigured
+              ? "Optional Google Analytics measures visits and tool actions only after permission; it does not choose recommendations or receive calculator inputs. "
+              : "Remote analytics is not configured in this release. ") +
+            "If advertising is introduced later, placements must remain distinct from controls and results, and privacy disclosures must be updated first. Rankings, traffic, and rich search results are not guaranteed.",
         ],
       },
     ],
@@ -75,7 +79,9 @@ export const editorialPages: Record<
         heading: "What to include in a report",
         paragraphs: [
           "Name the tool, describe the issue, and include the result you expected. An example with fictional values is usually enough to reproduce a calculation problem. For a source issue, include the source URL and the publication period if available.",
-          "The Contact page currently shows a demo form; it cannot deliver correction reports yet. Do not include account numbers, addresses, or private documents.",
+          "Use the email link on the Contact page or write to " +
+            email +
+            ". Do not include account numbers, addresses, or private documents.",
         ],
       },
       {
@@ -87,6 +93,7 @@ export const editorialPages: Record<
       {
         heading: "Correction log",
         paragraphs: [
+          "September 8, 2026 — Car comparisons now withhold a cheaper-option recommendation, monthly advantage and sensitivity results when expected usable life is shorter than the comparison period. The same incomplete status appears in copied summaries and saved comparisons. The resale sensitivity label shows the actual decrease, capped at the entered ending value.",
           "September 5, 2026 — Initial implementation review: financing interest is limited to the comparison horizon; EnergyGuide quantities are multiplied; employer reimbursements cannot produce a negative commute cash cost. These model clarifications are documented in the methodologies.",
         ],
       },
@@ -115,14 +122,18 @@ export const editorialPages: Record<
         heading: "Copying, printing, and reports",
         paragraphs: [
           "Copied summaries and printed results include the values you choose to use. Sharing those outputs makes that information available to their recipients. The site does not encode financial values in share URLs.",
-          "The Contact page contains demo fields with sending disabled. No message is sent to a server. Calculator summaries can still be copied to your clipboard; your browser may request clipboard permission.",
+          "Contact links open your email app. Messages you choose to send are handled by your email provider and the operator’s Gmail inbox. Your email address, message and any attachments are then available to the operator for handling the report. Do not send sensitive calculator inputs or private documents. Calculator summaries can be copied to your clipboard; your browser may request clipboard permission.",
         ],
       },
       {
         heading: "Analytics, advertising, and cookies",
         paragraphs: [
-          "Remote analytics and advertising are disabled. No advertising scripts, trackers, or application authentication cookies are used by the calculator code in this release. Reference rates are served from a bundled site file, without an EIA request from your browser.",
-          "Before enabling any analytics or ads, the operator must configure an appropriate consent and privacy process, identify the providers, and update this notice.",
+          analyticsConfigured
+            ? "Google Analytics 4 is optional. It loads only after you select Allow analytics. It counts page visits, calculator starts and submitted calculations, related-tool clicks, saves, comparisons, copies and print actions. Event labels include the tool name, but not financial inputs, scenario names or contact messages. We send only known public page paths and the referrer's origin, omitting URL queries and fragments. Google also processes ordinary request information, device/browser information and analytics cookie identifiers. Advertising personalization and Google signals are disabled."
+            : "Remote analytics is not configured, so this release sends no analytics events and loads no Google Analytics script. The prepared integration remains disabled until an account is connected. Advertising is also disabled. Reference rates are served from a bundled site file, without an EIA request from your browser.",
+          analyticsConfigured
+            ? "Choose Decline analytics to use every calculator without analytics cookies. Change your choice with Analytics settings in the footer. Your choice is stored in this browser when local storage is available; privacy signals (Do Not Track or Global Privacy Control) keep analytics off. If allowed, analytics cookies use a 90-day expiration that can renew with activity. Withdrawing permission stops this integration and removes its accessible first-party analytics cookies; it does not erase previously collected data. Clearing calculator data below clears scenarios and preferences, while Analytics settings controls analytics separately."
+            : "If analytics is connected later, the site will ask permission before loading it and identify the provider here. Calculator use will remain available without analytics. No application authentication cookies are required.",
         ],
       },
     ],
@@ -202,7 +213,9 @@ export const editorialPages: Record<
       {
         heading: "Report a barrier",
         paragraphs: [
-          "The Contact page currently shows a demo form and cannot deliver reports yet. When contacting the operator through an existing channel, describe what is difficult to use. Include the page, browser, assistive technology if relevant, and the task you could not complete. Avoid including sensitive calculator inputs.",
+          "Use the Contact page or email " +
+            email +
+            " to describe what is difficult to use. Include the page, browser, assistive technology if relevant, and the task you could not complete. Avoid including sensitive calculator inputs.",
         ],
       },
     ],
@@ -210,17 +223,17 @@ export const editorialPages: Record<
   contact: {
     title: "A question, a correction, a better tool.",
     description:
-      "Preview the RealCostTools contact form for questions, feedback, or calculation corrections. Message delivery is not yet connected.",
+      "Contact " +
+      operator +
+      ", the operator of RealCostTools, with questions, feedback, accessibility issues or calculation corrections.",
     sections: [
       {
         heading: "Help us reproduce the issue",
         paragraphs: [
           "A useful report says what you tried, what happened, and what you expected. If a number seems wrong, include a simple fictional example and the formula you checked.",
-          email
-            ? "Contact the operator at " +
-              email +
-              ". The form below is a demo and does not send messages."
-            : "This is a demo contact form. Message delivery is not connected yet, and no support email address is published.",
+          "Email " +
+            email +
+            " using the link below. For a correction, include the calculator page and a small fictional example. Send only the details needed to understand the issue.",
         ],
       },
     ],

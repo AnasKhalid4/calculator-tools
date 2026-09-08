@@ -82,7 +82,7 @@ export const toolContent: Record<
       "No inflation, investment return, discounting, or tax deduction is modeled. Running costs are held constant in each year.",
       "The financing model assumes a fixed APR, monthly payments, and no extra payments. Interest is accumulated through the shorter of the loan term and the comparison period. Principal is not counted twice.",
       "The current vehicle is assumed owned free of a principal balance for this comparison. If it has outstanding principal, use a fuller debt and cash-flow model. Do not subtract a loan payoff from the gross sale value in this tool; that would make the two sides inconsistent.",
-      "A period longer than expected usable life is flagged as incomplete. Safety, mechanical condition, downtime, and reliability remain separate decisions.",
+      "A period longer than expected usable life is flagged as incomplete. The calculator withholds a cheaper-option recommendation, monthly advantage and sensitivity results because later transportation is not modeled. Shorten the period or use a model that includes later transportation. Safety, mechanical condition, downtime, and reliability remain separate decisions.",
     ],
     faq: [
       {

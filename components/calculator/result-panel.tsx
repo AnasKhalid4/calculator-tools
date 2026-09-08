@@ -48,9 +48,11 @@ export const ResultPanel = forwardRef<
       </div>
       <div className="primary-result">
         <h2 id="result-heading">{r.label}</h2>
-        <p className="result-number">{money(r.primary, id === "electricity" ? 2 : 0)}</p>
+        {r.primary !== null && (
+          <p className="result-number">{money(r.primary, id === "electricity" ? 2 : 0)}</p>
+        )}
         <p className="result-unit">{r.unit}</p>
-        <p className="result-meaning">{r.interpretation}</p>
+        <p className={r.incompleteReason ? "notice" : "result-meaning"}>{r.interpretation}</p>
       </div>
       <div className="result-metrics">
         {r.metrics.map((m) => (
@@ -123,7 +125,7 @@ export const ResultPanel = forwardRef<
       <div className="result-insight">
         <h3>{r.insightTitle}</h3>
         <MetricList items={r.insights} />
-        {id === "car" && (
+        {id === "car" && !r.incompleteReason && (
           <p className="field-hint">
             Positive repair advantage favors repair; negative favors replacement.
           </p>

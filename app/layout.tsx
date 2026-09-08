@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { QaObserver } from "@/components/qa-observer";
+import { AnalyticsConsent } from "@/components/analytics-consent";
 import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = {
   ...pageMetadata(
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/privacy">Privacy</Link>
                 <Link href="/terms">Terms</Link>
                 <Link href="/disclaimer">Disclaimer</Link>
+                <AnalyticsConsent />
               </div>
               <span>Built around your decisions.</span>
             </div>

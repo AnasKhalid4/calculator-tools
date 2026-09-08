@@ -15,7 +15,8 @@ export const number = (n: number, digits = 1) =>
   new Intl.NumberFormat("en-US", { maximumFractionDigits: digits }).format(n);
 export type Metric = { label: string; value: string };
 export type ResultView = {
-  primary: number;
+  primary: number | null;
+  incompleteReason?: string;
   label: string;
   unit: string;
   interpretation: string;
@@ -26,10 +27,22 @@ export type ResultView = {
   insightTitle: string;
   insights: Metric[];
   table?: { caption: string; headers: string[]; rows: string[][]; selected?: number };
-  comparisonValue: number;
+  comparisonValue: number | null;
   comparisonLabel: string;
 };
 const m = (label: string, value: string): Metric => ({ label, value });
+export function comparisonText(result: ResultView) {
+  return result.comparisonValue === null
+    ? "Incomplete — shorten the comparison period"
+    : money(result.comparisonValue, 2);
+}
+export function resultSummary(title: string, result: ResultView, example: boolean) {
+  const headline =
+    result.primary === null
+      ? result.label
+      : `${result.label}: ${money(result.primary, 2)} ${result.unit}`;
+  return `${title}\n${headline}\n${result.interpretation}\n${result.metrics.map((metric) => metric.label + ": " + metric.value).join("\n")}\nPlanning estimate. Review the inputs, assumptions, and methodology. ${example ? "Illustrative example." : ""}`;
+}
 export function resultFor(id: ToolId, input: unknown): ResultView {
   if (id === "car") {
     const d = schemas.car.parse(input),
@@ -40,18 +53,26 @@ export function resultFor(id: ToolId, input: unknown): ResultView {
           : r.difference > 0
             ? "Repairing is estimated to cost less"
             : "Replacing is estimated to cost less";
+    const incompleteReason = r.comparisonValid
+      ? undefined
+      : `Your current car is expected to last ${d.life} ${d.life === 1 ? "year" : "years"}, but this comparison covers ${d.years} years. Transportation after the car stops being usable is not included. Shorten the comparison period to ${d.life} ${d.life === 1 ? "year" : "years"} or less, or use a model that includes later transportation. No cheaper option can be identified from this incomplete comparison.`;
     return {
-      primary: Math.abs(r.difference),
-      label: option,
+      primary: r.comparisonValid ? Math.abs(r.difference) : null,
+      incompleteReason,
+      label: r.comparisonValid ? option : "Comparison incomplete",
       unit: `over ${d.years} years`,
       interpretation:
-        Math.abs(r.difference) < 1
+        incompleteReason ??
+        (Math.abs(r.difference) < 1
           ? "These inputs put the options within $1. Small changes in repairs or resale values could change the result."
-          : `Based on your inputs, ${r.difference > 0 ? "keeping your current car" : "buying the replacement"} has the lower net comparison cost. This is a financial estimate, not a diagnosis or a safety assessment.`,
+          : `Based on your inputs, ${r.difference > 0 ? "keeping your current car" : "buying the replacement"} has the lower net comparison cost. This is a financial estimate, not a diagnosis or a safety assessment.`),
       metrics: [
-        m("Repair & keep", money(r.keep)),
+        m("Repair & keep", r.comparisonValid ? money(r.keep) : "Incomplete — see breakdown"),
         m("Replace", money(r.replace)),
-        m("Monthly equivalent difference", money(r.monthlyDifference, 2)),
+        m(
+          "Monthly equivalent difference",
+          r.comparisonValid ? money(r.monthlyDifference, 2) : "Unavailable",
+        ),
         m(
           "Repair / current value",
           r.repairPercent === null
@@ -95,7 +116,9 @@ export function resultFor(id: ToolId, input: unknown): ResultView {
         `Replacement annual fuel = ${number(d.miles)} mi ÷ ${d.newMpg} MPG × ${money(d.gas, 2)} = ${money(r.newFuel, 2)}.`,
         `Keep = repairs + ${d.years} × (maintenance + insurance + fuel) + interest − ending value = ${money(r.keep, 2)}.`,
         `Replace = price + fees + interest − sale proceeds + ${d.years} × running costs − ending value = ${money(r.replace, 2)}.`,
-        `Repair advantage = ${money(r.replace, 2)} − ${money(r.keep, 2)} = ${money(r.difference, 2)}.`,
+        r.comparisonValid
+          ? `Repair advantage = ${money(r.replace, 2)} − ${money(r.keep, 2)} = ${money(r.difference, 2)}.`
+          : "The keep-cost formula above assumes operation for the full comparison period. It omits transportation after your expected usable life. No repair advantage is reported.",
       ],
       warnings: [
         ...(r.lifeWarning
@@ -110,20 +133,29 @@ export function resultFor(id: ToolId, input: unknown): ResultView {
           : []),
         "Safety, reliability, recurring breakdowns, warranty, and transportation needs matter beyond these dollars.",
       ],
-      insightTitle: "What would change this result?",
-      insights: [
-        m("Another $2,000 repair", `${money(r.extraRepairDifference, 2)} repair advantage`),
-        m(
-          "Replacement insurance +$500/year",
-          `${money(r.extraInsuranceDifference, 2)} repair advantage`,
-        ),
-        m(
-          "Replacement ending value −$2,000",
-          `${money(r.lowerNewResidualDifference, 2)} repair advantage`,
-        ),
-        m("Replacement gets 5 more MPG", `${money(r.betterMpgDifference, 2)} repair advantage`),
-      ],
-      comparisonValue: r.difference,
+      insightTitle: r.comparisonValid
+        ? "What would change this result?"
+        : "Complete the comparison first",
+      insights: r.comparisonValid
+        ? [
+            m("Another $2,000 repair", `${money(r.extraRepairDifference, 2)} repair advantage`),
+            m(
+              "Replacement insurance +$500/year",
+              `${money(r.extraInsuranceDifference, 2)} repair advantage`,
+            ),
+            m(
+              `Replacement ending value −${money(r.residualReduction, 2)}`,
+              `${money(r.lowerNewResidualDifference, 2)} repair advantage`,
+            ),
+            m("Replacement gets 5 more MPG", `${money(r.betterMpgDifference, 2)} repair advantage`),
+          ]
+        : [
+            m(
+              "Sensitivity analysis",
+              "Unavailable until the comparison period fits the car’s expected usable life.",
+            ),
+          ],
+      comparisonValue: r.comparisonValid ? r.difference : null,
       comparisonLabel: "Repair advantage over selected horizon",
     };
   }

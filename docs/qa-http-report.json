@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-09-08T17:30:15.169Z",
+  "timestamp": "2026-09-08T21:16:03.863Z",
   "origin": "http://127.0.0.1:3001",
   "canonicalOrigin": "https://realcosttools.online",
   "expectIndexable": true,
@@ -12,7 +12,7 @@
       "h1": "Know the real costbefore you decide.",
       "canonical": "https://realcosttools.online/",
       "robots": "index, follow",
-      "htmlBytes": 36643,
+      "htmlBytes": 37151,
       "jsonLdTypes": [
         "WebSite"
       ],
@@ -26,7 +26,7 @@
       "h1": "Free calculators for everyday costs.",
       "canonical": "https://realcosttools.online/tools",
       "robots": "index, follow",
-      "htmlBytes": 31988,
+      "htmlBytes": 32496,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -38,7 +38,7 @@
       "h1": "Car repair vs. replace calculator",
       "canonical": "https://realcosttools.online/tools/car-repair-vs-replace",
       "robots": "index, follow",
-      "htmlBytes": 68782,
+      "htmlBytes": 70234,
       "jsonLdTypes": [
         "SoftwareApplication",
         "BreadcrumbList"
@@ -53,7 +53,7 @@
       "h1": "Apartment move-in cost & rent affordability calculator",
       "canonical": "https://realcosttools.online/tools/rent-affordability-move-in",
       "robots": "index, follow",
-      "htmlBytes": 72315,
+      "htmlBytes": 73120,
       "jsonLdTypes": [
         "SoftwareApplication",
         "BreadcrumbList"
@@ -68,7 +68,7 @@
       "h1": "Appliance electricity cost calculator",
       "canonical": "https://realcosttools.online/tools/appliance-electricity-cost",
       "robots": "index, follow",
-      "htmlBytes": 66615,
+      "htmlBytes": 67424,
       "jsonLdTypes": [
         "SoftwareApplication",
         "BreadcrumbList"
@@ -83,7 +83,7 @@
       "h1": "Commute cost calculator",
       "canonical": "https://realcosttools.online/tools/commute-cost",
       "robots": "index, follow",
-      "htmlBytes": 71172,
+      "htmlBytes": 71977,
       "jsonLdTypes": [
         "SoftwareApplication",
         "BreadcrumbList"
@@ -98,7 +98,7 @@
       "h1": "Guides for your next cost decision.",
       "canonical": "https://realcosttools.online/guides",
       "robots": "index, follow",
-      "htmlBytes": 21635,
+      "htmlBytes": 22143,
       "jsonLdTypes": [
         "BreadcrumbList"
       ],
@@ -112,7 +112,7 @@
       "h1": "How much money do you need to move into an apartment?",
       "canonical": "https://realcosttools.online/guides/apartment-move-in-costs",
       "robots": "index, follow",
-      "htmlBytes": 43432,
+      "htmlBytes": 43941,
       "jsonLdTypes": [
         "Article",
         "BreadcrumbList"
@@ -127,7 +127,7 @@
       "h1": "Is a higher salary worth a longer commute?",
       "canonical": "https://realcosttools.online/guides/salary-increase-vs-longer-commute",
       "robots": "index, follow",
-      "htmlBytes": 43241,
+      "htmlBytes": 43750,
       "jsonLdTypes": [
         "Article",
         "BreadcrumbList"
@@ -142,7 +142,7 @@
       "h1": "When should you repair your car or replace it?",
       "canonical": "https://realcosttools.online/guides/repair-car-or-replace",
       "robots": "index, follow",
-      "htmlBytes": 43770,
+      "htmlBytes": 44582,
       "jsonLdTypes": [
         "Article",
         "BreadcrumbList"
@@ -157,7 +157,7 @@
       "h1": "Turn annual appliance kWh into your own electricity cost",
       "canonical": "https://realcosttools.online/guides/energyguide-appliance-cost",
       "robots": "index, follow",
-      "htmlBytes": 42625,
+      "htmlBytes": 43134,
       "jsonLdTypes": [
         "Article",
         "BreadcrumbList"
@@ -172,7 +172,7 @@
       "h1": "Every result has a reason.",
       "canonical": "https://realcosttools.online/methodology",
       "robots": "index, follow",
-      "htmlBytes": 21915,
+      "htmlBytes": 22423,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -184,7 +184,7 @@
       "h1": "Car repair vs. replace:how the math works.",
       "canonical": "https://realcosttools.online/methodology/car-repair-vs-replace",
       "robots": "index, follow",
-      "htmlBytes": 27821,
+      "htmlBytes": 29016,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -196,7 +196,7 @@
       "h1": "Rent affordability & move-in:how the math works.",
       "canonical": "https://realcosttools.online/methodology/rent-affordability",
       "robots": "index, follow",
-      "htmlBytes": 27584,
+      "htmlBytes": 28134,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -208,7 +208,7 @@
       "h1": "Appliance electricity cost:how the math works.",
       "canonical": "https://realcosttools.online/methodology/appliance-electricity",
       "robots": "index, follow",
-      "htmlBytes": 28717,
+      "htmlBytes": 29267,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -220,7 +220,7 @@
       "h1": "Commute & hybrid work costs:how the math works.",
       "canonical": "https://realcosttools.online/methodology/commute",
       "robots": "index, follow",
-      "htmlBytes": 28222,
+      "htmlBytes": 28772,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -232,7 +232,7 @@
       "h1": "The sources behind the numbers.",
       "canonical": "https://realcosttools.online/sources",
       "robots": "index, follow",
-      "htmlBytes": 30787,
+      "htmlBytes": 31343,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -244,7 +244,7 @@
       "h1": "A clearer view of everyday costs.",
       "canonical": "https://realcosttools.online/about",
       "robots": "index, follow",
-      "htmlBytes": 24864,
+      "htmlBytes": 24927,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -252,11 +252,11 @@
       "path": "/contact",
       "status": 200,
       "title": "A question, a correction, a better tool.",
-      "description": "Preview the RealCostTools contact form for questions, feedback, or calculation corrections. Message delivery is not yet connected.",
+      "description": "Contact Anas Khalid, the operator of RealCostTools, with questions, feedback, accessibility issues or calculation corrections.",
       "h1": "A question, a correction, a better tool.",
       "canonical": "https://realcosttools.online/contact",
       "robots": "index, follow",
-      "htmlBytes": 22980,
+      "htmlBytes": 23542,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -268,7 +268,7 @@
       "h1": "Editorial policy",
       "canonical": "https://realcosttools.online/editorial-policy",
       "robots": "index, follow",
-      "htmlBytes": 25652,
+      "htmlBytes": 26250,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -280,7 +280,7 @@
       "h1": "Help keep the numbers honest.",
       "canonical": "https://realcosttools.online/corrections-policy",
       "robots": "index, follow",
-      "htmlBytes": 24191,
+      "htmlBytes": 26335,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -292,7 +292,7 @@
       "h1": "Your numbers stay with you.",
       "canonical": "https://realcosttools.online/privacy",
       "robots": "index, follow",
-      "htmlBytes": 28026,
+      "htmlBytes": 30096,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -304,7 +304,7 @@
       "h1": "Terms of use",
       "canonical": "https://realcosttools.online/terms",
       "robots": "index, follow",
-      "htmlBytes": 23995,
+      "htmlBytes": 24551,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -316,7 +316,7 @@
       "h1": "What an estimate can tell you.",
       "canonical": "https://realcosttools.online/disclaimer",
       "robots": "index, follow",
-      "htmlBytes": 23450,
+      "htmlBytes": 24006,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -328,7 +328,7 @@
       "h1": "Tools you can use your way.",
       "canonical": "https://realcosttools.online/accessibility",
       "robots": "index, follow",
-      "htmlBytes": 24734,
+      "htmlBytes": 26046,
       "jsonLdTypes": [],
       "errors": []
     }

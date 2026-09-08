@@ -85,7 +85,10 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
               </p>
             ))}
           </section>
-          <p className="review-date">Methodology version 1.0 · Reviewed September 5, 2026.</p>
+          <p className="review-date">
+            Methodology version{" "}
+            {t.id === "car" ? "1.1 · Reviewed September 8" : "1.0 · Reviewed September 5"}, 2026.
+          </p>
         </article>
         <aside className="related-tool">
           <p className="eyebrow">PUT THE MODEL TO WORK</p>

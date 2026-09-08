@@ -18,7 +18,7 @@ import { tools, type ToolId } from "@/lib/catalog";
 import { defaults } from "@/lib/defaults";
 import { schemas } from "@/lib/validation/schemas";
 import { formGroups } from "@/lib/form-specs";
-import { resultFor, money, type ResultView } from "@/lib/results";
+import { resultFor, comparisonText, resultSummary, type ResultView } from "@/lib/results";
 import { writeSaved, recordRecent, type SavedScenario } from "@/lib/storage";
 import { Field, Choice } from "./field";
 import { EnergyFields, type RawInput } from "./energy-fields";
@@ -80,8 +80,14 @@ export function Calculator({ id }: { id: ToolId }) {
     [remember, setRemember] = useState(false);
   const resultRef = useRef<HTMLElement>(null),
     errorRef = useRef<HTMLDivElement>(null);
+  const started = useRef(false);
+  const lastCompletion = useRef<string | null>(null);
 
   function update(key: string, value: unknown) {
+    if (!started.current) {
+      started.current = true;
+      track("calculator_start", id);
+    }
     setRaw((prev) => ({ ...prev, [key]: value }));
     setDirty(true);
     setErrors((prev) => {
@@ -113,7 +119,6 @@ export function Calculator({ id }: { id: ToolId }) {
     setDirty(false);
     setErrors({});
     recordRecent(id);
-    track("calculation_complete", id);
     return next;
   }
   function calculate(event: React.SyntheticEvent<HTMLFormElement>) {
@@ -133,7 +138,13 @@ export function Calculator({ id }: { id: ToolId }) {
       errorRef.current?.focus();
       return;
     }
-    commit(p.data);
+    const next = commit(p.data);
+    // Count user work, not initial examples, loads, or repeated unchanged submissions.
+    const fingerprint = JSON.stringify(p.data);
+    if (started.current && fingerprint !== lastCompletion.current) {
+      track(next.incompleteReason ? "calculation_incomplete" : "calculation_complete", id);
+      lastCompletion.current = fingerprint;
+    }
     setMessage("Estimate updated.");
     if (remember) {
       try {
@@ -160,6 +171,7 @@ export function Calculator({ id }: { id: ToolId }) {
       });
   }
   function load(s: SavedScenario) {
+    lastCompletion.current = JSON.stringify(s.input);
     setRaw(structuredClone(s.input) as RawInput);
     setQuality(s.quality);
     commit(s.input, s.quality);
@@ -199,8 +211,7 @@ export function Calculator({ id }: { id: ToolId }) {
       setMessage(`Removed “${s.name}”. Undo is available.`);
     } else setMessage("Could not update browser storage.");
   }
-  const summary = () =>
-    `${tools.find((t) => t.id === id)!.title}\n${result.label}: ${money(result.primary, 2)} ${result.unit}\n${result.interpretation}\n${result.metrics.map((m) => m.label + ": " + m.value).join("\n")}\nPlanning estimate. Review the inputs, assumptions, and methodology. ${isExample ? "Illustrative example." : ""}`;
+  const summary = () => resultSummary(tools.find((t) => t.id === id)!.title, result, isExample);
   async function copy() {
     track("copy_summary", id);
     const text = summary();
@@ -226,6 +237,10 @@ export function Calculator({ id }: { id: ToolId }) {
           .map((k) => [k, p[k]]),
       );
       setRaw((prev) => ({ ...prev, ...safe }));
+      if (Object.keys(safe).length && !started.current) {
+        started.current = true;
+        track("calculator_start", id);
+      }
       setDirty(true);
       setMessage(
         Object.keys(safe).length
@@ -299,6 +314,8 @@ export function Calculator({ id }: { id: ToolId }) {
               className="plain-button"
               type="button"
               onClick={() => {
+                started.current = false;
+                lastCompletion.current = null;
                 setRaw(structuredClone(defaults[id]) as unknown as RawInput);
                 setQuality({});
                 setCommittedQuality({});
@@ -566,9 +583,7 @@ export function Calculator({ id }: { id: ToolId }) {
                 <TableRow>
                   <TableCell>{result.comparisonLabel}</TableCell>
                   {selected.map((s) => (
-                    <TableCell key={s.id}>
-                      {money(resultFor(id, s.input).comparisonValue, 2)}
-                    </TableCell>
+                    <TableCell key={s.id}>{comparisonText(resultFor(id, s.input))}</TableCell>
                   ))}
                 </TableRow>
                 {result.metrics.map((metric, index) => (
