@@ -2,6 +2,7 @@ import { resolveSiteConfig } from "../lib/site-config.mjs";
 const config = resolveSiteConfig(
   process.env.NEXT_PUBLIC_SITE_URL,
   process.env.NEXT_PUBLIC_ALLOW_INDEXING,
+  process.env.VERCEL_ENV,
 );
 const blocked = [...config.issues];
 const followUp = [];

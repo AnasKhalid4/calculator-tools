@@ -2,6 +2,7 @@ import { ToolDirectory } from "@/components/tool-directory";
 import { TrustRow } from "@/components/brand";
 import { RecentCalculations } from "@/components/local-data";
 import { pageMetadata } from "@/lib/seo";
+import { GuideLinks } from "@/components/guide-links";
 export const metadata = pageMetadata(
   "Free Cost Calculators: Car, Rent, Electricity & Commute",
   "Choose a free U.S. calculator for car repair vs. replacement, rent affordability and move-in costs, appliance electricity, or hybrid commuting expenses.",
@@ -21,6 +22,7 @@ export default function ToolsPage() {
       </div>
       <ToolDirectory />
       <RecentCalculations />
+      <GuideLinks />
     </main>
   );
 }

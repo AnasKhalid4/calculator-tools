@@ -1,27 +1,9 @@
 import { siteOrigin } from "@/lib/seo";
-import { tools } from "@/lib/catalog";
-import { editorialPages } from "@/lib/editorial";
+import publicPages from "@/data/public-pages.json";
 export default function sitemap() {
-  const paths = [
-    "",
-    "/tools",
-    "/methodology",
-    "/sources",
-    ...Object.keys(editorialPages).map((p) => "/" + p),
-    ...tools.flatMap((t) => ["/tools/" + t.slug, "/methodology/" + t.methodology]),
-  ];
-  return paths.map((path) => ({
-    url: siteOrigin + path,
-    // These pages gained substantive examples/copy. Source and model reviews keep their own dates.
-    lastModified:
-      path === "" ||
-      path === "/tools" ||
-      path.startsWith("/tools/") ||
-      path === "/about" ||
-      path === "/contact" ||
-      path === "/privacy" ||
-      path === "/terms"
-        ? "2026-09-06"
-        : "2026-09-05",
+  return publicPages.map(({ path, modified }) => ({
+    url: new URL(path, siteOrigin).href,
+    // Content dates are explicit; builds do not imply an editorial or model review.
+    lastModified: modified,
   }));
 }

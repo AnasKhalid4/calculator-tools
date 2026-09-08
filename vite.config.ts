@@ -48,9 +48,11 @@ export default defineConfig(async () => {
 
   // Nitro's build environment does not resolve the `style` export condition, so
   // postcss-import cannot find the bare `tailwindcss` / `shadcn` CSS entries.
-  const cssImportAliases = useNitro
+  const cssImportAliases: Record<string, string> = useNitro
     ? {
-        tailwindcss: fileURLToPath(new URL("./node_modules/tailwindcss/index.css", import.meta.url)),
+        tailwindcss: fileURLToPath(
+          new URL("./node_modules/tailwindcss/index.css", import.meta.url),
+        ),
         "shadcn/tailwind.css": fileURLToPath(
           new URL("./node_modules/shadcn/dist/tailwind.css", import.meta.url),
         ),

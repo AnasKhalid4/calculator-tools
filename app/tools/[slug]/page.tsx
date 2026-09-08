@@ -10,6 +10,7 @@ import { Calculator } from "@/components/calculator/calculator";
 import { TrustRow, ToolIcon, Arrow } from "@/components/brand";
 import { searchContent } from "@/lib/search-content";
 import { CostExamples } from "@/components/cost-examples";
+import { guideForTool } from "@/lib/guides";
 export function generateStaticParams() {
   return tools.map((t) => ({ slug: t.slug }));
 }
@@ -27,7 +28,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   const content = toolContent[t.id],
     search = searchContent[t.id],
     example = resultFor(t.id, defaults[t.id]),
-    related = tools.find((x) => x.id === content.related)!;
+    related = tools.find((x) => x.id === content.related)!,
+    guide = guideForTool(t.id);
   return (
     <main className="shell tool-page" id="main" tabIndex={-1}>
       <nav className="breadcrumbs" aria-label="Breadcrumb">
@@ -132,6 +134,13 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           </p>
         </article>
         <aside className="related-tool">
+          <section className="related-guide">
+            <span className="eyebrow">BEFORE YOU DECIDE</span>
+            <h2>{guide.heading}</h2>
+            <Link className="text-link" href={`/guides/${guide.slug}`}>
+              Read the worked guide <Arrow />
+            </Link>
+          </section>
           <span className="eyebrow">THE NEXT USEFUL QUESTION</span>
           <ToolIcon id={related.id} />
           <h2>{content.relatedCopy}</h2>

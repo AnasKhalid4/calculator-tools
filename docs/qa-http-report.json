@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-09-06T12:20:21.781Z",
-  "origin": "http://localhost:3001",
+  "timestamp": "2026-09-08T17:30:15.169Z",
+  "origin": "http://127.0.0.1:3001",
   "canonicalOrigin": "https://realcosttools.online",
-  "expectIndexable": false,
+  "expectIndexable": true,
   "pages": [
     {
       "path": "/",
       "status": 200,
-      "title": "RealCostTools | Free U.S. Car, Rent, Energy & Commute Calculators",
-      "description": "Free U.S. calculators for car repair vs. replacement, rent affordability, appliance electricity, and commuting. Compare costs, inspect formulas, and save scenarios.",
+      "title": "RealCostTools | Transparent Decision Calculators",
+      "description": "Know the real cost before you decide. Compare apartment move-in cash, car repair or replacement, commuting and appliance costs with transparent U.S. calculators.",
       "h1": "Know the real costbefore you decide.",
       "canonical": "https://realcosttools.online/",
-      "robots": "noindex, follow",
-      "htmlBytes": 34597,
+      "robots": "index, follow",
+      "htmlBytes": 36643,
       "jsonLdTypes": [
         "WebSite"
       ],
@@ -25,8 +25,8 @@
       "description": "Choose a free U.S. calculator for car repair vs. replacement, rent affordability and move-in costs, appliance electricity, or hybrid commuting expenses.",
       "h1": "Free calculators for everyday costs.",
       "canonical": "https://realcosttools.online/tools",
-      "robots": "noindex, follow",
-      "htmlBytes": 29803,
+      "robots": "index, follow",
+      "htmlBytes": 31988,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -37,8 +37,8 @@
       "description": "Should you repair your car or buy another? Compare repair, replacement, fuel, insurance, resale value, and financing over the same ownership period.",
       "h1": "Car repair vs. replace calculator",
       "canonical": "https://realcosttools.online/tools/car-repair-vs-replace",
-      "robots": "noindex, follow",
-      "htmlBytes": 67431,
+      "robots": "index, follow",
+      "htmlBytes": 68782,
       "jsonLdTypes": [
         "SoftwareApplication",
         "BreadcrumbList"
@@ -48,12 +48,12 @@
     {
       "path": "/tools/rent-affordability-move-in",
       "status": 200,
-      "title": "Rent Affordability & Move-In Cost Calculator",
-      "description": "How much rent can you afford? Compare income-based rent budgets, take-home cash flow, security deposits, fees, and prorated move-in costs in U.S. dollars.",
-      "h1": "Rent affordability & move-in cost calculator",
+      "title": "Apartment Move-In Cost & Rent Affordability Calculator",
+      "description": "Add rent, deposits, fees and moving costs to estimate your apartment move-in cash. Check monthly affordability with utilities, debt and take-home pay.",
+      "h1": "Apartment move-in cost & rent affordability calculator",
       "canonical": "https://realcosttools.online/tools/rent-affordability-move-in",
-      "robots": "noindex, follow",
-      "htmlBytes": 70876,
+      "robots": "index, follow",
+      "htmlBytes": 72315,
       "jsonLdTypes": [
         "SoftwareApplication",
         "BreadcrumbList"
@@ -67,8 +67,8 @@
       "description": "Calculate appliance running costs from watts and hours or annual EnergyGuide kWh. Use your bill rate or dated U.S. state averages to compare monthly costs.",
       "h1": "Appliance electricity cost calculator",
       "canonical": "https://realcosttools.online/tools/appliance-electricity-cost",
-      "robots": "noindex, follow",
-      "htmlBytes": 65217,
+      "robots": "index, follow",
+      "htmlBytes": 66615,
       "jsonLdTypes": [
         "SoftwareApplication",
         "BreadcrumbList"
@@ -78,14 +78,88 @@
     {
       "path": "/tools/commute-cost",
       "status": 200,
-      "title": "Commute Cost Calculator | Hybrid & RTO Schedules",
-      "description": "Compare commuting costs for remote, hybrid, and return-to-office schedules. Include gas, parking, tolls, vehicle wear, and travel time using U.S. units.",
+      "title": "Commute Cost Calculator | Office Days & Take-Home Pay",
+      "description": "Calculate gas, parking, tolls, vehicle wear and commute time. Compare office-day schedules and see how much of a take-home raise remains on the same route.",
       "h1": "Commute cost calculator",
       "canonical": "https://realcosttools.online/tools/commute-cost",
-      "robots": "noindex, follow",
-      "htmlBytes": 69734,
+      "robots": "index, follow",
+      "htmlBytes": 71172,
       "jsonLdTypes": [
         "SoftwareApplication",
+        "BreadcrumbList"
+      ],
+      "errors": []
+    },
+    {
+      "path": "/guides",
+      "status": 200,
+      "title": "Decision Guides: Rent, Commute, Car Repair & Energy",
+      "description": "Plan apartment move-in cash, compare a raise with commuting, evaluate car repairs and use appliance energy labels. Read checked examples and inspect the math.",
+      "h1": "Guides for your next cost decision.",
+      "canonical": "https://realcosttools.online/guides",
+      "robots": "index, follow",
+      "htmlBytes": 21635,
+      "jsonLdTypes": [
+        "BreadcrumbList"
+      ],
+      "errors": []
+    },
+    {
+      "path": "/guides/apartment-move-in-costs",
+      "status": 200,
+      "title": "Apartment Move-In Costs: Cash to Budget Before You Sign",
+      "description": "Add upfront rent, deposits, fees and moving costs. Use a payment checklist and a worked example to plan your apartment move-in cash and monthly budget.",
+      "h1": "How much money do you need to move into an apartment?",
+      "canonical": "https://realcosttools.online/guides/apartment-move-in-costs",
+      "robots": "index, follow",
+      "htmlBytes": 43432,
+      "jsonLdTypes": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "errors": []
+    },
+    {
+      "path": "/guides/salary-increase-vs-longer-commute",
+      "status": 200,
+      "title": "How Much of a Raise Is Worth a Longer Commute?",
+      "description": "Compare the take-home raise with additional commuting expenses and hours. Work through a checked example and find the cash increase needed to break even.",
+      "h1": "Is a higher salary worth a longer commute?",
+      "canonical": "https://realcosttools.online/guides/salary-increase-vs-longer-commute",
+      "robots": "index, follow",
+      "htmlBytes": 43241,
+      "jsonLdTypes": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "errors": []
+    },
+    {
+      "path": "/guides/repair-car-or-replace",
+      "status": 200,
+      "title": "Is Your Car Worth Repairing? Compare Ownership Costs",
+      "description": "Compare the repair quote with a realistic replacement over the same period. Check remaining life, running costs and uncertain resale values with a worked example.",
+      "h1": "When should you repair your car or replace it?",
+      "canonical": "https://realcosttools.online/guides/repair-car-or-replace",
+      "robots": "index, follow",
+      "htmlBytes": 43770,
+      "jsonLdTypes": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "errors": []
+    },
+    {
+      "path": "/guides/energyguide-appliance-cost",
+      "status": 200,
+      "title": "Use EnergyGuide kWh to Compare Appliance Electricity Costs",
+      "description": "Use annual EnergyGuide kWh, your electricity rate and appliance quantity to compare operating costs. See a checked savings example and simple payback limits.",
+      "h1": "Turn annual appliance kWh into your own electricity cost",
+      "canonical": "https://realcosttools.online/guides/energyguide-appliance-cost",
+      "robots": "index, follow",
+      "htmlBytes": 42625,
+      "jsonLdTypes": [
+        "Article",
         "BreadcrumbList"
       ],
       "errors": []
@@ -97,8 +171,8 @@
       "description": "Inspect the formulas, assumptions, source quality rubric, and limitations of all four decision tools.",
       "h1": "Every result has a reason.",
       "canonical": "https://realcosttools.online/methodology",
-      "robots": "noindex, follow",
-      "htmlBytes": 21709,
+      "robots": "index, follow",
+      "htmlBytes": 21915,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -109,8 +183,8 @@
       "description": "The formulas, assumptions, and source references for the car repair vs. replace calculator.",
       "h1": "Car repair vs. replace:how the math works.",
       "canonical": "https://realcosttools.online/methodology/car-repair-vs-replace",
-      "robots": "noindex, follow",
-      "htmlBytes": 27763,
+      "robots": "index, follow",
+      "htmlBytes": 27821,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -121,8 +195,8 @@
       "description": "The formulas, assumptions, and source references for the rent affordability & move-in calculator.",
       "h1": "Rent affordability & move-in:how the math works.",
       "canonical": "https://realcosttools.online/methodology/rent-affordability",
-      "robots": "noindex, follow",
-      "htmlBytes": 27355,
+      "robots": "index, follow",
+      "htmlBytes": 27584,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -133,8 +207,8 @@
       "description": "The formulas, assumptions, and source references for the appliance electricity cost calculator.",
       "h1": "Appliance electricity cost:how the math works.",
       "canonical": "https://realcosttools.online/methodology/appliance-electricity",
-      "robots": "noindex, follow",
-      "htmlBytes": 28662,
+      "robots": "index, follow",
+      "htmlBytes": 28717,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -145,8 +219,8 @@
       "description": "The formulas, assumptions, and source references for the commute & hybrid work costs calculator.",
       "h1": "Commute & hybrid work costs:how the math works.",
       "canonical": "https://realcosttools.online/methodology/commute",
-      "robots": "noindex, follow",
-      "htmlBytes": 28167,
+      "robots": "index, follow",
+      "htmlBytes": 28222,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -157,8 +231,8 @@
       "description": "Primary sources, periods, and limitations behind the calculator reference data.",
       "h1": "The sources behind the numbers.",
       "canonical": "https://realcosttools.online/sources",
-      "robots": "noindex, follow",
-      "htmlBytes": 30718,
+      "robots": "index, follow",
+      "htmlBytes": 30787,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -169,8 +243,8 @@
       "description": "Why RealCostTools exists and how the calculators are developed.",
       "h1": "A clearer view of everyday costs.",
       "canonical": "https://realcosttools.online/about",
-      "robots": "noindex, follow",
-      "htmlBytes": 24641,
+      "robots": "index, follow",
+      "htmlBytes": 24864,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -181,8 +255,8 @@
       "description": "Preview the RealCostTools contact form for questions, feedback, or calculation corrections. Message delivery is not yet connected.",
       "h1": "A question, a correction, a better tool.",
       "canonical": "https://realcosttools.online/contact",
-      "robots": "noindex, follow",
-      "htmlBytes": 22911,
+      "robots": "index, follow",
+      "htmlBytes": 22980,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -193,8 +267,8 @@
       "description": "How we select sources, distinguish assumptions, and review calculations.",
       "h1": "Editorial policy",
       "canonical": "https://realcosttools.online/editorial-policy",
-      "robots": "noindex, follow",
-      "htmlBytes": 25429,
+      "robots": "index, follow",
+      "htmlBytes": 25652,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -205,8 +279,8 @@
       "description": "Report a formula issue, stale source, incorrect default, or accessibility problem.",
       "h1": "Help keep the numbers honest.",
       "canonical": "https://realcosttools.online/corrections-policy",
-      "robots": "noindex, follow",
-      "htmlBytes": 23971,
+      "robots": "index, follow",
+      "htmlBytes": 24191,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -217,8 +291,8 @@
       "description": "How calculator inputs, local scenarios, preferences, and reference requests are handled.",
       "h1": "Your numbers stay with you.",
       "canonical": "https://realcosttools.online/privacy",
-      "robots": "noindex, follow",
-      "htmlBytes": 27954,
+      "robots": "index, follow",
+      "htmlBytes": 28026,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -229,8 +303,8 @@
       "description": "The scope and limits of these free planning tools.",
       "h1": "Terms of use",
       "canonical": "https://realcosttools.online/terms",
-      "robots": "noindex, follow",
-      "htmlBytes": 23775,
+      "robots": "index, follow",
+      "htmlBytes": 23995,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -241,8 +315,8 @@
       "description": "Financial, housing, vehicle, and electricity limitations for the calculators.",
       "h1": "What an estimate can tell you.",
       "canonical": "https://realcosttools.online/disclaimer",
-      "robots": "noindex, follow",
-      "htmlBytes": 23233,
+      "robots": "index, follow",
+      "htmlBytes": 23450,
       "jsonLdTypes": [],
       "errors": []
     },
@@ -253,8 +327,8 @@
       "description": "Accessibility approach, keyboard controls, and issue reporting.",
       "h1": "Tools you can use your way.",
       "canonical": "https://realcosttools.online/accessibility",
-      "robots": "noindex, follow",
-      "htmlBytes": 24517,
+      "robots": "index, follow",
+      "htmlBytes": 24734,
       "jsonLdTypes": [],
       "errors": []
     }
@@ -304,27 +378,32 @@
   "sitemapUrls": [
     "https://realcosttools.online/",
     "https://realcosttools.online/tools",
+    "https://realcosttools.online/tools/car-repair-vs-replace",
+    "https://realcosttools.online/tools/rent-affordability-move-in",
+    "https://realcosttools.online/tools/appliance-electricity-cost",
+    "https://realcosttools.online/tools/commute-cost",
+    "https://realcosttools.online/guides",
+    "https://realcosttools.online/guides/apartment-move-in-costs",
+    "https://realcosttools.online/guides/salary-increase-vs-longer-commute",
+    "https://realcosttools.online/guides/repair-car-or-replace",
+    "https://realcosttools.online/guides/energyguide-appliance-cost",
     "https://realcosttools.online/methodology",
+    "https://realcosttools.online/methodology/car-repair-vs-replace",
+    "https://realcosttools.online/methodology/rent-affordability",
+    "https://realcosttools.online/methodology/appliance-electricity",
+    "https://realcosttools.online/methodology/commute",
     "https://realcosttools.online/sources",
     "https://realcosttools.online/about",
+    "https://realcosttools.online/contact",
     "https://realcosttools.online/editorial-policy",
     "https://realcosttools.online/corrections-policy",
     "https://realcosttools.online/privacy",
     "https://realcosttools.online/terms",
     "https://realcosttools.online/disclaimer",
-    "https://realcosttools.online/accessibility",
-    "https://realcosttools.online/contact",
-    "https://realcosttools.online/tools/car-repair-vs-replace",
-    "https://realcosttools.online/methodology/car-repair-vs-replace",
-    "https://realcosttools.online/tools/rent-affordability-move-in",
-    "https://realcosttools.online/methodology/rent-affordability",
-    "https://realcosttools.online/tools/appliance-electricity-cost",
-    "https://realcosttools.online/methodology/appliance-electricity",
-    "https://realcosttools.online/tools/commute-cost",
-    "https://realcosttools.online/methodology/commute"
+    "https://realcosttools.online/accessibility"
   ],
-  "robotsText": "User-Agent: *\nDisallow: /\n\nSitemap: https://realcosttools.online/sitemap.xml\n",
-  "internalPaths": 20,
+  "robotsText": "User-Agent: *\nAllow: /\n\nSitemap: https://realcosttools.online/sitemap.xml\n",
+  "internalPaths": 25,
   "assetsChecked": 6,
   "referenceRows": 52,
   "failures": []

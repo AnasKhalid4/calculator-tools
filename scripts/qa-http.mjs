@@ -1,5 +1,6 @@
 import { JSDOM } from "jsdom";
 import { writeFile, mkdir } from "node:fs/promises";
+import publicPages from "../data/public-pages.json" with { type: "json" };
 const args = process.argv.slice(2);
 const origin = new URL(args.find((a) => !a.startsWith("--")) || "http://localhost:3001").origin;
 const canonicalOrigin = new URL(
@@ -10,31 +11,10 @@ const canonicalOrigin = new URL(
     .join("=") || origin,
 ).origin;
 const expectIndexable = args.includes("--expect-indexable");
-const paths = [
-  "/",
-  "/tools",
-  "/tools/car-repair-vs-replace",
-  "/tools/rent-affordability-move-in",
-  "/tools/appliance-electricity-cost",
-  "/tools/commute-cost",
-  "/methodology",
-  "/methodology/car-repair-vs-replace",
-  "/methodology/rent-affordability",
-  "/methodology/appliance-electricity",
-  "/methodology/commute",
-  "/sources",
-  "/about",
-  "/contact",
-  "/editorial-policy",
-  "/corrections-policy",
-  "/privacy",
-  "/terms",
-  "/disclaimer",
-  "/accessibility",
-];
+const paths = publicPages.map(({ path }) => path);
 const expectedHeadings = {
   "/tools/car-repair-vs-replace": "Car repair vs. replace calculator",
-  "/tools/rent-affordability-move-in": "Rent affordability & move-in cost calculator",
+  "/tools/rent-affordability-move-in": "Apartment move-in cost & rent affordability calculator",
   "/tools/appliance-electricity-cost": "Appliance electricity cost calculator",
   "/tools/commute-cost": "Commute cost calculator",
 };
@@ -100,6 +80,19 @@ for (const path of paths) {
     const crumbs = jsonLd.find((j) => j?.["@type"] === "BreadcrumbList");
     if (crumbs?.itemListElement?.at(-1)?.item !== expectedUrl(path))
       errors.push("breadcrumb canonical");
+  }
+  if (path.startsWith("/guides/")) {
+    const article = jsonLd.find((item) => item?.["@type"] === "Article");
+    const crumbs = jsonLd.find((item) => item?.["@type"] === "BreadcrumbList");
+    if (article?.headline !== h1 || article?.mainEntityOfPage !== expectedUrl(path))
+      errors.push("guide article metadata");
+    if (crumbs?.itemListElement?.at(-1)?.item !== expectedUrl(path))
+      errors.push("guide breadcrumb canonical");
+    if (
+      !doc.querySelector(".guide-example-table") ||
+      !doc.querySelector("#sources a[href^='https://']")
+    )
+      errors.push("missing guide example/source");
   }
   for (const key of [
     "x-content-type-options",
@@ -196,6 +189,7 @@ for (const path of [
   "/qa-intentional-missing",
   "/tools/qa-intentional-missing",
   "/methodology/qa-intentional-missing",
+  "/guides/qa-intentional-missing",
 ]) {
   const response = await get(path);
   if (response.status !== 404) failures.push("Expected 404 " + path + " got " + response.status);

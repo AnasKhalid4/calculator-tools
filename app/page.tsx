@@ -3,9 +3,10 @@ import { RecentCalculations } from "@/components/local-data";
 import { JsonLd, siteOrigin, pageMetadata } from "@/lib/seo";
 import { ToolDirectory } from "@/components/tool-directory";
 import { TrustRow, Arrow } from "@/components/brand";
+import { GuideLinks } from "@/components/guide-links";
 export const metadata = pageMetadata(
-  "RealCostTools | Free U.S. Car, Rent, Energy & Commute Calculators",
-  "Free U.S. calculators for car repair vs. replacement, rent affordability, appliance electricity, and commuting. Compare costs, inspect formulas, and save scenarios.",
+  "RealCostTools | Transparent Decision Calculators",
+  "Know the real cost before you decide. Compare apartment move-in cash, car repair or replacement, commuting and appliance costs with transparent U.S. calculators.",
   "/",
 );
 export default function Home() {
@@ -21,7 +22,7 @@ export default function Home() {
               before you <em>decide.</em>
             </h1>
             <p className="intro-copy">
-              Compare car repairs, rent affordability, electricity, and commuting.
+              Plan apartment move-in cash. Compare car, commute and electricity costs.
               <br className="desktop-break" /> Your numbers. U.S. dollars. A clearer next step.
             </p>
             <TrustRow />
@@ -44,6 +45,7 @@ export default function Home() {
           <ToolDirectory />
         </section>
         <RecentCalculations />
+        <GuideLinks />
         <section className="transparency">
           <div>
             <p className="eyebrow">NOT A BLACK BOX</p>

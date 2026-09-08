@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "origin": "https://realcosttools.online",
+  "defaultProperty": "sc-domain:realcosttools.online",
+  "minimumImpressions": 500,
+  "minimumQueryImpressions": 100,
+  "minimumQueryShare": 0.2,
+  "maximumCtr": 0.015,
+  "minimumPosition": 4,
+  "maximumPosition": 15,
+  "maximumPositionChange": 2,
+  "evaluationDays": 56,
+  "rollbackCtrRatio": 0.7,
+  "pages": [
+    {
+      "path": "/"
+    },
+    {
+      "path": "/tools"
+    },
+    {
+      "path": "/tools/car-repair-vs-replace",
+      "variantId": "repair-or-replace-question-v1",
+      "queryPattern": "\\b(repair|fix)\\b.*\\b(replace|replacement|buy|worth)\\b|\\b(replace|buy)\\b.*\\b(repair|fix)\\b",
+      "before": {
+        "title": "Car Repair vs. Replace Calculator | Compare Costs",
+        "description": "Should you repair your car or buy another? Compare repair, replacement, fuel, insurance, resale value, and financing over the same ownership period."
+      },
+      "after": {
+        "title": "Repair or Replace Your Car? Cost Calculator",
+        "description": "Compare repairing your car with buying another in U.S. dollars. Include fuel, insurance, financing, and resale value over the same ownership period."
+      }
+    },
+    {
+      "path": "/tools/rent-affordability-move-in",
+      "variantId": "rent-affordability-question-v1",
+      "queryPattern": "\\b(how much rent|rent.*afford|afford.*rent)\\b",
+      "before": {
+        "title": "Apartment Move-In Cost & Rent Affordability Calculator",
+        "description": "Add rent, deposits, fees and moving costs to estimate your apartment move-in cash. Check monthly affordability with utilities, debt and take-home pay."
+      },
+      "after": {
+        "title": "How Much Rent Can I Afford? Budget & Move-In Calculator",
+        "description": "Estimate rent from income and your take-home budget, then add deposits, fees, and prorated rent to plan apartment move-in costs in U.S. dollars."
+      }
+    },
+    {
+      "path": "/tools/appliance-electricity-cost",
+      "variantId": "appliance-running-cost-v1",
+      "queryPattern": "\\b(appliance|kwh|watt|electricity)\\b.*\\b(cost|calculator|running)\\b|\\bcost to run\\b",
+      "before": {
+        "title": "Appliance Electricity Cost Calculator | U.S. Rates",
+        "description": "Calculate appliance running costs from watts and hours or annual EnergyGuide kWh. Use your bill rate or dated U.S. state averages to compare monthly costs."
+      },
+      "after": {
+        "title": "Appliance Running Cost Calculator | Watts & kWh",
+        "description": "Estimate monthly and yearly appliance electricity costs from watts and hours or EnergyGuide kWh. Enter your bill rate or choose dated U.S. state averages."
+      }
+    },
+    {
+      "path": "/tools/commute-cost",
+      "variantId": "hybrid-commute-comparison-v1",
+      "queryPattern": "\\b(hybrid|remote|rto|return to office|office days)\\b",
+      "before": {
+        "title": "Commute Cost Calculator | Office Days & Take-Home Pay",
+        "description": "Calculate gas, parking, tolls, vehicle wear and commute time. Compare office-day schedules and see how much of a take-home raise remains on the same route."
+      },
+      "after": {
+        "title": "Hybrid Work Commute Calculator | Compare Office Days",
+        "description": "Compare annual commuting costs and time across office-day schedules. Include gas, parking, tolls, and vehicle wear using U.S. dollars, miles, and MPG."
+      }
+    },
+    {
+      "path": "/methodology"
+    },
+    {
+      "path": "/methodology/car-repair-vs-replace"
+    },
+    {
+      "path": "/methodology/rent-affordability"
+    },
+    {
+      "path": "/methodology/appliance-electricity"
+    },
+    {
+      "path": "/methodology/commute"
+    },
+    {
+      "path": "/sources"
+    },
+    {
+      "path": "/about"
+    },
+    {
+      "path": "/contact"
+    },
+    {
+      "path": "/editorial-policy"
+    },
+    {
+      "path": "/corrections-policy"
+    },
+    {
+      "path": "/privacy"
+    },
+    {
+      "path": "/terms"
+    },
+    {
+      "path": "/disclaimer"
+    },
+    {
+      "path": "/accessibility"
+    }
+  ],
+  "minimumClicks": 20
+}

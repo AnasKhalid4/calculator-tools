@@ -36,12 +36,12 @@ export const searchContent: Record<
     ],
   },
   rent: {
-    title: "Rent Affordability & Move-In Cost Calculator",
-    heading: "Rent affordability & move-in cost calculator",
+    title: "Apartment Move-In Cost & Rent Affordability Calculator",
+    heading: "Apartment move-in cost & rent affordability calculator",
     description:
-      "How much rent can you afford? Compare income-based rent budgets, take-home cash flow, security deposits, fees, and prorated move-in costs in U.S. dollars.",
+      "Add rent, deposits, fees and moving costs to estimate your apartment move-in cash. Check monthly affordability with utilities, debt and take-home pay.",
     intro:
-      "How much rent can you afford, and how much cash do you need to move? Compare your monthly apartment budget with deposits, fees, and rent due before move-in.",
+      "Know how much cash you need before you get the keys. Add rent, deposits, fees and moving costs, then check whether the ongoing housing payment fits your budget.",
     steps: [
       "Enter annual, monthly, or hourly gross income and the apartment’s monthly rent. Adjust utilities, renters insurance, and other housing expenses.",
       "Add monthly take-home pay, debts, essentials, and savings to see the cash left for rent after your own commitments.",
@@ -94,10 +94,10 @@ export const searchContent: Record<
     ],
   },
   commute: {
-    title: "Commute Cost Calculator | Hybrid & RTO Schedules",
+    title: "Commute Cost Calculator | Office Days & Take-Home Pay",
     heading: "Commute cost calculator",
     description:
-      "Compare commuting costs for remote, hybrid, and return-to-office schedules. Include gas, parking, tolls, vehicle wear, and travel time using U.S. units.",
+      "Calculate gas, parking, tolls, vehicle wear and commute time. Compare office-day schedules and see how much of a take-home raise remains on the same route.",
     intro:
       "Compare the cost of commuting for remote, hybrid, and return-to-office (RTO) schedules. See gas, parking, tolls, and vehicle wear in dollars, with travel time shown separately.",
     steps: [

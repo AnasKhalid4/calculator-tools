@@ -41,3 +41,8 @@ next-env.d.ts
 !.env.example
 /docs/preview-*.log
 *.tsbuildinfo
+
+# Private weekly analytics and Google authentication artifacts
+/reports/
+gha-creds-*.json
+*service-account*.json

@@ -10,12 +10,16 @@
     "start": "wrangler dev --config dist/server/wrangler.json",
     "lint": "oxlint",
     "format": "oxfmt",
-    "test": "vitest run",
+    "test": "vitest run && npm run test:seo-automation",
     "typecheck": "tsc --noEmit",
     "qa:http": "node scripts/qa-http.mjs",
     "update:eia": "node --env-file-if-exists=.env.local scripts/update-eia-electricity-rates.mjs",
     "check:sources": "node scripts/check-source-freshness.mjs",
-    "check:seo": "node --env-file-if-exists=.env.local scripts/check-seo-launch.mjs"
+    "check:seo": "node --env-file-if-exists=.env.local scripts/check-seo-launch.mjs",
+    "test:seo-automation": "node --test tests/seo-automation.test.mjs",
+    "seo:report": "node scripts/weekly-seo.mjs report",
+    "seo:apply": "node scripts/weekly-seo.mjs apply",
+    "seo:submit-sitemap": "node scripts/weekly-seo.mjs submit-sitemap"
   },
   "dependencies": {
     "@base-ui/react": "1.7.0",

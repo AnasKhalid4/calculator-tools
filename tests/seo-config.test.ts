@@ -2,6 +2,17 @@ import { describe, expect, it } from "vitest";
 import { resolveSiteConfig, canonicalUrl, crawlerRules } from "../lib/site-config.mjs";
 
 describe("canonical and indexing configuration", () => {
+  it("keeps a Vercel preview out of the index even with inherited production variables", () => {
+    expect(
+      resolveSiteConfig("https://realcosttools.online", "true", "preview").productionIndexing,
+    ).toBe(false);
+    expect(
+      resolveSiteConfig("https://realcosttools.online", "true", "development").productionIndexing,
+    ).toBe(false);
+    expect(
+      resolveSiteConfig("https://realcosttools.online", "true", "production").productionIndexing,
+    ).toBe(true);
+  });
   it("normalizes the owner's HTTPS origin and permits explicit indexing", () => {
     const config = resolveSiteConfig(" https://RealCostTools.online/ ", "true");
     expect(config).toEqual({

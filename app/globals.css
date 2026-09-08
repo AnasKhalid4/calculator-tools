@@ -1345,6 +1345,87 @@ h3 {
 .editorial-page {
   padding-bottom: 80px;
 }
+.guide-links {
+  margin-block: 40px;
+  padding-block: 28px;
+  border-block: 1px solid var(--border);
+}
+.guide-links p {
+  margin-block: 12px;
+}
+.guide-links ul,
+.guide-checklist {
+  padding-left: 1.4rem;
+  line-height: 1.8;
+}
+.guide-links li,
+.guide-checklist li {
+  margin-bottom: 12px;
+}
+.guide-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.guide-grid article {
+  border-top: 1px solid var(--border);
+  padding-block: 24px;
+}
+.guide-grid h2 {
+  font-size: 1.6rem;
+}
+.guide-grid p {
+  margin-block: 18px;
+  line-height: 1.8;
+}
+.decision-guide .page-heading .button {
+  margin-top: 22px;
+}
+.decision-guide section {
+  scroll-margin-top: 32px;
+}
+.guide-table-scroll {
+  overflow-x: auto;
+  margin-block: 20px;
+}
+.guide-example-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+.guide-example-table caption {
+  text-align: left;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+.guide-example-table th,
+.guide-example-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.guide-example-table th[scope="row"] {
+  font-weight: 400;
+}
+.guide-example-table td {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.related-guide {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+}
+@media (max-width: 800px) {
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .editorial-layout {
   display: grid;
   grid-template-columns: minmax(0, 800px) minmax(180px, 1fr);

@@ -34,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <nav aria-label="Main navigation">
               <Link href="/tools">The tools</Link>
+              <Link href="/guides">Guides</Link>
               <Link href="/methodology">Our methodology</Link>
               <Link href="/about">About</Link>
             </nav>
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
               <div className="footer-links">
                 <Link href="/tools">All calculators</Link>
+                <Link href="/guides">Decision guides</Link>
                 <Link href="/methodology">Methodology</Link>
                 <Link href="/sources">Sources</Link>
                 <Link href="/about">About</Link>
