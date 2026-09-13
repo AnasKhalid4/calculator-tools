@@ -59,7 +59,13 @@ export default async function EditorialPage({ params }: { params: Promise<{ page
                     <br />
                     Source period: {s.period}
                     <br />
-                    Last checked: September 5, 2026
+                    Last checked:{" "}
+                    <time dateTime={s.checked}>
+                      {new Intl.DateTimeFormat("en-US", {
+                        dateStyle: "long",
+                        timeZone: "UTC",
+                      }).format(new Date(s.checked + "T12:00:00Z"))}
+                    </time>
                   </p>
                 </section>
               ))}

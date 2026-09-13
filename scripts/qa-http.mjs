@@ -11,6 +11,7 @@ const canonicalOrigin = new URL(
     .join("=") || origin,
 ).origin;
 const expectIndexable = args.includes("--expect-indexable");
+const reportPath = args.find((arg) => arg.startsWith("--report="))?.slice(9);
 const paths = publicPages.map(({ path }) => path);
 const expectedHeadings = {
   "/tools/car-repair-vs-replace": "Car repair vs. replace calculator",
@@ -213,7 +214,7 @@ const report = {
 };
 await mkdir(new URL("../docs/", import.meta.url), { recursive: true });
 await writeFile(
-  new URL("../docs/qa-http-report.json", import.meta.url),
+  reportPath || new URL("../docs/qa-http-report.json", import.meta.url),
   JSON.stringify(report, null, 2) + "\n",
 );
 console.log(

@@ -33,10 +33,20 @@ afterEach(() => {
   delete (window as Window & { dataLayer?: unknown }).dataLayer;
 });
 describe("optional analytics activation", () => {
-  it("has no banner or script when no provider is configured", () => {
+  it("offers necessary storage settings without enabling an unconfigured provider", () => {
     state.enabled = false;
-    const { container } = render(<AnalyticsConsent />);
-    expect(container).toBeEmptyDOMElement();
+    const { unmount } = render(<AnalyticsConsent />);
+    expect(screen.getByText(/No optional cookies are requested/)).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Allow analytics" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Continue with necessary storage" }));
+    expect(screen.queryByText(/No optional cookies are requested/)).not.toBeInTheDocument();
+    unmount();
+    render(<AnalyticsConsent />);
+    expect(screen.queryByText(/No optional cookies are requested/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Cookie settings" }));
+    expect(screen.getByRole("dialog", { name: "Cookies and browser storage" })).toHaveFocus();
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(screen.getByRole("button", { name: "Cookie settings" })).toHaveFocus();
     expect(document.getElementById("realcosttools-ga4")).toBeNull();
   });
   it("requires acceptance, deduplicates page views and stops after declining", () => {
@@ -56,7 +66,7 @@ describe("optional analytics activation", () => {
     window.history.replaceState({}, "", state.path);
     rerender(<AnalyticsConsent />);
     expect(views()).toHaveLength(2);
-    fireEvent.click(screen.getByRole("button", { name: "Analytics settings" }));
+    fireEvent.click(screen.getByRole("button", { name: "Cookie settings" }));
     fireEvent.click(screen.getByRole("button", { name: "Decline analytics" }));
     const before = gtag.mock.calls.length;
     track("calculation_complete", "car");
@@ -69,7 +79,7 @@ describe("optional analytics activation", () => {
     Object.defineProperty(navigator, "globalPrivacyControl", { configurable: true, value: true });
     render(<AnalyticsConsent />);
     expect(document.getElementById("realcosttools-ga4")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Analytics settings" }));
+    fireEvent.click(screen.getByRole("button", { name: "Cookie settings" }));
     expect(
       screen.getByText(/Analytics is off because your browser sends a privacy signal/),
     ).toBeVisible();

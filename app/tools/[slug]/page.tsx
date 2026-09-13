@@ -108,6 +108,16 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             ))}
           </ul>
           <h3>Sources for this tool</h3>
+          {t.id === "commute" && (
+            <p>
+              Employer driving reimbursement reduces modeled driving costs. A pre-tax salary
+              reduction works differently.{" "}
+              <Link href="/guides/commuter-benefit-pretax-savings">
+                Understand commuter benefits and employee tax savings
+              </Link>
+              .
+            </p>
+          )}
           <ul className="source-links">
             {content.sourceIndexes.map((i) => (
               <li key={i}>
@@ -142,6 +152,13 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             <Link className="text-link" href={`/guides/${guide.slug}`}>
               Read the worked guide <Arrow />
             </Link>
+            {t.id === "electricity" && (
+              <p>
+                <Link className="text-link" href="/guides/electricity-rates-by-state-2026">
+                  Compare state price increases and your bill impact <Arrow />
+                </Link>
+              </p>
+            )}
           </section>
           <span className="eyebrow">THE NEXT USEFUL QUESTION</span>
           <ToolIcon id={related.id} />

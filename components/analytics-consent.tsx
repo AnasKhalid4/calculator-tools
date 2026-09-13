@@ -32,6 +32,16 @@ export function AnalyticsConsent() {
   const [open, setOpen] = useState(false);
   const blocked = choice === "blocked";
   const lastView = useRef<string | null>(null);
+  const settingsButton = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDialogElement>(null);
+  const visible = open || (choice === null && !blocked);
+  useEffect(() => {
+    if (open) panel.current?.focus({ preventScroll: true });
+  }, [open]);
+  function close() {
+    setOpen(false);
+    if (open) settingsButton.current?.focus({ preventScroll: true });
+  }
   useEffect(() => {
     if (!analyticsConfigured || choice === "loading") return;
     if (choice !== "accepted" || blocked || !analyticsPage(pathname)) {
@@ -50,45 +60,60 @@ export function AnalyticsConsent() {
   function choose(next: "accepted" | "declined") {
     if (next === "declined") stopAnalytics(measurementId);
     saveConsent(next);
-    setOpen(false);
+    close();
   }
-  if (!analyticsConfigured) return null;
   return (
     <>
       <button
         className="plain-button analytics-settings"
         type="button"
+        ref={settingsButton}
+        aria-expanded={visible}
+        aria-controls={visible ? "cookie-settings" : undefined}
         onClick={() => setOpen(true)}
       >
-        Analytics settings
+        Cookie settings
       </button>
-      {(open || (choice === null && !blocked)) && (
-        <section className="analytics-consent" aria-labelledby="analytics-heading">
-          <h2 id="analytics-heading">Optional usage analytics</h2>
+      {visible && (
+        <dialog
+          open
+          id="cookie-settings"
+          aria-modal="false"
+          ref={panel}
+          tabIndex={-1}
+          className="analytics-consent"
+          aria-labelledby="analytics-heading"
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && open) close();
+          }}
+        >
+          <h2 id="analytics-heading">Cookies and browser storage</h2>
           <p>
             {blocked
               ? "Analytics is off because your browser sends a privacy signal."
-              : "May we use Google Analytics cookies to count visits and calculator actions? Your calculator inputs and saved scenario names are not sent. Calculators work with either choice."}{" "}
+              : analyticsConfigured
+                ? "May we use Google Analytics cookies to count visits and calculator actions? Your calculator inputs and saved scenario names are not sent. Calculators work with either choice."
+                : "We use browser storage for saved scenarios, preferences, and this choice. No optional cookies are requested. Your calculator inputs stay in your browser."}{" "}
             <Link href="/privacy">Privacy details</Link>
           </p>
           <div className="actions">
             {!blocked && (
               <button className="button secondary" type="button" onClick={() => choose("declined")}>
-                Decline analytics
+                {analyticsConfigured ? "Decline analytics" : "Continue with necessary storage"}
               </button>
             )}
-            {!blocked && (
+            {!blocked && analyticsConfigured && (
               <button className="button secondary" type="button" onClick={() => choose("accepted")}>
                 Allow analytics
               </button>
             )}
             {open && (
-              <button className="plain-button" type="button" onClick={() => setOpen(false)}>
+              <button className="plain-button" type="button" onClick={close}>
                 Close settings
               </button>
             )}
           </div>
-        </section>
+        </dialog>
       )}
     </>
   );

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { guides } from "@/lib/guides";
+import { GuideImage } from "@/components/guide-image";
+import { ElectricityRateCover } from "@/components/electricity-rate-table";
 import { pageMetadata, JsonLd, siteOrigin } from "@/lib/seo";
 
 export const metadata = pageMetadata(
@@ -24,14 +26,29 @@ export default function GuidesPage() {
         </p>
       </header>
       <div className="guide-grid">
-        {guides.map((guide) => (
+        {guides.map((guide, index) => (
           <article key={guide.slug}>
-            <h2>
+            {guide.slug === "electricity-rates-by-state-2026" && !guide.image ? (
+              <ElectricityRateCover />
+            ) : (
+              <GuideImage
+                image={guide.image}
+                variant="card"
+                eager={index < 2}
+                priority={index === 0}
+              />
+            )}
+            <h2 id={`${guide.slug}-heading`}>
               <Link href={`/guides/${guide.slug}`}>{guide.heading}</Link>
             </h2>
             <p>{guide.description}</p>
-            <Link className="text-link" href={`/guides/${guide.slug}`}>
-              Read the guide ↗
+            <Link
+              className="button primary guide-read-button"
+              href={`/guides/${guide.slug}`}
+              aria-labelledby={`${guide.slug}-read ${guide.slug}-heading`}
+            >
+              <span id={`${guide.slug}-read`}>Read the guide</span>
+              <span aria-hidden="true">→</span>
             </Link>
           </article>
         ))}

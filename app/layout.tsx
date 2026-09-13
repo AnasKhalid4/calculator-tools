@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 import { QaObserver } from "@/components/qa-observer";
 import { AnalyticsConsent } from "@/components/analytics-consent";
+import { BrandLogo } from "@/components/brand";
 import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = {
   ...pageMetadata(
@@ -11,7 +12,15 @@ export const metadata: Metadata = {
     "Free, transparent calculators for car repairs, rent, electricity, and commuting.",
     "/",
   ),
-  icons: { icon: "/favicon.svg" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+    ],
+    apple: { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+  },
+  manifest: "/site.webmanifest",
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
     : undefined,
@@ -26,9 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="site-header">
           <div className="shell header-inner">
             <Link href="/" className="brand" aria-label="RealCostTools home">
-              <span className="brand-mark" aria-hidden="true">
-                RC<span>↗</span>
-              </span>
+              <BrandLogo />
               <span>
                 RealCostTools<span className="brand-sub">THE COST. THE CONTEXT. YOUR CALL.</span>
               </span>
@@ -49,7 +56,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="shell">
             <div className="footer-top">
               <div>
-                <Link className="footer-brand" href="/">
+                <Link className="footer-brand" href="/" aria-label="RealCostTools home">
+                  <BrandLogo loading="lazy" />
                   RealCostTools
                 </Link>
                 <p>Clearer numbers. Better-informed decisions.</p>

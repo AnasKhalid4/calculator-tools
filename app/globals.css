@@ -130,23 +130,13 @@ h3 {
   line-height: 1.15;
   letter-spacing: -0.035em;
 }
-.brand-mark {
-  width: 43px;
-  height: 45px;
-  background: var(--primary);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
-  letter-spacing: -1px;
-  position: relative;
-}
-.brand-mark span {
-  font-size: 13px;
-  position: absolute;
-  right: 3px;
-  top: 1px;
+.brand-logo {
+  display: block;
+  flex-shrink: 0;
+  width: 56px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
 }
 .brand-sub {
   display: block;
@@ -175,8 +165,8 @@ h3 {
   line-height: 1.6;
 }
 .home-intro {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   padding: 63px 0 47px;
   gap: 32px;
@@ -207,21 +197,12 @@ h3 {
   margin-right: 7px;
   color: var(--primary);
 }
-.intro-note {
-  border-left: 1px solid var(--border);
-  padding: 12px 0 12px 34px;
-  margin-right: 4%;
-}
-.intro-note p {
-  font-family: Georgia, serif;
-  font-size: 23px;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-  margin: 16px 0 10px;
-}
-.intro-note > span:last-child {
-  font-size: 12px;
-  color: #606a64;
+.home-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1672 / 941;
+  object-fit: contain;
 }
 .note-rule {
   display: block;
@@ -373,6 +354,9 @@ h3 {
   padding: 43px 0;
 }
 .footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-size: 20px;
   letter-spacing: -0.035em;
   font-weight: 600;
@@ -459,8 +443,15 @@ h3 {
   .principles {
     padding: 0;
   }
-  .intro-note {
-    margin-right: 0;
+}
+@media (max-width: 900px) {
+  .home-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .home-hero-image {
+    max-width: 640px;
+    justify-self: center;
   }
 }
 @media (max-width: 700px) {
@@ -487,9 +478,8 @@ h3 {
   .site-header nav a {
     padding: 10px 0;
   }
-  .brand-mark {
-    width: 36px;
-    height: 39px;
+  .brand-logo {
+    width: 44px;
   }
   .home-intro {
     padding: 35px 0;
@@ -500,9 +490,6 @@ h3 {
   }
   .intro-copy {
     font-size: 15px;
-  }
-  .intro-note {
-    display: none;
   }
   .eyebrow {
     font-size: 10px;
@@ -739,9 +726,14 @@ h3 {
   border: 1px solid #aebbad;
   align-items: center;
 }
-.input-wrap:focus-within {
-  border-color: var(--primary);
-  outline: 1px solid var(--primary);
+/* Keep one focus ring around the complete control, including its unit. */
+.input-wrap:focus-within,
+.choice-trigger:focus {
+  outline: 3px solid #276cba !important;
+  outline-offset: 0 !important;
+}
+.input-wrap input:focus {
+  outline: none !important;
 }
 .input-wrap input {
   width: 100%;
@@ -752,7 +744,6 @@ h3 {
   background: transparent;
   color: var(--foreground);
   font-variant-numeric: tabular-nums;
-  outline-offset: 0 !important;
 }
 .input-wrap input[type="number"] {
   appearance: textfield;
@@ -1384,8 +1375,43 @@ h3 {
   gap: 32px;
 }
 .guide-grid article {
+  display: flex;
+  flex-direction: column;
   border-top: 1px solid var(--border);
   padding-block: 24px;
+}
+.guide-figure {
+  margin: 0 0 24px;
+}
+.guide-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1672 / 941;
+  object-fit: contain;
+  background: var(--muted);
+}
+.guide-figure figcaption {
+  margin-top: 12px;
+  color: #4b5f50;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.guide-image-placeholder {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  border: 1px dashed var(--border);
+  color: #4b5f50;
+  text-align: center;
+  font-size: 0.875rem;
+}
+.guide-grid .guide-read-button {
+  align-self: flex-start;
+  margin-top: auto;
+  min-height: 48px;
+  min-width: 176px;
+  justify-content: space-between;
 }
 .guide-grid h2 {
   font-size: 1.6rem;
@@ -1403,6 +1429,120 @@ h3 {
 .guide-table-scroll {
   overflow-x: auto;
   margin-block: 20px;
+}
+.rate-comparison-panel {
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid #c9d6cf;
+  border-radius: 14px;
+  background: #f4f8f5;
+  margin-block: 24px;
+}
+.rate-input-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 20px;
+}
+.rate-field {
+  display: grid;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.rate-field input,
+.rate-field select {
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid #718079;
+  border-radius: 6px;
+  background: white;
+  color: #182c23;
+  font: inherit;
+}
+.rate-field input:focus,
+.rate-field select:focus {
+  outline: 3px solid #276cba !important;
+  outline-offset: 0 !important;
+}
+.rate-result {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #c9d6cf;
+}
+.rate-result-number {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  color: #174f38;
+}
+.rate-state-table {
+  min-width: 650px;
+}
+.rate-all-states {
+  margin-block: 20px;
+}
+.rate-all-states summary {
+  cursor: pointer;
+  min-height: 48px;
+  padding: 14px;
+  background: #edf3ee;
+  font-weight: 650;
+  border-radius: 6px;
+}
+.rate-cover {
+  margin: 0 0 24px;
+  padding: 24px;
+  background: #eaf2eb;
+  border-radius: 12px;
+  color: #173c2d;
+}
+.rate-cover figcaption {
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.rate-cover figcaption span {
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.rate-cover ol {
+  list-style: none;
+  margin: 20px 0;
+  padding: 0;
+}
+.rate-cover li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 9px 0;
+  font-size: 0.9rem;
+}
+.rate-cover-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: #327657;
+}
+@media (max-width: 650px) {
+  .rate-input-grid {
+    grid-template-columns: 1fr;
+  }
+  .rate-comparison-panel .button {
+    width: 100%;
+  }
+}
+.decision-guide .editorial-copy {
+  min-width: 0;
+}
+.guide-example-table.guide-explanation-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.guide-explanation-table:has(thead th:nth-child(3)) {
+  min-width: 540px;
 }
 .guide-example-table {
   width: 100%;
@@ -1436,6 +1576,9 @@ h3 {
 @media (max-width: 800px) {
   .guide-grid {
     grid-template-columns: 1fr;
+  }
+  .guide-grid .guide-read-button {
+    width: 100%;
   }
 }
 .editorial-layout {
@@ -1812,6 +1955,9 @@ h3 {
   text-decoration: none;
 }
 .analytics-consent {
+  margin: 0;
+  width: auto;
+  top: auto;
   position: fixed;
   z-index: 80;
   bottom: 16px;

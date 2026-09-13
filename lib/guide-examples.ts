@@ -4,6 +4,8 @@ import { calculateRent } from "./calculations/rent";
 import { calculateCommute } from "./calculations/commute";
 import { calculateCar } from "./calculations/car";
 import { calculateElectricity } from "./calculations/electricity";
+import { rtoGuideInput } from "./five-day-rto-guide";
+import { D } from "./calculations/shared";
 
 // These are illustrative inputs, not averages or personal recommendations.
 export const rentGuideInput = {
@@ -13,6 +15,7 @@ export const rentGuideInput = {
   petRent: 100,
 };
 export const commuteGuideInput = { ...commuteDefault, offerRaise: 12000, offerDays: 5 };
+export const commuterBenefitGuideInput = { ...commuteDefault, transitMonthly: 200 };
 export const energyGuideInput = {
   ...electricityDefault,
   rate: 20,
@@ -35,7 +38,80 @@ const currency = (n: number) =>
     maximumFractionDigits: 2,
   }).format(n);
 
-export function guideExample(id: ToolId) {
+export function guideExample(
+  id: ToolId | "commuter-benefit" | "electricity-rates" | "five-day-rto",
+) {
+  if (id === "five-day-rto") {
+    const r = calculateCommute(rtoGuideInput);
+    return {
+      caption: "Added cost and time: fictional three-to-five-day schedule change",
+      rows: [
+        ["Additional annual direct cost, including wear", currency(r.cashSaved)],
+        ["Annualized monthly additional cost", currency(new D(r.cashSaved).div(12).toNumber())],
+        ["Additional annual travel time", `${r.hoursSaved} hours`],
+      ],
+      notes: [
+        "The detailed inputs and old/new breakdown above use this same commute engine. Time is kept separate from dollars.",
+      ],
+    };
+  }
+  if (id === "electricity-rates") {
+    const input = {
+      ...electricityDefault,
+      appliances: [
+        {
+          ...electricityDefault.appliances[0],
+          name: "Fictional combined annual load",
+          mode: "annual" as const,
+          annualKwh: 12000,
+          quantity: 1,
+        },
+      ],
+      alternativeAnnualKwh: null,
+    };
+    // Historical Hawaii residential prices: EIA Table 5.6.A, August 26, 2026 release.
+    const earlier = calculateElectricity({ ...input, rate: 40.96 });
+    const later = calculateElectricity({ ...input, rate: 52.72 });
+    return {
+      caption:
+        "Fictional 12,000 kWh annual load at Hawaii's June 2025 and June 2026 residential benchmarks",
+      rows: [
+        ["Annual consumption input; quantity", "12,000 kWh; 1"],
+        ["June 2025 Hawaii residential rate input", "40.96¢/kWh"],
+        ["June 2026 Hawaii residential rate input", "52.72¢/kWh"],
+        ["Earlier annual energy cost: 12,000 × 40.96 ÷ 100", currency(earlier.annualCost)],
+        ["Later annual energy cost: 12,000 × 52.72 ÷ 100", currency(later.annualCost)],
+        ["Earlier monthly average: annual cost ÷ 12", currency(earlier.monthlyCost)],
+        ["Later monthly average: annual cost ÷ 12", currency(later.monthlyCost)],
+        [
+          "Derived monthly increase: later − earlier",
+          currency(later.monthlyCost - earlier.monthlyCost),
+        ],
+      ],
+      notes: [
+        "The $117.60 monthly difference holds consumption constant. Applying either June price throughout the year is a scenario assumption; the table does not describe an observed annual Hawaii bill.",
+      ],
+    };
+  }
+  if (id === "commuter-benefit") {
+    const r = calculateCommute(commuterBenefitGuideInput);
+    return {
+      caption: "Fictional 2026 scenario: a monthly transit pass bought throughout the year",
+      rows: [
+        [
+          "Monthly transit fare (fictional input)",
+          currency(commuterBenefitGuideInput.transitMonthly),
+        ],
+        ["Annualization built into the current engine", "12 monthly fares"],
+        ["Annual transit fare: $200 × 12", currency(r.transit!.annual)],
+        ["Tax saving", "Not calculated"],
+      ],
+      notes: [
+        "The office-day setting does not change this annual fare calculation. The tool assumes the monthly fare continues throughout the year.",
+        "The $2,400 is the price of the passes. It establishes neither personal tax savings nor employer acceptance. The next section separately illustrates conditional payroll-tax components.",
+      ],
+    };
+  }
   if (id === "rent") {
     const r = calculateRent(rentGuideInput);
     return {

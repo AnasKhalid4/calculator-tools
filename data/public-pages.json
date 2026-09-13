@@ -1,27 +1,114 @@
 [
-  { "path": "/", "modified": "2026-09-08" },
-  { "path": "/tools", "modified": "2026-09-08" },
-  { "path": "/tools/car-repair-vs-replace", "modified": "2026-09-08" },
-  { "path": "/tools/rent-affordability-move-in", "modified": "2026-09-08" },
-  { "path": "/tools/appliance-electricity-cost", "modified": "2026-09-08" },
-  { "path": "/tools/commute-cost", "modified": "2026-09-08" },
-  { "path": "/guides", "modified": "2026-09-08" },
-  { "path": "/guides/apartment-move-in-costs", "modified": "2026-09-08" },
-  { "path": "/guides/salary-increase-vs-longer-commute", "modified": "2026-09-08" },
-  { "path": "/guides/repair-car-or-replace", "modified": "2026-09-08" },
-  { "path": "/guides/energyguide-appliance-cost", "modified": "2026-09-08" },
-  { "path": "/methodology", "modified": "2026-09-05" },
-  { "path": "/methodology/car-repair-vs-replace", "modified": "2026-09-08" },
-  { "path": "/methodology/rent-affordability", "modified": "2026-09-05" },
-  { "path": "/methodology/appliance-electricity", "modified": "2026-09-05" },
-  { "path": "/methodology/commute", "modified": "2026-09-05" },
-  { "path": "/sources", "modified": "2026-09-05" },
-  { "path": "/about", "modified": "2026-09-08" },
-  { "path": "/contact", "modified": "2026-09-08" },
-  { "path": "/editorial-policy", "modified": "2026-09-08" },
-  { "path": "/corrections-policy", "modified": "2026-09-08" },
-  { "path": "/privacy", "modified": "2026-09-08" },
-  { "path": "/terms", "modified": "2026-09-06" },
-  { "path": "/disclaimer", "modified": "2026-09-05" },
-  { "path": "/accessibility", "modified": "2026-09-08" }
+  {
+    "path": "/",
+    "modified": "2026-09-08"
+  },
+  {
+    "path": "/tools",
+    "modified": "2026-09-08"
+  },
+  {
+    "path": "/tools/car-repair-vs-replace",
+    "modified": "2026-09-08"
+  },
+  {
+    "path": "/tools/rent-affordability-move-in",
+    "modified": "2026-09-08"
+  },
+  {
+    "path": "/tools/appliance-electricity-cost",
+    "modified": "2026-09-13"
+  },
+  {
+    "path": "/tools/commute-cost",
+    "modified": "2026-09-12"
+  },
+  {
+    "path": "/guides",
+    "modified": "2026-09-13"
+  },
+  {
+    "path": "/guides/five-day-rto-commute-cost",
+    "modified": "2026-09-13"
+  },
+  {
+    "path": "/guides/electricity-rates-by-state-2026",
+    "modified": "2026-09-13"
+  },
+  {
+    "path": "/guides/commuter-benefit-pretax-savings",
+    "modified": "2026-09-12"
+  },
+  {
+    "path": "/guides/apartment-move-in-costs",
+    "modified": "2026-09-08"
+  },
+  {
+    "path": "/guides/salary-increase-vs-longer-commute",
+    "modified": "2026-09-12"
+  },
+  {
+    "path": "/guides/repair-car-or-replace",
+    "modified": "2026-09-08"
+  },
+  {
+    "path": "/guides/energyguide-appliance-cost",
+    "modified": "2026-09-13"
+  },
+  {
+    "path": "/methodology",
+    "modified": "2026-09-05"
+  },
+  {
+    "path": "/methodology/car-repair-vs-replace",
+    "modified": "2026-09-08"
+  },
+  {
+    "path": "/methodology/rent-affordability",
+    "modified": "2026-09-05"
+  },
+  {
+    "path": "/methodology/appliance-electricity",
+    "modified": "2026-09-05"
+  },
+  {
+    "path": "/methodology/commute",
+    "modified": "2026-09-05"
+  },
+  {
+    "path": "/sources",
+    "modified": "2026-09-13"
+  },
+  {
+    "path": "/about",
+    "modified": "2026-09-08"
+  },
+  {
+    "path": "/contact",
+    "modified": "2026-09-08"
+  },
+  {
+    "path": "/editorial-policy",
+    "modified": "2026-09-12"
+  },
+  {
+    "path": "/corrections-policy",
+    "modified": "2026-09-08"
+  },
+  {
+    "path": "/privacy",
+    "modified": "2026-09-12"
+  },
+  {
+    "path": "/terms",
+    "modified": "2026-09-06"
+  },
+  {
+    "path": "/disclaimer",
+    "modified": "2026-09-05"
+  },
+  {
+    "path": "/accessibility",
+    "modified": "2026-09-08"
+  }
 ]

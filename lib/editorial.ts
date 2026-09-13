@@ -61,11 +61,7 @@ export const editorialPages: Record<
       {
         heading: "Commercial independence",
         paragraphs: [
-          "Advertising is disabled. " +
-            (analyticsConfigured
-              ? "Optional Google Analytics measures visits and tool actions only after permission; it does not choose recommendations or receive calculator inputs. "
-              : "Remote analytics is not configured in this release. ") +
-            "If advertising is introduced later, placements must remain distinct from controls and results, and privacy disclosures must be updated first. Rankings, traffic, and rich search results are not guaranteed.",
+          "Commercial relationships do not determine calculator formulas, source selection, or conclusions. Any advertisements must be clearly identified and kept separate from navigation, calculator controls, and results. Privacy disclosures must describe any third-party data collection before it begins. Rankings, traffic, and rich search results are not guaranteed.",
         ],
       },
     ],
@@ -107,7 +103,7 @@ export const editorialPages: Record<
       {
         heading: "Local calculations",
         paragraphs: [
-          "Calculator values are processed in your browser. This release does not submit income, rent, debts, vehicle values, exact trip details, or appliance inputs to a server. There are no user accounts or server-side saved calculations.",
+          "Calculator values are processed in your browser. The site does not submit income, rent, debts, vehicle values, exact trip details, or appliance inputs to a server. There are no user accounts or server-side saved calculations.",
           "Loading the site and reference files still makes ordinary network requests. A hosting provider may process request information such as IP address, browser information, and requested URL. That is different from sending calculator values.",
         ],
       },
@@ -128,12 +124,13 @@ export const editorialPages: Record<
       {
         heading: "Analytics, advertising, and cookies",
         paragraphs: [
+          "Open Cookie settings in the footer to review your choices at any time. Browser storage remembers your choice and keeps saved scenarios, recent tools, and preferences on this device until you clear them. These local storage entries are not cookies and are not sent with web requests. Clearing calculator data below does not reset your cookie choice; clearing this site's browser data resets both.",
           analyticsConfigured
             ? "Google Analytics 4 is optional. It loads only after you select Allow analytics. It counts page visits, calculator starts and submitted calculations, related-tool clicks, saves, comparisons, copies and print actions. Event labels include the tool name, but not financial inputs, scenario names or contact messages. We send only known public page paths and the referrer's origin, omitting URL queries and fragments. Google also processes ordinary request information, device/browser information and analytics cookie identifiers. Advertising personalization and Google signals are disabled."
-            : "Remote analytics is not configured, so this release sends no analytics events and loads no Google Analytics script. The prepared integration remains disabled until an account is connected. Advertising is also disabled. Reference rates are served from a bundled site file, without an EIA request from your browser.",
+            : "Calculator inputs and saved scenario names stay in your browser and are not shared with analytics providers. Reference rates are served from a bundled site file, without an EIA request from your browser. Ordinary hosting requests are described above; saved scenarios and preferences use this browser's local storage.",
           analyticsConfigured
-            ? "Choose Decline analytics to use every calculator without analytics cookies. Change your choice with Analytics settings in the footer. Your choice is stored in this browser when local storage is available; privacy signals (Do Not Track or Global Privacy Control) keep analytics off. If allowed, analytics cookies use a 90-day expiration that can renew with activity. Withdrawing permission stops this integration and removes its accessible first-party analytics cookies; it does not erase previously collected data. Clearing calculator data below clears scenarios and preferences, while Analytics settings controls analytics separately."
-            : "If analytics is connected later, the site will ask permission before loading it and identify the provider here. Calculator use will remain available without analytics. No application authentication cookies are required.",
+            ? "Choose Decline analytics to use every calculator without analytics cookies. Change your choice with Cookie settings in the footer. Your choice is stored in this browser when local storage is available; privacy signals (Do Not Track or Global Privacy Control) keep analytics off. If allowed, analytics cookies use a 90-day expiration that can renew with activity. Withdrawing permission stops this integration and removes its accessible first-party analytics cookies; it does not erase previously collected data. Clearing calculator data below clears scenarios and preferences, while Cookie settings controls analytics separately."
+            : "Optional analytics requires your permission before it can load. Any analytics or advertising service that collects data must be described here, including the provider, information collected, cookies used, and available privacy choices. Calculator use does not require analytics consent or application authentication cookies.",
         ],
       },
     ],

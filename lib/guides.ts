@@ -1,6 +1,8 @@
+import { electricityStateGuide } from "./electricity-state-guide";
+import { fiveDayRtoGuide } from "./five-day-rto-guide";
 import type { ToolId } from "./catalog";
 
-type Guide = {
+export type Guide = {
   slug: string;
   tool: ToolId;
   title: string;
@@ -8,20 +10,48 @@ type Guide = {
   description: string;
   intro: string;
   cta: string;
+  ctaNote?: string;
   published: string;
+  reviewed?: string;
+  introSourceIndexes?: number[];
+  exampleId?: "commuter-benefit" | "electricity-rates" | "five-day-rto";
+  image: {
+    src: string;
+    alt: string;
+    caption: string;
+    width: number;
+    height: number;
+  } | null;
   sections: {
     id: string;
     heading: string;
     paragraphs: string[];
     checklist?: string[];
     sourceIndexes?: number[];
+    example?: boolean;
+    table?: {
+      caption: string;
+      headers: string[];
+      rows: string[][];
+      notes: string[];
+    };
+    links?: { href: string; label: string }[];
   }[];
   sources: { title: string; url: string; context: string }[];
 };
 
 export const guides: Guide[] = [
+  fiveDayRtoGuide,
+  electricityStateGuide,
   {
     slug: "apartment-move-in-costs",
+    image: {
+      src: "/images/guides/apartment-move-in-costs.webp",
+      alt: "Moving boxes beside a lease agreement, apartment keys, a calculator, and receipts.",
+      caption: "Plan move-in cash using your lease, itemized fees, and moving expenses.",
+      width: 1672,
+      height: 941,
+    },
     tool: "rent",
     title: "Apartment Move-In Costs: Cash to Budget Before You Sign",
     heading: "How much money do you need to move into an apartment?",
@@ -86,6 +116,13 @@ export const guides: Guide[] = [
   },
   {
     slug: "salary-increase-vs-longer-commute",
+    image: {
+      src: "/images/guides/salary-increase-vs-longer-commute.webp",
+      alt: "A job offer and cash beside rush-hour traffic, with signs comparing higher salary and a longer commute.",
+      caption: "Compare the take-home raise with extra travel costs and time.",
+      width: 1672,
+      height: 941,
+    },
     tool: "commute",
     title: "How Much of a Raise Is Worth a Longer Commute?",
     heading: "Is a higher salary worth a longer commute?",
@@ -102,6 +139,13 @@ export const guides: Guide[] = [
         paragraphs: [
           "Use the annual amount you expect to receive after payroll deductions, rather than applying the full advertised salary increase to your spending budget. Ask for the relevant payroll or benefits details when comparing an offer; this calculator does not estimate your personal taxes.",
           "Compare matching periods. A monthly take-home change needs to be annualized before comparing it with an annual commute cost. Consider benefit contributions, unpaid time and differences in working weeks separately when they are relevant; do not silently assume the jobs are otherwise identical.",
+          "If an offer includes commuter assistance, separate employer funding from your own salary reduction. Do not add a tax benefit again if it is already included in your take-home estimate.",
+        ],
+        links: [
+          {
+            href: "/guides/commuter-benefit-pretax-savings",
+            label: "Understand pre-tax commuter benefits and employer funding",
+          },
         ],
       },
       {
@@ -144,6 +188,14 @@ export const guides: Guide[] = [
   },
   {
     slug: "repair-car-or-replace",
+    image: {
+      src: "/images/guides/repair-car-or-replace.webp",
+      alt: "An older car with its hood open beside a newer car, with repair and purchase estimates on a workbench.",
+      caption:
+        "Illustrative repair and replacement costs; use your own quotes. The guide's worked example uses separate figures.",
+      width: 1672,
+      height: 941,
+    },
     tool: "car",
     title: "Is Your Car Worth Repairing? Compare Ownership Costs",
     heading: "When should you repair your car or replace it?",
@@ -208,6 +260,14 @@ export const guides: Guide[] = [
   },
   {
     slug: "energyguide-appliance-cost",
+    image: {
+      src: "/images/guides/energyguide-appliance-cost.webp",
+      alt: "Two refrigerators with illustrative annual energy labels of 400 and 650 kWh, compared at 16 cents per kWh.",
+      caption:
+        "Illustration: at $0.16/kWh, 400 kWh costs $64/year and 650 kWh costs $104/year. The guide's worked example uses separate figures.",
+      width: 1672,
+      height: 941,
+    },
     tool: "electricity",
     title: "Use EnergyGuide kWh to Compare Appliance Electricity Costs",
     heading: "Turn annual appliance kWh into your own electricity cost",
@@ -244,6 +304,13 @@ export const guides: Guide[] = [
           "Your bill or utility plan is more relevant to your household than a state average. The calculator's dated state rates are reference estimates. It does not assign usage to time-of-use periods or reproduce every tariff component.",
           "Fixed monthly charges generally are not changed by choosing one appliance over another. Keep them separate when comparing incremental operating costs. If your usage moves between pricing tiers or times, this single-rate model is an approximation.",
         ],
+        links: [
+          {
+            href: "/guides/electricity-rates-by-state-2026",
+            label:
+              "Compare electricity price increases by state and separate rate changes from usage",
+          },
+        ],
       },
       {
         id: "replacement",
@@ -270,8 +337,313 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    slug: "commuter-benefit-pretax-savings",
+    tool: "commute",
+    title: "2026 Commuter Benefits: $340 Limits and Tax Savings",
+    heading: "2026 commuter benefits: the $340 limits and how to estimate your savings",
+    description:
+      "Understand the 2026 commuter-benefit limits, separate employer funding from pre-tax pay, and estimate savings without confusing tax benefits with transit costs.",
+    intro:
+      "For 2026, the U.S. federal monthly exclusion is $340 for transit passes and qualifying commuter-vehicle transportation combined, with a separate $340 limit for qualified parking. If you fund the benefit through salary reduction, your saving comes from the taxes avoided on eligible wages. The amount deducted still pays for transportation. Employer-funded assistance is a separate contribution toward your costs.",
+    cta: "Check my commute and transit costs",
+    published: "2026-09-12",
+    reviewed: "2026-09-12",
+    introSourceIndexes: [0, 1],
+    exampleId: "commuter-benefit",
+    image: {
+      src: "/images/guides/commuter-benefit-pretax-savings.webp",
+      width: 1672,
+      height: 941,
+      alt: "2026 commuter-benefit illustration showing a train, parking, a calculator and separate $340 transit and parking limits.",
+      caption:
+        "Illustration of the separate 2026 monthly exclusion limits for eligible transit and qualified parking. These limits are not guaranteed tax savings.",
+    },
+    sections: [
+      {
+        id: "higher-limit",
+        heading: "What the higher 2026 limit actually changes",
+        paragraphs: [
+          "The monthly limit increased from $325 in 2025 to $340 in 2026. That provides up to $15 more exclusion capacity per month in each category. It does not provide $15 of guaranteed tax savings.",
+          "Transit and qualifying commuter-vehicle transportation share one limit. Qualified parking has a separate limit.",
+        ],
+        sourceIndexes: [0, 9],
+        table: {
+          caption: "The effect of the ceiling increase alone",
+          headers: ["Question", "What the limit means"],
+          rows: [
+            [
+              "Does the higher ceiling change a $200 monthly qualifying purchase?",
+              "It fits below both ceilings. The ceiling increase itself creates no additional exclusion for that purchase.",
+            ],
+            [
+              "How much additional exclusion capacity is available?",
+              "Up to $15 per month per category, subject to qualifying benefits and plan arrangements.",
+            ],
+            [
+              "What does that represent over twelve months?",
+              "Up to $180 of additional excluded amount per category, not $180 of tax savings.",
+            ],
+          ],
+          notes: [],
+        },
+      },
+      {
+        id: "what-drives-saving",
+        heading: "Separate employer money from your own contribution",
+        paragraphs: [
+          "An employer contribution supplies employer money toward the benefit. An employee salary reduction exchanges your wages for qualifying transportation benefits. Your employee tax saving is the tax avoided because those wages were properly excluded.",
+          "An employer contribution that replaces a purchase you would otherwise make relieves that expense. Moving your own wages into a commuter account does not create an equally large employer subsidy.",
+          "Employer and employee funding share the applicable exclusion limit within the category. Before selecting an election, record the following amounts.",
+        ],
+        table: {
+          caption: "Information to establish before choosing an election",
+          headers: ["Item", "Where to obtain it"],
+          rows: [
+            [
+              "Qualifying purchase price for the month",
+              "Your fare, parking price or purchase record",
+            ],
+            ["Employer contribution toward that purchase", "Employer benefit documents"],
+            ["Amount you must fund", "Purchase price and confirmed employer funding"],
+            ["Existing usable account balance", "Benefit account"],
+            ["Remaining exclusion capacity", "Payroll or benefit administrator"],
+            ["Permitted new election and deadline", "Employer plan"],
+          ],
+          notes: [
+            "An existing balance may reduce the new contribution you need. Check how your plan applies that balance.",
+          ],
+        },
+        sourceIndexes: [1, 2],
+      },
+      {
+        id: "eligible-expenses",
+        heading: "What expenses and employees qualify",
+        paragraphs: [
+          "Qualification depends on the federal definitions and the arrangement providing the benefit.",
+        ],
+        checklist: [
+          "Transit: qualifying passes, tokens, farecards, vouchers and similar fare items.",
+          "Commuter vehicles: vehicles meeting the applicable seating and use requirements; sharing a ride alone does not establish qualification.",
+          "Parking: certain workplace and connecting-trip parking; residential parking is excluded.",
+          "Fuel and tolls: ordinary solo-driving fuel and tolls are outside these qualified transportation categories.",
+          "Rideshares: a provider’s name does not establish eligibility. The transportation must meet the relevant definition.",
+          "Self-employed individuals and certain owners, including more-than-2% S-corporation shareholders, face eligibility restrictions.",
+          "The federal exclusion for qualified bicycle-commuting reimbursements was permanently eliminated for tax years beginning after 2025.",
+        ],
+        sourceIndexes: [1, 2],
+      },
+      {
+        id: "calculate-budget-effect",
+        heading: "How to estimate the tax saving",
+        paragraphs: [
+          "First establish the employee wages that will actually be excluded. Then identify the taxes that would otherwise apply to those wages.",
+          "For a simple case in which the same rates apply throughout the excluded amount:",
+          "Estimated employee tax saving = excluded employee wages × applicable employee tax rates.",
+          "This shortcut requires unchanged relevant deductions and credits and no crossed tax threshold. Otherwise, compare the relevant tax calculations before and after the exclusion.",
+          "A marginal income-tax rate applies to the affected layer of taxable income. It is not necessarily the rate applying to every dollar you earn. Do not count the employer’s payroll-tax share as your personal saving.",
+        ],
+        table: {
+          caption: "Check each tax component separately",
+          headers: ["Tax component", "What needs checking"],
+          rows: [
+            [
+              "Federal income tax",
+              "The affected taxable-income layers and relevant deductions or credits",
+            ],
+            [
+              "Social Security",
+              "Whether the excluded wages would otherwise be taxed below the annual maximum",
+            ],
+            ["Regular Medicare", "Whether those wages would otherwise incur employee Medicare tax"],
+            ["Additional Medicare Tax", "Whether the exclusion affects that liability"],
+            [
+              "State and local taxes",
+              "Whether the benefit receives the relevant exclusion in your jurisdiction",
+            ],
+          ],
+          notes: [],
+        },
+        sourceIndexes: [1, 3, 4, 5, 7],
+      },
+      {
+        id: "worked-example",
+        heading: "Worked example: a $200 monthly transit purchase",
+        paragraphs: [
+          "This fictional U.S. commuter buys a qualifying $200 monthly pass throughout the year and receives no employer transit subsidy. The fare is an authored example, not a quote from a transit agency.",
+          "Open the commute calculator and expand “Compare transit or a job offer.” Enter $200 in “Monthly public transit fare,” then select “Calculate my estimate.” Read “Transit fare / year.” Leave the other opening inputs unchanged for this fare-only check.",
+        ],
+        example: true,
+        sourceIndexes: [8],
+      },
+      {
+        id: "payroll-tax-illustration",
+        heading: "Separately calculated payroll-tax illustration",
+        paragraphs: [
+          "The following amounts are derived in this guide. They are not tax results produced by the commute calculator. Each amount applies only when the stated condition holds for the properly excluded employee wages.",
+        ],
+        table: {
+          caption: "Conditional employee payroll-tax components on $200 of excluded wages",
+          headers: ["Component", "Required condition", "Amount"],
+          rows: [
+            [
+              "Social Security",
+              "The entire $200 would otherwise incur employee Social Security tax, considering the annual maximum.",
+              "$200 × 6.2% = $12.40",
+            ],
+            [
+              "Regular Medicare",
+              "The entire $200 would otherwise incur regular employee Medicare tax.",
+              "$200 × 1.45% = $2.90",
+            ],
+            [
+              "Combined regular payroll taxes",
+              "Both conditions above apply.",
+              "$12.40 + $2.90 = $15.30",
+            ],
+          ],
+          notes: [
+            "If the full $2,400 annual exclusion meets both conditions, the corresponding regular employee payroll-tax saving is $2,400 × 7.65% = $183.60.",
+            "These amounts exclude federal income-tax effects, state/local taxes and Additional Medicare Tax. They are not the commuter’s complete personal tax saving.",
+            "If annual Social Security wages remain above the 2026 $184,500 maximum both before and after the election, the annual Social Security saving is zero. Regular Medicare remains a separate component where applicable.",
+          ],
+        },
+        sourceIndexes: [4, 5],
+      },
+      {
+        id: "tool-boundaries",
+        heading: "Keep the calculator result separate from tax and employer adjustments",
+        paragraphs: [
+          "Use the commute calculator to establish modeled transportation spending. Complete the benefit comparison separately using confirmed employer funding and applicable tax effects.",
+        ],
+        table: {
+          caption: "Use the existing model within its limits",
+          headers: ["Calculator behavior", "How to interpret it"],
+          rows: [
+            [
+              "Transit fare is multiplied by 12",
+              "Record your actual purchase schedule separately if you buy passes during fewer months.",
+            ],
+            [
+              "Transit excludes employer reimbursement",
+              "Account for employer transit funding separately.",
+            ],
+            [
+              "Driving reimbursement reduces modeled driving expenses",
+              "Do not enter employee salary reduction in this field. Reimbursement is capped at modeled driving expenses.",
+            ],
+            [
+              "The job-offer input uses increased take-home pay",
+              "Do not add a tax benefit again if it is already included in that take-home figure.",
+            ],
+            ["Time value is separate from cash spending", "Keep it separate from tax savings."],
+          ],
+          notes: [],
+        },
+        sourceIndexes: [8],
+        links: [
+          {
+            href: "/tools/commute-cost#calculator",
+            label: "Check my commute and transit costs",
+          },
+          {
+            href: "/guides/salary-increase-vs-longer-commute",
+            label: "Compare a salary increase with additional commuting costs",
+          },
+        ],
+      },
+      {
+        id: "what-changes-answer",
+        heading: "Carryover does not remove the monthly limit",
+        paragraphs: [
+          "Unused salary reductions may carry forward under your employer’s plan. A carried balance does not turn the monthly exclusion into an unrestricted annual allowance.",
+          "The federal regulation includes an example of funds carrying into the next year while the applicable monthly limit continues to apply. It also restricts election timing and prohibits a plan from providing cash refunds of excess salary reductions merely because participation ends.",
+          "Before changing contributions or leaving a job, establish how existing funds can be used, the deadline for changing the next election, which expenses and benefit periods remain eligible, and what happens to unused funds when participation ends.",
+          "Avoid funding an account simply because there is room under the cap.",
+        ],
+        sourceIndexes: [6],
+      },
+      {
+        id: "estimate-limits",
+        heading: "Check fees, unused funds and the final tax result",
+        paragraphs: [
+          "A tax exclusion does not, by itself, establish the arrangement’s complete value to you. Check employee-paid charges and whether you will use the elected funds for qualifying purchases. For a comparison involving fees or unused funds, show those amounts separately rather than presenting the tax saving as the final budget gain.",
+          "For a purchase funded entirely by your own election, with all elected funds used and no fees: effective purchase cost = purchase price − taxes avoided. Account for employer funding separately when it applies, and keep every amount in the same period.",
+          "Income-tax withholding is a payment during the year. Your return reconciles those payments with your actual liability, including relevant deductions and credits. A payroll preview therefore does not establish the final annual income-tax benefit.",
+          "Choose your election from the qualifying purchases you expect to make, the employer funding available and the balance you already hold. Confirm the plan’s deadline and payroll treatment. After the election takes effect, compare the deduction and resulting pay statement with the information you received.",
+        ],
+        sourceIndexes: [1, 7],
+      },
+    ],
+    sources: [
+      {
+        title: "IRS: 2026 commuter-benefit limits",
+        url: "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        context:
+          "Revenue Procedure 2025-32, section 4.16, PDF page 19. Released October 9, 2025; U.S. federal limits for tax years beginning in 2026: $340 per month for combined transit and commuter-highway-vehicle transportation, separately $340 for qualified parking.",
+      },
+      {
+        title: "IRS: Employer’s Tax Guide to Fringe Benefits",
+        url: "https://www.irs.gov/publications/p15b",
+        context:
+          "Publication 15-B, 2026 edition, posted December 23, 2025. Table 2-1 and Qualified Transportation Benefits explain U.S. federal exclusions and compensation reduction agreements. Eligibility and plan requirements still apply.",
+      },
+      {
+        title: "Federal law: qualified transportation benefits",
+        url: "https://www.law.cornell.edu/uscode/text/26/132",
+        context:
+          "26 U.S.C. section 132(f)(1), (2), (4), (5) and (6), reproduced by Cornell LII. Current statutory text checked September 12, 2026; amendment history includes July 4, 2025. Definitions and combined-benefit rules only; use the IRS 2026 release for indexed dollar limits.",
+      },
+      {
+        title: "IRS: how marginal income-tax brackets work",
+        url: "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets",
+        context:
+          "Undated explanatory text, checked September 12, 2026. Used only for the U.S. federal marginal-tax concept. The older numeric tables on this page are not used as 2026 thresholds.",
+      },
+      {
+        title: "IRS: 2026 employee payroll taxes",
+        url: "https://www.irs.gov/publications/p15",
+        context:
+          "Publication 15, 2026 edition, posted December 17, 2025; section 7. U.S. employee Social Security: 6.2%, taxable-wage limit $184,500. Regular employee Medicare: 1.45%, no wage-base limit. The section also explains Additional Medicare Tax withholding.",
+      },
+      {
+        title: "Social Security Administration: annual taxable maximum",
+        url: "https://www.ssa.gov/OACT/COLA/cbb.html",
+        context:
+          "Undated current reference checked September 12, 2026; explicit 2026 U.S. data. The annual Social Security taxable maximum is $184,500. Supports the limitation when wages remain above the maximum with and without an election.",
+      },
+      {
+        title: "Federal regulation: elections, carryover and refunds",
+        url: "https://www.law.cornell.edu/cfr/text/26/1.132-9",
+        context:
+          "26 CFR section 1.132-9, Q&A 9, 14(b)–(d) and 15, reproduced by Cornell LII. Regulation dated January 11, 2001; amendment history through October 20, 2006. Current text checked September 12, 2026. Historical dollar examples are not used as current limits.",
+      },
+      {
+        title: "IRS: withholding and estimated tax for 2026",
+        url: "https://www.irs.gov/publications/p505",
+        context:
+          "Publication 505, 2026 edition, posted April 3, 2026. Introduction, Expected Taxable Income and Expected Taxes and Credits explain payment reconciliation and U.S. federal tax estimation.",
+      },
+      {
+        title: "RealCostTools: commute methodology",
+        url: "https://realcosttools.online/methodology/commute",
+        context:
+          "Methodology reviewed September 5, 2026; model rechecked September 12, 2026. Transit uses 12 monthly fares and assumes no employer transit reimbursement. Tax consequences are excluded. The fictional fare example uses the same calculation engine as the tool.",
+      },
+      {
+        title: "IRS: the increase from the 2025 to 2026 limits",
+        url: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+        context:
+          "IR-2025-103, October 9, 2025. U.S. federal monthly commuter-benefit and parking limits increase to $340 for 2026, up $15 from 2025. The $180 twelve-month difference is derived exclusion capacity, not tax savings. Checked September 12, 2026.",
+      },
+    ],
+    ctaNote:
+      "Estimate transportation spending. The calculator does not calculate your personal commuter-benefit taxes.",
+  },
 ];
 
 export function guideForTool(id: ToolId) {
-  return guides.find((guide) => guide.tool === id)!;
+  return guides.find((guide) =>
+    id === "electricity" ? guide.slug === "energyguide-appliance-cost" : guide.tool === id,
+  )!;
 }

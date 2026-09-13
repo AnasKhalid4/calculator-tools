@@ -1,0 +1,4 @@
+Contact: mailto:anaskhalid40400@gmail.com
+Expires: 2027-09-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://realcosttools.online/.well-known/security.txt

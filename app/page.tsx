@@ -27,15 +27,19 @@ export default function Home() {
             </p>
             <TrustRow />
           </div>
-          <aside className="intro-note">
-            <span className="note-rule" />
-            <p>
-              Good decisions start
-              <br />
-              with better questions.
-            </p>
-            <span>We’ll help with the math.</span>
-          </aside>
+          {/* eslint-disable-next-line next/no-img-element -- Pre-optimized responsive WebP assets are served directly by Nitro. */}
+          <img
+            className="home-hero-image"
+            src="/images/home-hero-section.webp"
+            srcSet="/images/home-hero-section-480.webp 480w, /images/home-hero-section-800.webp 800w, /images/home-hero-section-1200.webp 1200w, /images/home-hero-section.webp 1672w"
+            sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 900px) min(640px, calc(100vw - 64px)), (max-width: 1100px) calc((100vw - 96px) / 2), (max-width: 1424px) calc((100vw - 128px) / 2), 648px"
+            width={1672}
+            height={941}
+            alt="Illustration of apartment moving boxes and keys, a car and commute route, and home electricity costs."
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
         </section>
         <section aria-label="Decision calculators">
           <div className="section-label">
@@ -95,6 +99,17 @@ export default function Home() {
           description:
             "Free U.S. calculators for car repair, rent affordability, appliance electricity, and commuting costs.",
           inLanguage: "en-US",
+          publisher: {
+            "@type": "Organization",
+            name: "RealCostTools",
+            url: siteOrigin,
+            logo: {
+              "@type": "ImageObject",
+              url: `${siteOrigin}/images/real-cost-tools-logo.webp`,
+              width: 192,
+              height: 192,
+            },
+          },
         }}
       />
     </main>

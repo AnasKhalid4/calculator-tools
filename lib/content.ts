@@ -7,6 +7,7 @@ export const sourceRegistry = [
     used: "Electricity state benchmarks",
     period: "June 2026 · released August 26, 2026",
     why: "Residential electricity prices for all states, D.C., and the U.S. average. Preliminary monthly data; not an individual utility tariff.",
+    checked: "2026-09-05",
   },
   {
     org: "U.S. Energy Information Administration",
@@ -15,6 +16,7 @@ export const sourceRegistry = [
     used: "Wattage and energy methodology",
     period: "Undated reference",
     why: "Explains watts, kilowatts, and kilowatt-hours. Supports the conversion from power and operating time to energy.",
+    checked: "2026-09-05",
   },
   {
     org: "Federal Trade Commission",
@@ -23,6 +25,7 @@ export const sourceRegistry = [
     used: "Annual-kWh appliance model",
     period: "August 2022",
     why: "Explains estimated annual usage and why actual operating costs vary. Our tool applies your rate to label kWh.",
+    checked: "2026-09-05",
   },
   {
     org: "HUD USER",
@@ -31,6 +34,7 @@ export const sourceRegistry = [
     used: "Rent affordability context",
     period: "Undated definitions",
     why: "Housing cost burden considers gross rent including utilities. We use 30% as a comparison benchmark, not a legal limit or eligibility rule.",
+    checked: "2026-09-05",
   },
   {
     org: "AAA",
@@ -39,6 +43,7 @@ export const sourceRegistry = [
     used: "Vehicle categories and optional wear benchmark",
     period: "September 16, 2025",
     why: "Fuel, maintenance, insurance, taxes, depreciation, and financing are distinct ownership costs. The 11.04¢/mile maintenance, repair, and tire reference models new vehicles over five years / 75,000 miles.",
+    checked: "2026-09-05",
   },
   {
     org: "Internal Revenue Service",
@@ -47,6 +52,157 @@ export const sourceRegistry = [
     used: "Commute limitations",
     period: "Live reference table",
     why: "Tax mileage rates serve specified tax purposes. We do not use the business mileage rate as your literal commute expense.",
+    checked: "2026-09-05",
+  },
+  {
+    org: "Internal Revenue Service",
+    title: "IRS: 2026 commuter-benefit limits",
+    url: "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+    used: "Commuter-benefit guide",
+    period:
+      "Revenue Procedure 2025-32, section 4.16, PDF page 19. Released October 9, 2025; U.S. federal limits for tax years beginning in 2026: $340 per month for combined transit and commuter-highway-vehicle transportation, separately $340 for qualified parking.",
+    why: "Supports the guide’s federal benefit explanation and separately identified derivations; does not add tax calculations to the commute tool.",
+    checked: "2026-09-12",
+  },
+  {
+    org: "Internal Revenue Service",
+    title: "IRS: Employer’s Tax Guide to Fringe Benefits",
+    url: "https://www.irs.gov/publications/p15b",
+    used: "Commuter-benefit guide",
+    period:
+      "Publication 15-B, 2026 edition, posted December 23, 2025. Table 2-1 and Qualified Transportation Benefits explain U.S. federal exclusions and compensation reduction agreements. Eligibility and plan requirements still apply.",
+    why: "Supports the guide’s federal benefit explanation and separately identified derivations; does not add tax calculations to the commute tool.",
+    checked: "2026-09-12",
+  },
+  {
+    org: "U.S. federal law · Cornell LII",
+    title: "Federal law: qualified transportation benefits",
+    url: "https://www.law.cornell.edu/uscode/text/26/132",
+    used: "Commuter-benefit guide",
+    period:
+      "26 U.S.C. section 132(f)(1), (2), (4), (5) and (6), reproduced by Cornell LII. Current statutory text checked September 12, 2026; amendment history includes July 4, 2025. Definitions and combined-benefit rules only; use the IRS 2026 release for indexed dollar limits.",
+    why: "Supports the guide’s federal benefit explanation and separately identified derivations; does not add tax calculations to the commute tool.",
+    checked: "2026-09-12",
+  },
+  {
+    org: "Internal Revenue Service",
+    title: "IRS: how marginal income-tax brackets work",
+    url: "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets",
+    used: "Commuter-benefit guide",
+    period:
+      "Undated explanatory text, checked September 12, 2026. Used only for the U.S. federal marginal-tax concept. The older numeric tables on this page are not used as 2026 thresholds.",
+    why: "Supports the guide’s federal benefit explanation and separately identified derivations; does not add tax calculations to the commute tool.",
+    checked: "2026-09-12",
+  },
+  {
+    org: "Internal Revenue Service",
+    title: "IRS: 2026 employee payroll taxes",
+    url: "https://www.irs.gov/publications/p15",
+    used: "Commuter-benefit guide",
+    period:
+      "Publication 15, 2026 edition, posted December 17, 2025; section 7. U.S. employee Social Security: 6.2%, taxable-wage limit $184,500. Regular employee Medicare: 1.45%, no wage-base limit. The section also explains Additional Medicare Tax withholding.",
+    why: "Supports the guide’s federal benefit explanation and separately identified derivations; does not add tax calculations to the commute tool.",
+    checked: "2026-09-12",
+  },
+  {
+    org: "Social Security Administration",
+    title: "Social Security Administration: annual taxable maximum",
+    url: "https://www.ssa.gov/OACT/COLA/cbb.html",
+    used: "Commuter-benefit guide",
+    period:
+      "Undated current reference checked September 12, 2026; explicit 2026 U.S. data. The annual Social Security taxable maximum is $184,500. Supports the limitation when wages remain above the maximum with and without an election.",
+    why: "Supports the guide’s federal benefit explanation and separately identified derivations; does not add tax calculations to the commute tool.",
+    checked: "2026-09-12",
+  },
+  {
+    org: "U.S. federal law · Cornell LII",
+    title: "Federal regulation: elections, carryover and refunds",
+    url: "https://www.law.cornell.edu/cfr/text/26/1.132-9",
+    used: "Commuter-benefit guide",
+    period:
+      "26 CFR section 1.132-9, Q&A 9, 14(b)–(d) and 15, reproduced by Cornell LII. Regulation dated January 11, 2001; amendment history through October 20, 2006. Current text checked September 12, 2026. Historical dollar examples are not used as current limits.",
+    why: "Supports the guide’s federal benefit explanation and separately identified derivations; does not add tax calculations to the commute tool.",
+    checked: "2026-09-12",
+  },
+  {
+    org: "Internal Revenue Service",
+    title: "IRS: withholding and estimated tax for 2026",
+    url: "https://www.irs.gov/publications/p505",
+    used: "Commuter-benefit guide",
+    period:
+      "Publication 505, 2026 edition, posted April 3, 2026. Introduction, Expected Taxable Income and Expected Taxes and Credits explain payment reconciliation and U.S. federal tax estimation.",
+    why: "Supports the guide’s federal benefit explanation and separately identified derivations; does not add tax calculations to the commute tool.",
+    checked: "2026-09-12",
+  },
+  {
+    org: "Internal Revenue Service",
+    title: "IRS: the increase from the 2025 to 2026 limits",
+    url: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+    used: "Commuter-benefit guide",
+    period:
+      "IR-2025-103, October 9, 2025. U.S. federal monthly commuter-benefit and parking limits increase to $340 for 2026, up $15 from 2025. The $180 twelve-month difference is derived exclusion capacity, not tax savings. Checked September 12, 2026.",
+    why: "Supports the guide’s federal benefit explanation and separately identified derivations; does not add tax calculations to the commute tool.",
+    checked: "2026-09-12",
+  },
+  {
+    org: "U.S. Energy Information Administration",
+    title: "EIA: Electric Power Monthly, Table 5.6.A",
+    url: "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+    used: "Electricity rate increases guide",
+    period:
+      "June 2026 versus June 2025 residential columns, cents/kWh. Released August 26, 2026; preliminary. All 50 state rows checked September 13, 2026. Percentages and constant-use costs are calculated from printed prices.",
+    why: "Supports the named data or definition; benchmark comparisons do not establish a personal utility tariff.",
+    checked: "2026-09-13",
+  },
+  {
+    org: "U.S. Energy Information Administration",
+    title: "EIA: Factors affecting electricity prices",
+    url: "https://www.eia.gov/energyexplained/electricity/prices-and-factors-affecting-prices.php",
+    used: "Electricity rate increases guide",
+    period:
+      "Undated explanation, checked September 13, 2026. General price drivers, Hawaii's petroleum dependence and time-of-day pricing. Its annual price statistics are not used here.",
+    why: "Supports the named data or definition; benchmark comparisons do not establish a personal utility tariff.",
+    checked: "2026-09-13",
+  },
+  {
+    org: "U.S. Energy Information Administration",
+    title: "EIA: Electricity Monthly Update",
+    url: "https://www.eia.gov/electricity/monthly/update/print-version.php",
+    used: "Electricity rate increases guide",
+    period:
+      "June 2026 data, released August 26; checked September 13. Describes the revenue-per-kWh proxy. Its all-sector state ranking is separate from this residential ranking.",
+    why: "Supports the named data or definition; benchmark comparisons do not establish a personal utility tariff.",
+    checked: "2026-09-13",
+  },
+  {
+    org: "U.S. Energy Information Administration",
+    title: "EIA: Table 5.6.B, year-to-date residential prices",
+    url: "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+    used: "Electricity rate increases guide",
+    period:
+      "January–June 2026 versus January–June 2025, released August 26, 2026; preliminary. The five June leaders and U.S. row checked September 13. These six-month aggregate prices are not June-only or full-year averages.",
+    why: "Supports the named data or definition; benchmark comparisons do not establish a personal utility tariff.",
+    checked: "2026-09-13",
+  },
+  {
+    org: "U.S. Energy Information Administration",
+    title: "EIA: Tariff definition",
+    url: "https://www.eia.gov/tools/glossary/index.php?id=T",
+    used: "Electricity rate increases guide",
+    period:
+      "Undated glossary checked September 13, 2026. Tariff means published rate schedules and general service terms and conditions.",
+    why: "Supports the named data or definition; benchmark comparisons do not establish a personal utility tariff.",
+    checked: "2026-09-13",
+  },
+  {
+    org: "U.S. Department of Energy",
+    title: "U.S. Department of Energy: Evaluating your utility rate options",
+    url: "https://www.energy.gov/cmei/femp/evaluating-your-utility-rate-options",
+    used: "Electricity rate increases guide",
+    period:
+      "Current page checked September 13, 2026. FEMP guidance addresses federal facilities; used only for definitions of energy, fixed and demand charges and separate supply/delivery bills. No residential prevalence or savings claim is drawn from it.",
+    why: "Supports the named data or definition; benchmark comparisons do not establish a personal utility tariff.",
+    checked: "2026-09-13",
   },
 ];
 export const toolContent: Record<
