@@ -1,4 +1,9 @@
+import { seattleMoveInGuide } from "./seattle-move-in-guide";
+import { bostonMoveInGuide } from "./boston-move-in-guide";
+import { energyGuide } from "./energyguide-guide";
+import { applianceRepairGuide } from "./appliance-repair-guide";
 import { electricityStateGuide } from "./electricity-state-guide";
+import { spaceHeaterGuide } from "./space-heater-guide";
 import { fiveDayRtoGuide } from "./five-day-rto-guide";
 import type { ToolId } from "./catalog";
 
@@ -13,8 +18,10 @@ export type Guide = {
   ctaNote?: string;
   published: string;
   reviewed?: string;
+  author?: string;
+  showDefaultExample?: boolean;
   introSourceIndexes?: number[];
-  exampleId?: "commuter-benefit" | "electricity-rates" | "five-day-rto";
+  exampleId?: "commuter-benefit" | "electricity-rates" | "five-day-rto" | "space-heater";
   image: {
     src: string;
     alt: string;
@@ -41,8 +48,12 @@ export type Guide = {
 };
 
 export const guides: Guide[] = [
+  seattleMoveInGuide,
+  bostonMoveInGuide,
+  applianceRepairGuide,
   fiveDayRtoGuide,
   electricityStateGuide,
+  spaceHeaterGuide,
   {
     slug: "apartment-move-in-costs",
     image: {
@@ -258,85 +269,7 @@ export const guides: Guide[] = [
       },
     ],
   },
-  {
-    slug: "energyguide-appliance-cost",
-    image: {
-      src: "/images/guides/energyguide-appliance-cost.webp",
-      alt: "Two refrigerators with illustrative annual energy labels of 400 and 650 kWh, compared at 16 cents per kWh.",
-      caption:
-        "Illustration: at $0.16/kWh, 400 kWh costs $64/year and 650 kWh costs $104/year. The guide's worked example uses separate figures.",
-      width: 1672,
-      height: 941,
-    },
-    tool: "electricity",
-    title: "Use EnergyGuide kWh to Compare Appliance Electricity Costs",
-    heading: "Turn annual appliance kWh into your own electricity cost",
-    description:
-      "Use annual EnergyGuide kWh, your electricity rate and appliance quantity to compare operating costs. See a checked savings example and simple payback limits.",
-    intro:
-      "Multiply an appliance's annual electricity use in kWh by your price per kWh in dollars. Use the same rate and quantity for both alternatives so the difference reflects their estimated energy use.",
-    cta: "Calculate appliance operating costs",
-    published: "2026-09-08",
-    sections: [
-      {
-        id: "read-label",
-        heading: "Use energy consumption, not just the label's dollar figure",
-        paragraphs: [
-          "EnergyGuide's operating-cost figure uses specified usage assumptions and a reference energy price. The FTC explains that your actual cost depends on how you use the appliance and your local price. Where annual electricity consumption is available, use that kWh value with your own rate.",
-          "Use the same class of appliance and comparable capacity when interpreting the alternatives. The arithmetic can compare any two energy figures, but a smaller appliance may not meet the same household need.",
-        ],
-        sourceIndexes: [0],
-      },
-      {
-        id: "units",
-        heading: "Check cents, dollars and quantity",
-        paragraphs: [
-          "A rate of 20 cents per kWh is $0.20 per kWh. An appliance using 500 kWh per year therefore costs $100 per year at that rate. Enter 20 in this calculator's cents field, not 0.20.",
-          "Multiply per-appliance energy by the number of units. If a figure already represents a combined total for several appliances, enter that combined figure with quantity one rather than multiplying it again.",
-          "Power in watts describes a rate of energy use; kWh describes energy over time. For equipment that cycles on and off, continuous nameplate power can be a poor approximation of annual consumption. Use annual energy information or a supported measurement rather than assuming full power all day.",
-        ],
-        sourceIndexes: [1],
-      },
-      {
-        id: "rate",
-        heading: "Choose a rate that matches the question",
-        paragraphs: [
-          "Your bill or utility plan is more relevant to your household than a state average. The calculator's dated state rates are reference estimates. It does not assign usage to time-of-use periods or reproduce every tariff component.",
-          "Fixed monthly charges generally are not changed by choosing one appliance over another. Keep them separate when comparing incremental operating costs. If your usage moves between pricing tiers or times, this single-rate model is an approximation.",
-        ],
-        links: [
-          {
-            href: "/guides/electricity-rates-by-state-2026",
-            label:
-              "Compare electricity price increases by state and separate rate changes from usage",
-          },
-        ],
-      },
-      {
-        id: "replacement",
-        heading: "Operating savings are only part of replacement payback",
-        paragraphs: [
-          "Subtract the alternative's annual operating cost from the current appliance's cost. The current tool compares an alternative annual-kWh figure with the first appliance entered, using the same quantity. Name that first row clearly before interpreting the comparison.",
-          "To calculate simple payback separately, divide the extra installed purchase cost by positive annual operating savings. With no positive savings, there is no operating-cost payback under those assumptions. The tool does not currently take an installed-price input.",
-          "Simple payback does not include financing, maintenance, disposal, remaining life or future rate changes. A positive annual saving is not by itself a reason to replace a working appliance. Use the example to understand the scale of savings, then compare the actual purchase alternatives.",
-        ],
-      },
-    ],
-    sources: [
-      {
-        title: "FTC: How to use the EnergyGuide label",
-        url: "https://consumer.ftc.gov/articles/how-use-energyguide-label-shop-home-appliances",
-        context:
-          "August 2022 guidance on label estimates and differences in actual use and local prices.",
-      },
-      {
-        title: "EIA: Measuring electricity",
-        url: "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php",
-        context:
-          "Definitions of power and energy units. Numerical examples here use an illustrative 20 cents/kWh rate.",
-      },
-    ],
-  },
+  energyGuide,
   {
     slug: "commuter-benefit-pretax-savings",
     tool: "commute",
@@ -644,6 +577,10 @@ export const guides: Guide[] = [
 
 export function guideForTool(id: ToolId) {
   return guides.find((guide) =>
-    id === "electricity" ? guide.slug === "energyguide-appliance-cost" : guide.tool === id,
+    id === "electricity"
+      ? guide.slug === "energyguide-appliance-cost"
+      : id === "rent"
+        ? guide.slug === "apartment-move-in-costs"
+        : guide.tool === id,
   )!;
 }

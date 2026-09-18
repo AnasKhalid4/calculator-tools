@@ -6,6 +6,7 @@ import { calculateCar } from "./calculations/car";
 import { calculateElectricity } from "./calculations/electricity";
 import { rtoGuideInput } from "./five-day-rto-guide";
 import { D } from "./calculations/shared";
+import { spaceHeaterInput } from "./space-heater-guide";
 
 // These are illustrative inputs, not averages or personal recommendations.
 export const rentGuideInput = {
@@ -39,8 +40,23 @@ const currency = (n: number) =>
   }).format(n);
 
 export function guideExample(
-  id: ToolId | "commuter-benefit" | "electricity-rates" | "five-day-rto",
+  id: ToolId | "commuter-benefit" | "electricity-rates" | "five-day-rto" | "space-heater",
 ) {
+  if (id === "space-heater") {
+    const r = calculateElectricity(spaceHeaterInput);
+    return {
+      caption:
+        "Illustrative heater: 1,500 W, eight hours/day, 30 days/month, quantity one, 20¢/kWh",
+      rows: [
+        ["Monthly electricity", `${r.monthlyKwh} kWh`],
+        ["Monthly electricity cost", currency(r.monthlyCost)],
+        ["Annual cost if repeated for twelve identical months", currency(r.annualCost)],
+      ],
+      notes: [
+        "The annual result repeats the monthly schedule twelve times. It is not a prediction of winter usage or a heating-season total.",
+      ],
+    };
+  }
   if (id === "five-day-rto") {
     const r = calculateCommute(rtoGuideInput);
     return {

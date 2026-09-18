@@ -152,6 +152,27 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             <Link className="text-link" href={`/guides/${guide.slug}`}>
               Read the worked guide <Arrow />
             </Link>
+            {t.id === "rent" && (
+              <p>
+                <Link className="text-link" href="/guides/seattle-apartment-move-in-costs">
+                  Plan Seattle move-in cash and deposit installments <Arrow />
+                </Link>
+              </p>
+            )}
+            {t.id === "electricity" && (
+              <p>
+                <Link className="text-link" href="/guides/appliance-repair-vs-replace">
+                  Compare appliance repair and replacement costs <Arrow />
+                </Link>
+              </p>
+            )}
+            {t.id === "electricity" && (
+              <p>
+                <Link className="text-link" href="/guides/space-heater-electricity-cost">
+                  Estimate space heater cost and understand thermostat runtime <Arrow />
+                </Link>
+              </p>
+            )}
             {t.id === "electricity" && (
               <p>
                 <Link className="text-link" href="/guides/electricity-rates-by-state-2026">

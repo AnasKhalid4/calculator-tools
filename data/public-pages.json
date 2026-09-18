@@ -1,5 +1,9 @@
 [
   {
+    "path": "/guides/space-heater-electricity-cost",
+    "modified": "2026-09-18"
+  },
+  {
     "path": "/",
     "modified": "2026-09-08"
   },
@@ -13,11 +17,11 @@
   },
   {
     "path": "/tools/rent-affordability-move-in",
-    "modified": "2026-09-08"
+    "modified": "2026-09-18"
   },
   {
     "path": "/tools/appliance-electricity-cost",
-    "modified": "2026-09-13"
+    "modified": "2026-09-18"
   },
   {
     "path": "/tools/commute-cost",
@@ -25,7 +29,11 @@
   },
   {
     "path": "/guides",
-    "modified": "2026-09-13"
+    "modified": "2026-09-18"
+  },
+  {
+    "path": "/guides/appliance-repair-vs-replace",
+    "modified": "2026-09-18"
   },
   {
     "path": "/guides/five-day-rto-commute-cost",
@@ -53,7 +61,7 @@
   },
   {
     "path": "/guides/energyguide-appliance-cost",
-    "modified": "2026-09-13"
+    "modified": "2026-09-18"
   },
   {
     "path": "/methodology",
@@ -77,7 +85,7 @@
   },
   {
     "path": "/sources",
-    "modified": "2026-09-13"
+    "modified": "2026-09-18"
   },
   {
     "path": "/about",
@@ -110,5 +118,13 @@
   {
     "path": "/accessibility",
     "modified": "2026-09-08"
+  },
+  {
+    "path": "/guides/boston-apartment-move-in-costs",
+    "modified": "2026-09-18"
+  },
+  {
+    "path": "/guides/seattle-apartment-move-in-costs",
+    "modified": "2026-09-18"
   }
 ]

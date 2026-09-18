@@ -17,8 +17,23 @@ import { calculateRent } from "../lib/calculations/rent";
 import { calculateCommute } from "../lib/calculations/commute";
 import { calculateElectricity } from "../lib/calculations/electricity";
 import { rtoGuideInput } from "../lib/five-day-rto-guide";
+import { spaceHeaterInput, spaceHeaterGuide } from "../lib/space-heater-guide";
 
 describe("public guide release", () => {
+  it("prices heater runtime without confusing annualization with a heating season", () => {
+    const result = calculateElectricity(spaceHeaterInput);
+    expect([result.monthlyKwh, result.monthlyCost, result.annualCost]).toEqual([360, 72, 864]);
+    expect(spaceHeaterGuide.sections[0].table!.rows).toEqual([
+      ["1", "1.5", "$0.30", "45", "$9.00"],
+      ["4", "6", "$1.20", "180", "$36.00"],
+      ["8", "12", "$2.40", "360", "$72.00"],
+    ]);
+    expect(guideExample("space-heater").rows[2][1]).toBe("$864.00");
+    for (const section of spaceHeaterGuide.sections) {
+      for (const index of section.sourceIndexes ?? [])
+        expect(spaceHeaterGuide.sources[index]?.url).toMatch(/^https:/);
+    }
+  });
   it("keeps RTO increments distinct from total spending and assigned time value", () => {
     const guide = guides.find((g) => g.slug === "five-day-rto-commute-cost")!;
     const old = calculateCommute(rtoGuideInput);

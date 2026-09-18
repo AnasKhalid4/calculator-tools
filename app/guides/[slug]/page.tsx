@@ -26,10 +26,14 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const isRateGuide = guide.slug === "electricity-rates-by-state-2026";
   const example = guideExample(guide.exampleId ?? guide.tool);
   const inlineExample = guide.sections.some((section) => section.example);
+  const showDefaultExample = !inlineExample && guide.showDefaultExample !== false;
   const reviewedDate = guide.reviewed ?? "2026-09-08";
   const reviewed = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(
     new Date(reviewedDate + "T12:00:00Z"),
   );
+  // An article cannot be modified before it is published. A source-check date that predates
+  // publication stays visible in the page copy but must not produce an out-of-order dateModified.
+  const modifiedDate = reviewedDate > guide.published ? reviewedDate : guide.published;
   const url = `${siteOrigin}/guides/${guide.slug}`;
   const published = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(
     new Date(guide.published + "T12:00:00Z"),
@@ -175,7 +179,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               )}
             </section>
           ))}
-          {!inlineExample && (
+          {showDefaultExample && (
             <section id="worked-example">
               <h2>A worked example with inspectable inputs</h2>
               {exampleContent}
@@ -212,7 +216,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               {section.heading}
             </a>
           ))}
-          {!inlineExample && <a href="#worked-example">Worked example</a>}
+          {showDefaultExample && <a href="#worked-example">Worked example</a>}
           <a href="#sources">Sources and methodology</a>
           <Link href={`/tools/${tool.slug}`}>{tool.title} calculator</Link>
           <Link href="/guides">All decision guides</Link>
@@ -226,16 +230,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           description: guide.description,
           datePublished:
             isRateGuide && !productionIndexing ? undefined : `${guide.published}T00:00:00Z`,
-          dateModified: `${guide.reviewed ?? guide.published}T00:00:00Z`,
+          dateModified: `${modifiedDate}T00:00:00Z`,
           mainEntityOfPage: url,
           url,
           inLanguage: "en-US",
           isAccessibleForFree: true,
-          ...(isRateGuide
+          ...(isRateGuide || guide.author
             ? {
                 author: {
                   "@type": "Organization",
-                  name: "RealCostTools",
+                  name: guide.author ?? "RealCostTools",
                   url: `${siteOrigin}/about`,
                 },
                 citation: guide.sources.map((s) => s.url),
