@@ -98,6 +98,24 @@ export const guides: Guide[] = [
         ],
       },
       {
+        id: "local-rules",
+        heading: "Where you rent changes what is on the list",
+        paragraphs: [
+          "The charges a landlord may collect before move-in, whether a deposit can be paid in installments, and who pays a broker fee are set by state and city rules, not by a national standard. Two of those markets are worked through in detail here, each with its own official sources and its own cash-before-keys example.",
+          "Read the guide for your city alongside this one: this page covers what belongs in the total, and the city guide covers which of those lines your own market actually allows.",
+        ],
+        links: [
+          {
+            href: "/guides/seattle-apartment-move-in-costs",
+            label: "Seattle move-in costs, deposits and installment payments",
+          },
+          {
+            href: "/guides/boston-apartment-move-in-costs",
+            label: "Boston move-in costs, deposits and broker fees",
+          },
+        ],
+      },
+      {
         id: "prorated-rent",
         heading: "Prorated rent is one line in the total",
         paragraphs: [

@@ -165,6 +165,10 @@ export const bostonMoveInGuide: Guide = {
           href: "/guides/apartment-move-in-costs",
           label: "apartment move-in costs",
         },
+        {
+          href: "/guides/seattle-apartment-move-in-costs",
+          label: "Compare with Seattle, where a deposit can be paid in installments",
+        },
       ],
     },
     {

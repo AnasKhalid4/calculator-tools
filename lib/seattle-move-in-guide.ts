@@ -227,6 +227,10 @@ export const seattleMoveInGuide: Guide = {
           href: "/guides/apartment-move-in-costs",
           label: "apartment move-in costs",
         },
+        {
+          href: "/guides/boston-apartment-move-in-costs",
+          label: "Compare with Boston, where broker fees change the upfront total",
+        },
       ],
     },
     {

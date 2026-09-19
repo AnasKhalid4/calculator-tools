@@ -145,18 +145,24 @@ export const energyGuide: Guide = {
     },
     {
       id: "worked-example",
-      heading: "Quantity and simple payback: a two-appliance example",
+      heading: "Quantity in the calculator: a two-appliance example",
       paragraphs: [
-        "This separate fictional example compares two appliances using 500 kWh each per year with two alternatives using 300 kWh each, at 20¢/kWh. The $800 additional installed cost is illustrative and is not an input to the current calculator.",
+        "This separate fictional example compares two appliances using 500 kWh each per year with two alternatives using 300 kWh each, at 20¢/kWh. It shows how quantity multiplies the energy input on both sides of a comparison. Purchase prices are not inputs to this calculator.",
       ],
       example: true,
     },
     {
-      id: "payback-limits",
-      heading: "Operating savings are only part of replacement payback",
+      id: "electricity-only",
+      heading: "Where this guide stops: electricity, not the replacement decision",
       paragraphs: [
-        "Calculate simple payback separately: additional installed cost ÷ positive annual operating savings. In the two-appliance example, $800 ÷ $80 per year = 10 years. With zero or negative annual savings, there is no positive electricity-only payback for an additional purchase cost.",
-        "This shortcut excludes financing, maintenance, disposal, remaining life and future rate changes. A positive annual saving is not by itself a reason to replace a working appliance. Compare the actual purchase alternatives and expected ownership period.",
+        "Every figure above is an electricity charge. An annual saving is not by itself a reason to replace a working appliance, and it cannot be compared with a purchase price until you add the costs this calculator does not hold: the purchase itself, installation, disposal, financing, repairs, remaining life and future rate changes.",
+        "Payback and the repair-or-replace comparison are worked through in a separate guide, with a fictional refrigerator example that puts a repair quote and a replacement price on the same five-year footing. Bring the annual kWh figures from this page into that comparison.",
+      ],
+      links: [
+        {
+          href: "/guides/appliance-repair-vs-replace",
+          label: "Compare appliance repair and replacement costs",
+        },
       ],
     },
     {

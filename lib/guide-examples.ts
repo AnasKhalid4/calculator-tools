@@ -190,13 +190,10 @@ export function guideExample(
       ["Current annual operating cost", currency(comparison.current)],
       ["Alternative annual operating cost: 300 × 2 × $0.20", currency(comparison.alternative)],
       ["Annual operating savings for both appliances", currency(comparison.annualSavings)],
-      [
-        "Simple payback if the extra installed price for both is $800",
-        `${800 / comparison.annualSavings} years`,
-      ],
+      ["Monthly average of that saving", currency(comparison.monthlySavings)],
     ],
     notes: [
-      "The $800 incremental installed price is a separate illustrative assumption, not an input currently collected by the tool. Simple payback here is $800 ÷ $80/year; it excludes financing, maintenance, disposal, remaining life and future rate changes.",
+      "Quantity multiplies the energy input on both sides: two units at 500 kWh are compared with two at 300 kWh, at one rate. These are electricity charges only. Purchase prices, installation, disposal and payback are not modeled here; the repair-or-replace guide works those through on a five-year footing.",
     ],
   };
 }

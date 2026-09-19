@@ -202,6 +202,13 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 </Link>
               </p>
             )}
+            {t.id === "rent" && (
+              <p>
+                <Link className="text-link" href="/guides/boston-apartment-move-in-costs">
+                  Plan Boston move-in cash, deposits and broker fees <Arrow />
+                </Link>
+              </p>
+            )}
             {t.id === "electricity" && (
               <p>
                 <Link className="text-link" href="/guides/appliance-repair-vs-replace">

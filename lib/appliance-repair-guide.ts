@@ -86,14 +86,14 @@ export const applianceRepairGuide: Guide = {
         "Annual electricity cost = annual kWh × dollars per kWh.",
         "Annual electricity savings = existing appliance cost − replacement cost.",
         "EnergyGuide's dollar figure uses typical usage and a national energy-price assumption; it is not a quote for your home. Use annual kWh with your own rate. If the label is missing, check the seller's or manufacturer's website.",
-        "Our EnergyGuide article explains the inputs in more detail. Keep uncertain consumption estimates visibly separate from measured use. Do not assume an older refrigerator uses a particular amount solely because of its age.",
+        "Finding that annual-kWh figure, and turning it into dollars at your own rate, is a separate job with its own pitfalls; our EnergyGuide guide covers it and this guide assumes you arrive with the number. Keep uncertain consumption estimates visibly separate from measured use. Do not assume an older refrigerator uses a particular amount solely because of its age.",
         "Use the consumption-dependent charges relevant to your electricity savings. A fixed monthly customer charge usually remains after replacing an appliance. One flat rate is also only an approximation where prices depend on time or usage tiers. The electricity-rate guide explains the distinction between a bill rate and a state benchmark.",
       ],
       sourceIndexes: [1],
       links: [
         {
           href: "/guides/energyguide-appliance-cost",
-          label: "EnergyGuide article",
+          label: "Read an EnergyGuide label and turn annual kWh into dollars",
         },
         {
           href: "/guides/electricity-rates-by-state-2026",
