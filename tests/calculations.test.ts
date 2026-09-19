@@ -20,6 +20,15 @@ describe("car comparison", () => {
     expect(r.replace).toBe(17237.5);
     expect(r.difference).toBe(3597.5);
   });
+  it("divides the keep total over the comparison period without rounding first", () => {
+    const r = calculateCar(car);
+    expect(r.keepPerYear).toBeCloseTo(13640 / 3, 9);
+    expect(r.keepPerMonth).toBeCloseTo(13640 / 36, 9);
+    expect(calculateCar({ ...car, life: 6, years: 6 }).keepPerMonth).toBeCloseTo(
+      calculateCar({ ...car, life: 6, years: 6 }).keep / 72,
+      9,
+    );
+  });
   it("computes zero APR without dividing by zero", () => {
     const r = loan(12000, 0, 24, 12);
     expect(r.payment).toBe(500);

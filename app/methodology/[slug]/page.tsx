@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { tools } from "@/lib/catalog";
 import { toolContent, sourceRegistry } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
-import { searchContent } from "@/lib/search-content";
 export function generateStaticParams() {
   return tools.map((t) => ({ slug: t.methodology }));
 }
@@ -94,7 +93,8 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
           <p className="eyebrow">PUT THE MODEL TO WORK</p>
           <h2>Try it with your numbers.</h2>
           <Link className="button" href={"/tools/" + t.slug}>
-            Use the {searchContent[t.id].heading} ↗
+            {/* The catalog title keeps this anchor identical to the guides' calculator links. */}
+            Use the {t.title} calculator ↗
           </Link>
         </aside>
       </div>

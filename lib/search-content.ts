@@ -9,22 +9,39 @@ export const searchContent: Record<
     description: string;
     intro: string;
     steps: string[];
+    costOverTime?: { heading: string; paragraphs: string[]; note: string };
     faq: { q: string; a: string }[];
   }
 > = {
   car: {
-    title: "Car Repair vs. Replace Calculator | Compare Costs",
-    heading: "Car repair vs. replace calculator",
+    title: "Car Repair Cost Calculator | Repair or Replace?",
+    heading: "Car repair cost calculator: is the repair worth it?",
     description:
-      "Should you repair your car or buy another? Compare repair, replacement, fuel, insurance, resale value, and financing over the same ownership period.",
+      "Turn a repair quote into the total cost of keeping your car, then compare it with buying another over the same years, including fuel, insurance and resale.",
     intro:
-      "Should you repair your car or buy another? Compare both options in U.S. dollars, including running costs, financing interest, and future resale values.",
+      "Start with the repair quote from your mechanic. See what keeping the car costs over the years you plan to drive it, then compare that with buying another.",
     steps: [
       "Enter your repair quote, current car’s sale value, expected remaining life, and replacement budget.",
       "Choose the same comparison period for both cars. Open the additional inputs to adjust miles, MPG, gas, insurance, resale values, and financing.",
       "Compare the estimated ownership costs. Try a higher repair bill or lower resale value, then save scenarios to see how the decision changes.",
     ],
+    costOverTime: {
+      heading: "What will this repair cost you over the next few years?",
+      paragraphs: [
+        "A repair quote is one number on one day. The number that decides anything is what keeping the car totals over the years you still plan to drive it: the quote itself, repairs you already expect, fuel, maintenance and insurance across those years, less whatever the car is still worth at the end.",
+        "The calculator reports that total for the period you choose, then divides it into a yearly and a monthly figure so it can sit beside what a replacement would cost each month.",
+      ],
+      note: "The amounts below are the illustrative inputs this page opens with. They are not national average repair prices, current repair-shop quotes or typical ownership costs. Enter your own quote and running costs to replace every one of them.",
+    },
     faq: [
+      {
+        q: "Is my car worth fixing?",
+        a: "This calculator answers that as a money question: the quote plus the cost of running your current car for the years you choose, against the full cost of replacing it over those same years. It cannot judge safety or mechanical condition. A repair that is cheaper on these numbers can still be the wrong decision if a mechanic says the car is not safe to drive.",
+      },
+      {
+        q: "Is this a car repair cost estimator?",
+        a: "Not in the sense of pricing a repair you have not had quoted. It holds no labor rates or parts prices and will not tell you what a given job should cost. It estimates what a quote you already have will cost you over the years you keep the car, and whether replacing the car costs less over the same period. Get the quote in writing first, then bring that number here.",
+      },
       {
         q: "Is it worth repairing a car with high mileage?",
         a: "Mileage alone cannot answer that. Enter your mechanic’s repair estimate, expected usable life, annual driving, and likely future repairs. Compare the cost with a realistic replacement over the same years. If the car may not last that long, the comparison is incomplete; condition and safety need a mechanic’s assessment.",
@@ -82,6 +99,10 @@ export const searchContent: Record<
       {
         q: "How much does a 1,500-watt space heater cost to run?",
         a: "At an illustrative 18.44 cents per kWh, a heater drawing 1,500 watts continuously costs about $0.28 per operating hour. Five hours per day for 30 days uses 225 kWh and costs $41.49. Actual use depends on your rate, thermostat cycling, and operating schedule.",
+      },
+      {
+        q: "Does this work as a space heater cost calculator or a dryer energy cost calculator?",
+        a: "Yes, for both, with different inputs. A space heater draws close to its nameplate wattage while the element is on, so enter its watts and the hours it actually runs rather than the hours it is switched on. A clothes dryer cycles and varies by load, so use its EnergyGuide annual kWh, or your own measured figures, instead of a constant draw. A gas dryer still uses electricity for the motor and controls; this tool prices only the electricity you enter, never the gas.",
       },
       {
         q: "Can I use this as a kWh cost calculator?",

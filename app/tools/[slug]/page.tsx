@@ -7,6 +7,7 @@ import { toolContent, sourceRegistry } from "@/lib/content";
 import { pageMetadata, siteOrigin, JsonLd } from "@/lib/seo";
 import { defaults } from "@/lib/defaults";
 import { resultFor, money } from "@/lib/results";
+import { calculateCar } from "@/lib/calculations/car";
 import { Calculator } from "@/components/calculator/calculator";
 import { TrustRow, ToolIcon, Arrow } from "@/components/brand";
 import { searchContent } from "@/lib/search-content";
@@ -31,6 +32,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     example = resultFor(t.id, defaults[t.id]),
     related = tools.find((x) => x.id === content.related)!,
     guide = guideForTool(t.id);
+  // Repair-cost-over-time figures come from the same engine as the interactive result.
+  const carKeep = t.id === "car" ? calculateCar(defaults.car) : null;
+  const repairCost = search.costOverTime && carKeep?.comparisonValid ? search.costOverTime : null;
   return (
     <main className="shell tool-page" id="main" tabIndex={-1}>
       <nav className="breadcrumbs" aria-label="Breadcrumb">
@@ -53,6 +57,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       </header>
       <nav className="page-jumps" aria-label="On this page">
         <a href="#calculator">Calculator</a>
+        {repairCost && <a href="#repair-cost">Repair cost over time</a>}
         <a href="#examples">Cost examples</a>
         <a href="#formulas">Formulas</a>
         <a href="#questions">Common questions</a>
@@ -68,6 +73,44 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               <li key={step}>{step}</li>
             ))}
           </ol>
+          {repairCost && carKeep && (
+            <>
+              <h2 id="repair-cost" tabIndex={-1}>
+                {repairCost.heading}
+              </h2>
+              {repairCost.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              <section className="worked-example">
+                <p>{repairCost.note}</p>
+                <p>
+                  With a {money(defaults.car.repair, 2)} repair quote,{" "}
+                  {money(defaults.car.otherRepairs, 2)} of other repairs you already expect, and a{" "}
+                  {defaults.car.years}-year comparison, repairing and keeping this car costs:
+                </p>
+                <strong>
+                  {money(carKeep.keep, 2)} over {defaults.car.years} years
+                </strong>
+                <p className="math-example">
+                  {money(carKeep.keep, 2)} ÷ {defaults.car.years} years ={" "}
+                  {money(carKeep.keepPerYear, 2)} a year.
+                </p>
+                <p className="math-example">
+                  {money(carKeep.keep, 2)} ÷ {defaults.car.years * 12} months ={" "}
+                  {money(carKeep.keepPerMonth, 2)} a month.
+                </p>
+                <p>
+                  That total already subtracts the {money(defaults.car.oldResidual, 2)} the car is
+                  assumed to be worth at the end, and it excludes transportation after your expected
+                  usable life. Whether replacing the car costs less over the same years is the{" "}
+                  <a href="#examples">worked example below</a>.
+                </p>
+                <p className="small muted">
+                  Generated with the same calculation engine as the interactive result.
+                </p>
+              </section>
+            </>
+          )}
           <p className="eyebrow">THE CONTEXT BEHIND THE COST</p>
           <h2>{content.guideTitle}</h2>
           {content.guide.map((p) => (

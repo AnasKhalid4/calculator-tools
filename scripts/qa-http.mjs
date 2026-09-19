@@ -14,7 +14,7 @@ const expectIndexable = args.includes("--expect-indexable");
 const reportPath = args.find((arg) => arg.startsWith("--report="))?.slice(9);
 const paths = publicPages.map(({ path }) => path);
 const expectedHeadings = {
-  "/tools/car-repair-vs-replace": "Car repair vs. replace calculator",
+  "/tools/car-repair-vs-replace": "Car repair cost calculator: is the repair worth it?",
   "/tools/rent-affordability-move-in": "Apartment move-in cost & rent affordability calculator",
   "/tools/appliance-electricity-cost": "Appliance electricity cost calculator",
   "/tools/commute-cost": "Commute cost calculator",

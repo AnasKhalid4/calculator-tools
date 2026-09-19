@@ -25,6 +25,8 @@ export function calculateCar(input: CarInput) {
     oldFuel: oldFuel.toNumber(),
     newFuel: newFuel.toNumber(),
     keep: keep.toNumber(),
+    keepPerYear: keep.div(d.years).toNumber(),
+    keepPerMonth: keep.div(d.years * 12).toNumber(),
     replace: replace.toNumber(),
     difference: difference.toNumber(),
     monthlyDifference: difference

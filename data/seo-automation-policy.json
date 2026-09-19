@@ -23,12 +23,12 @@
       "variantId": "repair-or-replace-question-v1",
       "queryPattern": "\\b(repair|fix)\\b.*\\b(replace|replacement|buy|worth)\\b|\\b(replace|buy)\\b.*\\b(repair|fix)\\b",
       "before": {
-        "title": "Car Repair vs. Replace Calculator | Compare Costs",
-        "description": "Should you repair your car or buy another? Compare repair, replacement, fuel, insurance, resale value, and financing over the same ownership period."
+        "title": "Car Repair Cost Calculator | Repair or Replace?",
+        "description": "Turn a repair quote into the total cost of keeping your car, then compare it with buying another over the same years, including fuel, insurance and resale."
       },
       "after": {
-        "title": "Repair or Replace Your Car? Cost Calculator",
-        "description": "Compare repairing your car with buying another in U.S. dollars. Include fuel, insurance, financing, and resale value over the same ownership period."
+        "title": "Car Repair Cost Calculator | Is It Worth Fixing?",
+        "description": "Enter a repair quote and see the cost of keeping your car over the years ahead, next to the full cost of replacing it. Fuel, insurance and resale included."
       }
     },
     {
