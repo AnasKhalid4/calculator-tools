@@ -160,11 +160,13 @@ for (const path of Object.keys(expectedHeadings))
 const robots = await get("/robots.txt"),
   sitemap = await get("/sitemap.xml");
 const robotsText = await robots.text();
+// Only the client-navigation prefetch payloads may be disallowed on an indexable site.
+const robotsPageRules = robotsText.replace(/^Disallow: \/\*[?&]_rsc=\s*$/gm, "");
 if (!robots.ok || !robotsText.includes("Sitemap: " + expectedUrl("/sitemap.xml")))
   failures.push("Robots sitemap origin");
 if (
   expectIndexable
-    ? /Disallow:\s*\S/.test(robotsText) || !/^Allow: \/\s*$/m.test(robotsText)
+    ? /Disallow:\s*\S/.test(robotsPageRules) || !/^Allow: \/\s*$/m.test(robotsText)
     : !/^Disallow: \/\s*$/m.test(robotsText)
 )
   failures.push("Robots crawl policy");

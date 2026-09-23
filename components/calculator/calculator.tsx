@@ -25,6 +25,7 @@ import { EnergyFields, type RawInput } from "./energy-fields";
 import { ResultPanel } from "./result-panel";
 import { useSavedScenarios } from "../local-state";
 import { normalizeInput as normalize } from "@/lib/validation/normalize";
+import { fieldErrors, fieldLabel } from "@/lib/validation/messages";
 const qualityGroups: Record<ToolId, string[]> = {
   car: [
     "Repair quote & current value",
@@ -46,19 +47,15 @@ const qualityOptions = [
 ];
 function errorsFor(id: ToolId, raw: RawInput) {
   const p = schemas[id].safeParse(normalize(id, raw));
-  if (p.success) return {};
-  return Object.fromEntries(
-    p.error.issues.map((issue) => [
-      issue.path.join("."),
-      issue.message.startsWith("Too small")
-        ? "Enter a number at or above the allowed minimum."
-        : issue.message.startsWith("Too big")
-          ? "This value is above the allowed maximum."
-          : issue.message.startsWith("Invalid input")
-            ? "Enter a valid number for this field."
-            : issue.message,
-    ]),
-  );
+  return p.success ? {} : fieldErrors(p.error.issues);
+}
+// Open a collapsed section if needed, then move focus to the field an error refers to.
+function focusField(form: HTMLFormElement | null, path: string) {
+  const input = form?.querySelector<HTMLElement>(`[data-field="${CSS.escape(path)}"]`);
+  if (!input) return;
+  const details = input.closest("details");
+  if (details) details.open = true;
+  input.focus();
 }
 export function Calculator({ id }: { id: ToolId }) {
   const [raw, setRaw] = useState<RawInput>(
@@ -339,7 +336,14 @@ export function Calculator({ id }: { id: ToolId }) {
               <ul>
                 {Object.entries(errors).map(([k, v]) => (
                   <li key={k}>
-                    {k.replace(/([A-Z])/g, " $1").replaceAll(".", " ")}: {v}
+                    <button
+                      type="button"
+                      className="plain-button"
+                      onClick={(e) => focusField(e.currentTarget.closest("form"), k)}
+                    >
+                      {fieldLabel(id, k.split("."))}
+                    </button>
+                    : {v}
                   </li>
                 ))}
               </ul>
@@ -398,6 +402,13 @@ export function Calculator({ id }: { id: ToolId }) {
               );
             })
           )}
+          <div className="calculate-row">
+            <button className="button primary calculate-button" type="submit">
+              Calculate my estimate <ArrowUpRight size={20} />
+            </button>
+            <span>Local calculations. No sign-up.</span>
+          </div>
+          {/* Optional refinements sit below the button so the result is one step closer. */}
           <details className="form-details">
             <summary>How well do you know these inputs?</summary>
             <p className="group-description">
@@ -437,12 +448,6 @@ export function Calculator({ id }: { id: ToolId }) {
               Use remembered preferences
             </button>
           </details>
-          <div className="calculate-row">
-            <button className="button primary calculate-button" type="submit">
-              Calculate my estimate <ArrowUpRight size={20} />
-            </button>
-            <span>Local calculations. No sign-up.</span>
-          </div>
         </form>
         <ResultPanel
           ref={resultRef}

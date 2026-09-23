@@ -164,7 +164,7 @@ export function resultFor(id: ToolId, input: unknown): ResultView {
       r = calculateRent(d);
     return {
       primary: r.rentBenchmark,
-      label: "Rent-only amount at your benchmark",
+      label: `Rent that keeps housing at ${number(d.benchmark)}% of gross income`,
       unit: "per month",
       interpretation: `At ${d.benchmark}% of gross income, total housing is ${money(r.benchmark)}/month. After ${money(r.housing)} in other housing costs, this leaves ${money(r.rentBenchmark)} for rent. A benchmark is not a landlord guarantee.`,
       metrics: [
@@ -293,12 +293,15 @@ export function resultFor(id: ToolId, input: unknown): ResultView {
     primary: r.direct,
     label: `Your ${d.days}-day office commute`,
     unit: "in direct costs per year",
-    interpretation: `That’s ${money(r.monthly)}/month and ${number(r.hours)} hours a year getting to and from work. Your assigned time value is shown separately from money spent.`,
+    interpretation: `That’s ${money(r.monthly)}/month and ${number(r.hours)} hours a year getting to and from work.${d.timeValue === 0 ? "" : " Your assigned time value is shown separately from money spent."}`,
     metrics: [
       m("Monthly direct cost", money(r.monthly, 2)),
       m("Hours commuting / year", number(r.hours) + " hours"),
       m("Annual commute miles", number(r.miles) + " mi"),
-      m("Direct cost + assigned time value", money(r.combined)),
+      m(
+        "Direct cost + assigned time value",
+        d.timeValue === 0 ? "Add a time value (optional)" : money(r.combined),
+      ),
     ],
     breakdown: [
       m("Fuel", money(r.fuel, 2)),

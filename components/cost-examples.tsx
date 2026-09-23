@@ -1,5 +1,6 @@
 import type { ToolId } from "@/lib/catalog";
-import { carDefault, rentDefault, electricityDefault, commuteDefault } from "@/lib/defaults";
+import { carDefault, rentDefault, commuteDefault, defaults } from "@/lib/defaults";
+import { eiaPeriodLabel } from "@/lib/eia-period";
 import { calculateCar } from "@/lib/calculations/car";
 import { calculateRent } from "@/lib/calculations/rent";
 import { calculateAppliance } from "@/lib/calculations/electricity";
@@ -113,23 +114,23 @@ export function CostExamples({ id }: { id: ToolId }) {
     );
   }
   if (id === "electricity") {
-    const appliance = electricityDefault.appliances[0];
+    const appliance = defaults.electricity.appliances[0];
     const rows = [
       { ...appliance, name: "1,500 W heater · 2 hours/day", hours: 2 },
       { ...appliance, name: "1,500 W heater · 5 hours/day", hours: 5 },
       { ...appliance, name: "550 kWh/year label example", mode: "annual" as const, annualKwh: 550 },
     ].map((item) => {
-      const result = calculateAppliance(item, electricityDefault.rate);
+      const result = calculateAppliance(item, defaults.electricity.rate);
       return [item.name, money(result.monthlyCost, 2), money(result.annualCost, 2)];
     });
     return (
       <section className="cost-examples">
         <h3>Space heater and annual-kWh running cost examples</h3>
         <p>
-          All examples use an illustrative {electricityDefault.rate}¢/kWh rate and one appliance.
-          Heater examples assume constant draw for the stated hours, 30 days per month, repeated for
-          12 months. The annual-label example uses 550 kWh over a whole year and divides its annual
-          cost by 12.
+          All examples use the EIA U.S. residential average of {defaults.electricity.rate}¢/kWh for{" "}
+          {eiaPeriodLabel} and one appliance. Heater examples assume constant draw for the stated
+          hours, 30 days per month, repeated for 12 months. The annual-label example uses 550 kWh
+          over a whole year and divides its annual cost by 12.
         </p>
         <ExampleTable
           caption="Illustrative appliance energy costs; fixed bill charges excluded"

@@ -65,7 +65,7 @@ export async function crawlSite(policy, fetchImpl = fetch) {
     const robots = await get("/robots.txt");
     if (
       robots.response.status !== 200 ||
-      /^\s*Disallow:\s*\S/im.test(robots.text) ||
+      /^\s*Disallow:\s*\S/im.test(robots.text.replace(/^Disallow: \/\*[?&]_rsc=\s*$/gm, "")) ||
       !robots.text.includes(`Sitemap: ${policy.origin}/sitemap.xml`)
     )
       technical.errors.push(

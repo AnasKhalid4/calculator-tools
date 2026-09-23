@@ -85,6 +85,13 @@ export const energyGuide: Guide = {
       heading: "What if an older refrigerator has no accessible label?",
       paragraphs: [
         "DOE describes a refrigerator and freezer rating lookup that can help identify older appliances by brand, model and other details. Coverage is limited, and a database estimate is not a measurement of your refrigerator today. Confirm the model match and record the source of any estimate you use.",
+        "Some appliances carry no EnergyGuide label at all, because the FTC rule does not cover them. Clothes dryers are the largest such household load, and the guide below works through where their published annual kWh comes from instead, and what it rests on.",
+      ],
+      links: [
+        {
+          href: "/guides/clothes-dryer-electricity-cost",
+          label: "Where a clothes dryer's published annual kWh comes from",
+        },
       ],
       sourceIndexes: [4],
     },

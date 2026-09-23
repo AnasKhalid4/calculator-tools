@@ -33,8 +33,8 @@ export const sourceRegistry = [
     url: "https://www.huduser.gov/portal/worstcase.html",
     used: "Rent affordability context",
     period: "Undated definitions",
-    why: "Housing cost burden considers gross rent including utilities. We use 30% as a comparison benchmark, not a legal limit or eligibility rule.",
-    checked: "2026-09-05",
+    why: "HUD describes housing cost burdens of 30 to 50 percent of income as moderate and above 50 percent as severe. We use 30% as a comparison benchmark, not a legal limit or eligibility rule.",
+    checked: "2026-09-23",
   },
   {
     org: "AAA",

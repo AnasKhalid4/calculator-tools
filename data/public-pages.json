@@ -13,27 +13,27 @@
   },
   {
     "path": "/tools/car-repair-vs-replace",
-    "modified": "2026-09-08"
+    "modified": "2026-09-23"
   },
   {
     "path": "/tools/rent-affordability-move-in",
-    "modified": "2026-09-18"
+    "modified": "2026-09-23"
   },
   {
     "path": "/tools/appliance-electricity-cost",
-    "modified": "2026-09-18"
+    "modified": "2026-09-23"
   },
   {
     "path": "/tools/commute-cost",
-    "modified": "2026-09-12"
+    "modified": "2026-09-23"
   },
   {
     "path": "/guides",
-    "modified": "2026-09-18"
+    "modified": "2026-09-23"
   },
   {
     "path": "/guides/appliance-repair-vs-replace",
-    "modified": "2026-09-18"
+    "modified": "2026-09-23"
   },
   {
     "path": "/guides/five-day-rto-commute-cost",
@@ -49,7 +49,7 @@
   },
   {
     "path": "/guides/apartment-move-in-costs",
-    "modified": "2026-09-08"
+    "modified": "2026-09-23"
   },
   {
     "path": "/guides/salary-increase-vs-longer-commute",
@@ -57,11 +57,11 @@
   },
   {
     "path": "/guides/repair-car-or-replace",
-    "modified": "2026-09-08"
+    "modified": "2026-09-23"
   },
   {
     "path": "/guides/energyguide-appliance-cost",
-    "modified": "2026-09-18"
+    "modified": "2026-09-23"
   },
   {
     "path": "/methodology",
@@ -85,7 +85,7 @@
   },
   {
     "path": "/sources",
-    "modified": "2026-09-18"
+    "modified": "2026-09-23"
   },
   {
     "path": "/about",
@@ -125,6 +125,30 @@
   },
   {
     "path": "/guides/seattle-apartment-move-in-costs",
-    "modified": "2026-09-18"
+    "modified": "2026-09-23"
+  },
+  {
+    "path": "/guides/transmission-replacement-cost",
+    "modified": "2026-09-23"
+  },
+  {
+    "path": "/guides/engine-replacement-cost",
+    "modified": "2026-09-23"
+  },
+  {
+    "path": "/guides/rent-affordability-hourly-wage",
+    "modified": "2026-09-23"
+  },
+  {
+    "path": "/guides/gas-vs-electric-dryer-cost",
+    "modified": "2026-09-23"
+  },
+  {
+    "path": "/guides/clothes-dryer-electricity-cost",
+    "modified": "2026-09-23"
+  },
+  {
+    "path": "/guides/nyc-rent-affordability-40x",
+    "modified": "2026-09-23"
   }
 ]

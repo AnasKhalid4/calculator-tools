@@ -41,12 +41,15 @@ export function Field({
   error,
   onChange,
   onBlur,
+  path,
 }: {
   spec: FieldSpec;
   value: unknown;
   error?: string;
   onChange: (value: string) => void;
   onBlur?: () => void;
+  /** Validation path this input answers to; defaults to the spec key. */
+  path?: string;
 }) {
   const id = useId(),
     s = spec;
@@ -70,6 +73,7 @@ export function Field({
         <input
           id={id}
           name={s.key}
+          data-field={path ?? s.key}
           type={s.type ?? "number"}
           inputMode={s.type ? "text" : "decimal"}
           value={

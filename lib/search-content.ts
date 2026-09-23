@@ -1,4 +1,29 @@
 import type { ToolId } from "./catalog";
+import { calculateCar } from "./calculations/car";
+import { calculateCommute } from "./calculations/commute";
+import { calculateRent } from "./calculations/rent";
+import { calculateAppliance } from "./calculations/electricity";
+import { carDefault, commuteDefault, defaults, rentDefault } from "./defaults";
+import { eiaPeriodLabel } from "./eia-period";
+import { money, number } from "./results";
+
+// Answers to the questions Google showed under "People also ask" on 23 Sep 2026. Every amount
+// is computed from the calculators and this page's own example inputs, never typed.
+const rent70k = calculateRent({ ...rentDefault, income: 70000 });
+const rent100k = calculateRent({ ...rentDefault, income: 100000 });
+const exampleHousing = calculateRent(rentDefault).housing;
+export const salaryFor1500Rent = ((1500 + exampleHousing) * 12 * 100) / rentDefault.benchmark;
+const hourly = (weeks: number) =>
+  calculateRent({ ...rentDefault, income: 20, incomePeriod: "hourly", hours: 40, weeks });
+const hourly52 = hourly(52),
+  hourly48 = hourly(48);
+const commuteExample = calculateCommute(commuteDefault);
+const carExample = calculateCar(carDefault);
+const openingRate = defaults.electricity.rate;
+const heater = { ...defaults.electricity.appliances[0], watts: 1500, hours: 5, days: 30 };
+// One hour on one day a month: its monthly cost is the cost of a single operating hour.
+const heaterHour = calculateAppliance({ ...heater, hours: 1, days: 1 }, openingRate);
+const heaterMonth = calculateAppliance(heater, openingRate);
 
 // These phrases describe supported tasks; search volume and ranking difficulty are unverified.
 export const searchContent: Record<
@@ -43,6 +68,10 @@ export const searchContent: Record<
         a: "Not in the sense of pricing a repair you have not had quoted. It holds no labor rates or parts prices and will not tell you what a given job should cost. It estimates what a quote you already have will cost you over the years you keep the car, and whether replacing the car costs less over the same period. Get the quote in writing first, then bring that number here.",
       },
       {
+        q: "Is it cheaper to fix or replace a car?",
+        a: `Only over a stated period, and only with both cars' running costs counted. With this page's example inputs, a ${money(carDefault.repair)} repair quote against a ${money(carDefault.purchase)} replacement over ${carDefault.years} years, keeping the car costs ${money(carExample.keep, 2)} and replacing it ${money(carExample.replace, 2)}, so ${carExample.difference > 0 ? "repairing" : "replacing"} costs ${money(Math.abs(carExample.difference), 2)} less. A different period, replacement price or resale value can change which option costs less; enter your own numbers to see by how much.`,
+      },
+      {
         q: "Is it worth repairing a car with high mileage?",
         a: "Mileage alone cannot answer that. Enter your mechanic’s repair estimate, expected usable life, annual driving, and likely future repairs. Compare the cost with a realistic replacement over the same years. If the car may not last that long, the comparison is incomplete; condition and safety need a mechanic’s assessment.",
       },
@@ -66,8 +95,20 @@ export const searchContent: Record<
     ],
     faq: [
       {
-        q: "How much rent can I afford on a $60,000 salary?",
-        a: "With $60,000 in annual gross income, the 30% total-housing benchmark is $1,500 a month. If utilities and renters insurance total $225, that leaves a $1,275 rent-only benchmark. This illustration does not account for your take-home pay, debts, or savings; enter those to check cash flow.",
+        q: "How much rent can you afford making $70,000 a year?",
+        a: `With $70,000 in annual gross income, 30% is ${money(rent70k.benchmark)} a month for total housing. With this page's example ${money(rentDefault.utilities)} of utilities and ${money(rentDefault.insurance)} of renters insurance, ${money(rent70k.rentBenchmark)} is left for rent. On $100,000 the same inputs leave ${money(rent100k.rentBenchmark)}. This does not account for your take-home pay, debts or savings; enter those to check cash flow.`,
+      },
+      {
+        q: "What salary do I need to afford $1,500 rent?",
+        a: `At a 30% total-housing benchmark and this page's example ${money(exampleHousing)} a month of utilities and renters insurance, $1,500 of rent needs ${money(salaryFor1500Rent)} a year in gross income: ($1,500 + ${money(exampleHousing)}) × 12 ÷ 30%. Lower utilities, or a higher percentage, lower that figure. It is a budgeting comparison, not a landlord's income requirement.`,
+      },
+      {
+        q: "Can I afford $1,000 rent making $20 an hour?",
+        a: `It depends on your hours and paid weeks as much as on the wage. At 40 hours a week and 52 paid weeks, $20 an hour is ${money(hourly52.gross, 2)} a month before tax; 30% of that is ${money(hourly52.benchmark)} for total housing, which leaves ${money(hourly52.rentBenchmark)} for rent after this page's example ${money(exampleHousing)} of utilities and insurance. At 48 paid weeks it leaves ${money(hourly48.rentBenchmark)}. ${hourly52.rentBenchmark < 1000 && hourly48.rentBenchmark < 1000 ? "On both schedules $1,000 is above that benchmark" : "Compare $1,000 with both figures"}; whether it still fits depends on your take-home pay and commitments, which the calculator checks separately.`,
+      },
+      {
+        q: "What is the 30% rent rule?",
+        a: "In this calculator, 30% is a benchmark for total housing costs, meaning rent plus utilities, renters insurance and other housing costs, measured against gross income; you can change the percentage. HUD describes housing cost burdens of 30 to 50 percent of income as moderate and above 50 percent as severe (HUD USER, Worst Case Housing Needs, checked September 23, 2026). The benchmark is not a legal limit or a landlord's approval rule.",
       },
       {
         q: "How much money do I need to move into an apartment?",
@@ -98,15 +139,15 @@ export const searchContent: Record<
     faq: [
       {
         q: "How much does a 1,500-watt space heater cost to run?",
-        a: "At an illustrative 18.44 cents per kWh, a heater drawing 1,500 watts continuously costs about $0.28 per operating hour. Five hours per day for 30 days uses 225 kWh and costs $41.49. Actual use depends on your rate, thermostat cycling, and operating schedule.",
+        a: `At the EIA U.S. residential average of ${openingRate} cents per kWh for ${eiaPeriodLabel}, a heater drawing 1,500 watts continuously costs ${money(heaterHour.monthlyCost, 4)} per operating hour: 1.5 kWh × $${(openingRate / 100).toFixed(4)}. Five hours a day for 30 days uses ${number(heaterMonth.monthlyKwh)} kWh and costs ${money(heaterMonth.monthlyCost, 2)} a month. Your own rate, thermostat cycling and schedule change the answer.`,
       },
       {
         q: "Does this work as a space heater cost calculator or a dryer energy cost calculator?",
-        a: "Yes, for both, with different inputs. A space heater draws close to its nameplate wattage while the element is on, so enter its watts and the hours it actually runs rather than the hours it is switched on. A clothes dryer cycles and varies by load, so use its EnergyGuide annual kWh, or your own measured figures, instead of a constant draw. A gas dryer still uses electricity for the motor and controls; this tool prices only the electricity you enter, never the gas.",
+        a: "Yes, for both, with different inputs. A space heater draws close to its nameplate wattage while the element is on, so enter its watts and the hours it actually runs rather than the hours it is switched on. A clothes dryer cycles and varies by load, so and dryers carry no EnergyGuide label, so use the ENERGY STAR estimated annual kWh for a certified model, or your own measured figures, instead of a constant draw. A gas dryer still uses electricity for the motor and controls; this tool prices only the electricity you enter, never the gas.",
       },
       {
-        q: "Can I use this as a kWh cost calculator?",
-        a: "Yes. The underlying cost formula is energy in kWh multiplied by the price per kWh in dollars. This tool accepts annual kWh directly or calculates kWh from watts and operating time. A rate of 18.44 cents means $0.1844 per kWh; enter 18.44 in the cents field.",
+        q: "How do you calculate electricity cost?",
+        a: `Multiply the energy in kWh by the price per kWh in dollars. For a device rated in watts: watts ÷ 1,000 × hours used = kWh. A rate of ${openingRate} cents means $${(openingRate / 100).toFixed(4)} per kWh; enter ${openingRate} in the cents field. This tool accepts annual kWh directly or calculates kWh from watts and operating time.`,
       },
       {
         q: "Are the state electricity rates my exact utility price?",
@@ -127,6 +168,10 @@ export const searchContent: Record<
       "Compare office-day schedules. Open the transit or job-offer options for another comparison, or save a second scenario for a different route.",
     ],
     faq: [
+      {
+        q: "How do I calculate my monthly commute cost?",
+        a: `Work out a year, then divide by 12. With this page's example of ${commuteDefault.distance} one-way miles, ${commuteDefault.days} office days a week and ${commuteDefault.weeks} working weeks, you drive ${number(commuteExample.miles)} miles a year. At ${commuteDefault.mpg} MPG and ${money(commuteDefault.gas, 2)} a gallon, fuel is ${money(commuteExample.fuel, 2)}. Add ${money(commuteDefault.parking)} parking and ${money(commuteDefault.tolls)} tolls each office day and a ${money(commuteDefault.wear, 2)}-per-mile wear allowance, and the year costs ${money(commuteExample.direct, 2)}, or ${money(commuteExample.monthly, 2)} a month.`,
+      },
       {
         q: "How much does a hybrid work schedule save on commuting?",
         a: "Savings depend on your route and the office days avoided. Compare the same miles, parking, tolls, working weeks, and reimbursement under each schedule. The example below the calculator shows the annual cost and time difference between three and five office days.",

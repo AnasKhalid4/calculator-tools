@@ -57,6 +57,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       </header>
       <nav className="page-jumps" aria-label="On this page">
         <a href="#calculator">Calculator</a>
+        <a href="#result">Your result</a>
         {repairCost && <a href="#repair-cost">Repair cost over time</a>}
         <a href="#examples">Cost examples</a>
         <a href="#formulas">Formulas</a>
@@ -167,7 +168,15 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 <a href={sourceRegistry[i].url} target="_blank" rel="noreferrer">
                   {sourceRegistry[i].org}: {sourceRegistry[i].title} ↗
                 </a>
-                <span>{sourceRegistry[i].period} · Checked September 5, 2026</span>
+                <span>
+                  {sourceRegistry[i].period} · Checked{" "}
+                  <time dateTime={sourceRegistry[i].checked}>
+                    {new Intl.DateTimeFormat("en-US", {
+                      dateStyle: "long",
+                      timeZone: "UTC",
+                    }).format(new Date(sourceRegistry[i].checked + "T12:00:00Z"))}
+                  </time>
+                </span>
               </li>
             ))}
           </ul>
@@ -195,6 +204,27 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             <Link className="text-link" href={`/guides/${guide.slug}`}>
               Read the worked guide <Arrow />
             </Link>
+            {t.id === "car" && (
+              <p>
+                <Link className="text-link" href="/guides/transmission-replacement-cost">
+                  Weigh a transmission quote against another car <Arrow />
+                </Link>
+              </p>
+            )}
+            {t.id === "rent" && (
+              <p>
+                <Link className="text-link" href="/guides/rent-affordability-hourly-wage">
+                  See what rent an hourly wage supports each month <Arrow />
+                </Link>
+              </p>
+            )}
+            {t.id === "rent" && (
+              <p>
+                <Link className="text-link" href="/guides/nyc-rent-affordability-40x">
+                  See what the NYC 40x screening rule allows <Arrow />
+                </Link>
+              </p>
+            )}
             {t.id === "rent" && (
               <p>
                 <Link className="text-link" href="/guides/seattle-apartment-move-in-costs">
@@ -206,6 +236,20 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               <p>
                 <Link className="text-link" href="/guides/boston-apartment-move-in-costs">
                   Plan Boston move-in cash, deposits and broker fees <Arrow />
+                </Link>
+              </p>
+            )}
+            {t.id === "electricity" && (
+              <p>
+                <Link className="text-link" href="/guides/clothes-dryer-electricity-cost">
+                  See how much electricity a clothes dryer uses <Arrow />
+                </Link>
+              </p>
+            )}
+            {t.id === "electricity" && (
+              <p>
+                <Link className="text-link" href="/guides/gas-vs-electric-dryer-cost">
+                  Put a gas and an electric dryer on the same scale <Arrow />
                 </Link>
               </p>
             )}

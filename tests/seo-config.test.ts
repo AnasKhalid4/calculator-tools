@@ -63,7 +63,11 @@ describe("canonical and indexing configuration", () => {
     },
   );
   it("allows production query crawling and blocks the preview", () => {
-    expect(crawlerRules(true)).toEqual({ userAgent: "*", allow: "/" });
+    expect(crawlerRules(true)).toEqual({
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/*?_rsc=", "/*&_rsc="],
+    });
     expect(crawlerRules(false)).toEqual({ userAgent: "*", disallow: "/" });
   });
 });

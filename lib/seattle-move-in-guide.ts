@@ -36,7 +36,7 @@ export const seattleMoveInGuide: Guide = {
       links: [
         {
           href: "/about",
-          label: "RealCostTools",
+          label: "About RealCostTools and how the calculations are checked",
         },
       ],
       sourceIndexes: [0],

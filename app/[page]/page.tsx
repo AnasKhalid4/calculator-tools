@@ -77,9 +77,9 @@ export default async function EditorialPage({ params }: { params: Promise<{ page
                 explicitly sourced.
               </p>
               <p>
-                The PDF’s 18.44¢/kWh electricity fixture is preserved as an example. The U.S. EIA
-                benchmark in the state selector is 18.34¢/kWh for June 2026. These are intentionally
-                different.
+                The electricity calculator opens with the U.S. EIA residential average from that
+                snapshot, labelled with its data month. Guides that use a different rate in a worked
+                example state that rate beside the example.
               </p>
             </>
           ) : (

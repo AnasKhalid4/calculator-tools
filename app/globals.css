@@ -1423,6 +1423,25 @@ h3 {
 .decision-guide .page-heading .button {
   margin-top: 22px;
 }
+.quick-answer {
+  max-width: 730px;
+  margin-top: 22px;
+  padding: 16px 20px;
+  background: #fff;
+  border-left: 3px solid var(--primary);
+}
+.quick-answer h2 {
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+}
+.quick-answer ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.7;
+}
+.quick-answer li + li {
+  margin-top: 6px;
+}
 .decision-guide section {
   scroll-margin-top: 32px;
 }
@@ -1984,6 +2003,30 @@ h3 {
 }
 .analytics-consent .actions {
   flex-wrap: wrap;
+}
+/* On phones the first-visit notice sat over the calculator's first fields (213px of an 844px
+   viewport at 390px wide). Same content and controls, smaller type and spacing; the button keeps
+   a 44px touch target. */
+@media (max-width: 600px) {
+  .analytics-consent {
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    padding: 12px 14px;
+  }
+  .analytics-consent h2 {
+    font-size: 15px;
+    margin: 0 0 4px;
+  }
+  .analytics-consent p {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0 0 8px;
+  }
+  .analytics-consent .button {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
 }
 .methodology-links {
   border-top: 1px solid var(--border);

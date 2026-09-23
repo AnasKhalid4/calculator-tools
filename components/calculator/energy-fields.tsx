@@ -68,8 +68,8 @@ export function EnergyFields({
       <section className="form-group">
         <h2>Your electricity rate</h2>
         <p className="group-description">
-          Your own utility bill gives the most useful estimate. The prefilled 18.44¢ rate is an
-          example.
+          Your own utility bill gives the most useful estimate. The calculator opens with the dated
+          EIA U.S. residential average; choose your state or type the rate from your bill.
         </p>
         <div className="field-grid">
           <Choice
@@ -95,7 +95,7 @@ export function EnergyFields({
               label: "Electricity rate",
               unit: "¢ / kWh",
               max: 1000,
-              hint: "Enter cents: 18.44 means $0.1844/kWh.",
+              hint: "Enter cents: 15 means $0.15/kWh.",
             }}
             value={raw.rate}
             error={errors.rate}
@@ -161,6 +161,7 @@ export function EnergyFields({
                 spec={{ key: "name", label: "Appliance name", type: "text" }}
                 value={a.name}
                 onChange={(v) => setAppliance(index, "name", v)}
+                path={`appliances.${index}.name`}
                 error={errors[`appliances.${index}.name`]}
                 onBlur={() => blur(`appliances.${index}.name`)}
               />
@@ -179,6 +180,7 @@ export function EnergyFields({
                     spec={{ key: "watts", label: "Power consumption", unit: "W", max: 100000 }}
                     value={a.watts}
                     onChange={(v) => setAppliance(index, "watts", v)}
+                    path={`appliances.${index}.watts`}
                     error={errors[`appliances.${index}.watts`]}
                     onBlur={() => blur(`appliances.${index}.watts`)}
                   />
@@ -186,6 +188,7 @@ export function EnergyFields({
                     spec={{ key: "hours", label: "Hours used per day", unit: "hours", max: 24 }}
                     value={a.hours}
                     onChange={(v) => setAppliance(index, "hours", v)}
+                    path={`appliances.${index}.hours`}
                     error={errors[`appliances.${index}.hours`]}
                     onBlur={() => blur(`appliances.${index}.hours`)}
                   />
@@ -216,6 +219,7 @@ export function EnergyFields({
                     onChange={(v) =>
                       setAppliance(index, a.schedule === "monthly" ? "days" : "daysWeek", v)
                     }
+                    path={`appliances.${index}.${a.schedule === "monthly" ? "days" : "daysWeek"}`}
                     error={
                       errors[
                         `appliances.${index}.${a.schedule === "monthly" ? "days" : "daysWeek"}`
@@ -233,6 +237,7 @@ export function EnergyFields({
                   }}
                   value={a.annualKwh}
                   onChange={(v) => setAppliance(index, "annualKwh", v)}
+                  path={`appliances.${index}.annualKwh`}
                   error={errors[`appliances.${index}.annualKwh`]}
                   onBlur={() => blur(`appliances.${index}.annualKwh`)}
                 />
@@ -248,6 +253,7 @@ export function EnergyFields({
                 }}
                 value={a.quantity}
                 onChange={(v) => setAppliance(index, "quantity", v)}
+                path={`appliances.${index}.quantity`}
                 error={errors[`appliances.${index}.quantity`]}
                 onBlur={() => blur(`appliances.${index}.quantity`)}
               />

@@ -1,4 +1,5 @@
 import type { CarInput, RentInput, ElectricityInput, CommuteInput } from "./validation/schemas";
+import eiaSnapshot from "../data/eia-residential-electricity-rates.json";
 // All monetary and usage inputs below are illustrative examples from the brief, not market averages.
 export const carDefault: CarInput = {
   repair: 3000,
@@ -95,9 +96,21 @@ export const commuteDefault: CommuteInput = {
   offerRaise: null,
   offerDays: 5,
 };
+// Guides build their worked examples on the fixtures above, so those must not move. The
+// calculators open with the values below: the electricity tool starts from the bundled, dated
+// EIA U.S. average instead of the 18.44¢ fixture, and the commute tool puts no value on the
+// visitor's time until they enter one.
+const eiaUnitedStates = eiaSnapshot.rates.find((r) => r.code === "US")!;
+export const toolElectricityDefault: ElectricityInput = {
+  ...electricityDefault,
+  rate: eiaUnitedStates.value,
+  rateSource: "state",
+  state: "US",
+};
+export const toolCommuteDefault: CommuteInput = { ...commuteDefault, timeValue: 0 };
 export const defaults = {
   car: carDefault,
   rent: rentDefault,
-  electricity: electricityDefault,
-  commute: commuteDefault,
+  electricity: toolElectricityDefault,
+  commute: toolCommuteDefault,
 };

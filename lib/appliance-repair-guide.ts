@@ -218,6 +218,13 @@ export const applianceRepairGuide: Guide = {
       heading: "Can I use this for a washer, dryer or dishwasher?",
       paragraphs: [
         "The same cost worksheet can help, but the relevant operating expenses differ. Add water, sewer, gas or other costs where applicable. The current RealCostTools calculator estimates electricity; it does not calculate those additional expenses or diagnose a fault.",
+        "Choosing between a gas dryer and an electric one is that gap in its clearest form: the two machines are billed in different units, and no dryer carries an EnergyGuide label to convert them. The dryer guide puts both fuels on one scale and works the gas side as arithmetic outside the calculator.",
+      ],
+      links: [
+        {
+          href: "/guides/gas-vs-electric-dryer-cost",
+          label: "Put a gas dryer and an electric dryer on the same scale",
+        },
       ],
     },
     {

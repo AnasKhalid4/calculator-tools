@@ -41,7 +41,13 @@ export const ResultPanel = forwardRef<
           ? "Moderate inputs"
           : "Rough estimate";
   return (
-    <section className="result-panel" tabIndex={-1} ref={ref} aria-labelledby="result-heading">
+    <section
+      className="result-panel"
+      id="result"
+      tabIndex={-1}
+      ref={ref}
+      aria-labelledby="result-heading"
+    >
       <div className="result-top">
         <span className="eyebrow">{example ? "ILLUSTRATIVE EXAMPLE" : "YOUR ESTIMATE"}</span>
         <span>{dirty ? "Inputs changed · calculate to update" : "USD"}</span>

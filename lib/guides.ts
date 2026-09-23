@@ -5,6 +5,12 @@ import { applianceRepairGuide } from "./appliance-repair-guide";
 import { electricityStateGuide } from "./electricity-state-guide";
 import { spaceHeaterGuide } from "./space-heater-guide";
 import { fiveDayRtoGuide } from "./five-day-rto-guide";
+import { transmissionGuide } from "./transmission-guide";
+import { engineGuide } from "./engine-guide";
+import { hourlyRentGuide } from "./hourly-rent-guide";
+import { nycRentGuide } from "./nyc-rent-guide";
+import { dryerFuelGuide } from "./dryer-fuel-guide";
+import { dryerElectricityGuide } from "./dryer-electricity-guide";
 import type { ToolId } from "./catalog";
 
 export type Guide = {
@@ -14,6 +20,9 @@ export type Guide = {
   heading: string;
   description: string;
   intro: string;
+  // Plain-language answer shown under the H1. Each point may only restate figures and facts the
+  // guide already sources or generates with the calculator engine.
+  quickAnswer?: string[];
   cta: string;
   ctaNote?: string;
   published: string;
@@ -48,6 +57,12 @@ export type Guide = {
 };
 
 export const guides: Guide[] = [
+  nycRentGuide,
+  dryerElectricityGuide,
+  dryerFuelGuide,
+  hourlyRentGuide,
+  engineGuide,
+  transmissionGuide,
   seattleMoveInGuide,
   bostonMoveInGuide,
   applianceRepairGuide,
@@ -101,7 +116,7 @@ export const guides: Guide[] = [
         id: "local-rules",
         heading: "Where you rent changes what is on the list",
         paragraphs: [
-          "The charges a landlord may collect before move-in, whether a deposit can be paid in installments, and who pays a broker fee are set by state and city rules, not by a national standard. Two of those markets are worked through in detail here, each with its own official sources and its own cash-before-keys example.",
+          "The charges a landlord may collect before move-in, whether a deposit can be paid in installments, and who pays a broker fee are set by state and city rules, not by a national standard. Three of those markets are worked through in detail here, each with its own official sources; in New York City the rules also reach the income test a landlord screens you with before any of this arises.",
           "Read the guide for your city alongside this one: this page covers what belongs in the total, and the city guide covers which of those lines your own market actually allows.",
         ],
         links: [
@@ -112,6 +127,11 @@ export const guides: Guide[] = [
           {
             href: "/guides/boston-apartment-move-in-costs",
             label: "Boston move-in costs, deposits and broker fees",
+          },
+          {
+            href: "/guides/nyc-rent-affordability-40x",
+            label:
+              "New York City screening rules, the 40x income test and what an application may cost",
           },
         ],
       },
@@ -129,7 +149,14 @@ export const guides: Guide[] = [
         paragraphs: [
           "Subtract the cash still due from the moving funds actually available. If you want to preserve a reserve, subtract your own reserve target too. A negative remainder is the amount you still need to find or remove from the plan; the calculator does not choose a reserve target for you.",
           "Then check the ongoing payment: rent plus utilities, renters insurance, parking and other recurring charges. First-month pet rent in the upfront section does not automatically add ongoing pet rent; include the recurring amount in other monthly housing costs.",
-          "A percentage of gross income is a comparison benchmark. HUD's housing-cost definitions include utilities in gross rent, but a benchmark is not rental approval or proof that your personal budget works. Enter actual take-home pay, debt, essentials and savings to inspect the separate cash-flow ceiling.",
+          "A percentage of gross income is a comparison benchmark. HUD describes housing cost burdens of 30 to 50 percent of income as moderate and above 50 percent as severe, but a benchmark is not rental approval or proof that your personal budget works. Enter actual take-home pay, debt, essentials and savings to inspect the separate cash-flow ceiling.",
+        ],
+        links: [
+          {
+            href: "/guides/rent-affordability-hourly-wage",
+            label:
+              "Turn an hourly wage into a monthly rent benchmark, hours and paid weeks included",
+          },
         ],
         sourceIndexes: [0],
       },
@@ -139,7 +166,7 @@ export const guides: Guide[] = [
         title: "HUD USER: housing-cost definitions",
         url: "https://www.huduser.gov/portal/worstcase.html",
         context:
-          "Context for housing costs including utilities and income-based benchmarks. It does not specify the fees or deposits in your lease.",
+          "Housing cost burden bands: moderate at 30 to 50 percent of income, severe above 50 percent. It does not specify the fees or deposits in your lease.",
       },
     ],
   },
@@ -276,6 +303,25 @@ export const guides: Guide[] = [
           "Use the result to identify which quote or assumption deserves another check. Edmunds also discusses nonfinancial reasons a driver may replace an older car; those considerations should remain visible alongside the arithmetic.",
         ],
         sourceIndexes: [0],
+      },
+      {
+        id: "one-big-repair",
+        heading: "When it is one big repair rather than general wear",
+        paragraphs: [
+          "A single large quote behaves differently from a car that is simply getting old: the amount is known, it arrives at once, and it can be larger than the car would sell for. The framework above still applies, but the specifics of the quote itself matter, including whether the part is new, remanufactured or salvage, and whether anyone else might cover the work.",
+          "The transmission guide works through that case end to end, with a worked example in which the choice of replacement, not the size of the quote, decides the answer.",
+          "The engine guide works through a second case, where the car is already immobile and the quote dwarfs what the car is worth as it stands. Its worked example turns on the number of years you keep the repaired car rather than on the quote, and the answer reverses between three years and five.",
+        ],
+        links: [
+          {
+            href: "/guides/transmission-replacement-cost",
+            label: "Transmission replacement cost: repair the car or replace it",
+          },
+          {
+            href: "/guides/engine-replacement-cost",
+            label: "Engine replacement cost: when another engine beats another car",
+          },
+        ],
       },
     ],
     sources: [
@@ -593,12 +639,16 @@ export const guides: Guide[] = [
   },
 ];
 
+// A tool's primary guide is the general decision guide for that tool, not simply the newest
+// guide in its cluster. Specific-repair guides link to it rather than replacing it.
 export function guideForTool(id: ToolId) {
   return guides.find((guide) =>
     id === "electricity"
       ? guide.slug === "energyguide-appliance-cost"
       : id === "rent"
         ? guide.slug === "apartment-move-in-costs"
-        : guide.tool === id,
+        : id === "car"
+          ? guide.slug === "repair-car-or-replace"
+          : guide.tool === id,
   )!;
 }

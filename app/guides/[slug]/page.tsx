@@ -96,6 +96,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             ))}
           </p>
         )}
+        {guide.quickAnswer && (
+          <section className="quick-answer" aria-labelledby="quick-answer-heading">
+            <h2 id="quick-answer-heading">Quick answer</h2>
+            <ul>
+              {guide.quickAnswer.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </section>
+        )}
         <Link
           className="button primary"
           href={isRateGuide ? "#compare-rates" : `/tools/${tool.slug}#calculator`}
