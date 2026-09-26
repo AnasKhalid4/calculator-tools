@@ -1,0 +1,21 @@
+{
+  "about": "Time-sensitive sources. A snapshot is stale when its publisher's next scheduled release date has arrived (America/New_York), not only when it is old. nextRelease values are read from the publisher's own page when the snapshot is retrieved; never estimate them.",
+  "timeZone": "America/New_York",
+  "sources": [
+    {
+      "id": "eia-electricity-monthly",
+      "name": "EIA Electric Power Monthly, Table 5.6.A (residential)",
+      "file": "data/eia-residential-electricity-rates.json",
+      "mirror": "public/reference/eia-residential-electricity-rates.json",
+      "periodField": "sourcePeriod",
+      "releasedField": "lastUpdated",
+      "cadence": "monthly",
+      "maxAgeDays": 120,
+      "scheduleSource": "https://www.eia.gov/electricity/monthly/ (\"Next Release Date\")",
+      "nextReleaseByPeriod": {
+        "2026-06": { "nextRelease": "2026-09-24", "checked": "2026-09-26" },
+        "2026-07": { "nextRelease": "2026-10-23", "checked": "2026-09-26" }
+      }
+    }
+  ]
+}
