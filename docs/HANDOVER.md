@@ -13,7 +13,9 @@ content is below or in PROJECT_MEMORY.
 - At the owner's request, Session 0 was pushed to production on 26 Sep 2026: both fixes
   (metadata in `<head>`, EIA July 2026) and `tooling/weekly-publish`. Run `git log -1 origin/main`
   for the commit. The live check after the push is recorded in the next section.
-- All chain branches are in production. **Week 01 branches from production (`main`).**
+- Production is `87dfa51`. `tooling/weekly-publish` has one more commit (this handover update and
+  `docs/SESSION-PROMPT.md`, docs only), not pushed. **Week 01 branches from `tooling/weekly-publish`**
+  (the newest chain branch not in production); the owner's week-01 publish carries it along.
 - The owner publishes week branches with `npm run publish:week -- NN` (see `docs/PUBLISHING.md`).
   Claude never pushes a week branch.
 - Search Console baseline: `docs/gsc-baseline-2026-09-26.md` (35 of 38 URLs indexed; the three
@@ -28,20 +30,49 @@ re-running that check on production:
 --expect-indexable --report=reports/qa-live-<date>.json` (metadata must be in `<head>` on all
 pages), and `/tools/appliance-electricity-cost` must open on 18.31¢ for July 2026.
 
+## First task next session: the Saturday automation (owner asked, 26 Sep 2026)
+
+Do this **before** week 01, then report and continue only if the owner says so.
+
+The owner wants the weekly work to run by itself **every Saturday, one week per Saturday, until
+the planned weeks run out** (8 tools in `docs/ROADMAP.md`, plus any guides-only weeks added
+later). Design to propose and build:
+
+1. **A scheduled Claude session every Saturday** (Claude desktop scheduled tasks — load the
+   `schedule` / `anthropic-skills:schedule` skill). Its prompt: "Read `docs/SESSION-PROMPT.md` and
+   follow section 2 in this repository." That runs the next tool session (section 7) on its own
+   branch and stops with the report. It never pushes; the owner still publishes with
+   `npm run publish:week -- NN`.
+   - Ask the owner once for: the time (Pakistan time), whether the PC stays on and awake then,
+     and how to be notified.
+   - Stop condition: when `npm run publish:week -- status` shows no "planned" week, the session
+     reports "roadmap finished" and disables the schedule (or asks the owner to).
+   - A session cannot use the browsers if Chrome isn't open, and it must stop on logins or
+     CAPTCHAs (session prompt, section 3). Say this plainly to the owner; the Saturday session
+     has to report what it couldn't reach rather than guess.
+   - Guard against overlap: if a week is still "in progress" or "ready" but unpublished, the
+     Saturday session resumes or waits instead of starting the next tool (section 2 already
+     requires building from the newest chain branch).
+2. **Optional: the weekly Search Console report** (`.github/workflows/weekly-seo.yml`, untracked,
+   written for 20 pages). It needs a Google service identity
+   (`scripts/setup-gsc-identity.sh`, run by the owner in Google Cloud Shell) and GitHub variables.
+   It would give the mid-November day-60 review weekly data automatically; without it, read
+   Search Console by hand in Browser B. Only if the owner says yes.
+
+Record the chosen setup in `docs/PROJECT_MEMORY.md` and here.
+
 ## Waiting for the owner
 
-- **Request Indexing batch 2** (needs a yes by name): `/tools/car-repair-vs-replace`,
-  `/tools/appliance-electricity-cost`, `/guides/apartment-move-in-costs`,
-  `/methodology/car-repair-vs-replace`, `/methodology/rent-affordability`,
-  `/methodology/appliance-electricity`, `/sources`. The fixes are live, so it can run any time.
-- **Weekly SEO automation** is not set up (untracked `.github/`, no GSC service identity, drafts
-  assume 20 pages). The mid-November day-60 review needs 60 days of Search Console data; that
-  data accumulates in Search Console anyway and can be read manually in Browser B, so the
-  automation is optional. Set up only if the owner says so.
+- **Request Indexing batch 2** — the owner is doing it by hand (26 Sep 2026):
+  `/tools/car-repair-vs-replace`, `/tools/appliance-electricity-cost`,
+  `/guides/apartment-move-in-costs`, `/methodology/car-repair-vs-replace`,
+  `/methodology/rent-affordability`, `/methodology/appliance-electricity`, `/sources`. Next
+  session: check in Browser B which ones now show "URL is on Google" and update
+  `docs/gsc-baseline-*.md` notes if useful.
 
 ## Next: week 01 — trip gas cost calculator
 
-Branch `content/week-01-trip-gas-cost` from `main`. Set the ROADMAP row to "in progress" and
+Branch `content/week-01-trip-gas-cost` from `tooling/weekly-publish`. Set the ROADMAP row to "in progress" and
 commit first. Research notes go in `docs/releases/week-01-trip-gas-cost.md` as you go.
 
 Week 01 also builds the **12-tool layout** decided in `docs/PROJECT_MEMORY.md` ("Plan for 12

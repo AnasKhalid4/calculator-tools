@@ -11,8 +11,9 @@ is in `docs/archive/project-memory-log-2026-09.md`.
   2026, at the owner's request, Claude pushed Session 0 to production: `fix/metadata-in-head`,
   `fix/eia-electricity-2026-07` and `tooling/weekly-publish` (fast-forward of `main`). The exact
   commit and live verification are in `docs/HANDOVER.md`.
-- **Chain:** every chain branch so far is in production, so `content/week-01-trip-gas-cost` is
-  created **from production (`main`)**; later weeks from the newest unpublished week. Tags
+- **Chain:** production is `87dfa51`; `tooling/weekly-publish` holds one docs-only commit on top
+  (Saturday-automation handover, `docs/SESSION-PROMPT.md`), so `content/week-01-trip-gas-cost` is
+  created from `tooling/weekly-publish`; later weeks from the newest unpublished week. Tags
   `published/week-NN` mark published weeks. **The owner publishes week branches** (via
   `npm run publish:week`); Claude pushes `main` only when the owner explicitly asks.
 - Site: https://realcosttools.online — 4 tools, 17 guides, 4 methodology pages, policies,
@@ -166,7 +167,9 @@ Re-check when this section is more than a month old. Sources read 26 Sep 2026:
    (fetch failed 23 Sep); the NYC FARE Act local law text (DCWP page verified, law text not
    read); the DOE dryer test procedure (eCFR blocks automation — use Browser A); any guarantor
    income multiple or fee.
-7. `RESEARCH-EXPANSION-PROMPT.md` was never run; its method notes are folded into
+7. **Saturday automation** (owner asked 26 Sep): a scheduled session each Saturday runs the next
+   week until the roadmap is done — first task of the next session (`docs/HANDOVER.md`).
+8. `RESEARCH-EXPANSION-PROMPT.md` was never run; its method notes are folded into
    `docs/HANDOVER.md`.
 
 ## Sourcing facts that save time
