@@ -4,7 +4,7 @@
   "downloadUrl": "https://www.eia.gov/electricity/monthly/xls/table_5_06_a.xlsx",
   "sourcePeriod": "2026-07",
   "lastUpdated": "2026-09-24",
-  "retrievedAt": "2026-09-27",
+  "retrievedAt": "2026-09-26",
   "sector": "Residential",
   "unit": "cents/kWh",
   "limitations": "Preliminary monthly state averages from Form EIA-861M; not a utility tariff or a forecast. Divide cents by 100 before multiplying kWh. Excludes U.S. territories.",

@@ -8,7 +8,7 @@ export const sourceRegistry = [
     used: "Electricity state benchmarks",
     period: `${eiaPeriodLabel} · released ${eiaReleaseLabel}`,
     why: "Residential electricity prices for all states, D.C., and the U.S. average. Preliminary monthly data; not an individual utility tariff.",
-    checked: "2026-09-27",
+    checked: "2026-09-26",
   },
   {
     org: "U.S. Energy Information Administration",
