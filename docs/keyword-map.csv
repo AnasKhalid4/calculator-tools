@@ -1,0 +1,48 @@
+url,primary_keyword,secondary_keywords,intent,status,cluster,notes
+/,realcosttools,free u.s. cost calculators,navigational,live,site,Brand/home. Only page with clicks so far (GSC 26 Sep 2026).
+/tools,free cost calculators,cost calculators car rent electricity commute,navigational,live,site,Directory. 12-tool layout planned for week 01.
+/tools/car-repair-vs-replace,car repair cost calculator,repair or replace car calculator; is my car worth fixing calculator; car repair cost estimator (answered: does not price repairs),transactional (calculator),live,car,Page 1 for the primary is repair-PRICE estimators (tool audit 23 Sep). Decision query 'repair or replace car calculator' matches the tool exactly. Never add repair prices.
+/tools/rent-affordability-move-in,apartment move-in cost calculator,how much rent can i afford calculator; rent affordability calculator; move in cost,transactional (calculator),live,housing,Google reads 'move in cost calculator' as prorated rent -> week 04 tool owns prorated rent. Portals own the affordability head term.
+/tools/appliance-electricity-cost,appliance electricity cost calculator,electricity cost calculator; space heater cost calculator; dryer energy cost calculator; how do you calculate electricity cost,transactional (calculator),live,energy,Opens on the dated EIA U.S. rate (July 2026 on the fix branch).
+/tools/commute-cost,commute cost calculator,commuter cost calculator; commute calculator cost; how do i calculate my monthly commute cost,transactional (calculator),live,work-commute,Most U.S. impressions of any page (42 in the 3-month U.S. page table at avg position 51.9).
+/methodology,calculation methodology,,informational,live,site,Title has no keyword or brand (open item).
+/methodology/car-repair-vs-replace,car repair vs replace methodology,,informational,live,car,Not indexed as of 21 Sep (Discovered). Request Indexing batch 2.
+/methodology/rent-affordability,rent affordability methodology,,informational,live,housing,Not indexed as of 21 Sep (Discovered). Request Indexing batch 2.
+/methodology/appliance-electricity,appliance electricity cost methodology,,informational,live,energy,Not indexed as of 21 Sep (Discovered). Request Indexing batch 2.
+/methodology/commute,commute cost methodology,,informational,live,work-commute,Indexed (URL Inspection 26 Sep).
+/guides,decision guides,,navigational,live,site,Guides index. Group by tool category from week 01.
+/guides/apartment-move-in-costs,apartment move in costs,cash needed to move into an apartment; move-in cash checklist,informational,live,housing,Rent hub guide: cash before the keys.
+/guides/seattle-apartment-move-in-costs,seattle apartment move in costs,seattle deposit installments,informational,live,housing,City guide. No more city guides until GSC shows Seattle/Boston earn impressions (15 impressions so far).
+/guides/boston-apartment-move-in-costs,boston apartment move in costs,boston broker fee; massachusetts security deposit,informational,live,housing,City guide.
+/guides/rent-affordability-hourly-wage,how much rent can i afford making $18 an hour,$20 an hour rent; hourly wage rent affordability,informational,live,housing,Owns monthly affordability on an hourly wage (hours x weeks). Week 02 salary<->hourly tool must not compete with it.
+/guides/nyc-rent-affordability-40x,how much rent can i afford nyc,40x rent rule; income requirement nyc apartment,informational,live,housing,Owns the landlord income screen. Week 05 3x-rent tool pairs with it.
+/guides/five-day-rto-commute-cost,return to office 5 days commute cost,five-day office commute cost,informational,live,work-commute,
+/guides/salary-increase-vs-longer-commute,is a higher salary worth a longer commute,raise vs longer commute,informational,live,work-commute,
+/guides/commuter-benefit-pretax-savings,2026 commuter benefit limit,$340 transit parking limit 2026,informational,live,work-commute,IRS limits change yearly (next: 2027 limits in a late-2026 revenue procedure).
+/guides/electricity-rates-by-state-2026,electricity rate increases by state,electricity prices by state 2026,informational,live,energy,Energy hub. Dated June 2026 data.
+/guides/space-heater-electricity-cost,space heater electricity cost,cost to run a space heater per hour,informational,live,energy,Seasonal (Oct-Feb).
+/guides/energyguide-appliance-cost,energyguide label annual cost refrigerator,energyguide label kwh to dollars,informational,live,energy,Owns label -> kWh -> dollars.
+/guides/appliance-repair-vs-replace,appliance repair vs replace,refrigerator repair or replace,informational,live,energy,Owns repair vs replacement and payback.
+/guides/gas-vs-electric-dryer-cost,gas vs electric dryer,gas dryer vs electric dryer cost to run,informational,live,energy,Owns the unit (therms vs kWh).
+/guides/clothes-dryer-electricity-cost,how much electricity does a dryer use,dryer electricity cost per load,informational,live,energy,Owns consumption.
+/guides/repair-car-or-replace,repair car or replace,is your car worth repairing,informational,live,car,Car hub guide.
+/guides/transmission-replacement-cost,transmission replacement cost,is it worth replacing a transmission,informational,live,car,Owns 'change the replacement and the answer flips'. No repair prices.
+/guides/engine-replacement-cost,engine replacement cost,is it worth replacing an engine,informational,live,car,Owns 'change only the period and the answer flips'. No repair prices.
+/tools/trip-gas-cost,gas calculator for trip,gas calculator travel; gasoline calculator trip; gas calculator distance; gas cost split per person,transactional (calculator),planned week 01,car,Weekly EIA gasoline price; users type miles (no route API).
+(week 02 tool),salary to hourly calculator,20 an hour is how much a year; 18 an hour is how much a year; $60000 salary to hourly,transactional (calculator),planned week 02,work-commute,Must not compete with /guides/rent-affordability-hourly-wage.
+(week 03 tool),rent split calculator,splitting rent calculator; roommate rent split,transactional (calculator),planned week 03,housing,Pairs with the average-utility-bill backlog guide.
+(week 04 tool),prorated rent calculator,pro rata rent calculator; how to prorate rent; move in cost calculator (Google reads it as proration),transactional (calculator),planned week 04,housing,Reuse proratedRent() so both tools agree.
+(week 05 tool),3x rent calculator,income requirement for rent; 40x rent calculator,transactional (calculator),planned week 05,housing,Guarantor multiples/fees unverified.
+(week 06 tool),mileage reimbursement calculator,irs mileage rate 2026; mileage reimbursement rate,transactional (calculator),planned week 06,car,IRS rate read at irs.gov and dated; 2027 rate expected late 2026.
+(week 07 tool),how much car can i afford calculator,how much car can i afford; car affordability calculator,transactional (calculator),planned week 07,car,Loan maths needs its own tests.
+(week 08 tool),ev charging cost calculator,cost to charge electric car; cost to charge tesla,transactional (calculator),planned week 08,energy,Uses the monthly EIA electricity snapshot.
+(backlog guide) commute-cost-per-year,how much does my commute cost,how much will my commute cost me,informational,backlog,work-commute,Commute hub guide (guides-plan #1).
+(backlog guide) average utility bill apartment,average utility bill for 1 bedroom apartment,average electric bill 1 bedroom; utility bill 2 bedroom,informational,backlog,housing,EIA/RECS primary sources. Candidate for week 03.
+(backlog guide) heating-season running costs,heat pump electricity cost,electric blanket cost to run; hot tub electricity cost,informational,backlog,energy,Best published Oct-Feb. A few good pages; no mass series.
+(backlog guide) security deposit limits by state,how much is a security deposit,security deposit limit by state,informational,backlog,housing,Read every statute.
+(backlog guide) air conditioner,how much does it cost to run an air conditioner,air conditioner electricity cost,informational,backlog (not before March),energy,guides-plan #20.
+(deferred) is my car worth fixing,is my car worth fixing,,informational,deferred,car,guides-plan #2; overlaps the car tool FAQ.
+(deferred) apartment broker fees,broker fee for apartment,,informational,deferred,housing,guides-plan #11; NYC 40x guide already states the FARE Act core rule.
+(deferred) first and last month rent,how does last month rent work,,informational,deferred,housing,guides-plan #14.
+(tool-page) car maintenance cost calculator,car maintenance cost calculator,,transactional,tool-page idea,car,guides-plan #7; untouched.
+(dropped),chicago / los angeles apartment move in costs; average cost of commuting to work; how much does an hour commute cost; commute cost per mile; fix car before selling; ev vs gas maintenance,,,dropped,-,Measured ~0 volume or giant incumbents (guides-plan.csv). Do not resurrect without new evidence.

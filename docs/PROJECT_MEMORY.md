@@ -1,0 +1,214 @@
+# RealCostTools project memory
+
+Last updated: **26 September 2026** (U.S. date; 27 Sep in Pakistan) at the end of Session 0.
+This file holds decisions, conventions and open items. What the next session should do is in
+`docs/HANDOVER.md`; the week plan is in `docs/ROADMAP.md`. The full dated log up to 24 Sep 2026
+is in `docs/archive/project-memory-log-2026-09.md`.
+
+## Where things are
+
+- **Production:** `main` on Vercel (Nitro preset `vercel`; a push to `main` deploys). On 26 Sep
+  2026, at the owner's request, Claude pushed Session 0 to production: `fix/metadata-in-head`,
+  `fix/eia-electricity-2026-07` and `tooling/weekly-publish` (fast-forward of `main`). The exact
+  commit and live verification are in `docs/HANDOVER.md`.
+- **Chain:** every chain branch so far is in production, so `content/week-01-trip-gas-cost` is
+  created **from production (`main`)**; later weeks from the newest unpublished week. Tags
+  `published/week-NN` mark published weeks. **The owner publishes week branches** (via
+  `npm run publish:week`); Claude pushes `main` only when the owner explicitly asks.
+- Site: https://realcosttools.online — 4 tools, 17 guides, 4 methodology pages, policies,
+  38 sitemap URLs.
+
+## The owner's standing rules
+
+- Usefulness first, then SEO; quality over quantity. YMYL money content: no hallucination, no
+  assumptions, no false claims. "I could not verify this" is a correct answer. A sentence about
+  how people or markets behave needs a source or is cut.
+- Research tags: `[VERIFIED]` + URL + date, `[SEARCH]`, `[AUTOCOMPLETE]`, `[ESTIMATE — tool,
+  date]`, `[UNKNOWN]`. Keyword volumes, CPC and difficulty never appear in published copy.
+- Every number on a page comes from the engine (pinned by a test) or a dated primary source on
+  that page. Never change a formula to make an example work. Competitor tools are never evidence.
+- "Checked", "Sources checked", "Reviewed" dates move only after a real check. **Date checks by
+  the U.S. calendar date** (America/New_York); the owner works in UTC+5, and the crawl rejects a
+  sitemap `lastmod` later than today in UTC.
+- Claude never commits to, merges into or pushes `main`, never deploys, never force-pushes or
+  deletes branches. Branches stay local unless the owner asks. Only the owner runs the publish
+  script.
+- Request Indexing, outreach, form submissions, account/extension setting changes: only with the
+  owner's explicit yes for that action in that session.
+- Keep Vercel/Nitro hosting. Keep private analytics exports and credentials out of Git
+  (`reports/` is ignored). Never `git add .`; never run `oxfmt` over a whole folder (it
+  reformatted 60 `components/ui` files once).
+- Deferred by the owner: GA4 (owner supplies the ID later) and a domain email (keep
+  `anaskhalid40400@gmail.com`). Public identity: **Anas Khalid**, no claimed credentials.
+- Car tool keyword: page 1 for "car repair cost calculator" is repair-price estimators; keep the
+  title, watch Search Console, never add repair prices.
+
+## Architecture, build and checks
+
+- Vinext (Vite + React, Next-style `app/` routes) with Nitro preset `vercel`. Don't assume
+  standard Next.js behaviour. `next.config.ts` sets `htmlLimitedBots: /.*/` (on the fix branch)
+  so metadata is rendered in `<head>` for every user agent.
+- Build: `NITRO_PRESET=vercel NEXT_PUBLIC_SITE_URL=https://realcosttools.online
+  NEXT_PUBLIC_ALLOW_INDEXING=true node node_modules/vinext/dist/cli.js build`. `EBUSY` on
+  `.vercel/output` is a transient Windows lock: retry once.
+- Local preview: `node reports/preview-vercel-build.mjs` (ignored file) on port 3001 with the same
+  two `NEXT_PUBLIC_*` variables; kill any port-3001 listener first. The built-in browser pane can
+  reach it via `navigate`.
+- Crawl: `node scripts/qa-http.mjs http://127.0.0.1:3001 --canonical-origin=https://realcosttools.online
+  --expect-indexable --report=reports/<name>.json`. Always pass `--report=` (the default
+  overwrites `docs/qa-http-report.json`). Since Session 0 the crawl reads metadata from `<head>`
+  only and fails if it appears in `<body>`.
+- Checks before any hand-off: `npx tsc --noEmit -p .`, `npx oxlint lib app scripts tests data
+  components`, `npx vitest run`, `npm run test:seo-automation`, `npm run check:sources`, build,
+  crawl; `npm run test:publish` when the publish script changes.
+- `gh` is not installed; verify deployments by fetching live pages.
+- Guide fixtures are frozen: eight guides spread `electricityDefault` / `commuteDefault` /
+  `rentDefault` / `carDefault`. Tools open on `defaults.*` (`toolElectricityDefault`,
+  `toolCommuteDefault`). A test pins this.
+
+## Publishing (built in Session 0)
+
+- `npm run publish:week -- NN` / `-- NN --dry-run` / `-- status`. Owner steps:
+  `docs/PUBLISHING.md`. Manifest format: `docs/releases/README.md`. Settings:
+  `scripts/publish-week.config.mjs` (time zone America/New_York).
+- Release-aware freshness: `data/source-schedule.json` records each time-sensitive source's next
+  scheduled release (read from the publisher's page). `npm run check:sources` fails once that
+  date arrives, when no next release is recorded for the snapshot's period, or past the age
+  limit. The publish gate uses the same module.
+- **Convention:** new `data/public-pages.json` entries go at the **top** of the array. The publish
+  script re-dates the previous week's entries on production; top insertion keeps SHIP DAY merges
+  conflict-free (proven by `tests/publish-week.e2e.mjs`).
+
+## Search rules as of 26 September 2026
+
+Re-check when this section is more than a month old. Sources read 26 Sep 2026:
+[documentation updates](https://developers.google.com/search/updates),
+[Search Status Dashboard](https://status.search.google.com/summary),
+[spam policies](https://developers.google.com/search/docs/essentials/spam-policies) (updated
+28 Aug 2026), [helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+(10 Dec 2025), [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+(10 Dec 2025), [canonicalization](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+(10 Jul 2026), [robots meta](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+(24 Mar 2026).
+
+- **Ranking updates in the last 12 months:** December 2025 core (11 Dec), February 2026 Discover
+  (5 Feb), March 2026 spam (24 Mar) and core (27 Mar), May 2026 core (21 May), June 2026 spam
+  (24 Jun), August 2026 spam (18 Aug), and a **September 2026 spam update that started 24 Sep
+  2026** and was still listed as ongoing on 26 Sep. Don't read ranking moves in late September as
+  caused by our changes.
+- **Canonical must be in `<head>`**; Google ignores a body canonical. Robots meta is respected in
+  the body too. (Found in production on 26 Sep; fixed on `fix/metadata-in-head`.)
+- **FAQ rich results are gone** (deprecated 7 May 2026, docs removed 15 Jun 2026). Our pages emit
+  no FAQPage/HowTo markup; visible FAQ sections are still useful content. Don't add FAQ schema.
+- **Spam policies:** scaled content abuse explicitly covers "using generative AI tools … to
+  generate many pages without adding value for users"; manipulating generative AI responses in
+  Search is spam (15 May 2026); new "back button hijacking" policy (13 Apr 2026); site reputation
+  policy revised 28 Aug 2026. Our reading (inference, not Google's words): one strong tool plus
+  up to 4 useful guides a week is consistent with these policies; mass-produced pages are not.
+- **Helpful content (Who/How/Why):** authorship self-evident; disclose automation/AI use and why
+  it helps — keep the AI-assistance line on every guide; content made primarily to help people.
+- **AI Overviews / AI Mode:** no special markup, files or schema needed ("You don't need to create
+  new machine readable files, AI text files, or markup"); standard SEO, structured data that
+  matches visible content, preview controls work as usual. The changelog records a 15 Jun 2026
+  clarification of how Google Search uses llms.txt files; that page itself was not read.
+- Other changes to know: preferred sources (Jan–Aug 2026, now in AI Overviews/AI Mode),
+  preferred image via schema.org/`og:image` (2 Mar 2026), fake/undisclosed incentivized reviews
+  in review snippets (24 Jul 2026), guidance on evaluating third-party SEO tools (5 Jun 2026).
+
+## Plan for 12 tools (decided 26 Sep 2026; week 01 builds it)
+
+- **Groups** (catalog field, in this order): **Car & driving** — car repair vs. replace, trip gas
+  cost, mileage reimbursement, car affordability. **Housing & rent** — rent affordability &
+  move-in, rent split, prorated rent, 3x rent income check. **Home energy** — appliance
+  electricity cost, EV charging cost. **Work & pay** — commute & hybrid work, salary ↔ hourly.
+- **Numbering:** each tool keeps a permanent number in launch order: 01 car, 02 rent,
+  03 electricity, 04 commute, 05 trip gas, 06 salary ↔ hourly, 07 rent split, 08 prorated rent,
+  09 3x rent, 10 mileage, 11 car affordability, 12 EV charging. The kicker stays
+  "NN / YOUR <THING>" (e.g. "05 / YOUR TRIP"). Never renumber.
+- **Homepage:** keep the hero; the tools section shows every tool grouped under the four group
+  headings (existing 4-column tile grid, one row per group; groups with fewer tools leave the
+  row short). Section label becomes count-free: "EVERY TOOL. ONE CLEARER PICTURE." JSON-LD
+  description names the four areas, not a count.
+- **/tools:** the same grouped directory with an H2 per group and anchor ids (`#car-driving`,
+  `#housing-rent`, `#home-energy`, `#work-pay`); metadata names the four areas.
+- **Navigation:** unchanged ("The tools", "Guides", "Our methodology", "About"); footer keeps "All
+  calculators". No mega-menu.
+- **About** (`lib/editorial.ts`): replace "four connected cost decisions" with "connected cost
+  decisions in four parts of life: driving, housing, home energy and work". `app/not-found.tsx`:
+  "Explore the calculators".
+- **Guides index:** group guides under the same four headings (by each guide's `tool` →
+  group), newest first within a group.
+- **Methodology hub:** same grouping.
+- **Tool pages:** "The next useful question" and "Before you decide" stay single links; week
+  sessions pick the most related tool/guide, preferring same-group tools.
+
+## Open items
+
+1. **Re-inspect one guide in Search Console** a few days after the 26 Sep push:
+   "User-declared canonical" should show the page URL, not "None".
+2. **Request Indexing batch 2** — the fixes are live, so this now needs only the owner's yes: the car and
+   electricity tools, `/guides/apartment-move-in-costs`, `/methodology/car-repair-vs-replace`,
+   `/methodology/rent-affordability`, `/methodology/appliance-electricity`, `/sources`. The three
+   methodology pages are the only unindexed canonical URLs (21 Sep report).
+3. **Weekly SEO automation and CI are not set up.** `.github/` is untracked; GSC authentication
+   (`scripts/setup-gsc-identity.sh` + GitHub variables) isn't configured; the drafts assume 20
+   pages. The day-60 review (mid-November) needs Search Console data — reading it manually in
+   Browser B works too. Don't set up unless the owner says so.
+4. **Product backlog:** rent tool — cash-first entry, available funds and reserve, savings gap,
+   pet rent separate from first-month cash; commute tool — separate A/B routes and schedules,
+   0–5 office days, break-even; electricity tool — make clear which appliance is compared; car
+   tool — retire jargon labels ("Repair advantage", "interest through horizon"; changing them
+   touches guide text, scope first); input-quality meter opens at "25/100 Rough estimate" on the
+   example inputs; ~133 KiB unused JavaScript (every tool page loads every engine).
+5. **Titles without keywords or brand:** methodology and policy pages ("Calculation methodology",
+   "Source registry", "Help keep the numbers honest."). Low priority; they get few impressions.
+6. **Not yet verified:** the "Your result" jump on a real phone; Stanford's commute calculator page
+   (fetch failed 23 Sep); the NYC FARE Act local law text (DCWP page verified, law text not
+   read); the DOE dryer test procedure (eCFR blocks automation — use Browser A); any guarantor
+   income multiple or fee.
+7. `RESEARCH-EXPANSION-PROMPT.md` was never run; its method notes are folded into
+   `docs/HANDOVER.md`.
+
+## Sourcing facts that save time
+
+- EIA Electric Power Monthly: release date and "Next Release Date" on
+  `https://www.eia.gov/electricity/monthly/`; the Table 5.6.A workbook
+  (`xls/table_5_06_a.xlsx`) is a zip of XML; on 26 Sep it was parsed with `fflate`, which is only a nested dependency of vinext (not in `package.json`), from an ignored script in `reports/eia-2026-07/`. No EIA API key exists here.
+- EIA weekly gasoline: `https://www.eia.gov/petroleum/gasdiesel/` (U.S. regular $4.478/gal for the
+  week of 21 Sep 2026, released 22 Sep, next 29 Sep — re-check before use).
+- eCFR and federalregister.gov redirect automation to a CAPTCHA — use Browser A or report it.
+- Two HUD URLs 404 (`portal/glossary/glossary_a.html`, `pdredge/pdr-edge-featd-article-081417.html`);
+  HUD burden bands are on `huduser.gov/portal/worstcase.html` (30–50% moderate, >50% severe; no
+  utilities/gross-rent statement).
+- Clothes dryers carry no EnergyGuide label (FTC). ENERGY STAR open data:
+  `data.energystar.gov/resource/t9u7-4d2j.json`. RECS 2020 is the latest consumption year (2024
+  tables due spring 2027).
+- No NY statute states a private-market 40x rule; "40 times the monthly rent" appears as a
+  **ceiling** in NYS HCR's Mitchell-Lama rule.
+- Search Console deep links (`inspect?…&id=`) are opaque — use the search bar. The inspection
+  input goes stale after each lookup; re-find it, and confirm the panel shows the right URL.
+
+## Browsers (Claude in Chrome)
+
+Device ids and names change every session: run `list_connected_browsers`, then identify by
+content. **Browser A** = the `kalsoom` profile (Keyword Surfer, Keywords Everywhere, SEOquake,
+Ubersuggest login; no Search Console access). **Browser B** = the profile that owns
+`sc-domain:realcosttools.online` — read-only except Request Indexing the owner approves by name.
+On 26 Sep, "Browser 1" was A and "Browser 2" was B. The extension blocks tool output that looks
+like URL query strings or `key=value` pairs; format results without them.
+
+## History (one line per step; details in the archive)
+
+- 6–9 Sep: launch, audit, SEO release, card buttons, car correctness, contact and GA4 prep (disabled).
+- 12–13 Sep: cookie notice + security headers, images, three guides (commuter benefit, electricity
+  rates, five-day RTO); release `38ba573`.
+- 16–18 Sep: space heater, EnergyGuide refrigerator update, appliance repair, Boston and Seattle
+  guides; research on the owner's Executive Summary PDF (its volumes were unsupported).
+- 19 Sep: car tool retargeted (`095c896`); cluster fixes (`20fb15c`); keyword validation (8-guide plan).
+- 19–21 Sep: six guides written (transmission, engine, hourly-wage rent, gas vs electric dryer,
+  dryer electricity, NYC 40x).
+- 22–23 Sep: impression-drop diagnosis, guide audit, tool audit (validation messages, compact
+  cookie notice, answer-first layout, PAA FAQs, HUD claim removed), EIA/time-value defaults;
+  release `bfcf9c0` with illustrations; Request Indexing for 10 URLs.
+- 26 Sep: Session 0 — metadata-in-head and EIA July fixes on branches, publish tooling,
+  release-aware freshness, these docs, Search Console baseline (`docs/gsc-baseline-2026-09-26.md`).
