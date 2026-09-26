@@ -124,3 +124,7 @@ The four tools have purpose-specific titles, H1s, descriptions, server-rendered 
 - After an authorized public release: `npm run qa:http -- https://realcosttools.online --canonical-origin=https://realcosttools.online --expect-indexable`.
 
 Set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` only if using the owner's URL-prefix verification token; DNS-based Domain-property verification needs no HTML token. Rebuild after environment changes. Production query variants remain crawlable and canonicalize to their clean tool path. No Search Console submission, public deployment or ranking result is claimed.
+
+## Weekly SEO automation
+
+**Not active.** A weekly Search Console report and a bounded metadata-experiment workflow exist only as local, uncommitted drafts (`.github/workflows/weekly-seo.yml`, `docs/weekly-seo-automation.md`, `scripts/setup-gsc-identity.sh`). They have never run: none of them is in Git, and the Google authentication they need has not been set up. The drafts were written for the 20-page site; it now has 38 pages. Nothing on the live site depends on them.
