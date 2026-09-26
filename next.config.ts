@@ -15,6 +15,10 @@ const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "off" },
 ];
 const nextConfig: NextConfig = {
+  // Serve metadata in <head> for every user agent. By default metadata is streamed into
+  // <body> for all but a list of "HTML-limited" bots, and that list excludes Googlebot;
+  // Google accepts rel="canonical" only in <head>.
+  htmlLimitedBots: /.*/,
   async headers() {
     return [
       { source: "/", headers: securityHeaders },
