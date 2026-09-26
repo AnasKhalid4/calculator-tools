@@ -91,7 +91,7 @@ The owner supplied the RealCostTools brand and https://realcosttools.online doma
 
 ## Electricity reference maintenance
 
-The checked snapshot contains **52 rows: 50 states, D.C., and the U.S. total**. It is EIA July 2026 residential data, released September 24, 2026 and retrieved September 27, 2026 from the Table 5.6.A workbook. The U.S. value is **18.31 cents/kWh**, and the electricity calculator opens on it. Guides keep their own dated figures (for example the June 2026 state ranking and the 18.44 cents/kWh illustrative fixture); a snapshot refresh does not change them.
+The checked snapshot contains **52 rows: 50 states, D.C., and the U.S. total**. It is EIA July 2026 residential data, released September 24, 2026 and retrieved September 26, 2026 from the Table 5.6.A workbook. The U.S. value is **18.31 cents/kWh**, and the electricity calculator opens on it. Guides keep their own dated figures (for example the June 2026 state ranking and the 18.44 cents/kWh illustrative fixture); a snapshot refresh does not change them.
 
 Without an `EIA_API_KEY`, refresh from the workbook linked as `downloadUrl` in the snapshot, and take the release date from the Electric Power Monthly page.
 
