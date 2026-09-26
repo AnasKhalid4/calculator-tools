@@ -1,13 +1,14 @@
 import type { ToolId } from "./catalog";
+import { eiaPeriodLabel, eiaReleaseLabel } from "./eia-period";
 export const sourceRegistry = [
   {
     org: "U.S. Energy Information Administration",
     title: "Electric Power Monthly, Table 5.6.A",
     url: "https://www.eia.gov/electricity/monthly/",
     used: "Electricity state benchmarks",
-    period: "June 2026 · released August 26, 2026",
+    period: `${eiaPeriodLabel} · released ${eiaReleaseLabel}`,
     why: "Residential electricity prices for all states, D.C., and the U.S. average. Preliminary monthly data; not an individual utility tariff.",
-    checked: "2026-09-05",
+    checked: "2026-09-27",
   },
   {
     org: "U.S. Energy Information Administration",
@@ -473,7 +474,7 @@ export const toolContent: Record<
     ],
     assumptions: [
       "Example heater and EnergyGuide values come from the product’s worked examples. They are not measured device specifications or a catalog of typical appliance wattages.",
-      "State rates are EIA residential averages for June 2026, released August 26, 2026. They are averages, not your utility tariff. Prefer a current bill.",
+      `State rates are EIA residential averages for ${eiaPeriodLabel}, released ${eiaReleaseLabel}. They are averages, not your utility tariff. Prefer a current bill.`,
       "A 30-day monthly schedule annualizes to 360 operating days. A seven-day weekly schedule uses 365.2425 days. These are intentionally different conventions.",
       "Comparing an alternative shows modeled energy savings only. Purchase price, disposal, installation, service life, and manufacturing impacts are excluded.",
     ],
