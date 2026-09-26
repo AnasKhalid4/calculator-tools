@@ -17,6 +17,8 @@
     "check:sources": "node scripts/check-source-freshness.mjs",
     "check:seo": "node --env-file-if-exists=.env.local scripts/check-seo-launch.mjs",
     "test:seo-automation": "node --test tests/seo-automation.test.mjs",
+    "test:publish": "node --test tests/publish-week.e2e.mjs",
+    "publish:week": "node scripts/publish-week.mjs",
     "seo:report": "node scripts/weekly-seo.mjs report",
     "seo:apply": "node scripts/weekly-seo.mjs apply",
     "seo:submit-sitemap": "node scripts/weekly-seo.mjs submit-sitemap"
