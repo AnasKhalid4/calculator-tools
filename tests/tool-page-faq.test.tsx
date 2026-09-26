@@ -96,10 +96,10 @@ describe("tool opening values", () => {
 
   it("prices the space-heater answer at the opening rate", () => {
     const text = answer("electricity", "How much does a 1,500-watt space heater cost to run?");
-    // 1.5 kWh × $0.1834 = $0.2751 an hour; 1.5 × 5 × 30 = 225 kWh × $0.1834 = $41.265.
-    expect(text).toContain("18.34 cents per kWh for June 2026");
-    expect(text).toContain("$0.2751 per operating hour");
-    expect(text).toContain("uses 225 kWh and costs $41.27 a month");
+    // 1.5 kWh × $0.1831 = $0.27465 an hour; 1.5 × 5 × 30 = 225 kWh × $0.1831 = $41.1975.
+    expect(text).toContain("18.31 cents per kWh for July 2026");
+    expect(text).toContain("$0.2747 per operating hour");
+    expect(text).toContain("uses 225 kWh and costs $41.20 a month");
     expect(answer("electricity", "How do you calculate electricity cost?")).not.toMatch(/^Yes/);
   });
 });

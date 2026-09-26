@@ -5,6 +5,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { readFileSync } from "node:fs";
 import snapshot from "../data/eia-residential-electricity-rates.json";
+import juneComparison from "../data/electricity-rate-comparison-june-2026.json";
 import {
   compareElectricityRates,
   rankedStates,
@@ -56,8 +57,15 @@ describe("electricity rate comparison", () => {
       "Maryland",
       "Virginia",
     ]);
-    for (const r of rankedStates)
-      expect(snapshot.rates.find((s) => s.state === r.state)?.value).toBe(r.current);
+    // The guide is dated June 2026 and reads only its own file. The live tool snapshot moves on
+    // with each EIA release, so the two must agree only while they cover the same month.
+    expect(juneComparison.currentPeriod).toBe("2026-06");
+    expect(juneComparison.released).toBe("2026-08-26");
+    expect(rankedStates.find((s) => s.state === "Hawaii")?.current).toBe(52.72);
+    expect(rankedStates.find((s) => s.state === "Idaho")?.current).toBe(14.37);
+    if (snapshot.sourcePeriod === juneComparison.currentPeriod)
+      for (const r of rankedStates)
+        expect(snapshot.rates.find((s) => s.state === r.state)?.value).toBe(r.current);
     const lines = readFileSync("public/reference/electricity-rate-comparison-june-2026.csv", "utf8")
       .trim()
       .split("\n");

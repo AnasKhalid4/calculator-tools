@@ -594,12 +594,15 @@ describe("public guide release", () => {
     ]);
     // HUD's worstcase page was re-read on 23 Sep 2026 when its unverified utilities claim was removed.
     const hud = "https://www.huduser.gov/portal/worstcase.html";
+    // EIA Table 5.6.A was re-read on 27 Sep 2026 for the July 2026 snapshot (released 24 Sep).
+    const eia = "https://www.eia.gov/electricity/monthly/";
     expect(
       sourceRegistry
         .slice(0, 6)
-        .filter((s) => s.url !== hud)
+        .filter((s) => s.url !== hud && s.url !== eia)
         .every((s) => s.checked === "2026-09-05"),
     ).toBe(true);
+    expect(sourceRegistry.find((s) => s.url === eia)?.checked).toBe("2026-09-27");
     expect(sourceRegistry.find((s) => s.url === hud)?.checked).toBe("2026-09-23");
     expect(sourceRegistry.find((s) => s.url === hud)?.why).not.toContain("utilities");
   });
