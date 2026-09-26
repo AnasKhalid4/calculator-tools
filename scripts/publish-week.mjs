@@ -227,9 +227,16 @@ async function publish(nn) {
     say(`Not pushed. ${prod} is back at ${preMerge.slice(0, 7)}.`);
     return;
   }
-  git("push", "--quiet", remote, prod);
-  git("tag", "-a", tagFor(nn), "-m", `Published week ${nn}: ${title} on ${today}`);
-  git("push", "--quiet", remote, tagFor(nn));
+  const tagMessage = `Published week ${nn}: ${title} on ${today}`;
+  if (!gitOk("push", "--quiet", remote, prod))
+    stop(
+      `Push failed. The merge and date commits are on local ${prod}; nothing reached ${remote}.\n` +
+        `Fix the connection or login, then run:\n  git push ${remote} ${prod}\n` +
+        `  git tag -a ${tagFor(nn)} -m "${tagMessage}"\n  git push ${remote} ${tagFor(nn)}`,
+    );
+  git("tag", "-a", tagFor(nn), "-m", tagMessage);
+  if (!gitOk("push", "--quiet", remote, tagFor(nn)))
+    stop(`Production was pushed, but the tag push failed. Run: git push ${remote} ${tagFor(nn)}`);
 
   // 7. Next steps
   say(`\nPublished week ${nn} and tagged ${tagFor(nn)}. New URLs:`);
