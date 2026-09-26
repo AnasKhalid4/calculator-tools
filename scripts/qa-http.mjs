@@ -32,10 +32,13 @@ for (const path of paths) {
   const html = await response.text();
   const dom = new JSDOM(html),
     doc = dom.window.document;
-  const title = doc.title,
-    description = doc.querySelector('meta[name="description"]')?.content;
-  const canonical = doc.querySelector('link[rel="canonical"]')?.href;
-  const robots = doc.querySelector('meta[name="robots"]')?.content || "";
+  // Read metadata from <head> only: Google accepts rel="canonical" only in the head, and a
+  // streamed copy at the end of <body> would otherwise pass unnoticed.
+  const head = doc.head;
+  const title = head.querySelector("title")?.textContent,
+    description = head.querySelector('meta[name="description"]')?.content;
+  const canonical = head.querySelector('link[rel="canonical"]')?.href;
+  const robots = head.querySelector('meta[name="robots"]')?.content || "";
   const h1 = doc.querySelector("h1")?.textContent.trim();
   const jsonLd = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => {
     try {
@@ -51,15 +54,21 @@ for (const path of paths) {
   if (!description || descriptions.has(description)) errors.push("missing/duplicate description");
   if (doc.querySelectorAll('link[rel="canonical"]').length !== 1 || canonical !== expectedUrl(path))
     errors.push("canonical origin/path");
+  if (
+    doc.body.querySelector(
+      'title, meta[name="description"], meta[name="robots"], meta[property^="og:"]',
+    )
+  )
+    errors.push("metadata outside head");
   if (doc.documentElement.lang !== "en-US" || !doc.querySelector("main#main"))
     errors.push("language/landmarks");
   if (!robots || /noindex/i.test(robots) === expectIndexable)
     errors.push("unexpected indexing directive");
   if (expectIndexable && /noindex/i.test(response.headers.get("x-robots-tag") || ""))
     errors.push("HTTP noindex");
-  if (doc.querySelector('meta[property="og:url"]')?.content !== expectedUrl(path))
+  if (head.querySelector('meta[property="og:url"]')?.content !== expectedUrl(path))
     errors.push("Open Graph URL");
-  if (doc.querySelector('meta[property="og:site_name"]')?.content !== "RealCostTools")
+  if (head.querySelector('meta[property="og:site_name"]')?.content !== "RealCostTools")
     errors.push("brand metadata");
   if (jsonLd.some((x) => x === null)) errors.push("invalid JSON-LD");
   if (expectedHeadings[path]) {
@@ -151,7 +160,7 @@ for (const path of Object.keys(expectedHeadings))
   for (const query of ["?utm_source=seo-qa", "?qa=1"]) {
     const response = await get(path + query);
     const dom = new JSDOM(await response.text());
-    const canonical = dom.window.document.querySelector('link[rel="canonical"]')?.href;
+    const canonical = dom.window.document.head.querySelector('link[rel="canonical"]')?.href;
     const passed = response.ok && canonical === expectedUrl(path);
     queryChecks.push({ path: path + query, canonical, passed });
     if (!passed) failures.push("Query canonical " + path + query);
