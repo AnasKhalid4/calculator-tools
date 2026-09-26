@@ -41,8 +41,30 @@ later). Design to propose and build:
 1. **A scheduled Claude session every Saturday** (Claude desktop scheduled tasks — load the
    `schedule` / `anthropic-skills:schedule` skill). Its prompt: "Read `docs/SESSION-PROMPT.md` and
    follow section 2 in this repository." That runs the next tool session (section 7) on its own
-   branch and stops with the report. It never pushes; the owner still publishes with
-   `npm run publish:week -- NN`.
+   branch.
+
+   **Owner decision, 26 Sep 2026: the automation should also publish automatically**, replacing
+   section 4 rule 1 ("You never publish; I do") for this automation only. The owner asked for
+   no mistakes at all. No automated process can guarantee that; tell the owner so plainly. Build
+   it so it **never publishes when anything is uncertain**, and let the owner confirm the design
+   before it goes live:
+   - Publishing is the last step and happens only if **every** gate passes: all checks and the
+     build; the local crawl with metadata-in-`<head>`; every number on every new page traced to a
+     test or a dated primary source; the quality gate (section 7G) including the fresh-eyes
+     subagent review with **zero** open findings; fresh time-sensitive sources; all images
+     present (no placeholders); and no unverified claim left in the release notes.
+   - Any failure, doubt, blocked source, login or CAPTCHA: **do not publish**. Leave the week
+     "ready" (or "in progress"), write exactly what stopped it, and notify the owner.
+   - Publish through `scripts/publish-week.mjs` only (same gates, rollback on failure). It needs a
+     non-interactive mode for this (e.g. `--yes`, used only by the automation), tested in
+     `tests/publish-week.e2e.mjs`.
+   - After publishing: live crawl of the new URLs (200, canonical in `<head>`, indexable, sitemap,
+     images). If anything fails live, open a `fix/` branch and alert the owner; do not stack a
+     second automatic push.
+   - Recommend to the owner (their choice): build on Saturday and publish automatically only after
+     a hold window (for example Monday morning Pakistan time) unless the owner replies "stop" —
+     a human look before YMYL money content goes live is the strongest safeguard available.
+   - Request Indexing stays a manual owner action unless the owner separately approves it.
    - Ask the owner once for: the time (Pakistan time), whether the PC stays on and awake then,
      and how to be notified.
    - Stop condition: when `npm run publish:week -- status` shows no "planned" week, the session
