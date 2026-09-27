@@ -23,4 +23,8 @@ export type CalculatorModule = {
   preferenceKeys?: string[];
   /** Decimals for the headline amount (default 0). */
   headlineDigits?: number;
+  /** "Remember useful preferences" checkbox text. */
+  preferenceLabel?: string;
+  /** Example under the "Scenario name" field. */
+  scenarioExample?: string;
 };

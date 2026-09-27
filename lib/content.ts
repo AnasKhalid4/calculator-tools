@@ -52,10 +52,11 @@ export const sourceRegistry = [
     org: "Internal Revenue Service",
     title: "Standard mileage rates",
     url: "https://www.irs.gov/tax-professionals/standard-mileage-rates",
-    used: "Commute limitations",
-    period: "Live reference table",
-    why: "Tax mileage rates serve specified tax purposes. We do not use the business mileage rate as your literal commute expense.",
-    checked: "2026-09-05",
+    used: "Commute limitations; gas money guide",
+    period:
+      "Live reference table; for July 1 to December 31, 2026 (IR-2026-29): 76 cents a mile for business, 23.5 cents for medical or military moving, 14 cents for charity. Page updated July 28, 2026",
+    why: "Tax mileage rates serve specified tax purposes. We do not use the business mileage rate as your literal commute expense or as the cost of a trip’s gas.",
+    checked: "2026-09-27",
   },
   {
     org: "Internal Revenue Service",
@@ -422,15 +423,6 @@ export const sourceRegistry = [
     why: "Average U.S. domestic itinerary fare of $436 ($535 for round trips, $307 for one-way trips), including taxes and required fees but not bag, seat or other optional fees. A national average, not the fare for any route.",
     checked: "2026-09-27",
   },
-  {
-    org: "Internal Revenue Service",
-    title: "Standard mileage rates: 2026",
-    url: "https://www.irs.gov/tax-professionals/standard-mileage-rates",
-    used: "Gas money guide",
-    period: "July 1 to December 31, 2026 (IR-2026-29); page updated July 28, 2026",
-    why: "76 cents a mile for business, 23.5 cents for medical or military moving, 14 cents for charity. Tax figures for those purposes; not the cost of the gas for a trip.",
-    checked: "2026-09-27",
-  },
 ];
 export const toolContent: Record<
   ToolId,
@@ -609,7 +601,7 @@ export const toolContent: Record<
     guide: [
       "Your map app gives the miles, but not how many gallons the trip will burn. Miles divided by MPG gives the gallons; gallons times the price per gallon gives the gas cost. That is all this calculator does, and it shows each step.",
       "The split is a choice. You can divide the gas among everyone, the driver included, or let the passengers cover it because the driver brings the car. The calculator shows both, so the group can agree on one before anyone fills up.",
-      "The price matters as much as the MPG. The calculator opens on EIA’s latest weekly U.S. average and lets you choose a region, state or city average for the same week, each labeled with its date. On a long drive you’ll buy gas in more than one place, so use the average for the area where you’ll fill up most, or type the price you expect.",
+      "The price matters as much as the MPG. The calculator opens on EIA’s latest weekly U.S. average and lets you choose one of EIA’s regional averages, or one of the nine states and ten cities it reports, for the same week, each labeled with its date. On a long drive you’ll buy gas in more than one place, so use the average for the area where you’ll fill up most, or type the price you expect.",
     ],
     formula: [
       "Miles driven = one-way miles × 2 for a round trip, or one-way miles for a one-way trip.",
@@ -632,10 +624,10 @@ export const toolContent: Record<
       },
       {
         q: "Why not charge the IRS mileage rate?",
-        a: "The IRS rate is a tax figure that covers far more than gas, including depreciation, insurance and repairs. It is useful if a group decides to share those costs too, but it is not what the gas for a trip costs.",
+        a: "The IRS standard mileage rates are tax figures for business, medical, military moving and charity deductions. They are not what the gas for a trip costs. If your group also wants to share the wear on the car, agree on an amount openly; this calculator counts gas, tolls and parking only.",
       },
     ],
-    sourceIndexes: [38, 40, 39],
+    sourceIndexes: [38, 40, 39, 5],
     related: "commute",
     relatedCopy: "Driving the same route every workday? See what the commute costs in a year.",
   },

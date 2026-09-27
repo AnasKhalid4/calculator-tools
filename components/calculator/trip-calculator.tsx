@@ -7,7 +7,10 @@ import type { CalculatorModule, FieldsProps } from "@/lib/calculator-module";
 import { tripSchema } from "@/lib/validation/trip-schema";
 import {
   areaLabel,
+  areaName,
   gasArea,
+  gasRegionMapUrl,
+  regionStates,
   gasReleased,
   gasSnapshot,
   gasWeek,
@@ -39,8 +42,9 @@ function TripFields(props: FieldsProps) {
       <section className="form-group">
         <h2>Gas price</h2>
         <p className="group-description">
-          The calculator opens on EIA’s U.S. average for the week of {gasWeek}. Choose a region,
-          state or city average, or type the price you expect to pay.
+          The calculator opens on EIA’s U.S. average for the week of {gasWeek}. Choose one of EIA’s
+          regional averages, or one of the nine states and ten cities it reports, or type the price
+          you expect to pay.
         </p>
         <div className="field-grid">
           <Choice
@@ -54,7 +58,14 @@ function TripFields(props: FieldsProps) {
             }}
           />
           <Field
-            spec={{ key: "gas", label: "Gas price per gallon", unit: "$ / gal", max: 100 }}
+            spec={{
+              key: "gas",
+              label: "Gas price per gallon",
+              unit: "$ / gal",
+              max: 100,
+              hint: "EIA’s averages are for regular gasoline. If your car takes premium or diesel, type that price.",
+            }}
+            describedBy="trip-gas-source"
             value={raw.gas}
             error={errors.gas}
             onChange={(v) => {
@@ -64,9 +75,19 @@ function TripFields(props: FieldsProps) {
             onBlur={() => blur("gas")}
           />
         </div>
-        <p className="source-note">
+        <p className="source-note" id="trip-gas-source">
+          {area && regionStates[area.id] && (
+            <>
+              EIA’s {areaName(area)} region covers {regionStates[area.id]}.{" "}
+            </>
+          )}
           EIA regular gasoline, weekly retail average for the week of {gasWeek} (released{" "}
-          {gasReleased}), all taxes included. An area average, not a station price.{" "}
+          {gasReleased}), all taxes included. An area average, not a station price. State not
+          listed? Use your region;{" "}
+          <a href={gasRegionMapUrl} target="_blank" rel="noreferrer">
+            see EIA’s map of states in each region ↗
+          </a>
+          .{" "}
           <a href={gasSnapshot.sourceUrl} target="_blank" rel="noreferrer">
             View source ↗
           </a>
@@ -85,7 +106,10 @@ const tripModule: CalculatorModule = {
   fieldLabel: tripFieldLabel,
   qualityGroups: tripQualityGroups,
   Fields: TripFields,
-  preferenceKeys: ["gas"],
+  // The gas price changes weekly, so only the car's MPG is remembered.
+  preferenceKeys: ["mpg"],
+  preferenceLabel: "Save my car’s MPG on this device when I calculate.",
+  scenarioExample: "For example: Weekend trip, 3 people.",
   headlineDigits: 2,
 };
 

@@ -34,7 +34,7 @@ export const gasMoneyGuide: Guide = {
     "Gas money = miles ÷ MPG × price per gallon, then divided by the number of people paying.",
     "Agree first on whether the driver pays a share. There’s no rule; the calculator shows both.",
     `With the example 30-MPG car, gas costs about ${perMileText(perMile)} a mile at ${perGallonText(guideGas.us)} a gallon, which is ${usd(gasMoneyHours[0].r.fuel)} for each hour of driving at an average of ${exampleMph} mph.`,
-    "The IRS mileage rate is a tax figure that covers much more than gas; it answers a different question.",
+    "The IRS mileage rates are tax figures for business, medical, military moving and charity deductions, not the cost of a trip’s gas.",
   ],
   cta: "Split the gas for my drive",
   ctaNote:
@@ -55,7 +55,7 @@ export const gasMoneyGuide: Guide = {
       id: "from-the-miles",
       heading: "Work it out from the miles, not the clock",
       paragraphs: [
-        "People often think of a ride in hours: a 2-hour drive, a 6-hour drive. Gas depends on miles, so turn the time into miles first. Your map app shows both for the route.",
+        "If you know the drive in hours, turn it into miles first: gas depends on miles, and your map app shows both for the route.",
         "Then divide the miles by the car’s fuel economy to get gallons, and multiply by the price per gallon. If you don’t know the car’s MPG, the EPA rating on FuelEconomy.gov is a fair starting point; the car’s trip computer is better if it has one.",
         `The table below turns hours into miles at an average of ${exampleMph} mph. That speed is an example to make the arithmetic visible, not an average for U.S. highways; city traffic and stops lower it.`,
       ],
@@ -109,7 +109,7 @@ export const gasMoneyGuide: Guide = {
       heading: "Should you pay the IRS mileage rate instead?",
       paragraphs: [
         "A per-mile rate such as the IRS standard mileage rate is a different measure. For July 1 to December 31, 2026, the IRS rates are 76 cents a mile for business use, 23.5 cents for medical or military moving purposes and 14 cents for charity.",
-        `Those are tax figures for those purposes. They are not what the gas for a trip costs. In the example car, gas alone comes to ${perMileText(perMile)} a mile (${perGallonText(guideGas.us)} ÷ 30 MPG). If your group wants to share the wear on the car as well, agree on it openly; the trip calculator counts gas, tolls and parking only.`,
+        `Those are tax figures for those deductions, not what the gas for a trip costs. In the example car, gas alone comes to ${perMileText(perMile)} a mile (${perGallonText(guideGas.us)} ÷ 30 MPG). If your group wants to share the wear on the car as well, agree on it openly; the trip calculator counts gas, tolls and parking only.`,
       ],
       sourceIndexes: [1],
     },

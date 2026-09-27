@@ -202,10 +202,10 @@ export const searchContent: Record<
     description:
       "Type the miles, your MPG and who’s riding. A 500-mile drive at 30 MPG burns 16.7 gallons; price it at EIA’s weekly gas average and split it per person.",
     intro:
-      "Work out what a drive will cost in gas and what each person owes. You type the miles from your map app; the calculator uses your car’s MPG and a dated EIA gas price for the U.S., your region, state or city.",
+      "Work out what a drive will cost in gas and what each person owes. You type the miles from your map app; the calculator uses your car’s MPG and a dated EIA gas price: the U.S. average, a regional average, or one of the states and cities EIA reports.",
     steps: [
       "Enter the one-way miles from your map app, choose round trip or one way, and enter your car’s MPG.",
-      "Keep EIA’s weekly U.S. average, pick the average for your region, state or city, or type the price you expect to pay.",
+      "Keep EIA’s weekly U.S. average, pick your region (or your state or city if EIA reports it), or type the price you expect to pay.",
       "Enter how many people are in the car and whether the driver pays a share. Add tolls and parking if you want them split too.",
     ],
     faq: [

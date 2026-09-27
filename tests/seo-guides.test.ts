@@ -596,10 +596,14 @@ describe("public guide release", () => {
     const hud = "https://www.huduser.gov/portal/worstcase.html";
     // EIA Table 5.6.A was re-read on 26 Sep 2026 for the July 2026 snapshot (released 24 Sep).
     const eia = "https://www.eia.gov/electricity/monthly/";
+    // The IRS mileage-rate page was re-read on 27 Sep 2026 for the week-01 gas money guide.
+    const irs = "https://www.irs.gov/tax-professionals/standard-mileage-rates";
+    expect(sourceRegistry.find((s) => s.url === irs)?.checked).toBe("2026-09-27");
+    expect(sourceRegistry.filter((s) => s.url === irs)).toHaveLength(1);
     expect(
       sourceRegistry
         .slice(0, 6)
-        .filter((s) => s.url !== hud && s.url !== eia)
+        .filter((s) => s.url !== hud && s.url !== eia && s.url !== irs)
         .every((s) => s.checked === "2026-09-05"),
     ).toBe(true);
     expect(sourceRegistry.find((s) => s.url === eia)?.checked).toBe("2026-09-26");

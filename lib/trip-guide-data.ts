@@ -12,18 +12,22 @@ export const guideGas = {
   // Same week, EIA regions and one state (dollars per gallon, all taxes included).
   areas: [
     ["U.S. average", 4.478],
-    ["West Coast (PADD 5)", 5.6],
+    ["West Coast region", 5.6],
     ["California", 6.003],
-    ["Rocky Mountain (PADD 4)", 4.51],
-    ["Midwest (PADD 2)", 4.386],
-    ["East Coast (PADD 1)", 4.285],
-    ["Gulf Coast (PADD 3)", 3.972],
+    ["Rocky Mountain region", 4.51],
+    ["Midwest region", 4.386],
+    ["East Coast region", 4.285],
+    ["Gulf Coast region", 3.972],
   ] as [string, number][],
+  // Areas used to price I-80 state by state (same week).
+  westCoastLessCalifornia: 5.106,
+  centralAtlantic: 4.438,
 };
 export const guidePriceText = `EIA’s U.S. average of $${guideGas.us.toFixed(3)} a gallon for the week of ${guideGas.week}`;
 export const perGallonText = (n: number) => "$" + n.toFixed(3);
-/** Gas cost per mile to a tenth of a cent: $0.149. */
-export const perMileText = (n: number) => "$" + (Math.round(n * 1000) / 1000).toFixed(3);
+/** Gas cost per mile with enough decimals to redo the math from it: $0.1493. */
+export const perMileText = (n: number, digits = 4) =>
+  "$" + (Math.round(n * 10 ** digits) / 10 ** digits).toFixed(digits);
 /** Route lengths keep FHWA's two decimals: 2,552.90. */
 export const routeMiles = (n: number) =>
   new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);

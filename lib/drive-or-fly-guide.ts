@@ -27,7 +27,7 @@ export const flyDrivePeople = [1, 2, 3, 4, 5].map((people) => ({
   gasEach: flyDrive.shares[people - 1].everyone!,
 }));
 // How many round-trip miles of gas the same fares would buy, at the example car's cost per mile.
-export const breakEven = [1, 2, 4].map((people) => {
+export const breakEven = [1, 2].map((people) => {
   const fares = new D(btsFare.roundTrip).mul(people);
   const miles = fares.div(flyDrive.costPerMile);
   return {
@@ -38,6 +38,8 @@ export const breakEven = [1, 2, 4].map((people) => {
   };
 });
 const tens = (n: number) => number(Math.round(n / 10) * 10, 0);
+// FHWA Route Log Table 1: I-80 end to end, the longest of the guide's cross-country examples.
+export const i80Miles = 2891.59;
 export const drivingHours = new D(flyDrive.miles).div(60).toNumber();
 
 export const driveOrFlyGuide: Guide = {
@@ -45,11 +47,11 @@ export const driveOrFlyGuide: Guide = {
   tool: "trip",
   title: "Is It Cheaper to Drive or Fly? Gas vs. Airfare Per Person",
   heading: "Is it cheaper to drive or fly?",
-  description: `Airfare is paid per traveler; gas is shared. At BTS’s $${btsFare.roundTrip} average round-trip fare, four people pay ${dollars(flyDrivePeople[3].fares)} to fly. Compare that with the gas for your drive.`,
-  intro: `It depends mostly on how many people are going. Airfare is paid per traveler, while the gas for a car is shared by everyone in it. The Bureau of Transportation Statistics puts the average U.S. domestic round-trip fare at $${btsFare.roundTrip} for the ${btsFare.quarter}, so four people would spend about ${dollars(flyDrivePeople[3].fares)} on tickets. Driving 600 miles each way in a 30-MPG car costs ${usd(flyDrive.fuel)} in gas for the whole car at ${guidePriceText}. The drive is an example, and neither figure is the full cost of the trip.`,
+  description: `In gas alone, driving usually wins: BTS’s $${btsFare.roundTrip} average round-trip fare buys gas for about ${tens(breakEven[0].eachWay)} miles each way in a 30-MPG car. Lodging and time can flip it.`,
+  intro: `In gas alone, driving usually costs less. The Bureau of Transportation Statistics puts the average U.S. domestic round-trip fare at $${btsFare.roundTrip} for the ${btsFare.quarter}. At ${guidePriceText}, that one ticket buys the gas for about ${tens(breakEven[0].eachWay)} miles each way in a 30-MPG car, and two tickets buy gas for about ${tens(breakEven[1].eachWay)} miles each way, farther than driving I-80 end to end. What can make flying cheaper is everything besides gas: nights in hotels, meals, days on the road and a car at the other end. The 30-MPG car is an example; the fare is a national average.`,
   quickAnswer: [
     "Fares multiply with each traveler; the gas for one car doesn’t.",
-    `For one traveler, the average round-trip fare buys the gas for about ${tens(breakEven[0].miles)} miles of driving in a 30-MPG car at ${perGallonText(guideGas.us)} a gallon; for four travelers, about ${tens(breakEven[2].miles)} miles.`,
+    `Gas-only break-even for one traveler: about ${tens(breakEven[0].eachWay)} miles each way (30 MPG, ${perGallonText(guideGas.us)} a gallon). For two or more travelers, about ${tens(breakEven[1].eachWay)} miles each way or more, longer than I-80’s 2,891.59 miles.`,
     "Gas is only part of driving’s cost, and the ticket is only part of flying’s. Add lodging, meals, bags, parking and a car at the other end before you decide.",
     "Time is the other side of the decision: a 1,200-mile round trip is about 20 hours of driving at an average of 60 mph.",
   ],
@@ -96,9 +98,11 @@ export const driveOrFlyGuide: Guide = {
     },
     {
       id: "break-even",
+      sourceIndexes: [0, 1, 2],
       heading: "How far could you drive for the price of the tickets?",
       paragraphs: [
-        `Another way to read the numbers: divide the fares by the car’s gas cost per mile. At 30 MPG and ${perGallonText(guideGas.us)} a gallon, gas costs ${perMileText(flyDrive.costPerMile)} a mile (${perGallonText(guideGas.us)} ÷ 30).`,
+        `Divide the fares by the car’s gas cost per mile. At 30 MPG and ${perGallonText(guideGas.us)} a gallon, gas costs ${perMileText(flyDrive.costPerMile, 5)} a mile (${perGallonText(guideGas.us)} ÷ 30).`,
+        `For one traveler, gas matches the average fare at about ${tens(breakEven[0].eachWay)} miles each way. For two, it takes about ${tens(breakEven[1].eachWay)} miles each way, which is longer than driving I-80 from end to end (${number(i80Miles, 2)} miles by FHWA’s count), so for two or more travelers, the gas for a drive as long as I-80 end to end still costs less than their average fares.`,
       ],
       table: {
         caption: `Round-trip miles of gas the average fares would buy (30 MPG, ${perGallonText(guideGas.us)} a gallon)`,
@@ -110,7 +114,7 @@ export const driveOrFlyGuide: Guide = {
           number(b.eachWay, 0),
         ]),
         notes: [
-          "A derived comparison: fares ÷ gas cost per mile. It counts gas only, so it overstates how far driving stays cheaper once lodging, meals and wear are added.",
+          "A derived comparison: fares ÷ gas cost per mile, from unrounded values. It counts gas only, so it overstates how far driving stays cheaper once lodging, meals and wear are added.",
           "A car that gets fewer miles per gallon, or higher gas prices, shortens these distances in proportion.",
         ],
       },
@@ -119,7 +123,7 @@ export const driveOrFlyGuide: Guide = {
       id: "fare-leaves-out",
       heading: "What the average fare leaves out",
       paragraphs: [
-        `BTS counts the ticket price including taxes and required fees. It does not include optional fees such as checked bags, seat selection and upgrades. For one-way tickets, the ${btsFare.quarter} average was $${btsFare.oneWay}.`,
+        `BTS counts the ticket price including taxes and required fees. It does not include fees for optional services, such as baggage fees, seat upgrades and choosing an assigned seat. For one-way tickets, the ${btsFare.quarter} average was $${btsFare.oneWay}.`,
         "Flying also brings costs that aren’t on the ticket: getting to and from the airport, parking there, and a rental car or rides at your destination if you need them.",
       ],
       sourceIndexes: [0],
@@ -171,6 +175,12 @@ export const driveOrFlyGuide: Guide = {
       title: "EIA: Gasoline and Diesel Fuel Update",
       url: "https://www.eia.gov/petroleum/gasdiesel/",
       context: `U.S. regular gasoline, $${guideGas.us.toFixed(3)} a gallon for the week of ${guideGas.week}, released ${guideGas.released}; all taxes included. Checked September 27, 2026.`,
+    },
+    {
+      title: "FHWA: Route Log and Finder List, Table 1 (Main Routes)",
+      url: "https://www.fhwa.dot.gov/planning/national_highway_system/interstate_highway_system/routefinder/table01.cfm",
+      context:
+        "I-80 is 2,891.59 miles end to end (routes as of December 31, 2025; page updated March 10, 2026). Checked September 27, 2026. Used only to put the break-even distance in context.",
     },
     {
       title: "RealCostTools: trip gas cost methodology",

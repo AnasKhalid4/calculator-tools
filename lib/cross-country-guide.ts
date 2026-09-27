@@ -20,6 +20,42 @@ export const interstates = [
 ];
 export const crossCountryMpgs = [20, 25, 30, 40];
 export const i80 = guideTrip({ distance: interstates[0].miles, mpg: 25, people: 4 });
+// I-80 priced state by state: FHWA's state miles, each at the EIA average for the area it lies
+// in (states in each region from EIA's "States and cities by PADD" map, read 27 Sep 2026).
+export const i80BySegment = [
+  { states: "California", miles: 203.08, area: "California", price: guideGas.areas[2][1] },
+  {
+    states: "Nevada",
+    miles: 410.46,
+    area: "West Coast less California",
+    price: guideGas.westCoastLessCalifornia,
+  },
+  {
+    states: "Utah, Wyoming",
+    miles: 194.77 + 402.59,
+    area: "Rocky Mountain region",
+    price: guideGas.areas[3][1],
+  },
+  {
+    states: "Nebraska, Iowa, Illinois, Indiana, Ohio",
+    miles: 455.18 + 293.52 + 163.52 + 151.59 + 237.11,
+    area: "Midwest region",
+    price: guideGas.areas[4][1],
+  },
+  {
+    states: "Pennsylvania, New Jersey",
+    miles: 311.21 + 68.56,
+    area: "Central Atlantic region",
+    price: guideGas.centralAtlantic,
+  },
+].map((seg) => ({
+  ...seg,
+  miles: new D(seg.miles).toDecimalPlaces(2).toNumber(),
+  cost: fuelCost(new D(seg.miles).toDecimalPlaces(2), 25, seg.price).toNumber(),
+}));
+export const i80Weighted = i80BySegment
+  .reduce((sum, seg) => sum.plus(seg.cost), new D(0))
+  .toNumber();
 export const i80Round = guideTrip({ distance: interstates[0].miles, mpg: 25, tripType: "round" });
 // 500 miles at 25 MPG is 20 gallons: the price of the same 20 gallons in each area.
 export const regionalGallons = new D(500).div(25).toNumber();
@@ -35,9 +71,10 @@ export const crossCountryGuide: Guide = {
   title: "How Much Does It Cost to Drive Across the Country in Gas?",
   heading: "How much does it cost to drive across the country?",
   description: `Gas for the full length of I-80, 2,891.59 miles, is ${usd(i80.fuel)} at 25 MPG and $${guideGas.us.toFixed(3)} a gallon. See the gas by route and MPG, and what else to budget.`,
-  intro: `In gas alone, driving I-80 from end to end, 2,891.59 miles by the Federal Highway Administration’s count, takes ${number(i80.gallons, 1)} gallons in a car that gets 25 MPG. At ${guidePriceText}, that’s ${usd(i80.fuel)}, or ${usd(i80.shares[1].everyone!)} each for two people. The car’s MPG is an example and the price is a national average, and gas is only one line of a cross-country budget.`,
+  intro: `In gas alone, driving I-80 from end to end, 2,891.59 miles by the Federal Highway Administration’s count, takes ${number(i80.gallons, 4)} gallons in a car that gets 25 MPG. At ${guidePriceText}, that’s ${usd(i80.fuel)}, or ${usd(i80.shares[1].everyone!)} each for two people. The car’s MPG is an example and the price is a national average, and gas is only one line of a cross-country budget.`,
   quickAnswer: [
-    `Gas for one crossing: ${usd(guideTrip({ distance: interstates[2].miles, mpg: 30 }).fuel)} to ${usd(guideTrip({ distance: interstates[0].miles, mpg: 20 }).fuel)} across the three routes and 20 to 30 MPG in the table below, at the U.S. average price.`,
+    `Gas for one crossing: ${usd(guideTrip({ distance: interstates[2].miles, mpg: 40 }).fuel)} to ${usd(guideTrip({ distance: interstates[0].miles, mpg: 20 }).fuel)} across the three routes and 20 to 40 MPG in the table below, at the U.S. average price.`,
+    `Priced state by state at each area’s average, I-80 at 25 MPG comes to ${usd(i80Weighted)}, not ${usd(i80.fuel)}, because California and Nevada gas costs more.`,
     "Your car’s MPG moves the total more than the choice of route does.",
     "Where you fill up matters: the same week’s regional averages ran from $3.972 on the Gulf Coast to $5.600 on the West Coast.",
     "Lodging, food, tolls and wear are separate from the gas.",
@@ -61,7 +98,7 @@ export const crossCountryGuide: Guide = {
       id: "gas-by-route",
       heading: "Gas for three cross-country Interstates",
       paragraphs: [
-        "There’s no single cross-country distance. The Federal Highway Administration lists the length of each Interstate, which gives three well-defined coast-to-coast drives to compare. Your door-to-door route will be longer or shorter, and your map app gives the real miles.",
+        "There’s no single cross-country distance. The Federal Highway Administration lists the length of each Interstate, which gives three well-defined cross-country drives to compare. Your door-to-door route will be longer or shorter, and your map app gives the real miles.",
       ],
       table: {
         caption: `Gas to drive each Interstate end to end, one way, at ${perGallonText(guideGas.us)} a gallon (EIA U.S. average, week of ${guideGas.week})`,
@@ -72,7 +109,7 @@ export const crossCountryGuide: Guide = {
         ]),
         notes: [
           "Miles ÷ MPG × price, calculated with the trip gas cost engine. The route lengths are FHWA’s end-to-end Interstate lengths, which include sections shared with other Interstates.",
-          "A national average price is used for the whole drive. Real prices change from state to state, which the next section shows.",
+          "A national average price is used for the whole drive. Real prices change from state to state, which the next sections show.",
         ],
       },
       sourceIndexes: [0, 1],
@@ -95,24 +132,53 @@ export const crossCountryGuide: Guide = {
       sourceIndexes: [0],
     },
     {
+      id: "i80-by-region",
+      heading: "I-80 priced where you’d actually buy the gas",
+      paragraphs: [
+        "Using one national price for the whole drive is a shortcut. FHWA lists I-80’s miles in each state, and EIA publishes an average for each region, so the crossing can be priced piece by piece.",
+      ],
+      table: {
+        caption: `I-80 end to end at 25 MPG, each stretch at EIA’s average for its area (week of ${guideGas.week})`,
+        headers: ["States", "FHWA miles", "EIA area", "Price per gallon", "Gas"],
+        rows: i80BySegment.map((seg) => [
+          seg.states,
+          routeMiles(seg.miles),
+          seg.area,
+          perGallonText(seg.price),
+          usd(seg.cost),
+        ]),
+        notes: [
+          `Total: ${usd(i80Weighted)}, compared with ${usd(i80.fuel)} at the U.S. average. Each row is its miles ÷ 25 MPG × its area’s price; the total adds the rows before rounding.`,
+          "Nevada is priced at EIA’s “West Coast less California” average and Pennsylvania and New Jersey at the Central Atlantic average, the EIA areas those states fall in. Where exactly you fill up still moves the total.",
+        ],
+      },
+      sourceIndexes: [0, 1, 4],
+    },
+    {
       id: "round-trip",
       heading: "Moving one way, or driving back?",
       paragraphs: [
         `A one-way move pays for one crossing. If you’re driving back, the gas doubles: ${usd(i80Round.fuel)} for I-80 end to end and back at 25 MPG and ${perGallonText(guideGas.us)} a gallon.`,
-        "If you’re driving a rental truck or towing a trailer, use that vehicle’s own fuel economy, not your car’s rating. The gas estimate changes in proportion.",
+        "If you’re driving a rental truck or towing a trailer, use that vehicle’s own fuel economy, not your car’s rating, and if it takes diesel, type a diesel price in the calculator. The estimate changes in proportion.",
       ],
     },
     {
       id: "split",
       heading: "Splitting the gas between drivers and passengers",
       paragraphs: [
-        `Shared long drives are where splitting matters most. The ${usd(i80.fuel)} I-80 crossing at 25 MPG divides like this when everyone in the car pays an equal share:`,
+        `The ${usd(i80.fuel)} I-80 crossing at 25 MPG divides like this, with the driver paying a share or not:`,
       ],
       table: {
         caption: `Each person’s share of ${usd(i80.fuel)} in gas (I-80 end to end, 25 MPG, ${perGallonText(guideGas.us)} a gallon)`,
-        headers: ["People in the car", "Each person’s share"],
-        rows: i80.shares.slice(0, 4).map((s) => [String(s.people), usd(s.everyone!)]),
-        notes: ["Shares rounded to the cent. The calculator also shows a passengers-only split."],
+        headers: ["People in the car", "Everyone pays, driver included", "Passengers only"],
+        rows: i80.shares
+          .slice(0, 4)
+          .map((s) => [
+            String(s.people),
+            usd(s.everyone!),
+            s.passengers === null ? "—" : usd(s.passengers),
+          ]),
+        notes: ["Shares rounded to the cent. A solo driver has no passengers to share with."],
       },
       links: [
         {
@@ -181,6 +247,12 @@ export const crossCountryGuide: Guide = {
       title: "RealCostTools: trip gas cost methodology",
       url: "https://realcosttools.online/methodology/trip-gas-cost",
       context: "The formulas behind every amount in this guide.",
+    },
+    {
+      title: "EIA: States and cities by PADD for retail motor gasoline",
+      url: "https://www.eia.gov/petroleum/gasdiesel/gas_geographies.php#statesmap",
+      context:
+        "EIA’s map of which states fall in each gasoline price region (Nevada in the West Coast region; Utah and Wyoming in Rocky Mountain; Nebraska to Ohio in the Midwest; Pennsylvania and New Jersey in Central Atlantic). Checked September 27, 2026.",
     },
   ],
 };

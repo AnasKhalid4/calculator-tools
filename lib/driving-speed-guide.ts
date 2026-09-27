@@ -13,11 +13,15 @@ export const speedMpg = [
   { mph: 75, mpg: 32 },
 ];
 export const speedMiles = 500;
+// Gas is shown to the cent and time to a tenth of a minute; the comparisons below are worked
+// from those shown figures, so a reader subtracting the table's numbers gets the same answers.
+const cents = (n: number) => new D(n).toDecimalPlaces(2);
+const tenths = (n: number) => new D(n).toDecimalPlaces(1);
 export const speedRows = speedMpg.map(({ mph, mpg }) => ({
   mph,
   mpg,
   r: guideTrip({ distance: speedMiles, mpg }),
-  minutes: new D(speedMiles).div(mph).mul(60).toNumber(),
+  minutes: tenths(new D(speedMiles).div(mph).mul(60).toNumber()).toNumber(),
 }));
 const at = (mph: number) => speedRows.find((row) => row.mph === mph)!;
 export const speedPairs = [
@@ -25,7 +29,7 @@ export const speedPairs = [
   [65, 75],
   [55, 75],
 ].map(([slow, fast]) => {
-  const extraGas = new D(at(fast).r.fuel).minus(at(slow).r.fuel);
+  const extraGas = cents(at(fast).r.fuel).minus(cents(at(slow).r.fuel));
   const minutesSaved = new D(at(slow).minutes).minus(at(fast).minutes);
   return {
     slow,
@@ -46,12 +50,13 @@ export const ownCar = {
 export const drivingSpeedGuide: Guide = {
   slug: "does-driving-slower-save-gas",
   tool: "trip",
-  title: "Does Driving Slower Save Gas? What 65 vs. 75 MPH Costs",
+  title: "Does Driving Slower Save Gas? What 65 vs. 75 mph Costs",
   heading: "Does driving slower save gas?",
   description: `Yes, at highway speeds. In a DOE model of a midsize car, MPG falls from 38 at 65 mph to 32 at 75: on 500 miles, ${usd(fastVsSlow.extraGas)} more gas to save about an hour.`,
-  intro: `Yes, at highway speeds. FuelEconomy.gov says gas mileage usually decreases rapidly above 50 mph, and a model the Department of Energy publishes for a midsize gasoline car peaks at 45 MPG at 55 mph, then falls to 38 MPG at 65 and 32 MPG at 75. On a 500-mile drive at ${guidePriceText}, cruising at 75 instead of 65 costs ${usd(fastVsSlow.extraGas)} more in gas and saves ${number(fastVsSlow.minutesSaved, 0)} minutes. That’s one modeled car, not a measurement of yours.`,
+  intro: `Yes, at highway speeds. FuelEconomy.gov says gas mileage usually decreases rapidly above 50 mph, and a model the Department of Energy publishes for a midsize gasoline car peaks at 45 MPG at 55 mph, then falls to 38 MPG at 65 and 32 MPG at 75. On a 500-mile drive at ${guidePriceText}, cruising at 75 instead of 65 costs ${usd(fastVsSlow.extraGas)} more in gas and saves ${number(fastVsSlow.minutesSaved, 1)} minutes. That’s one modeled car, not a measurement of yours.`,
   quickAnswer: [
     "Above about 50 mph, gas mileage usually drops quickly as speed rises (FuelEconomy.gov).",
+    "Slower isn’t always cheaper: in DOE’s model the car does best at 55 mph and uses a little more gas at 45.",
     `In DOE’s midsize-car model, 75 mph instead of 65 mph costs about ${usd(fastVsSlow.perHour)} in extra gas for each hour saved, at ${perGallonText(guideGas.us)} a gallon.`,
     "FuelEconomy.gov puts the benefit of slowing down 5 to 10 mph at 7% to 14% better fuel economy.",
     "Roof cargo boxes, extra weight and aggressive driving cost gas on a road trip too.",
@@ -76,6 +81,7 @@ export const drivingSpeedGuide: Guide = {
       heading: "How much fuel economy drops with speed",
       paragraphs: [
         "The Department of Energy’s Alternative Fuels Data Center publishes modeled fuel economy at four steady speeds for three midsize cars. The gasoline car’s figures, applied to a 500-mile drive:",
+        "The model’s gasoline car gets its best fuel economy at 55 mph, so slowing below that doesn’t keep saving: at 45 mph it uses a little more gas than at 55. The savings come from coming down from highway speeds, not from crawling.",
       ],
       table: {
         caption: `A midsize gasoline car at steady speeds (DOE model) over ${speedMiles} miles, at ${perGallonText(guideGas.us)} a gallon (EIA U.S. average, week of ${guideGas.week})`,
@@ -83,13 +89,13 @@ export const drivingSpeedGuide: Guide = {
         rows: speedRows.map(({ mph, mpg, r, minutes }) => [
           `${mph} mph`,
           String(mpg),
-          number(r.gallons, 1),
+          number(r.gallons, 2),
           usd(r.fuel),
-          `${Math.floor(minutes / 60)} h ${Math.round(minutes % 60)} min`,
+          `${Math.floor(minutes / 60)} h ${number(minutes % 60, 1)} min`,
         ]),
         notes: [
           "MPG figures are modeled for one midsize conventional gasoline car (Oak Ridge National Laboratory, Transportation Energy Data Book #39, Table 4.33, from Argonne’s Autonomie model). The same chart shows a hybrid losing efficiency more evenly between 45 and 75 mph. Your car will differ.",
-          "Driving time is miles ÷ speed at a constant speed, with no stops. Gas is calculated with the trip gas cost engine.",
+          "Driving time is miles ÷ speed at a constant speed, with no stops, to a tenth of a minute. Gas is miles ÷ MPG × price from the trip gas cost engine, using unrounded gallons.",
         ],
       },
       sourceIndexes: [0, 2],
@@ -106,11 +112,11 @@ export const drivingSpeedGuide: Guide = {
         rows: speedPairs.map((p) => [
           `${p.slow} → ${p.fast} mph`,
           usd(p.extraGas),
-          `${number(p.minutesSaved, 0)} min`,
+          `${number(p.minutesSaved, 1)} min`,
           usd(p.perHour),
         ]),
         notes: [
-          "Derived from the table above: extra gas ÷ hours saved. At a higher gas price, every amount rises in proportion.",
+          "Worked from the rounded figures in the table above: extra gas ÷ (minutes saved ÷ 60). At a higher gas price, every amount rises in proportion.",
         ],
       },
     },
@@ -119,7 +125,7 @@ export const drivingSpeedGuide: Guide = {
       heading: "Estimate it for your own car",
       paragraphs: [
         "You can’t look up your car’s MPG at 75 mph, but you can bracket it. FuelEconomy.gov estimates that slowing down 5 to 10 mph improves fuel economy by 7% to 14% on average.",
-        `Run the trip calculator twice: once with your usual MPG, once with a lower MPG for the faster pace. For example, 1,000 miles at 30 MPG costs ${usd(ownCar.usual.fuel)} at ${perGallonText(guideGas.us)} a gallon; at 27 MPG, 10% lower, it costs ${usd(ownCar.slower.fuel)}, a difference of ${usd(new D(ownCar.slower.fuel).minus(ownCar.usual.fuel).toNumber())}.`,
+        `Run the trip calculator twice: once with your usual MPG, once with a lower MPG for the faster pace. For example, 1,000 miles at 30 MPG costs ${usd(ownCar.usual.fuel)} at ${perGallonText(guideGas.us)} a gallon; at 27 MPG, 10% lower, it costs ${usd(ownCar.slower.fuel)}, a difference of ${usd(new D(ownCar.slower.fuel).toDecimalPlaces(2).minus(new D(ownCar.usual.fuel).toDecimalPlaces(2)).toNumber())}.`,
         "Your trip computer’s average MPG over a long highway stretch is the best number to start from.",
       ],
       sourceIndexes: [1],

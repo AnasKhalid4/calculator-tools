@@ -18,12 +18,31 @@ export const gasRetrieved = longDate(snapshot.retrievedAt);
 /** EIA prints three decimals: $4.478. */
 export const perGallon = (n: number) => "$" + n.toFixed(3);
 const perMile = (n: number) => "$" + (Math.round(n * 1000) / 1000).toFixed(3);
+/** EIA's region name without the "PADD" code: "East Coast (PADD1)" → "East Coast". */
+export const areaName = (a: GasArea) =>
+  a.kind === "national" ? "U.S." : a.name.replace(/\s*\(PADD\w*\)/, "");
 export function areaLabel(a: GasArea) {
   if (a.kind === "national") return "U.S. average";
   if (a.kind === "state") return `${a.name} (state)`;
   if (a.kind === "city") return `${a.name} (city)`;
-  return a.name;
+  return `${areaName(a)} (region)`;
 }
+// The states in each EIA gasoline region, from EIA's "States and cities by PADD for retail motor
+// gasoline" map (https://www.eia.gov/petroleum/gasdiesel/gas_geographies.php#statesmap, read
+// 27 Sep 2026), so a visitor whose state has no average of its own can find their region.
+export const regionStates: Record<string, string> = {
+  r10: "the New England, Central Atlantic and Lower Atlantic states below",
+  r1x: "Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island and Vermont",
+  r1y: "Delaware, Maryland, New Jersey, New York and Pennsylvania",
+  r1z: "Florida, Georgia, North Carolina, South Carolina, Virginia and West Virginia",
+  r20: "Illinois, Indiana, Iowa, Kansas, Kentucky, Michigan, Minnesota, Missouri, Nebraska, North Dakota, Ohio, Oklahoma, South Dakota, Tennessee and Wisconsin",
+  r30: "Alabama, Arkansas, Louisiana, Mississippi, New Mexico and Texas",
+  r40: "Colorado, Idaho, Montana, Utah and Wyoming",
+  r50: "Alaska, Arizona, California, Hawaii, Nevada, Oregon and Washington",
+  r5xca: "Alaska, Arizona, Hawaii, Nevada, Oregon and Washington",
+};
+export const gasRegionMapUrl =
+  "https://www.eia.gov/petroleum/gasdiesel/gas_geographies.php#statesmap";
 
 // The calculator opens on an illustrative trip (not a typical or average trip) priced at EIA's
 // latest weekly U.S. average, so the opening price is always the dated figure shown beside it.
@@ -124,7 +143,7 @@ export function tripResult(input: unknown): ResultView {
     eia = area !== undefined && area.value === d.gas,
     round = d.tripType === "round";
   const priceNote = eia
-    ? `EIA’s ${area.kind === "national" ? "U.S." : area.name} average for the week of ${gasWeek}`
+    ? `EIA’s ${areaName(area)} average for the week of ${gasWeek}`
     : "the price you entered";
   const who =
     d.people === 1
@@ -138,10 +157,10 @@ export function tripResult(input: unknown): ResultView {
     primary: r.total,
     label: `Your ${number(r.miles, 1)}-mile ${round ? "round trip" : "trip"}`,
     unit: d.tolls > 0 ? "in gas, tolls and parking" : "in gas",
-    interpretation: `${who} That’s ${number(r.gallons, 1)} gallons at ${perGallon(d.gas)} a gallon, ${priceNote}.`,
+    interpretation: `${who} That’s ${number(r.gallons, 2)} gallons at ${perGallon(d.gas)} a gallon, ${priceNote}.`,
     metrics: [
       m(d.people === 1 ? "You pay" : "Each person pays", money(r.perPerson, 2)),
-      m("Gallons of gas", number(r.gallons, 1)),
+      m("Gallons of gas", number(r.gallons, 2)),
       m("Gas cost per mile", perMile(r.costPerMile)),
       m("Miles per $20 of gas", number(r.milesPer20, 0) + " miles"),
     ],
@@ -174,11 +193,11 @@ export function tripResult(input: unknown): ResultView {
       "Your MPG on this trip can differ from the rating. FuelEconomy.gov says speeding, rapid acceleration and braking can lower gas mileage by roughly 15% to 30% at highway speeds, and a large roof-top cargo box by around 10% to 25% at Interstate speeds.",
       ...(eia
         ? [
-            "EIA’s weekly price is an average of retail prices in the area, all taxes included. The station where you fill up may charge more or less.",
+            "EIA’s weekly price is an average of regular gasoline retail prices in the area, all taxes included. The station where you fill up may charge more or less, and premium or diesel costs more.",
           ]
         : []),
-      "Gas and the tolls or parking you entered only. Wear, maintenance, insurance and depreciation aren’t included, and no IRS mileage rate is used: it is a tax figure that covers much more than gas.",
-      "Shares are rounded to the cent, so they can differ from the total by a cent or two.",
+      "Gas and the tolls or parking you entered only. Wear, maintenance, insurance and depreciation aren’t included. No IRS mileage rate is used: those are tax figures for business, medical, military moving and charity deductions, not the cost of a trip’s gas.",
+      "Gallons are rounded for display; dollar amounts use the unrounded gallons. Shares are rounded to the cent, so they can differ from the total by a cent or two.",
     ],
     insightTitle: "Other ways to look at it",
     insights: [
@@ -187,7 +206,9 @@ export function tripResult(input: unknown): ResultView {
         otherShare === null ? "Needs at least one passenger" : money(otherShare, 2) + " each",
       ),
       ...(round ? [m("Gas for each direction", money(r.fuel / 2, 2))] : []),
-      m("Gas per person, before tolls and parking", money(r.fuelPerPerson, 2)),
+      ...(d.tolls > 0
+        ? [m("Gas per person, before tolls and parking", money(r.fuelPerPerson, 2))]
+        : []),
     ],
     table: {
       caption: "Each person’s share of the trip total, by group size",

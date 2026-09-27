@@ -9,6 +9,8 @@ import { searchContent } from "../lib/search-content";
 import { tripResult, tripToolDefault, usGas, normalizeTrip } from "../lib/trip-tool";
 import { tools, toolGroups, toolsInGroup } from "../lib/catalog";
 import gas from "../data/eia-gasoline-weekly.json";
+import { renderToStaticMarkup } from "react-dom/server";
+import { CostExamples } from "../components/cost-examples";
 
 const text = (g: Guide) =>
   [
@@ -29,7 +31,8 @@ describe("week-01 guides quote the dated 21 Sep 2026 EIA price", () => {
     const t = text(gasMoneyGuide);
     expect(t).toContain("uses 4 gallons");
     expect(t).toContain("that’s $17.91: $8.96 each");
-    expect(t).toContain("about $0.149 a mile");
+    expect(t).toContain("about $0.1493 a mile");
+    expect(t).not.toMatch(/People often|covers much more|covers far more/);
     expect(table(gasMoneyGuide, "from-the-miles")).toEqual([
       ["1 hour", "60", "2", "$8.96", "$4.48", "$2.99"],
       ["2 hours", "120", "4", "$17.91", "$8.96", "$5.97"],
@@ -56,21 +59,40 @@ describe("week-01 guides quote the dated 21 Sep 2026 EIA price", () => {
     ]);
     expect(table(crossCountryGuide, "where-you-fill-up")).toEqual([
       ["U.S. average", "$4.478", "$89.56"],
-      ["West Coast (PADD 5)", "$5.600", "$112.00"],
+      ["West Coast region", "$5.600", "$112.00"],
       ["California", "$6.003", "$120.06"],
-      ["Rocky Mountain (PADD 4)", "$4.510", "$90.20"],
-      ["Midwest (PADD 2)", "$4.386", "$87.72"],
-      ["East Coast (PADD 1)", "$4.285", "$85.70"],
-      ["Gulf Coast (PADD 3)", "$3.972", "$79.44"],
+      ["Rocky Mountain region", "$4.510", "$90.20"],
+      ["Midwest region", "$4.386", "$87.72"],
+      ["East Coast region", "$4.285", "$85.70"],
+      ["Gulf Coast region", "$3.972", "$79.44"],
     ]);
     const t = text(crossCountryGuide);
-    expect(t).toContain("takes 115.7 gallons");
+    // 2,891.59 ÷ 25 = 115.6636 gallons exactly; × $4.478 = $517.9416.
+    expect(t).toContain("takes 115.6636 gallons");
+    expect(t).toContain("Gas for one crossing: $275.13 to $647.43");
+    expect(t).not.toContain("coast-to-coast");
+    // I-80 by FHWA state miles, each at its EIA area's average, 25 MPG.
+    expect(table(crossCountryGuide, "i80-by-region")).toEqual([
+      ["California", "203.08", "California", "$6.003", "$48.76"],
+      ["Nevada", "410.46", "West Coast less California", "$5.106", "$83.83"],
+      ["Utah, Wyoming", "597.36", "Rocky Mountain region", "$4.510", "$107.76"],
+      [
+        "Nebraska, Iowa, Illinois, Indiana, Ohio",
+        "1,300.92",
+        "Midwest region",
+        "$4.386",
+        "$228.23",
+      ],
+      ["Pennsylvania, New Jersey", "379.77", "Central Atlantic region", "$4.438", "$67.42"],
+    ]);
+    // 48.7636 + 83.8323 + 107.7637 + 228.2334 + 67.4168 = 536.0098.
+    expect(t).toContain("I-80 at 25 MPG comes to $536.01, not $517.94");
     expect(t).toContain("$1,035.88 for I-80 end to end and back");
-    expect(table(crossCountryGuide, "split").map((r) => r[1])).toEqual([
-      "$517.94",
-      "$258.97",
-      "$172.65",
-      "$129.49",
+    expect(table(crossCountryGuide, "split")).toEqual([
+      ["1", "$517.94", "—"],
+      ["2", "$258.97", "$517.94"],
+      ["3", "$172.65", "$258.97"],
+      ["4", "$129.49", "$172.65"],
     ]);
   });
   it("drive or fly: BTS fares against the gas for a 1,200-mile round trip", () => {
@@ -85,27 +107,31 @@ describe("week-01 guides quote the dated 21 Sep 2026 EIA price", () => {
     expect(table(driveOrFlyGuide, "break-even")).toEqual([
       ["1", "$535", "3,584", "1,792"],
       ["2", "$1,070", "7,168", "3,584"],
-      ["4", "$2,140", "14,337", "7,168"],
     ]);
     const t = text(driveOrFlyGuide);
-    expect(t).toContain("about 3,580 miles");
-    expect(t).toContain("about 14,340 miles");
+    expect(driveOrFlyGuide.intro).toMatch(/^In gas alone, driving usually costs less\./);
+    expect(t).toContain("about 1,790 miles each way");
+    expect(t).toContain("about 3,580 miles each way");
+    expect(t).toContain("gas costs $0.14927 a mile");
+    expect(t).not.toContain("depends mostly on how many people");
     expect(t).toContain("is 20 hours behind the wheel");
   });
   it("driving slower: DOE midsize-car MPG by speed over 500 miles", () => {
     expect(table(drivingSpeedGuide, "mpg-by-speed")).toEqual([
-      ["45 mph", "43", "11.6", "$52.07", "11 h 7 min"],
-      ["55 mph", "45", "11.1", "$49.76", "9 h 5 min"],
-      ["65 mph", "38", "13.2", "$58.92", "7 h 42 min"],
-      ["75 mph", "32", "15.6", "$69.97", "6 h 40 min"],
+      ["45 mph", "43", "11.63", "$52.07", "11 h 6.7 min"],
+      ["55 mph", "45", "11.11", "$49.76", "9 h 5.5 min"],
+      ["65 mph", "38", "13.16", "$58.92", "7 h 41.5 min"],
+      ["75 mph", "32", "15.63", "$69.97", "6 h 40 min"],
     ]);
+    // Worked from the shown figures: $58.92 − $49.76 = $9.16 over 84 min → $6.54 an hour.
     expect(table(drivingSpeedGuide, "time-vs-gas")).toEqual([
-      ["55 → 65 mph", "$9.17", "84 min", "$6.55"],
-      ["65 → 75 mph", "$11.05", "62 min", "$10.77"],
-      ["55 → 75 mph", "$20.21", "145 min", "$8.34"],
+      ["55 → 65 mph", "$9.16", "84 min", "$6.54"],
+      ["65 → 75 mph", "$11.05", "61.5 min", "$10.78"],
+      ["55 → 75 mph", "$20.21", "145.5 min", "$8.33"],
     ]);
+    expect(text(drivingSpeedGuide)).toContain("at 45 mph it uses a little more gas than at 55");
     expect(text(drivingSpeedGuide)).toContain(
-      "costs $149.27 at $4.478 a gallon; at 27 MPG, 10% lower, it costs $165.85, a difference of $16.59",
+      "costs $149.27 at $4.478 a gallon; at 27 MPG, 10% lower, it costs $165.85, a difference of $16.58",
     );
   });
   it("worked examples come from the same engine", () => {
@@ -136,7 +162,7 @@ describe("trip tool page and result", () => {
   const price = gas.prices[0].value;
   const cents = (n: number) =>
     "$" +
-    (Math.round(n * 100) / 100).toLocaleString("en-US", {
+    (Math.round(n * 100 + 1e-9) / 100).toLocaleString("en-US", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
@@ -168,6 +194,14 @@ describe("trip tool page and result", () => {
     expect(r.primary).toBeCloseTo((500 / 30) * price, 10);
     expect(r.interpretation).toContain("Split 3 ways, that’s");
     expect(r.interpretation).toContain("EIA’s U.S. average for the week of");
+    expect(r.interpretation).toContain(`That’s 16.67 gallons`);
+    expect(r.insights.map((i) => i.label)).not.toContain(
+      "Gas per person, before tolls and parking",
+    );
+    const east = gas.prices.find((p) => p.id === "r10")!;
+    expect(
+      tripResult({ ...tripToolDefault, priceArea: "r10", gas: east.value }).interpretation,
+    ).toContain("EIA’s East Coast average");
     expect(r.interpretation).not.toContain("average average");
     expect(r.table?.selected).toBe(2);
     expect(r.table?.selectedNote).toBe("(your group)");
@@ -190,6 +224,26 @@ describe("trip tool page and result", () => {
     expect(p.interpretation).toContain("The passenger pays all $");
     expect(p.interpretation).not.toContain("Split 1 way");
     expect(p.insights[0]).toMatchObject({ label: "If the driver paid a share too" });
+  });
+});
+
+describe("tool page cost examples", () => {
+  it("prices the round-trip table and the split at the opening EIA price", () => {
+    const price = gas.prices[0].value;
+    const html = renderToStaticMarkup(CostExamples({ id: "trip" }));
+    const cents = (n: number) =>
+      "$" +
+      (Math.round(n * 100 + 1e-9) / 100).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+    // Round trips: 2 × one-way miles ÷ MPG × price.
+    for (const miles of [100, 250, 500])
+      for (const mpg of [25, 30, 40]) expect(html).toContain(cents(((2 * miles) / mpg) * price));
+    // 300 miles at 30 MPG = 10 gallons; four people, then three passengers.
+    expect(html).toContain(`uses 10 gallons, or ${cents(10 * price)}`);
+    expect(html).toContain(cents((10 * price) / 4));
+    expect(html).toContain(cents((10 * price) / 3));
   });
 });
 

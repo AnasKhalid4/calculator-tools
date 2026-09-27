@@ -458,7 +458,8 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
                 checked={remember}
                 onCheckedChange={(v) => setRemember(Boolean(v))}
               />{" "}
-              Save gas price, rate, work weeks, or utilities on this device when I calculate.
+              {tool.preferenceLabel ??
+                "Save gas price, rate, work weeks, or utilities on this device when I calculate."}
             </label>
             <p className="field-hint">
               Income, debt, vehicle values, and full results are saved only when you explicitly save
@@ -510,7 +511,7 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
               key: "name",
               label: "Scenario name",
               type: "text",
-              hint: "For example: Apartment A or Three days downtown.",
+              hint: tool.scenarioExample ?? "For example: Apartment A or Three days downtown.",
             }}
             value={name}
             onChange={setName}
