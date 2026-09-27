@@ -103,7 +103,7 @@ export const ResultPanel = forwardRef<
         </div>
       )}
       <details className="result-details">
-        <summary>See the cost breakdown</summary>
+        <summary>{r.breakdownTitle ?? "See the cost breakdown"}</summary>
         <MetricList items={r.breakdown} />
       </details>
       <details className="result-details">

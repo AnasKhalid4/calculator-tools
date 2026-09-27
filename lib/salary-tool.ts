@@ -278,5 +278,6 @@ export function payResult(input: unknown): ResultView {
         },
     comparisonValue: r.annual,
     comparisonLabel: "Pay per year, before tax",
+    breakdownTitle: "See every pay unit",
   };
 }

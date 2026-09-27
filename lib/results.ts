@@ -29,6 +29,8 @@ export type ResultView = {
   };
   comparisonValue: number | null;
   comparisonLabel: string;
+  /** Summary of the breakdown panel; defaults to "See the cost breakdown". */
+  breakdownTitle?: string;
 };
 const m = (label: string, value: string): Metric => ({ label, value });
 export function comparisonText(result: ResultView) {
