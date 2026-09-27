@@ -11,7 +11,8 @@ import {
   TableCaption,
 } from "@/components/ui/table";
 import { tools, type ToolId } from "@/lib/catalog";
-import { money, type ResultView, type Metric } from "@/lib/results";
+import { money } from "@/lib/format";
+import type { ResultView, Metric } from "@/lib/results";
 export function MetricList({ items }: { items: Metric[] }) {
   return (
     <dl className="metric-list">
@@ -26,8 +27,15 @@ export function MetricList({ items }: { items: Metric[] }) {
 }
 export const ResultPanel = forwardRef<
   HTMLElement,
-  { result: ResultView; id: ToolId; example: boolean; dirty: boolean; quality: string[] }
->(function ResultPanel({ result: r, id, example, dirty, quality }, ref) {
+  {
+    result: ResultView;
+    id: ToolId;
+    example: boolean;
+    dirty: boolean;
+    quality: string[];
+    headlineDigits?: number;
+  }
+>(function ResultPanel({ result: r, id, example, dirty, quality, headlineDigits = 0 }, ref) {
   const confidence = Math.round(
     quality.reduce((s, q) => s + ({ example: 25, estimate: 65, verified: 100 }[q] ?? 25), 0) /
       Math.max(1, quality.length),
@@ -54,9 +62,7 @@ export const ResultPanel = forwardRef<
       </div>
       <div className="primary-result">
         <h2 id="result-heading">{r.label}</h2>
-        {r.primary !== null && (
-          <p className="result-number">{money(r.primary, id === "electricity" ? 2 : 0)}</p>
-        )}
+        {r.primary !== null && <p className="result-number">{money(r.primary, headlineDigits)}</p>}
         <p className="result-unit">{r.unit}</p>
         <p className={r.incompleteReason ? "notice" : "result-meaning"}>{r.interpretation}</p>
       </div>
@@ -85,7 +91,9 @@ export const ResultPanel = forwardRef<
                   {row.map((v, j) => (
                     <TableCell key={j}>
                       {v}
-                      {j === 0 && r.table?.selected === i ? " (your schedule)" : ""}
+                      {j === 0 && r.table?.selected === i
+                        ? " " + (r.table.selectedNote ?? "(your schedule)")
+                        : ""}
                     </TableCell>
                   ))}
                 </TableRow>

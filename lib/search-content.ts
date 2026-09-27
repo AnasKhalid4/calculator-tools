@@ -6,6 +6,8 @@ import { calculateAppliance } from "./calculations/electricity";
 import { carDefault, commuteDefault, defaults, rentDefault } from "./defaults";
 import { eiaPeriodLabel } from "./eia-period";
 import { money, number } from "./results";
+import { calculateTrip } from "./calculations/trip";
+import { tripToolDefault, usGas, gasWeek, perGallon } from "./trip-tool";
 
 // Answers to the questions Google showed under "People also ask" on 23 Sep 2026. Every amount
 // is computed from the calculators and this page's own example inputs, never typed.
@@ -24,6 +26,14 @@ const heater = { ...defaults.electricity.appliances[0], watts: 1500, hours: 5, d
 // One hour on one day a month: its monthly cost is the cost of a single operating hour.
 const heaterHour = calculateAppliance({ ...heater, hours: 1, days: 1 }, openingRate);
 const heaterMonth = calculateAppliance(heater, openingRate);
+
+// Trip answers use the calculator's own opening price: EIA's latest weekly U.S. average.
+const tripAt = (distance: number, mpg: number, people = 1) =>
+  calculateTrip({ ...tripToolDefault, distance, mpg, people, tripType: "oneWay" });
+const trip500 = tripAt(500, 30),
+  trip1000 = [25, 30, 35].map((mpg) => ({ mpg, r: tripAt(1000, mpg) })),
+  twoHours = tripAt(120, 30, 2);
+const usPrice = `EIA’s U.S. average of ${perGallon(usGas.value)} a gallon for the week of ${gasWeek}`;
 
 // These phrases describe supported tasks; search volume and ranking difficulty are unverified.
 export const searchContent: Record<
@@ -183,6 +193,41 @@ export const searchContent: Record<
       {
         q: "Should commute distance be one way or round trip?",
         a: "Enter one-way miles and one-way travel minutes. The calculator doubles both for each office day. Parking and toll entries should cover the full day’s commute; those amounts are not doubled.",
+      },
+    ],
+  },
+  trip: {
+    title: "Gas Calculator for Trips | Split the Cost Per Person",
+    heading: "Gas calculator for trips: cost and each person’s share",
+    description:
+      "Type the miles, your MPG and who’s riding. A 500-mile drive at 30 MPG burns 16.7 gallons; price it at EIA’s weekly gas average and split it per person.",
+    intro:
+      "Work out what a drive will cost in gas and what each person owes. You type the miles from your map app; the calculator uses your car’s MPG and a dated EIA gas price for the U.S., your region, state or city.",
+    steps: [
+      "Enter the one-way miles from your map app, choose round trip or one way, and enter your car’s MPG.",
+      "Keep EIA’s weekly U.S. average, pick the average for your region, state or city, or type the price you expect to pay.",
+      "Enter how many people are in the car and whether the driver pays a share. Add tolls and parking if you want them split too.",
+    ],
+    faq: [
+      {
+        q: "How do I calculate the gas cost for a trip?",
+        a: `Divide the miles by your car’s MPG to get gallons, then multiply by the price per gallon. For example, 500 miles ÷ 30 MPG = ${number(trip500.gallons, 2)} gallons. At ${usPrice}, that’s ${money(trip500.fuel, 2)}. The calculator does the same math and shows each step.`,
+      },
+      {
+        q: "How much will gas cost for a 1,000-mile trip?",
+        a: `At ${usPrice}: ${trip1000.map(({ mpg, r }) => `${money(r.fuel, 2)} in a car that gets ${mpg} MPG (${number(r.gallons, 1)} gallons)`).join("; ")}. Your MPG and the prices along your route change the answer.`,
+      },
+      {
+        q: "How far will $20 of gas get me?",
+        a: `At ${usPrice}, $20 buys ${number(20 / usGas.value, 2)} gallons. That’s about ${number(tripAt(100, 25).milesPer20, 0)} miles at 25 MPG, ${number(tripAt(100, 30).milesPer20, 0)} miles at 30 MPG and ${number(tripAt(100, 40).milesPer20, 0)} miles at 40 MPG. The calculator shows it for your car and price.`,
+      },
+      {
+        q: "How much gas money should I give for a 2-hour drive?",
+        a: `Turn the time into miles first; your map app shows both. For example, if a 2-hour drive covers 120 miles (an average of 60 mph, used here only as an example), a car that gets 30 MPG burns 4 gallons. At ${usPrice}, that’s ${money(twoHours.fuel, 2)}, or ${money(twoHours.perPerson, 2)} each if you and the driver split it. If only you pay, it’s the full ${money(twoHours.fuel, 2)}.`,
+      },
+      {
+        q: "Should I enter one-way or round-trip miles?",
+        a: "Enter the one-way miles and choose Round trip; the calculator doubles them. For a trip with several stops, add up all the legs and choose One way.",
       },
     ],
   },

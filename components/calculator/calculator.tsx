@@ -14,19 +14,20 @@ import {
   TableCell,
   TableCaption,
 } from "@/components/ui/table";
-import { tools, type ToolId } from "@/lib/catalog";
+import { tools, type ToolId, type CoreToolId } from "@/lib/catalog";
 import { defaults } from "@/lib/defaults";
 import { schemas } from "@/lib/validation/schemas";
-import { formGroups } from "@/lib/form-specs";
+import { formGroups, type GroupSpec } from "@/lib/form-specs";
 import { resultFor, comparisonText, resultSummary, type ResultView } from "@/lib/results";
 import { writeSaved, recordRecent, type SavedScenario } from "@/lib/storage";
 import { Field, Choice } from "./field";
-import { EnergyFields, type RawInput } from "./energy-fields";
+import { EnergyFields } from "./energy-fields";
+import type { CalculatorModule, FieldsProps, RawInput } from "@/lib/calculator-module";
 import { ResultPanel } from "./result-panel";
 import { useSavedScenarios } from "../local-state";
 import { normalizeInput as normalize } from "@/lib/validation/normalize";
 import { fieldErrors, fieldLabel } from "@/lib/validation/messages";
-const qualityGroups: Record<ToolId, string[]> = {
+const qualityGroups: Record<CoreToolId, string[]> = {
   car: [
     "Repair quote & current value",
     "Operating costs & replacement quote",
@@ -45,9 +46,79 @@ const qualityOptions = [
   { value: "estimate", label: "My informed estimate" },
   { value: "verified", label: "Checked against my quote, bill or records" },
 ];
-function errorsFor(id: ToolId, raw: RawInput) {
-  const p = schemas[id].safeParse(normalize(id, raw));
+function errorsFor(tool: CalculatorModule, raw: RawInput) {
+  const p = tool.schema.safeParse(tool.normalize(raw));
   return p.success ? {} : fieldErrors(p.error.issues);
+}
+/** Form groups built from GroupSpec lists. `hidden` leaves out inputs that don't apply. */
+export function FormGroups({
+  groups,
+  raw,
+  update,
+  errors,
+  blur,
+  hidden = () => false,
+}: FieldsProps & { groups: GroupSpec[]; hidden?: (key: string) => boolean }) {
+  return groups.map((g) => {
+    const fields = (
+      <>
+        <p className="group-description">{g.description}</p>
+        <div className="field-grid">
+          {g.fields
+            .filter((s) => !hidden(s.key))
+            .map((s) => (
+              <Field
+                spec={s}
+                value={raw[s.key]}
+                error={errors[s.key]}
+                key={s.key}
+                onChange={(v) => update(s.key, v)}
+                onBlur={() => blur(s.key)}
+              />
+            ))}
+        </div>
+      </>
+    );
+    return g.advanced ? (
+      <details className="form-details" key={g.title}>
+        <summary>{g.title}</summary>
+        {fields}
+      </details>
+    ) : (
+      <section className="form-group" key={g.title}>
+        <h2>{g.title}</h2>
+        {fields}
+      </section>
+    );
+  });
+}
+// Inputs of the original tools that don't apply in the current mode.
+function coreHidden(id: CoreToolId, raw: RawInput) {
+  return (key: string) =>
+    (id === "car" && raw.financing === "cash" && ["downPayment", "apr", "term"].includes(key)) ||
+    (id === "rent" &&
+      ((key === "moveDate" && !["calendar", "thirty"].includes(String(raw.proration))) ||
+        (key === "customRent" && raw.proration !== "custom") ||
+        (["hours", "weeks"].includes(key) && raw.incomePeriod !== "hourly")));
+}
+const coreModules: Partial<Record<CoreToolId, CalculatorModule>> = {};
+function coreModule(id: CoreToolId): CalculatorModule {
+  return (coreModules[id] ??= {
+    defaults: defaults[id],
+    schema: schemas[id],
+    result: (input) => resultFor(id, input),
+    normalize: (raw) => normalize(id, raw),
+    fieldLabel: (path) => fieldLabel(id, path),
+    qualityGroups: qualityGroups[id],
+    Fields:
+      id === "electricity"
+        ? EnergyFields
+        : (props) => (
+            <FormGroups {...props} groups={formGroups[id]} hidden={coreHidden(id, props.raw)} />
+          ),
+    preferenceKeys: ["gas", "weeks", "rate", "utilities"],
+    headlineDigits: id === "electricity" ? 2 : 0,
+  });
 }
 // Open a collapsed section if needed, then move focus to the field an error refers to.
 function focusField(form: HTMLFormElement | null, path: string) {
@@ -57,12 +128,14 @@ function focusField(form: HTMLFormElement | null, path: string) {
   if (details) details.open = true;
   input.focus();
 }
-export function Calculator({ id }: { id: ToolId }) {
+export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModule }) {
+  const tool = module ?? coreModule(id as CoreToolId);
+  const preferenceKeys = tool.preferenceKeys ?? [];
   const [raw, setRaw] = useState<RawInput>(
-    () => structuredClone(defaults[id]) as unknown as RawInput,
+    () => structuredClone(tool.defaults) as unknown as RawInput,
   );
-  const [committed, setCommitted] = useState<unknown>(defaults[id]);
-  const [result, setResult] = useState<ResultView>(() => resultFor(id, defaults[id]));
+  const [committed, setCommitted] = useState<unknown>(tool.defaults);
+  const [result, setResult] = useState<ResultView>(() => tool.result(tool.defaults));
   const [isExample, setExample] = useState(true),
     [dirty, setDirty] = useState(false),
     [errors, setErrors] = useState<Record<string, string>>({});
@@ -91,7 +164,7 @@ export function Calculator({ id }: { id: ToolId }) {
       const next = { ...prev };
       delete next[key];
       if (key === "appliances") {
-        const currentErrors = errorsFor(id, { ...raw, [key]: value });
+        const currentErrors = errorsFor(tool, { ...raw, [key]: value });
         for (const k of Object.keys(next))
           if (k.startsWith("appliances.") && !currentErrors[k]) delete next[k];
       }
@@ -99,7 +172,7 @@ export function Calculator({ id }: { id: ToolId }) {
     });
   }
   function blur(key: string) {
-    const next = errorsFor(id, raw);
+    const next = errorsFor(tool, raw);
     setErrors((prev) => {
       const e = { ...prev };
       if (next[key]) e[key] = next[key];
@@ -108,7 +181,7 @@ export function Calculator({ id }: { id: ToolId }) {
     });
   }
   function commit(input: unknown, sourceQuality = quality) {
-    const next = resultFor(id, input);
+    const next = tool.result(input);
     setCommitted(input);
     setResult(next);
     setCommittedQuality(sourceQuality);
@@ -120,13 +193,13 @@ export function Calculator({ id }: { id: ToolId }) {
   }
   function calculate(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
-    const p = schemas[id].safeParse(normalize(id, raw));
+    const p = tool.schema.safeParse(tool.normalize(raw));
     if (!p.success) {
       track("calculation_error", id);
       // Commit the error markup before focusing it. A scheduled animation frame
       // can run before React has attached the summary ref in a concurrent render.
       flushSync(() => {
-        setErrors(errorsFor(id, raw));
+        setErrors(errorsFor(tool, raw));
         setMessage("Check the highlighted fields. Your entries have been kept.");
       });
       event.currentTarget.querySelectorAll("details").forEach((details) => {
@@ -147,9 +220,7 @@ export function Calculator({ id }: { id: ToolId }) {
       try {
         const data = p.data as unknown as RawInput;
         const preferences = Object.fromEntries(
-          ["gas", "weeks", "rate", "utilities"]
-            .filter((k) => typeof data[k] === "number")
-            .map((k) => [k, data[k]]),
+          preferenceKeys.filter((k) => typeof data[k] === "number").map((k) => [k, data[k]]),
         );
         localStorage.setItem("us-decision-tools:preferences:v1", JSON.stringify(preferences));
       } catch {
@@ -226,7 +297,7 @@ export function Calculator({ id }: { id: ToolId }) {
         localStorage.getItem("us-decision-tools:preferences:v1") ?? "{}",
       ) as Record<string, unknown>;
       const safe = Object.fromEntries(
-        ["gas", "weeks", "rate", "utilities"]
+        preferenceKeys
           .filter(
             (k) =>
               k in raw && typeof p[k] === "number" && Number.isFinite(p[k]) && Number(p[k]) >= 0,
@@ -266,11 +337,11 @@ export function Calculator({ id }: { id: ToolId }) {
             title: `Calculate ${tools.find((t) => t.id === id)!.title}`,
             description:
               "Validate complete calculator inputs and update the visible result. Calculations stay in this browser; no scenario is saved.",
-            inputSchema: z.toJSONSchema(schemas[id], { unrepresentable: "any" }),
+            inputSchema: z.toJSONSchema(tool.schema, { unrepresentable: "any" }),
             annotations: { readOnlyHint: false },
             execute: (input: unknown) => {
-              const parsed = schemas[id].parse(input);
-              const next = resultFor(id, parsed);
+              const parsed = tool.schema.parse(input);
+              const next = tool.result(parsed);
               flushSync(() => {
                 setRaw(parsed as unknown as RawInput);
                 setCommitted(parsed);
@@ -295,12 +366,13 @@ export function Calculator({ id }: { id: ToolId }) {
       /* Unsupported implementations must not affect calculator use. */
     }
     return () => lifecycle.abort();
-  }, [id]);
+  }, [id, tool]);
   useEffect(() => {
     if (compare.length === 2) track("scenario_compare", id);
   }, [compare, id]);
-  const selected = saved.filter((s) => compare.includes(s.id) && s.tool === id).slice(0, 2);
-  const groups = id === "electricity" ? [] : formGroups[id];
+  // Saved scenarios for this tool whose inputs still pass its checks.
+  const mine = saved.filter((s) => s.tool === id && tool.schema.safeParse(s.input).success);
+  const selected = mine.filter((s) => compare.includes(s.id)).slice(0, 2);
   return (
     <div className="calculator-area">
       <div className="calculator-grid">
@@ -313,11 +385,11 @@ export function Calculator({ id }: { id: ToolId }) {
               onClick={() => {
                 started.current = false;
                 lastCompletion.current = null;
-                setRaw(structuredClone(defaults[id]) as unknown as RawInput);
+                setRaw(structuredClone(tool.defaults) as unknown as RawInput);
                 setQuality({});
                 setCommittedQuality({});
-                setCommitted(defaults[id]);
-                setResult(resultFor(id, defaults[id]));
+                setCommitted(tool.defaults);
+                setResult(tool.result(tool.defaults));
                 setExample(true);
                 setDirty(false);
                 setErrors({});
@@ -341,7 +413,7 @@ export function Calculator({ id }: { id: ToolId }) {
                       className="plain-button"
                       onClick={(e) => focusField(e.currentTarget.closest("form"), k)}
                     >
-                      {fieldLabel(id, k.split("."))}
+                      {tool.fieldLabel(k.split("."))}
                     </button>
                     : {v}
                   </li>
@@ -349,59 +421,7 @@ export function Calculator({ id }: { id: ToolId }) {
               </ul>
             </div>
           )}
-          {id === "electricity" ? (
-            <EnergyFields raw={raw} update={update} errors={errors} blur={blur} />
-          ) : (
-            groups.map((g) => {
-              const fields = (
-                <>
-                  <p className="group-description">{g.description}</p>
-                  <div className="field-grid">
-                    {g.fields
-                      .filter(
-                        (s) =>
-                          !(
-                            id === "car" &&
-                            raw.financing === "cash" &&
-                            ["downPayment", "apr", "term"].includes(s.key)
-                          ),
-                      )
-                      .filter(
-                        (s) =>
-                          !(
-                            id === "rent" &&
-                            ((["moveDate"].includes(s.key) &&
-                              !["calendar", "thirty"].includes(String(raw.proration))) ||
-                              (s.key === "customRent" && raw.proration !== "custom") ||
-                              (["hours", "weeks"].includes(s.key) && raw.incomePeriod !== "hourly"))
-                          ),
-                      )
-                      .map((s) => (
-                        <Field
-                          spec={s}
-                          value={raw[s.key]}
-                          error={errors[s.key]}
-                          key={s.key}
-                          onChange={(v) => update(s.key, v)}
-                          onBlur={() => blur(s.key)}
-                        />
-                      ))}
-                  </div>
-                </>
-              );
-              return g.advanced ? (
-                <details className="form-details" key={g.title}>
-                  <summary>{g.title}</summary>
-                  {fields}
-                </details>
-              ) : (
-                <section className="form-group" key={g.title}>
-                  <h2>{g.title}</h2>
-                  {fields}
-                </section>
-              );
-            })
-          )}
+          <tool.Fields raw={raw} update={update} errors={errors} blur={blur} />
           <div className="calculate-row">
             <button className="button primary calculate-button" type="submit">
               Calculate my estimate <ArrowUpRight size={20} />
@@ -416,7 +436,7 @@ export function Calculator({ id }: { id: ToolId }) {
               a correct prediction.
             </p>
             <div className="field-grid single">
-              {qualityGroups[id].map((label) => (
+              {tool.qualityGroups.map((label) => (
                 <Choice
                   key={label}
                   label={label}
@@ -455,7 +475,8 @@ export function Calculator({ id }: { id: ToolId }) {
           id={id}
           example={isExample}
           dirty={dirty}
-          quality={qualityGroups[id].map((label) => committedQuality[label] ?? "example")}
+          quality={tool.qualityGroups.map((label) => committedQuality[label] ?? "example")}
+          headlineDigits={tool.headlineDigits ?? 0}
         />
       </div>
       <section className="result-actions" aria-labelledby="save-heading">
@@ -516,43 +537,41 @@ export function Calculator({ id }: { id: ToolId }) {
             onFocus={(e) => e.target.select()}
           />
         )}
-        {saved.filter((s) => s.tool === id).length > 0 && (
+        {mine.length > 0 && (
           <div className="saved-list">
             <h3>Saved on this device</h3>
             <p className="small muted">
               Select up to two scenarios to compare.{" "}
               {id === "car" ? "Use matching comparison periods for a fair comparison." : ""}
             </p>
-            {saved
-              .filter((s) => s.tool === id)
-              .map((s) => (
-                <div className="saved-row" key={s.id}>
-                  <label className="check-label">
-                    <Checkbox
-                      aria-label={`Compare ${s.name}`}
-                      checked={compare.includes(s.id)}
-                      disabled={!compare.includes(s.id) && compare.length >= 2}
-                      onCheckedChange={(checked) =>
-                        setCompare((prev) =>
-                          checked ? [...prev, s.id] : prev.filter((x) => x !== s.id),
-                        )
-                      }
-                    />
-                    <span>
-                      {s.name}
-                      <small>{new Date(s.createdAt).toLocaleDateString("en-US")}</small>
-                    </span>
-                  </label>
-                  <div className="actions">
-                    <button className="plain-button" onClick={() => load(s)}>
-                      Load
-                    </button>
-                    <button className="plain-button" onClick={() => remove(s)}>
-                      Remove
-                    </button>
-                  </div>
+            {mine.map((s) => (
+              <div className="saved-row" key={s.id}>
+                <label className="check-label">
+                  <Checkbox
+                    aria-label={`Compare ${s.name}`}
+                    checked={compare.includes(s.id)}
+                    disabled={!compare.includes(s.id) && compare.length >= 2}
+                    onCheckedChange={(checked) =>
+                      setCompare((prev) =>
+                        checked ? [...prev, s.id] : prev.filter((x) => x !== s.id),
+                      )
+                    }
+                  />
+                  <span>
+                    {s.name}
+                    <small>{new Date(s.createdAt).toLocaleDateString("en-US")}</small>
+                  </span>
+                </label>
+                <div className="actions">
+                  <button className="plain-button" onClick={() => load(s)}>
+                    Load
+                  </button>
+                  <button className="plain-button" onClick={() => remove(s)}>
+                    Remove
+                  </button>
                 </div>
-              ))}
+              </div>
+            ))}
           </div>
         )}
         {lastDeleted && (
@@ -588,7 +607,7 @@ export function Calculator({ id }: { id: ToolId }) {
                 <TableRow>
                   <TableCell>{result.comparisonLabel}</TableCell>
                   {selected.map((s) => (
-                    <TableCell key={s.id}>{comparisonText(resultFor(id, s.input))}</TableCell>
+                    <TableCell key={s.id}>{comparisonText(tool.result(s.input))}</TableCell>
                   ))}
                 </TableRow>
                 {result.metrics.map((metric, index) => (
@@ -596,7 +615,7 @@ export function Calculator({ id }: { id: ToolId }) {
                     <TableCell>{metric.label}</TableCell>
                     {selected.map((s) => (
                       <TableCell key={s.id}>
-                        {resultFor(id, s.input).metrics[index]?.value ?? "—"}
+                        {tool.result(s.input).metrics[index]?.value ?? "—"}
                       </TableCell>
                     ))}
                   </TableRow>

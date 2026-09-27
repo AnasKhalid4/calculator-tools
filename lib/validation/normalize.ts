@@ -1,7 +1,7 @@
 import { defaults } from "../defaults";
-import type { ToolId } from "../catalog";
+import type { CoreToolId } from "../catalog";
 const nullable = ["takeHome", "alternativeAnnualKwh", "transitMonthly", "offerRaise"];
-export function normalizeInput(id: ToolId, raw: Record<string, unknown>) {
+export function normalizeInput(id: CoreToolId, raw: Record<string, unknown>) {
   const template = defaults[id] as unknown as Record<string, unknown>;
   const d = Object.fromEntries(
     Object.entries(raw).map(([k, v]) => [

@@ -1,5 +1,7 @@
 import type { ToolId } from "./catalog";
 import { eiaPeriodLabel, eiaReleaseLabel } from "./eia-period";
+import gasSnapshot from "../data/eia-gasoline-weekly.json";
+import { longDate } from "./catalog";
 export const sourceRegistry = [
   {
     org: "U.S. Energy Information Administration",
@@ -363,6 +365,73 @@ export const sourceRegistry = [
     period: "Official guidance and enacted legislation",
     why: "Renter assistance and effective-date guidance; checked September 17, 2026.",
     checked: "2026-09-17",
+  }, // Week 01 (trip gas cost). Appended so earlier sourceIndexes keep their positions.
+  {
+    org: "U.S. Energy Information Administration",
+    title: "Gasoline and Diesel Fuel Update: regular gasoline, weekly",
+    url: "https://www.eia.gov/petroleum/gasdiesel/",
+    used: "Trip gas cost calculator opening price; trip guides",
+    period: `Week of ${longDate(gasSnapshot.sourcePeriod)} · released ${longDate(gasSnapshot.lastUpdated)} · next release ${longDate(gasSnapshot.nextRelease)}`,
+    why: "Weekly average retail price of regular gasoline, all taxes included, for the U.S., nine regions, nine states and ten cities. An area average, not the price at a station or a forecast.",
+    checked: gasSnapshot.retrievedAt,
+  },
+  {
+    org: "FuelEconomy.gov (U.S. Department of Energy and EPA)",
+    title: "Driving more efficiently",
+    url: "https://www.fueleconomy.gov/feg/driveHabits.jsp",
+    used: "Trip gas cost limits; driving-speed guide",
+    period: "Current page, read September 27, 2026",
+    why: "Aggressive driving can lower gas mileage by roughly 15% to 30% at highway speeds; slowing down 5 to 10 mph is shown as a 7% to 14% fuel economy benefit; a large roof-top cargo box can cut fuel economy by around 10% to 25% at 65 to 75 mph. Estimates for typical vehicles, not a measurement of yours.",
+    checked: "2026-09-27",
+  },
+  {
+    org: "FuelEconomy.gov (U.S. Department of Energy and EPA)",
+    title: "Find and compare cars",
+    url: "https://www.fueleconomy.gov/feg/findacar.shtml",
+    used: "Where to find your car’s MPG",
+    period: "Live lookup of EPA fuel economy ratings, checked September 27, 2026",
+    why: "EPA city, highway and combined MPG by model year, make and model. A rating for comparison; your MPG on a given trip can differ.",
+    checked: "2026-09-27",
+  },
+  {
+    org: "U.S. Department of Energy, Alternative Fuels Data Center",
+    title: "Fuel economy at various driving speeds",
+    url: "https://afdc.energy.gov/data/10312",
+    used: "Driving-speed guide",
+    period:
+      "Oak Ridge National Laboratory, Transportation Energy Data Book #39, Table 4.33; worksheet last updated May 2021; checked September 27, 2026",
+    why: "Modeled MPG for a midsize conventional gasoline car: 43 at 45 mph, 45 at 55, 38 at 65 and 32 at 75 (Argonne Autonomie model). A model of one car type, not a measurement of every vehicle.",
+    checked: "2026-09-27",
+  },
+  {
+    org: "Federal Highway Administration",
+    title: "Route Log and Finder List, Table 1: Main Routes of the Interstate System",
+    url: "https://www.fhwa.dot.gov/planning/national_highway_system/interstate_highway_system/routefinder/table01.cfm",
+    used: "Cross-country driving cost guide",
+    period:
+      "Routes as of December 31, 2025; page updated March 10, 2026; checked September 27, 2026",
+    why: "Official lengths of Interstate routes, for example I-80 at 2,891.59 miles, I-40 at 2,552.90 miles and I-10 at 2,457.62 miles. Route lengths, not door-to-door trip distances.",
+    checked: "2026-09-27",
+  },
+  {
+    org: "Bureau of Transportation Statistics",
+    title: "Second Quarter 2026 Average Air Fare Decreased 0.02% from First Quarter 2026",
+    url: "https://www.bts.gov/newsroom/second-quarter-2026-average-air-fare-decreased-002-first-quarter-2026",
+    used: "Drive-or-fly guide",
+    period:
+      "Second quarter 2026, released September 25, 2026; next release on or around January 8, 2027; checked September 27, 2026",
+    why: "Average U.S. domestic itinerary fare of $436 ($535 for round trips, $307 for one-way trips), including taxes and required fees but not bag, seat or other optional fees. A national average, not the fare for any route.",
+    checked: "2026-09-27",
+  },
+  {
+    org: "Internal Revenue Service",
+    title: "Standard mileage rates: 2026",
+    url: "https://www.irs.gov/tax-professionals/standard-mileage-rates",
+    used: "Gas money guide",
+    period:
+      "July 1 to December 31, 2026 (IR-2026-29); page updated July 28, 2026; checked September 27, 2026",
+    why: "76 cents a mile for business, 23.5 cents for medical or military moving, 14 cents for charity. Tax figures for those purposes; not the cost of the gas for a trip.",
+    checked: "2026-09-27",
   },
 ];
 export const toolContent: Record<
@@ -534,5 +603,42 @@ export const toolContent: Record<
     sourceIndexes: [4, 5],
     related: "rent",
     relatedCopy: "Considering a place closer to work? See what rent fits your budget.",
+  },
+  trip: {
+    intro:
+      "Work out the gas for one trip from the miles, your car’s MPG and a dated EIA gas price, then split it between the people in the car.",
+    guideTitle: "Gas money is easier to agree on before the drive.",
+    guide: [
+      "Most people know the miles from their map app but not how many gallons a trip will burn. Miles divided by MPG gives the gallons; gallons times the price per gallon gives the gas cost. That is all this calculator does, and it shows each step.",
+      "The split is where groups differ. Some divide the gas among everyone, the driver included; others let the passengers cover it because the driver brings the car. The calculator shows both, so the group can pick one before anyone fills up.",
+      "The price matters as much as the MPG. The calculator opens on EIA’s latest weekly U.S. average and lets you choose a region, state or city average for the same week, each labeled with its date. On a long drive you’ll buy gas in more than one place, so use the average for the area where you’ll fill up most, or type the price you expect.",
+    ],
+    formula: [
+      "Miles driven = one-way miles × 2 for a round trip, or one-way miles for a one-way trip.",
+      "Gallons = miles driven ÷ MPG. Gas cost = miles driven ÷ MPG × price per gallon (the same fuel formula the commute and car calculators use).",
+      "Trip total = gas cost + tolls and parking entered for the whole trip.",
+      "Each share = trip total ÷ people paying, where people paying = everyone in the car, or everyone except the driver.",
+      "Cost per mile = price per gallon ÷ MPG. Miles per $20 = $20 ÷ price per gallon × MPG.",
+    ],
+    assumptions: [
+      "You type the miles; the calculator doesn’t plan routes, check distances or add detours.",
+      "One MPG and one price apply to the whole trip. Real fuel economy changes with speed, load, terrain and weather, and prices change along the way.",
+      "EIA’s weekly prices are averages of Monday retail prices for an area, with all taxes included. They are not the price at a particular station, and they are updated once a week.",
+      "Only gas and the tolls or parking you enter are counted. Wear, maintenance, insurance, depreciation, food and lodging are not. No IRS mileage rate is used.",
+      "Amounts keep full precision until display; shares are rounded to the cent.",
+    ],
+    faq: [
+      {
+        q: "Should the driver pay a share of the gas?",
+        a: "There is no rule; it is the group’s choice. Splitting among everyone treats the drive as shared travel. Letting passengers cover the gas recognizes that the driver supplies the car and its wear. The calculator shows both amounts side by side.",
+      },
+      {
+        q: "Why not charge the IRS mileage rate?",
+        a: "The IRS rate is a tax figure that covers far more than gas, including depreciation, insurance and repairs. It is useful if a group decides to share those costs too, but it is not what the gas for a trip costs.",
+      },
+    ],
+    sourceIndexes: [38, 40, 39],
+    related: "commute",
+    relatedCopy: "Driving the same route every workday? See what the commute costs in a year.",
   },
 };

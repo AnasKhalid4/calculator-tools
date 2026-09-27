@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { tools } from "@/lib/catalog";
+import { tools, longDate } from "@/lib/catalog";
 import { toolContent, sourceRegistry } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 export function generateStaticParams() {
@@ -79,14 +79,13 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
                 </a>
                 <br />
                 <span className="small">
-                  {sourceRegistry[i].period} · Checked September 5, 2026
+                  {sourceRegistry[i].period} · Checked {longDate(sourceRegistry[i].checked)}
                 </span>
               </p>
             ))}
           </section>
           <p className="review-date">
-            Methodology version{" "}
-            {t.id === "car" ? "1.1 · Reviewed September 8" : "1.0 · Reviewed September 5"}, 2026.
+            Methodology version {t.methodologyVersion} · Reviewed {longDate(t.methodologyReviewed)}.
           </p>
         </article>
         <aside className="related-tool">

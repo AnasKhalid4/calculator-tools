@@ -18,6 +18,7 @@ const expectedHeadings = {
   "/tools/rent-affordability-move-in": "Apartment move-in cost & rent affordability calculator",
   "/tools/appliance-electricity-cost": "Appliance electricity cost calculator",
   "/tools/commute-cost": "Commute cost calculator",
+  "/tools/trip-gas-cost": "Gas calculator for trips: cost and each person’s share",
 };
 const reports = [],
   failures = [],

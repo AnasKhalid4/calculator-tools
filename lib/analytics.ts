@@ -1,4 +1,4 @@
-import type { ToolId } from "./catalog";
+import { tools, type ToolId } from "./catalog";
 export type AnalyticsEvent =
   | "tool_view"
   | "calculator_start"
@@ -18,7 +18,7 @@ export function configureAnalytics(next: typeof sink) {
 }
 export function track(event: AnalyticsEvent, tool: ToolId, targetTool?: ToolId) {
   if (!sink) return;
-  if (!["car", "rent", "electricity", "commute"].includes(tool)) return;
+  if (!tools.some((t) => t.id === tool)) return;
   if (
     ![
       "tool_view",
@@ -37,7 +37,7 @@ export function track(event: AnalyticsEvent, tool: ToolId, targetTool?: ToolId) 
   try {
     const payload: AnalyticsPayload = { event, tool };
     if (event === "related_tool_click") {
-      if (!targetTool || !["car", "rent", "electricity", "commute"].includes(targetTool)) return;
+      if (!targetTool || !tools.some((t) => t.id === targetTool)) return;
       payload.targetTool = targetTool;
     }
     sink(payload);

@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { ToolId } from "../catalog";
+import type { CoreToolId } from "../catalog";
 import { formGroups } from "../form-specs";
 
 // Labels for the electricity form, which is built in components/calculator/energy-fields.tsx
@@ -20,7 +20,7 @@ const applianceLabels: Record<string, string> = {
 };
 
 /** The visible label of the field a validation path points at. */
-export function fieldLabel(id: ToolId, path: PropertyKey[]): string {
+export function fieldLabel(id: CoreToolId, path: PropertyKey[]): string {
   const [first, index, key] = path.map(String);
   if (id === "electricity") {
     if (first === "appliances" && key)
