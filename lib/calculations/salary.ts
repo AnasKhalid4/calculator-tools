@@ -25,11 +25,21 @@ export function hourlyWeek(rate: number, hours: number, overtime: PayInput["over
   return { straight, premium, total: straight.plus(premium), overtimeHours: extra };
 }
 
-/** Yearly pay before tax for any pay unit, on the hours and paid weeks given. */
-export function annualPay(d: Pick<PayInput, "amount" | "period" | "hours" | "weeks" | "overtime">) {
+/** Weeks with overtime: paid weeks off have no hours worked, so no overtime is earned in them. */
+export const overtimeWeeks = (d: Pick<PayInput, "weeks" | "weeksOff">) =>
+  D.max(0, new D(d.weeks).minus(d.weeksOff ?? 0));
+
+/**
+ * Yearly pay before tax for any pay unit, on the hours and paid weeks given. Hourly pay: every
+ * paid week at the straight rate for the usual hours (paid weeks off included), plus the federal
+ * overtime premium in the weeks actually worked.
+ */
+export function annualPay(
+  d: Pick<PayInput, "amount" | "period" | "hours" | "weeks" | "overtime" | "weeksOff">,
+) {
   if (d.period !== "hour") return new D(d.amount).mul(periodsPerYear(d.period, d.weeks));
-  // The same rate × hours × weeks the rent tool uses, plus the overtime premium each paid week.
-  const premium = hourlyWeek(d.amount, d.hours, d.overtime).premium.mul(d.weeks);
+  // The same rate × hours × weeks the rent tool uses, plus the overtime premium each week worked.
+  const premium = hourlyWeek(d.amount, d.hours, d.overtime).premium.mul(overtimeWeeks(d));
   return annualFromHourly(d.amount, d.hours, d.weeks).plus(premium);
 }
 
@@ -100,8 +110,13 @@ export function calculatePay(input: PayInput) {
     perWorkedHour: annual.div(workedHours).toNumber(),
     standardHourly: annual.div(standardYearHours).toNumber(),
     overtimeHours: week?.overtimeHours ?? 0,
-    overtimeYearly: week ? week.premium.mul(d.weeks).toNumber() : 0,
+    overtimeYearly: week ? week.premium.mul(overtimeWeeks(d)).toNumber() : 0,
     straightWeek: week?.straight.toNumber() ?? null,
+    /** Pay for a week actually worked: straight time plus any overtime premium. */
+    workedWeekPay: week?.total.toNumber() ?? null,
+    overtimePremiumWeek: week?.premium.toNumber() ?? 0,
+    /** Five workdays a week: per-day pay = per paid week of straight hours ÷ 5. */
+    perWorkday: annual.div(d.weeks).div(5).toNumber(),
     hoursRows,
   };
 }

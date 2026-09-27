@@ -69,7 +69,7 @@ export const payGroups: { pay: GroupSpec; hours: GroupSpec; real: GroupSpec } = 
         label: "Paid weeks a year",
         unit: "weeks",
         max: 52,
-        hint: "52 if you’re paid through holidays and vacation. Take off unpaid weeks: two unpaid weeks makes 50.",
+        hint: "52 if you’re paid through holidays and vacation. Take off unpaid weeks: two unpaid weeks make 50.",
       },
       {
         key: "overtime",
@@ -84,7 +84,7 @@ export const payGroups: { pay: GroupSpec; hours: GroupSpec; real: GroupSpec } = 
   real: {
     title: "Pay per hour you actually work (optional)",
     description:
-      "These change only the pay per hour you actually work, never your pay. Leave them at 0 to skip.",
+      "These change the pay per hour you actually work. Your pay stays the same, except that no overtime is counted in paid weeks off. Leave them at 0 to skip.",
     advanced: true,
     fields: [
       {
@@ -104,6 +104,9 @@ export const payGroups: { pay: GroupSpec; hours: GroupSpec; real: GroupSpec } = 
     ],
   },
 };
+/** The paid-weeks hint for a salary or a fixed paycheck, whose yearly pay doesn’t change. */
+export const fixedPayWeeksHint =
+  "Usually 52 for a salary or a regular paycheck. Your yearly pay stays the same; this changes only the pay per paid hour.";
 export const payQualityGroups = ["Pay and how often it’s paid", "Hours a week", "Paid weeks"];
 const labels: Record<string, string> = Object.fromEntries(
   [...payGroups.pay.fields, ...payGroups.hours.fields, ...payGroups.real.fields].map((f) => [
@@ -126,6 +129,14 @@ export function normalizePay(raw: Record<string, unknown>) {
 const m = (label: string, value: string): Metric => ({ label, value });
 const hrs = (n: number) => number(n, 2) + (n === 1 ? " hour" : " hours");
 const wks = (n: number) => number(n, 2) + (n === 1 ? " week" : " weeks");
+/** Dollars with every decimal the value has (up to 6), so each line of math can be redone. */
+export const exact = (n: number) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 6,
+  }).format(n);
 const periodMath: Record<Exclude<PayPeriod, "hour">, string> = {
   week: "",
   biweek: "26 paychecks",
@@ -138,27 +149,37 @@ export function payResult(input: unknown): ResultView {
   const d = paySchema.parse(input),
     r = calculatePay(d),
     hourly = d.period === "hour",
-    ot = hourly && d.overtime === "federal";
+    ot = hourly && d.overtime === "federal",
+    hasOt = ot && r.overtimeHours > 0,
+    fixedPay = !hourly && d.period !== "week";
   const real = d.weeksOff > 0 || d.unpaidHours > 0;
   const pay = `${money(d.amount, 2)} ${periodWords[d.period]}`;
-  const paidHoursText = `${number(r.paidHours, 2)} paid hours (${hrs(d.hours)} × ${wks(d.weeks)})`;
+  const rate = exact(d.amount);
+  const paidHoursText = `${hrs(r.paidHours)} of pay (${hrs(d.hours)} × ${wks(d.weeks)})`;
   const annualMath = hourly
-    ? ot && r.overtimeHours > 0
+    ? hasOt
       ? [
-          `Each paid week = ${hrs(d.hours)} × ${money(d.amount, 2)} = ${money(r.straightWeek!, 2)}, plus half the rate again for the ${hrs(r.overtimeHours)} over 40: ${hrs(r.overtimeHours)} × ${money(d.amount, 2)} × 0.5 = ${money(r.perPaidWeek - r.straightWeek!, 2)}. Total ${money(r.perPaidWeek, 2)}.`,
-          `Yearly pay = ${money(r.perPaidWeek, 2)} × ${wks(d.weeks)} = ${money(r.annual, 2)}.`,
+          `Each week worked = ${hrs(d.hours)} × ${rate} = ${exact(r.straightWeek!)}, plus half the rate again for the ${hrs(r.overtimeHours)} over 40: ${number(r.overtimeHours, 2)} × ${rate} × 0.5 = ${exact(r.overtimePremiumWeek)}. Total ${exact(r.workedWeekPay!)}.`,
+          ...(d.weeksOff > 0
+            ? [
+                `Each paid week off = ${hrs(d.hours)} × ${rate} = ${exact(r.straightWeek!)}, with no overtime because no hours are worked.`,
+                `Yearly pay = ${exact(r.workedWeekPay!)} × ${wks(r.workedWeeks)} worked + ${exact(r.straightWeek!)} × ${wks(d.weeksOff)} off = ${money(r.annual, 2)}.`,
+              ]
+            : [
+                `Yearly pay = ${exact(r.workedWeekPay!)} × ${wks(d.weeks)} = ${money(r.annual, 2)}.`,
+              ]),
         ]
       : [
-          `Paid hours a year = ${hrs(d.hours)} × ${wks(d.weeks)} = ${number(r.paidHours, 2)} hours.`,
-          `Yearly pay = ${money(d.amount, 2)} × ${number(r.paidHours, 2)} hours = ${money(r.annual, 2)}.`,
+          `Paid hours a year = ${hrs(d.hours)} × ${wks(d.weeks)} = ${hrs(r.paidHours)}.`,
+          `Yearly pay = ${rate} × ${hrs(r.paidHours)} = ${money(r.annual, 2)}.`,
         ]
     : [
         d.period === "year"
           ? `Yearly pay = ${money(r.annual, 2)}.`
           : d.period === "week"
-            ? `Yearly pay = ${money(d.amount, 2)} × ${wks(d.weeks)} paid = ${money(r.annual, 2)}.`
-            : `Yearly pay = ${money(d.amount, 2)} × ${periodMath[d.period as Exclude<PayPeriod, "hour">]} = ${money(r.annual, 2)}.`,
-        `Paid hours a year = ${hrs(d.hours)} × ${wks(d.weeks)} = ${number(r.paidHours, 2)} hours.`,
+            ? `Yearly pay = ${rate} × ${wks(d.weeks)} paid = ${money(r.annual, 2)}.`
+            : `Yearly pay = ${rate} × ${periodMath[d.period as Exclude<PayPeriod, "hour">]} = ${money(r.annual, 2)}.`,
+        `Paid hours a year = ${hrs(d.hours)} × ${wks(d.weeks)} = ${hrs(r.paidHours)}.`,
       ];
   const withOvertime =
     hourly && !ot && d.hours > 40 ? annualPay({ ...d, overtime: "federal" }).toNumber() : null;
@@ -168,23 +189,27 @@ export function payResult(input: unknown): ResultView {
     label: `Your ${pay}`,
     unit: hourly ? "a year before tax" : "an hour before tax",
     interpretation: hourly
-      ? `That’s ${money(r.monthly, 2)} a month and ${money(r.biweekly, 2)} every two weeks on average, for ${paidHoursText}${ot && r.overtimeHours > 0 ? ", with overtime" : ""}.`
+      ? `That’s ${money(r.monthly, 2)} a month and ${money(r.biweekly, 2)} every two weeks on average, for ${paidHoursText}${hasOt ? ", with overtime" : ""}.`
       : `That’s ${money(r.annual, 2)} a year, spread over ${paidHoursText}.`,
     metrics: [
-      m(ot ? "Per paid hour, overtime included" : "Per paid hour", money(r.perPaidHour, 2)),
+      m(hasOt ? "Per paid hour, overtime included" : "Per paid hour", money(r.perPaidHour, 2)),
       m("Per year", money(r.annual, 2)),
       m("Per month", money(r.monthly, 2)),
       m("Every two weeks", money(r.biweekly, 2)),
     ],
     breakdown: [
       m("Per paid hour", money(r.perPaidHour, 2)),
-      m("Per paid week", money(r.perPaidWeek, 2)),
+      m("Per day, 5-day week (average)", money(r.perWorkday, 2)),
+      m(
+        hasOt && d.weeksOff > 0 ? "Per paid week (average)" : "Per paid week",
+        money(r.perPaidWeek, 2),
+      ),
       m("Every two weeks (÷ 26)", money(r.biweekly, 2)),
       m("Twice a month (÷ 24)", money(r.semimonthly, 2)),
       m("Per month (÷ 12)", money(r.monthly, 2)),
       m("Per year", money(r.annual, 2)),
       m("Paid hours a year", number(r.paidHours, 2)),
-      ...(ot ? [m("Overtime pay a year", money(r.overtimeYearly, 2))] : []),
+      ...(hasOt ? [m("Overtime pay a year", money(r.overtimeYearly, 2))] : []),
       ...(real
         ? [
             m("Hours worked a year, unpaid hours included", number(r.workedHours, 2)),
@@ -194,17 +219,18 @@ export function payResult(input: unknown): ResultView {
     ],
     math: [
       ...annualMath,
-      ...(hourly && !ot
+      ...(hourly && !hasOt
         ? []
         : [
-            `Per paid hour = ${money(r.annual, 2)} ÷ ${number(r.paidHours, 2)} hours = ${money(r.perPaidHour, 2)}.`,
+            `Per paid hour = ${money(r.annual, 2)} ÷ ${hrs(r.paidHours)} = ${money(r.perPaidHour, 2)}.`,
           ]),
       `Per month = ${money(r.annual, 2)} ÷ 12 = ${money(r.monthly, 2)}.`,
       `Every two weeks = ${money(r.annual, 2)} ÷ 26 = ${money(r.biweekly, 2)}.`,
+      `Per day, 5-day week = ${money(r.annual, 2)} ÷ ${wks(d.weeks)} ÷ 5 days = ${money(r.perWorkday, 2)}.`,
       ...(real
         ? [
-            `Hours worked a year = (${hrs(d.hours)} + ${hrs(d.unpaidHours)} unpaid) × (${wks(d.weeks)} − ${number(d.weeksOff, 2)} paid ${d.weeksOff === 1 ? "week" : "weeks"} off = ${wks(r.workedWeeks)} worked) = ${number(r.workedHours, 2)} hours.`,
-            `Per hour you actually work = ${money(r.annual, 2)} ÷ ${number(r.workedHours, 2)} hours = ${money(r.perWorkedHour, 2)}.`,
+            `Hours worked a year = (${hrs(d.hours)} + ${hrs(d.unpaidHours)} unpaid) × (${wks(d.weeks)} − ${number(d.weeksOff, 2)} paid ${d.weeksOff === 1 ? "week" : "weeks"} off = ${wks(r.workedWeeks)} worked) = ${hrs(r.workedHours)}.`,
+            `Per hour you actually work = ${money(r.annual, 2)} ÷ ${hrs(r.workedHours)} = ${money(r.perWorkedHour, 2)}.`,
           ]
         : []),
       ...(hourly
@@ -223,12 +249,19 @@ export function payResult(input: unknown): ResultView {
               : "No overtime is added. If you’re paid time and a half for hours over 40 in a week, choose that option.",
           ]
         : [
-            "Salary and paycheck amounts are the same whatever hours you work, so more hours mean less pay per hour. The overtime option applies to hourly pay only. Whether a salaried job must pay overtime depends on the Department of Labor’s duties tests and salary level, not on being salaried; this calculator doesn’t decide that.",
+            "Salary and paycheck amounts are the same whatever hours you work, so more hours mean less pay per hour. The overtime option applies to hourly pay only. Whether a salaried job must pay overtime depends on the Department of Labor’s duties tests and salary-basis rules, not on being salaried; this calculator doesn’t decide that.",
           ]),
+      ...(fixedPay && d.weeks < 52
+        ? [
+            `Yearly pay is the ${d.period === "year" ? "salary" : "paycheck × the number of paychecks"}, so paid weeks below 52 change only the pay per paid hour, not the yearly pay.`,
+          ]
+        : []),
       "Pay every two weeks, twice a month and per month are averages of the yearly pay. Hourly pay with unpaid weeks or changing hours arrives unevenly.",
       ...(real
         ? [
-            "Paid weeks off and unpaid hours change only the pay per hour you actually work, never your pay.",
+            hasOt && d.weeksOff > 0
+              ? "Paid weeks off are counted at the straight rate for your usual hours, with no overtime, because no hours are worked in them; your employer’s policy decides what vacation and holiday pay actually is. Unpaid hours change only the pay per hour you actually work."
+              : "Paid weeks off and unpaid hours change only the pay per hour you actually work, never your pay.",
           ]
         : []),
       "Amounts are rounded to the cent for display; each one is worked from the unrounded yearly pay.",
@@ -237,18 +270,18 @@ export function payResult(input: unknown): ResultView {
     insights: [
       ...(real ? [m("Per hour you actually work", money(r.perWorkedHour, 2))] : []),
       hourly
-        ? m(
-            "Per paid week",
-            money(r.perPaidWeek, 2) +
-              (ot && r.overtimeHours > 0
-                ? `, including ${money(r.perPaidWeek - r.straightWeek!, 2)} of overtime premium`
-                : ""),
-          )
+        ? hasOt
+          ? m(
+              "Pay in a week you work",
+              `${money(r.workedWeekPay!, 2)}, including ${money(r.overtimePremiumWeek, 2)} of overtime premium`,
+            )
+          : m("Per paid week", money(r.perPaidWeek, 2))
         : m(
             `On a ${number(standardYearHours, 0)}-hour year`,
             money(r.standardHourly, 2) + " an hour",
           ),
-      ...(ot ? [m("Overtime adds, per year", money(r.overtimeYearly, 2))] : []),
+      m("Per day, 5-day week (average)", money(r.perWorkday, 2)),
+      ...(hasOt ? [m("Overtime adds, per year", money(r.overtimeYearly, 2))] : []),
       ...(withOvertime !== null
         ? [m("With time and a half over 40 hours", money(withOvertime, 2) + " a year")]
         : []),

@@ -119,6 +119,16 @@ describe("pay units and edge cases", () => {
     expect(calculatePay(salary).annual).toBe(60000);
     expect(calculatePay(salary).overtimeYearly).toBe(0);
   });
+  it("earns overtime only in weeks worked, never in paid weeks off", () => {
+    const r = calculatePay(pay({ hours: 50, overtime: "federal", weeksOff: 3 }));
+    expect(r.overtimeYearly).toBe(4900); // 10 × $10 premium × 49 worked weeks
+    expect(r.annual).toBe(56900); // 20 × 50 × 52 + 4,900
+    expect(r.workedWeekPay).toBe(1100);
+    expect(calculatePay(pay({ hours: 50, overtime: "none", weeksOff: 3 })).annual).toBe(52000);
+    // Without overtime, paid weeks off still leave pay unchanged.
+    expect(calculatePay(pay({ weeksOff: 3 })).annual).toBe(41600);
+    expect(calculatePay(pay({ weeks: 50 })).perWorkday).toBe(160);
+  });
   it("raises pay per hour worked with paid time off and lowers it with unpaid hours", () => {
     const base = calculatePay(pay({ amount: 60000, period: "year" }));
     expect(base.perWorkedHour).toBe(base.perPaidHour);

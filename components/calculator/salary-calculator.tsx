@@ -11,18 +11,23 @@ import {
   payQualityGroups,
   payResult,
   payToolDefault,
+  fixedPayWeeksHint,
 } from "@/lib/salary-tool";
 
 function PayFields(props: FieldsProps) {
   // Overtime applies to hourly pay only, so the choice shows only for pay per hour.
   const hidden = (key: string) => key === "overtime" && props.raw.period !== "hour";
-  return (
-    <FormGroups
-      {...props}
-      groups={[payGroups.pay, payGroups.hours, payGroups.real]}
-      hidden={hidden}
-    />
-  );
+  // A salary or a fixed paycheck pays the same whatever the paid weeks, so its hint says so.
+  const fixed = !["hour", "week"].includes(String(props.raw.period));
+  const hours = fixed
+    ? {
+        ...payGroups.hours,
+        fields: payGroups.hours.fields.map((f) =>
+          f.key === "weeks" ? { ...f, hint: fixedPayWeeksHint } : f,
+        ),
+      }
+    : payGroups.hours;
+  return <FormGroups {...props} groups={[payGroups.pay, hours, payGroups.real]} hidden={hidden} />;
 }
 
 const payModule: CalculatorModule = {
