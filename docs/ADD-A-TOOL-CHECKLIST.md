@@ -123,3 +123,10 @@ Order must match the live tools (`docs/PROJECT_MEMORY.md`, standards).
 - [ ] All checks: `npx tsc --noEmit -p .`, `npx oxlint lib app scripts tests data components`,
       `npx vitest run`, `npm run test:seo-automation`, `npm run check:sources`, build, crawl with
       `--report=reports/<name>.json`, `npm run test:publish` if the script changed.
+- [ ] **Gate record, last:** after the section 7G quality gate (including the fresh-eyes
+      subagent review with **0** open findings), commit everything else, then write
+      `docs/releases/week-NN-gate.json` with `checkedCommit` = that commit and commit it **alone**
+      (format: `docs/releases/README.md`). Mark a gate `pass` only with evidence; anything
+      failed, skipped or uncertain is `fail` with the reason. Any later change to the branch
+      (SHIP DAY refresh, merging production in) means re-running the gate and rewriting the
+      record — the publish workflow refuses a record older than the branch.

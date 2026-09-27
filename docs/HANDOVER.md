@@ -1,6 +1,7 @@
 # Handover
 
-**Session 0 complete** — 26 Sep 2026 (U.S. date; 27 Sep in Pakistan).
+**Session 0 complete** — 26 Sep 2026 (U.S. date; 27 Sep in Pakistan). Publishing workflow set up
+27 Sep 2026. **Next: week 01, trip gas cost calculator.**
 
 Read this, then `docs/ROADMAP.md`, `docs/PROJECT_MEMORY.md` (rules, search rules, 12-tool plan,
 open items) and `docs/ADD-A-TOOL-CHECKLIST.md`. The owner's session prompt (sections 1–11) is the
@@ -13,11 +14,13 @@ content is below or in PROJECT_MEMORY.
 - At the owner's request, Session 0 was pushed to production on 26 Sep 2026: both fixes
   (metadata in `<head>`, EIA July 2026) and `tooling/weekly-publish`. Run `git log -1 origin/main`
   for the commit. The live check after the push is recorded in the next section.
-- Production is `87dfa51`. `tooling/weekly-publish` has one more commit (this handover update and
-  `docs/SESSION-PROMPT.md`, docs only), not pushed. **Week 01 branches from `tooling/weekly-publish`**
+- Production is `87dfa51`. `tooling/weekly-publish` is ahead of it and not pushed. It holds the
+  handover docs, `docs/SESSION-PROMPT.md` and the 27 Sep publishing workflow (scripts, tests and
+  `.github/workflows/publish-week.yml`). **Week 01 branches from `tooling/weekly-publish`**
   (the newest chain branch not in production); the owner's week-01 publish carries it along.
-- The owner publishes week branches with `npm run publish:week -- NN` (see `docs/PUBLISHING.md`).
-  Claude never pushes a week branch.
+- The owner publishes week branches with `npm run publish:week -- request NN`; the GitHub
+  "Publish week" workflow does the rest (see `docs/PUBLISHING.md`). Claude never pushes a week
+  branch.
 - Search Console baseline: `docs/gsc-baseline-2026-09-26.md` (35 of 38 URLs indexed; the three
   unindexed methodology pages are in Request Indexing batch 2).
 
@@ -30,58 +33,28 @@ re-running that check on production:
 --expect-indexable --report=reports/qa-live-<date>.json` (metadata must be in `<head>` on all
 pages), and `/tools/appliance-electricity-cost` must open on 18.31¢ for July 2026.
 
-## First task next session: the Saturday automation (owner asked, 26 Sep 2026)
+## Publishing setup (done 27 Sep 2026, U.S. date)
 
-Do this **before** week 01, then report and continue only if the owner says so.
+The owner asked for automatic weekly publishing, then chose **owner-triggered, no schedule**.
+Their words: "make it manual run … the workflow validate everything and push the code to prod"
+and "publish when I run commands". They follow results in GitHub Actions. There is no scheduled
+task, no hold window and no desktop notification. They said "not now" to the weekly Search
+Console report workflow.
 
-The owner wants the weekly work to run by itself **every Saturday, one week per Saturday, until
-the planned weeks run out** (8 tools in `docs/ROADMAP.md`, plus any guides-only weeks added
-later). Design to propose and build:
-
-1. **A scheduled Claude session every Saturday** (Claude desktop scheduled tasks — load the
-   `schedule` / `anthropic-skills:schedule` skill). Its prompt: "Read `docs/SESSION-PROMPT.md` and
-   follow section 2 in this repository." That runs the next tool session (section 7) on its own
-   branch.
-
-   **Owner decision, 26 Sep 2026: the automation should also publish automatically**, replacing
-   section 4 rule 1 ("You never publish; I do") for this automation only. The owner asked for
-   no mistakes at all. No automated process can guarantee that; tell the owner so plainly. Build
-   it so it **never publishes when anything is uncertain**, and let the owner confirm the design
-   before it goes live:
-   - Publishing is the last step and happens only if **every** gate passes: all checks and the
-     build; the local crawl with metadata-in-`<head>`; every number on every new page traced to a
-     test or a dated primary source; the quality gate (section 7G) including the fresh-eyes
-     subagent review with **zero** open findings; fresh time-sensitive sources; all images
-     present (no placeholders); and no unverified claim left in the release notes.
-   - Any failure, doubt, blocked source, login or CAPTCHA: **do not publish**. Leave the week
-     "ready" (or "in progress"), write exactly what stopped it, and notify the owner.
-   - Publish through `scripts/publish-week.mjs` only (same gates, rollback on failure). It needs a
-     non-interactive mode for this (e.g. `--yes`, used only by the automation), tested in
-     `tests/publish-week.e2e.mjs`.
-   - After publishing: live crawl of the new URLs (200, canonical in `<head>`, indexable, sitemap,
-     images). If anything fails live, open a `fix/` branch and alert the owner; do not stack a
-     second automatic push.
-   - Recommend to the owner (their choice): build on Saturday and publish automatically only after
-     a hold window (for example Monday morning Pakistan time) unless the owner replies "stop" —
-     a human look before YMYL money content goes live is the strongest safeguard available.
-   - Request Indexing stays a manual owner action unless the owner separately approves it.
-   - Ask the owner once for: the time (Pakistan time), whether the PC stays on and awake then,
-     and how to be notified.
-   - Stop condition: when `npm run publish:week -- status` shows no "planned" week, the session
-     reports "roadmap finished" and disables the schedule (or asks the owner to).
-   - A session cannot use the browsers if Chrome isn't open, and it must stop on logins or
-     CAPTCHAs (session prompt, section 3). Say this plainly to the owner; the Saturday session
-     has to report what it couldn't reach rather than guess.
-   - Guard against overlap: if a week is still "in progress" or "ready" but unpublished, the
-     Saturday session resumes or waits instead of starting the next tool (section 2 already
-     requires building from the newest chain branch).
-2. **Optional: the weekly Search Console report** (`.github/workflows/weekly-seo.yml`, untracked,
-   written for 20 pages). It needs a Google service identity
-   (`scripts/setup-gsc-identity.sh`, run by the owner in Google Cloud Shell) and GitHub variables.
-   It would give the mid-November day-60 review weekly data automatically; without it, read
-   Search Console by hand in Browser B. Only if the owner says yes.
-
-Record the chosen setup in `docs/PROJECT_MEMORY.md` and here.
+What exists now (details: `docs/PUBLISHING.md`, `docs/PROJECT_MEMORY.md` → Publishing):
+- **The gate record** `docs/releases/week-NN-gate.json` (format: `docs/releases/README.md`).
+  Every build or SHIP DAY session writes it as its own last commit (session prompt 7H step 5,
+  checklist section 8).
+- **`npm run publish:week -- request NN`** (the owner): a strict local check, then it pushes the
+  tag `publish-request/week-NN`.
+- **`.github/workflows/publish-week.yml`**: runs the week's own script with `--yes`. It merges,
+  dates, runs every check plus the build and the local crawl, pushes `main`, tags, then runs
+  `verify-live NN --open-fix`. On a live failure it opens `fix/week-NN-live` and fails the run
+  (GitHub emails the owner).
+- Request Indexing stays manual (the owner).
+- `npm run test:publish` covers all of it (21 tests). The workflow's tag-parsing step was
+  rehearsed in a scratch repo. **The workflow itself has never run on GitHub**; week 01 is its
+  first run (open item 7 in PROJECT_MEMORY).
 
 ## Waiting for the owner
 
@@ -94,12 +67,21 @@ Record the chosen setup in `docs/PROJECT_MEMORY.md` and here.
 
 ## Next: week 01 — trip gas cost calculator
 
+The owner starts this session with
+`claude "Read docs/SESSION-PROMPT.md and follow section 2 in this repository."`.
+
 Branch `content/week-01-trip-gas-cost` from `tooling/weekly-publish`. Set the ROADMAP row to "in progress" and
 commit first. Research notes go in `docs/releases/week-01-trip-gas-cost.md` as you go.
 
 Week 01 also builds the **12-tool layout** decided in `docs/PROJECT_MEMORY.md` ("Plan for 12
 tools"): catalog groups and permanent numbers, grouped homepage/`/tools`/guides/methodology,
 count-free copy, About and 404 wording.
+
+End the session per section 7H, **including the gate record as the last commit**. Then tell the
+owner: "Run `npm run publish:week -- request 01` from `content/week-01-trip-gas-cost` and watch
+GitHub → Actions → Publish week" (or run SHIP DAY first if the EIA weekly price will have
+refreshed by then). Week 01 carries `tooling/weekly-publish` into production, including the
+workflow file itself, which is why the workflow can run on its tag.
 
 Known facts (re-check everything dated):
 

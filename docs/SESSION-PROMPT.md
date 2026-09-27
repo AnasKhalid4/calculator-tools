@@ -163,7 +163,8 @@ Follow section 2: create or open the week branch, merge production in if needed,
    - the images I need to create (briefs are in the release notes);
    - what must be re-checked on ship day;
    - anything you need from me.
-5. End with: "Week NN is ready on [branch]. Start a new session and paste the prompt to build week NN+1: [tool]." Then STOP.
+5. **Last commit: the gate record** `docs/releases/week-NN-gate.json` (format: `docs/releases/README.md`), in a commit of its own, `checkedCommit` = the commit you checked. Mark a gate "pass" only with evidence; anything failed, skipped or uncertain is "fail" with the reason, and you say so in the report. (Owner decision, 27 Sep 2026: publishing runs through `npm run publish:week -- request NN` and the GitHub "Publish week" workflow, which refuse a failing or outdated record. See `docs/PUBLISHING.md`.)
+6. End with: "Week NN is ready on [branch]. Start a new session and paste the prompt to build week NN+1: [tool]." Then STOP.
 
 ## 8. Publish script (built in Session 0)
 
@@ -182,9 +183,9 @@ Also include `--dry-run` (shows everything, changes nothing) and `status` (each 
 
 1. Check out `content/week-NN-*`. Merge production into it, resolve any conflicts, and confirm all checks are green.
 2. Re-check every time-sensitive source in `docs/releases/week-NN.json` and the tool's opening values. If a newer release exists, refresh the snapshot and the registry (real "Last checked" date), update the defaults and any engine-backed examples that quote them (clearly dated figures can stay), and re-run the tests.
-3. Confirm the images exist. Commit on the week branch, then merge it forward into the later chain branches.
-4. Tell me: "Ready. Run: `npm run publish:week -- NN`". Then wait.
-5. When I say "published", check each new URL live (200, canonical, indexable, in the sitemap, images load). Then ask me before requesting indexing in GSC. Mark the week "published" in `docs/ROADMAP.md` on the newest chain branch. STOP.
+3. Confirm the images exist. Commit on the week branch, re-run the section 7G gate, and rewrite the gate record as the last commit (section 7H step 5). Then merge it forward into the later chain branches.
+4. Tell me: "Ready. Run: `npm run publish:week -- request NN` and watch GitHub → Actions → Publish week". Then wait.
+5. When I say "published" (the workflow already crawled the live site), check each new URL live (200, canonical, indexable, in the sitemap, images load). Then ask me before requesting indexing in GSC. Mark the week "published" in `docs/ROADMAP.md` on the newest chain branch. STOP.
 
 ## 10. The 8 tools (confirmed order) and what we already know
 

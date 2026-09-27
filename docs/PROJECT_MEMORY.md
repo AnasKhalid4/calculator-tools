@@ -1,6 +1,7 @@
 # RealCostTools project memory
 
-Last updated: **26 September 2026** (U.S. date; 27 Sep in Pakistan) at the end of Session 0.
+Last updated: **27 September 2026** (U.S. date) — publishing workflow set up (owner-triggered, no
+schedule).
 This file holds decisions, conventions and open items. What the next session should do is in
 `docs/HANDOVER.md`; the week plan is in `docs/ROADMAP.md`. The full dated log up to 24 Sep 2026
 is in `docs/archive/project-memory-log-2026-09.md`.
@@ -11,11 +12,12 @@ is in `docs/archive/project-memory-log-2026-09.md`.
   2026, at the owner's request, Claude pushed Session 0 to production: `fix/metadata-in-head`,
   `fix/eia-electricity-2026-07` and `tooling/weekly-publish` (fast-forward of `main`). The exact
   commit and live verification are in `docs/HANDOVER.md`.
-- **Chain:** production is `87dfa51`; `tooling/weekly-publish` holds one docs-only commit on top
-  (Saturday-automation handover, `docs/SESSION-PROMPT.md`), so `content/week-01-trip-gas-cost` is
+- **Chain:** production is `87dfa51`; `tooling/weekly-publish` holds the Saturday-automation
+  handover, `docs/SESSION-PROMPT.md` and (27 Sep) the owner-triggered publishing workflow, so `content/week-01-trip-gas-cost` is
   created from `tooling/weekly-publish`; later weeks from the newest unpublished week. Tags
   `published/week-NN` mark published weeks. **The owner publishes week branches** (via
-  `npm run publish:week`); Claude pushes `main` only when the owner explicitly asks.
+  `npm run publish:week -- request NN`, which the GitHub workflow carries out); Claude pushes
+  `main` only when the owner explicitly asks.
 - Site: https://realcosttools.online — 4 tools, 17 guides, 4 methodology pages, policies,
   38 sitemap URLs.
 
@@ -32,8 +34,9 @@ is in `docs/archive/project-memory-log-2026-09.md`.
   the U.S. calendar date** (America/New_York); the owner works in UTC+5, and the crawl rejects a
   sitemap `lastmod` later than today in UTC.
 - Claude never commits to, merges into or pushes `main`, never deploys, never force-pushes or
-  deletes branches. Branches stay local unless the owner asks. Only the owner runs the publish
-  script.
+  deletes branches. Branches stay local unless the owner asks. Only the owner starts a publish
+  (`request NN` or the by-hand flow); the GitHub workflow's `--yes` runs only on the owner's
+  request tag.
 - Request Indexing, outreach, form submissions, account/extension setting changes: only with the
   owner's explicit yes for that action in that session.
 - Keep Vercel/Nitro hosting. Keep private analytics exports and credentials out of Git
@@ -61,7 +64,9 @@ is in `docs/archive/project-memory-log-2026-09.md`.
   only and fails if it appears in `<body>`.
 - Checks before any hand-off: `npx tsc --noEmit -p .`, `npx oxlint lib app scripts tests data
   components`, `npx vitest run`, `npm run test:seo-automation`, `npm run check:sources`, build,
-  crawl; `npm run test:publish` when the publish script changes.
+  crawl (`node scripts/crawl-build.mjs` serves `.vercel/output` on port 3011 and crawls it,
+  report in `reports/qa-build-crawl.json`); `npm run test:publish` when the publish script
+  changes.
 - `gh` is not installed; verify deployments by fetching live pages.
 - Guide fixtures are frozen: eight guides spread `electricityDefault` / `commuteDefault` /
   `rentDefault` / `carDefault`. Tools open on `defaults.*` (`toolElectricityDefault`,
@@ -76,6 +81,35 @@ is in `docs/archive/project-memory-log-2026-09.md`.
   scheduled release (read from the publisher's page). `npm run check:sources` fails once that
   date arrives, when no next release is recorded for the snapshot's period, or past the age
   limit. The publish gate uses the same module.
+- **Owner-triggered publishing (decided 27 Sep 2026).** The owner declined a schedule: "make it
+  manual run … the workflow validate everything and push the code to prod", "publish when I run
+  commands", and they follow results in GitHub Actions. So there is **no scheduled task, no hold
+  window, no desktop notification**. The loop:
+  1. The owner starts a build session (`claude "Read docs/SESSION-PROMPT.md and follow section 2
+     in this repository."`). It ends with the **gate record** `docs/releases/week-NN-gate.json`
+     as its own last commit (format: `docs/releases/README.md`; required gate ids:
+     `requiredGates` in `scripts/publish-week.config.mjs`).
+  2. The owner runs `npm run publish:week -- request NN`. It checks everything locally against
+     `origin/main`, including a strict gate record, then pushes the tag
+     `publish-request/week-NN` (`-2`, `-3` … on retries; never delete tags).
+  3. `.github/workflows/publish-week.yml` (tag trigger) runs the week commit's own copy of the
+     publish script with `--yes`. It re-checks everything, merges, dates, runs all checks, the
+     build and the local crawl, pushes `main` and tags `published/week-NN`. Its commits are
+     authored as the tagger, so Vercel treats them as the owner's.
+  4. Then `verify-live NN --open-fix` waits up to 15 minutes for the new URLs, checks the images
+     and crawls production. On failure it pushes `fix/week-NN-live` from production and fails
+     the run; GitHub emails the owner. It never pushes production again. If the pages never go
+     live, it opens no fix branch and points to Vercel.
+  5. Request Indexing stays manual (the owner).
+- The gate record refuses:
+  - any gate that isn't "pass" or has no evidence;
+  - open review findings other than 0;
+  - any change after `checkedCommit`.
+
+  So SHIP DAY must re-run the gate and rewrite the record after any change. The by-hand
+  `npm run publish:week -- NN` still works and shows, but does not require, the record.
+- The workflow is unproven on GitHub until week 01. Watch the first run for: Actions permission
+  to push `main`, branch protection, and whether Vercel deploys a push made by the Actions token.
 - **Convention:** new `data/public-pages.json` entries go at the **top** of the array. The publish
   script re-dates the previous week's entries on production; top insertion keeps SHIP DAY merges
   conflict-free (proven by `tests/publish-week.e2e.mjs`).
@@ -154,7 +188,9 @@ Re-check when this section is more than a month old. Sources read 26 Sep 2026:
 3. **Weekly SEO automation and CI are not set up.** `.github/` is untracked; GSC authentication
    (`scripts/setup-gsc-identity.sh` + GitHub variables) isn't configured; the drafts assume 20
    pages. The day-60 review (mid-November) needs Search Console data — reading it manually in
-   Browser B works too. Don't set up unless the owner says so.
+   Browser B works too. The owner said **"not now"** on 27 Sep 2026; don't set up unless they
+   ask. (`.github/workflows/publish-week.yml` is the only tracked workflow; `ci.yml` and
+   `weekly-seo.yml` stay untracked drafts.)
 4. **Product backlog:** rent tool — cash-first entry, available funds and reserve, savings gap,
    pet rent separate from first-month cash; commute tool — separate A/B routes and schedules,
    0–5 office days, break-even; electricity tool — make clear which appliance is compared; car
@@ -167,8 +203,9 @@ Re-check when this section is more than a month old. Sources read 26 Sep 2026:
    (fetch failed 23 Sep); the NYC FARE Act local law text (DCWP page verified, law text not
    read); the DOE dryer test procedure (eCFR blocks automation — use Browser A); any guarantor
    income multiple or fee.
-7. **Saturday automation** (owner asked 26 Sep): a scheduled session each Saturday runs the next
-   week until the roadmap is done — first task of the next session (`docs/HANDOVER.md`).
+7. **Publishing workflow's first real run** (week 01): confirm the push to `main`, the Vercel
+   deploy and the live check on GitHub; record the result here. (The Saturday schedule was
+   replaced on 27 Sep 2026 by owner-triggered publishing; see "Publishing".)
 8. `RESEARCH-EXPANSION-PROMPT.md` was never run; its method notes are folded into
    `docs/HANDOVER.md`.
 
@@ -215,3 +252,6 @@ like URL query strings or `key=value` pairs; format results without them.
   release `bfcf9c0` with illustrations; Request Indexing for 10 URLs.
 - 26 Sep: Session 0 — metadata-in-head and EIA July fixes on branches, publish tooling,
   release-aware freshness, these docs, Search Console baseline (`docs/gsc-baseline-2026-09-26.md`).
+- 27 Sep: owner-triggered publishing. The owner declined a schedule. Added the gate record,
+  `request` / `--yes` / `verify-live`, the local build crawl, the "Publish week" GitHub workflow,
+  and e2e tests (21).
