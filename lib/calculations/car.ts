@@ -1,9 +1,10 @@
 import { carSchema, type CarInput } from "../validation/schemas";
 import { D, loan, finiteRatio } from "./shared";
+import { fuelCost } from "./fuel";
 export function calculateCar(input: CarInput) {
   const d = carSchema.parse(input);
-  const oldFuel = new D(d.miles).div(d.oldMpg).mul(d.gas);
-  const newFuel = new D(d.miles).div(d.newMpg).mul(d.gas);
+  const oldFuel = fuelCost(d.miles, d.oldMpg, d.gas);
+  const newFuel = fuelCost(d.miles, d.newMpg, d.gas);
   const principal =
     d.financing === "loan"
       ? D.max(0, new D(d.purchase).plus(d.fees).minus(d.sale).minus(d.downPayment)).toNumber()
@@ -43,9 +44,7 @@ export function calculateCar(input: CarInput) {
     lowerNewResidualDifference: difference.plus(Math.min(2000, d.newResidual)).toNumber(),
     betterMpgDifference: difference
       .plus(
-        new D(d.miles)
-          .div(d.newMpg + 5)
-          .mul(d.gas)
+        fuelCost(d.miles, d.newMpg + 5, d.gas)
           .minus(newFuel)
           .mul(d.years),
       )
