@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "qa:http": "node scripts/qa-http.mjs",
     "update:eia": "node --env-file-if-exists=.env.local scripts/update-eia-electricity-rates.mjs",
+    "update:gas": "node scripts/update-eia-gasoline.mjs",
     "check:sources": "node scripts/check-source-freshness.mjs",
     "check:seo": "node --env-file-if-exists=.env.local scripts/check-seo-launch.mjs",
     "test:seo-automation": "node --test tests/seo-automation.test.mjs",

@@ -1,0 +1,188 @@
+{
+  "source": "U.S. Energy Information Administration, Gasoline and Diesel Fuel Update",
+  "sourceUrl": "https://www.eia.gov/petroleum/gasdiesel/",
+  "historyUrl": "https://www.eia.gov/petroleum/gasdiesel/xls/pswrgvwall.xls",
+  "series": "Regular gasoline, retail price, all formulations",
+  "sourcePeriod": "2026-09-21",
+  "lastUpdated": "2026-09-22",
+  "nextRelease": "2026-09-29",
+  "retrievedAt": "2026-09-27",
+  "unit": "dollars per gallon",
+  "limitations": "Weekly averages of Monday retail prices, all taxes included (EIA). Averages for an area, not the price at any one station. Published around 10:00 a.m. Eastern on Tuesdays, Wednesdays after federal holidays.",
+  "prices": [
+    {
+      "id": "nus",
+      "name": "U.S.",
+      "kind": "national",
+      "value": 4.478
+    },
+    {
+      "id": "r10",
+      "name": "East Coast (PADD1)",
+      "kind": "region",
+      "value": 4.285
+    },
+    {
+      "id": "r1x",
+      "name": "New England (PADD1A)",
+      "kind": "region",
+      "value": 4.382
+    },
+    {
+      "id": "r1y",
+      "name": "Central Atlantic (PADD1B)",
+      "kind": "region",
+      "value": 4.438
+    },
+    {
+      "id": "r1z",
+      "name": "Lower Atlantic (PADD1C)",
+      "kind": "region",
+      "value": 4.163
+    },
+    {
+      "id": "r20",
+      "name": "Midwest (PADD2)",
+      "kind": "region",
+      "value": 4.386
+    },
+    {
+      "id": "r30",
+      "name": "Gulf Coast (PADD3)",
+      "kind": "region",
+      "value": 3.972
+    },
+    {
+      "id": "r40",
+      "name": "Rocky Mountain (PADD4)",
+      "kind": "region",
+      "value": 4.51
+    },
+    {
+      "id": "r50",
+      "name": "West Coast (PADD5)",
+      "kind": "region",
+      "value": 5.6
+    },
+    {
+      "id": "r5xca",
+      "name": "West Coast less California",
+      "kind": "region",
+      "value": 5.106
+    },
+    {
+      "id": "sca",
+      "name": "California",
+      "kind": "state",
+      "value": 6.003
+    },
+    {
+      "id": "sco",
+      "name": "Colorado",
+      "kind": "state",
+      "value": 4.257
+    },
+    {
+      "id": "sfl",
+      "name": "Florida",
+      "kind": "state",
+      "value": 4.217
+    },
+    {
+      "id": "sma",
+      "name": "Massachusetts",
+      "kind": "state",
+      "value": 4.349
+    },
+    {
+      "id": "smn",
+      "name": "Minnesota",
+      "kind": "state",
+      "value": 4.343
+    },
+    {
+      "id": "sny",
+      "name": "New York",
+      "kind": "state",
+      "value": 4.421
+    },
+    {
+      "id": "soh",
+      "name": "Ohio",
+      "kind": "state",
+      "value": 4.478
+    },
+    {
+      "id": "stx",
+      "name": "Texas",
+      "kind": "state",
+      "value": 3.929
+    },
+    {
+      "id": "swa",
+      "name": "Washington",
+      "kind": "state",
+      "value": 5.516
+    },
+    {
+      "id": "ybos",
+      "name": "Boston",
+      "kind": "city",
+      "value": 4.387
+    },
+    {
+      "id": "yord",
+      "name": "Chicago",
+      "kind": "city",
+      "value": 4.879
+    },
+    {
+      "id": "ycle",
+      "name": "Cleveland",
+      "kind": "city",
+      "value": 4.501
+    },
+    {
+      "id": "yden",
+      "name": "Denver",
+      "kind": "city",
+      "value": 4.211
+    },
+    {
+      "id": "y44ho",
+      "name": "Houston",
+      "kind": "city",
+      "value": 3.863
+    },
+    {
+      "id": "y05la",
+      "name": "Los Angeles",
+      "kind": "city",
+      "value": 5.984
+    },
+    {
+      "id": "ymia",
+      "name": "Miami",
+      "kind": "city",
+      "value": 4.266
+    },
+    {
+      "id": "y35ny",
+      "name": "New York City",
+      "kind": "city",
+      "value": 4.407
+    },
+    {
+      "id": "y05sf",
+      "name": "San Francisco",
+      "kind": "city",
+      "value": 6.071
+    },
+    {
+      "id": "y48se",
+      "name": "Seattle",
+      "kind": "city",
+      "value": 5.692
+    }
+  ]
+}
