@@ -82,8 +82,39 @@ Lists every week: planned, in progress, ready or published (with date).
   becomes stale that day. From then, **every** publish stops at the source-freshness check until
   that data is refreshed (`data/eia-residential-electricity-rates.json`, a Claude session or an
   EIA API key). There is no API key; the owner chose not to register one on 27 Sep 2026.
-- Weeks with weekly data (week 01, EIA gas price) go stale every Monday or Tuesday after they are
-  built. Publish them soon after they are built or refreshed.
+- Weeks with weekly data (week 01, EIA gas price) go stale on EIA's next release date, a Tuesday
+  (a Wednesday after a federal holiday, for example 14 Oct 2026). The last safe publish day is the
+  Monday before it (New York date). `npm run publish:week -- NN --dry-run` shows the date.
+
+## If the gas price has gone stale (week 01)
+
+EIA publishes a new weekly gasoline price every Tuesday at about 10:00 a.m. Eastern. After that,
+publishing week 01 stops with "Run SHIP DAY for week 01 first". A Claude SHIP DAY session is the
+normal fix. Without one, you can refresh the price yourself; this reads EIA's public page (no API
+key), checks it and rewrites `data/eia-gasoline-weekly.json`:
+
+```bash
+git switch content/week-01-trip-gas-cost
+```
+
+```bash
+npm run update:gas
+```
+
+Then, if it says "Wrote data/eia-gasoline-weekly.json", run the checks and commit the new price:
+
+```bash
+npm test
+```
+
+```bash
+git commit -am "Refresh EIA weekly gasoline price"
+```
+
+If `npm test` fails or `update:gas` stops with a message, don't publish; the week needs a session.
+The calculator and its FAQs follow the new price automatically; the guides keep their dated
+21 Sep 2026 figures, which say so. (The GitHub "request" path would refuse this, because the gate
+record predates the commit; the plain `npm run publish:week -- 01` doesn't need the record.)
 
 ## Optional: publishing through GitHub Actions
 

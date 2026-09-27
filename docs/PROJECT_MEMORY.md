@@ -1,7 +1,6 @@
 # RealCostTools project memory
 
-Last updated: **27 September 2026** (U.S. date) — publishing workflow set up (owner-triggered, no
-schedule).
+Last updated: **27 September 2026** (U.S. date) — week 01 (trip gas cost) built and ready.
 This file holds decisions, conventions and open items. What the next session should do is in
 `docs/HANDOVER.md`; the week plan is in `docs/ROADMAP.md`. The full dated log up to 24 Sep 2026
 is in `docs/archive/project-memory-log-2026-09.md`.
@@ -18,8 +17,8 @@ is in `docs/archive/project-memory-log-2026-09.md`.
   `published/week-NN` mark published weeks. **The owner publishes week branches** (via
   `npm run publish:week -- request NN`, which the GitHub workflow carries out); Claude pushes
   `main` only when the owner explicitly asks.
-- Site: https://realcosttools.online — 4 tools, 17 guides, 4 methodology pages, policies,
-  38 sitemap URLs.
+- Site: https://realcosttools.online — live: 4 tools, 17 guides, 4 methodology pages, policies,
+  38 sitemap URLs. Week 01 adds 1 tool, 1 methodology page and 4 guides (44 URLs).
 
 ## The owner's standing rules
 
@@ -122,6 +121,32 @@ is in `docs/archive/project-memory-log-2026-09.md`.
   script re-dates the previous week's entries on production; top insertion keeps SHIP DAY merges
   conflict-free (proven by `tests/publish-week.e2e.mjs`).
 
+## Conventions from week 01 (27 Sep 2026)
+
+- **New tools bring their own module.** `components/calculator/calculator.tsx` takes an optional
+  `module` (`lib/calculator-module.ts`: defaults, schema, result, normalize, labels, quality
+  groups, fields). A tool added from week 01 on has its own schema file, engine, `lib/<tool>-tool.ts`
+  and a small client wrapper (`components/calculator/trip-calculator.tsx`), and is **not** added to
+  `lib/results.ts`, `lib/defaults.ts` or `lib/validation/schemas.ts` (those serve the four original
+  tools, `CoreToolId`). The tool page branches on `t.id` to render the wrapper and build the
+  worked example. Saved scenarios for new tools are validated by their own calculator.
+- **One fuel formula:** `fuelCost()` in `lib/calculations/fuel.ts`; commute, car and trip call it.
+- **Weekly data with a refresh script:** `npm run update:gas` parses EIA's public gasoline page
+  (`scripts/lib/eia-gasoline.mjs`, tested on a saved copy in `tests/fixtures/`) and fails loudly
+  on any change to the table. The tool opens on the snapshot; guides quote a frozen, dated week
+  (`lib/trip-guide-data.ts`). Tool-page FAQs are computed from the snapshot and tested against
+  independent arithmetic, so a refresh needs no copy edits. Keep weekly prices out of titles and
+  meta descriptions (the SEO policy pins them).
+- **Catalog carries the 12-tool layout:** `group`, permanent `number`, `methodologyVersion`,
+  `methodologyReviewed` (the tool and methodology pages read them; no hardcoded review dates).
+  Methodology pages show each registry source's own `checked` date.
+- Registry entries 38–44 are week 01's; keep appending.
+- **Images:** the owner makes guide images (1672×941 WebP, no text or numbers in the artwork) from
+  a brief; `reports/week01/make-guide-variants.mjs` (ignored) makes 480/800/1200 variants.
+- Reddit is blocked by the Chrome extension; read forum threads elsewhere (MetaFilter worked) and
+  SERP snippets. Keyword Surfer's volume sits in the search box: wait ~9 s, then read
+  `.gap-2xs.flex.items-center .text-gray-base`.
+
 ## Search rules as of 26 September 2026
 
 Re-check when this section is more than a month old. Sources read 26 Sep 2026:
@@ -207,7 +232,8 @@ Re-check when this section is more than a month old. Sources read 26 Sep 2026:
    example inputs; ~133 KiB unused JavaScript (every tool page loads every engine).
 5. **Titles without keywords or brand:** methodology and policy pages ("Calculation methodology",
    "Source registry", "Help keep the numbers honest."). Low priority; they get few impressions.
-6. **Not yet verified:** the "Your result" jump on a real phone; Stanford's commute calculator page
+6. **Not yet verified:** the "Your result" jump on a real phone (week 01 could not test scrolling:
+   the built-in pane and a background Chrome tab don't scroll); Stanford's commute calculator page
    (fetch failed 23 Sep); the NYC FARE Act local law text (DCWP page verified, law text not
    read); the DOE dryer test procedure (eCFR blocks automation — use Browser A); any guarantor
    income multiple or fee.
@@ -260,6 +286,9 @@ like URL query strings or `key=value` pairs; format results without them.
   release `bfcf9c0` with illustrations; Request Indexing for 10 URLs.
 - 26 Sep: Session 0 — metadata-in-head and EIA July fixes on branches, publish tooling,
   release-aware freshness, these docs, Search Console baseline (`docs/gsc-baseline-2026-09-26.md`).
+- 27 Sep: week 01 built on `content/week-01-trip-gas-cost`: trip gas cost tool, four guides,
+  shared fuel formula, EIA weekly gasoline snapshot + `update:gas`, 12-tool layout, methodology
+  checked-date correction.
 - 27 Sep: owner-triggered publishing. The owner declined a schedule. Added the gate record,
   `request` / `--yes` / `verify-live`, the local build crawl, the "Publish week" GitHub workflow,
   and e2e tests (21).
