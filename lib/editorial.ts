@@ -11,7 +11,7 @@ export const editorialPages: Record<
       {
         heading: "A practical, independent project",
         paragraphs: [
-          "RealCostTools brings four connected cost decisions into one place: keeping a car, renting a home, using electricity, and getting to work. The purpose is to make assumptions and tradeoffs visible before you commit money.",
+          "RealCostTools brings connected cost decisions in four parts of life into one place: driving, housing, home energy and work. The purpose is to make assumptions and tradeoffs visible before you commit money.",
           "The site does not sell financial products or rank providers. There is no hidden recommendation engine, paid placement in calculator results, or registration requirement.",
         ],
       },

@@ -22,7 +22,7 @@ export default function Home() {
               before you <em>decide.</em>
             </h1>
             <p className="intro-copy">
-              Plan apartment move-in cash. Compare car, commute and electricity costs.
+              Plan apartment move-in cash. Compare car, trip, commute and electricity costs.
               <br className="desktop-break" /> Your numbers. U.S. dollars. A clearer next step.
             </p>
             <TrustRow />
@@ -44,7 +44,7 @@ export default function Home() {
         <section aria-label="Decision calculators">
           <div className="section-label">
             <span>FIND YOUR STARTING POINT</span>
-            <span>FOUR TOOLS. ONE CLEARER PICTURE.</span>
+            <span>EVERY TOOL. ONE CLEARER PICTURE.</span>
           </div>
           <ToolDirectory />
         </section>
@@ -97,7 +97,7 @@ export default function Home() {
           name: "RealCostTools",
           url: siteOrigin,
           description:
-            "Free U.S. calculators for car repair, rent affordability, appliance electricity, and commuting costs.",
+            "Free U.S. cost calculators for driving, housing and rent, home energy, and work.",
           inLanguage: "en-US",
           publisher: {
             "@type": "Organization",

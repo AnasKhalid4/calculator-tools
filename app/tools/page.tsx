@@ -4,8 +4,8 @@ import { RecentCalculations } from "@/components/local-data";
 import { pageMetadata } from "@/lib/seo";
 import { GuideLinks } from "@/components/guide-links";
 export const metadata = pageMetadata(
-  "Free Cost Calculators: Car, Rent, Electricity & Commute",
-  "Choose a free U.S. calculator for car repair vs. replacement, rent affordability and move-in costs, appliance electricity, or hybrid commuting expenses.",
+  "Free Cost Calculators: Driving, Housing, Energy & Work",
+  "Free U.S. calculators for driving, housing, home energy and work: car repair vs. replacement, trip gas cost, rent and move-in cash, electricity and commuting.",
   "/tools",
 );
 export default function ToolsPage() {
@@ -15,8 +15,8 @@ export default function ToolsPage() {
         <p className="eyebrow">THE TOOLS</p>
         <h1>Free calculators for everyday costs.</h1>
         <p>
-          Compare car ownership, rent and move-in cash, appliance electricity, and commuting. Each
-          tool uses U.S. dollars and shows the math behind your result.
+          Compare costs in four parts of life: driving, housing and rent, home energy, and work.
+          Each tool uses U.S. dollars and shows the math behind your result.
         </p>
         <TrustRow />
       </div>

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { tools } from "@/lib/catalog";
+import { toolGroups, toolsInGroup } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "Calculation methodology",
-  "Inspect the formulas, assumptions, source quality rubric, and limitations of all four decision tools.",
+  "Inspect the formulas, assumptions, source quality rubric, and limitations of every RealCostTools calculator.",
   "/methodology",
 );
 export default function Methodology() {
@@ -38,15 +38,22 @@ export default function Methodology() {
           </section>
           <section>
             <h2>Choose a methodology</h2>
-            <div className="methodology-links">
-              {tools.map((t) => (
-                <Link href={"/methodology/" + t.methodology} key={t.id}>
-                  <span>{t.number}</span>
-                  <strong>{t.title}</strong>
-                  <span>Read the model ↗</span>
-                </Link>
-              ))}
-            </div>
+            {toolGroups.map((group) =>
+              toolsInGroup(group.id).length === 0 ? null : (
+                <div key={group.id}>
+                  <h3>{group.title}</h3>
+                  <div className="methodology-links">
+                    {toolsInGroup(group.id).map((t) => (
+                      <Link href={"/methodology/" + t.methodology} key={t.id}>
+                        <span>{t.number}</span>
+                        <strong>{t.title}</strong>
+                        <span>Read the model ↗</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ),
+            )}
           </section>
           <section>
             <h2>What every model leaves out</h2>

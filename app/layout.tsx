@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = {
   ...pageMetadata(
     "RealCostTools — Free U.S. Cost Calculators",
-    "Free, transparent calculators for car repairs, rent, electricity, and commuting.",
+    "Free, transparent U.S. calculators for driving, housing, home energy and work costs.",
     "/",
   ),
   icons: {
