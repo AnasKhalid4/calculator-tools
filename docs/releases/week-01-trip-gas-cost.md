@@ -215,3 +215,25 @@ its FAQ instead of a thin page). Backlog `commute-cost-per-year` stays in the co
 Owner-supplied on 27 Sep 2026 (saved as `Downloads/<slug>.webp`, 1672×941), copied unchanged to
 `public/images/guides/<slug>.webp` with 480/800/1200 variants (`reports/week01/make-guide-variants.mjs`,
 quality 82). Alt text and captions as in the briefs; no text or numbers in the artwork.
+
+## Section 7G quality gate (27 Sep 2026)
+
+- [x] More useful than the top 3 for each query: see "Page plan" above.
+- [x] First paragraph answers with an honestly labeled number (examples labeled; dated sources).
+- [x] Every number traces to the engine (tests/trip.test.ts, tests/trip-pages.test.ts) or a dated
+      primary source on the same page; new sources are in `/sources` with checked dates.
+- [x] Primary keywords unique; keyword map updated.
+- [x] Built HTML of all six new URLs: title, description, canonical, robots, Open Graph, JSON-LD in
+      `<head>`; all in the sitemap; guide images in the image sitemap (build crawl: 44 pages,
+      0 failures).
+- [x] Links work (reviewer checked 69 internal links, all 200); nothing links to a later week; no
+      placeholders.
+- [x] Three scenarios match by hand in the browser; edge cases; labels, aria-live status, error
+      summary; 375 px without overflow; no console errors apart from image 404s before the images
+      arrived.
+- [x] All checks and the build pass.
+- [x] Fresh-eyes review: a subagent that wrote nothing here reviewed against 7G and the top 3.
+      Round 1: 18 findings (4 must-fix: drive-or-fly lead contradicted its table; I-40 called coast
+      to coast; differences not matching shown figures; unsourced IRS "covers" claim). Round 2:
+      all 18 resolved, 6 small new items. Round 3: all resolved, 1 wording item, fixed in
+      `4da1b7d`. **Open findings: 0.** BTS (403 to curl) was verified in a browser this session.
