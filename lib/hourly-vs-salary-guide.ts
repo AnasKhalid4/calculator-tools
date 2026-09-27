@@ -24,7 +24,7 @@ export const hourlyVsSalaryGuide: Guide = {
   title: "Is It Better to Be Paid Hourly or Salary? The Break-Even",
   heading: "Is it better to be paid hourly or salary?",
   description: `It depends on the hours. A $60,000 salary is ${usd(sixty.at40)} an hour at 40 hours a week, but at 45 hours an hourly job with overtime matches it at ${usd(sixty.at45)} an hour.`,
-  intro: `Neither is better in general; your hours decide. A $60,000 salary is worth ${usd(sixty.at40)} an hour only at 40 hours a week. If the salaried job really takes 45 hours and an hourly job pays time and a half over 40, an hourly wage of ${usd(sixty.at45)} pays the same $60,000 for the same 45 hours; at 50 hours, ${usd(sixty.at50)} does. Above that break-even wage the hourly job pays more, as long as it really offers those hours every week and pays for the same weeks.`,
+  intro: `Neither is better in general; your hours decide. Take an example $60,000 salary: it’s worth ${usd(sixty.at40)} an hour only at 40 hours a week. If the salaried job really takes 45 hours and an hourly job pays time and a half over 40, an hourly wage of ${usd(sixty.at45)} pays the same $60,000 for the same 45 hours; at 50 hours, ${usd(sixty.at50)} does. Above that break-even wage the hourly job pays more, as long as it really offers those hours every week and pays for the same weeks.`,
   quickAnswer: [
     "Compare the two jobs on the same hours and the same paid weeks, not on their headline rates.",
     `Break-even for a $60,000 salary, 52 paid weeks, with time and a half over 40: ${usd(sixty.at40)} an hour at 40 hours, ${usd(sixty.at45)} at 45, ${usd(sixty.at50)} at 50.`,
@@ -66,7 +66,7 @@ export const hourlyVsSalaryGuide: Guide = {
         ]),
         notes: [
           "Break-even wage = salary ÷ (52 × (hours + half the hours over 40)). A 45-hour week with overtime counts as 47.5 paid hours; a 50-hour week as 55.",
-          "The last column is for hourly jobs that don’t pay overtime (for example, an exempt hourly job): salary ÷ (45 × 52).",
+          "The last column is for hourly jobs that don’t pay overtime (hourly jobs that pay straight time only): salary ÷ (45 × 52).",
         ],
       },
       sourceIndexes: [0],
@@ -78,7 +78,7 @@ export const hourlyVsSalaryGuide: Guide = {
         "Overtime depends on exemption, not on how pay is quoted. The Department of Labor says covered employees must get at least time and a half for hours over 40 in a workweek unless they’re exempt, and each workweek stands on its own: hours can’t be averaged over two or more weeks.",
         "To be exempt as an executive, administrative or professional employee, an employee generally must be paid on a salary basis of at least $684 a week ($35,568 a year) and meet tests about their job duties; job titles don’t decide it. So a salaried job can still owe overtime, and a salary above $684 a week doesn’t by itself make a job exempt. Some hourly workers can be exempt too: DOL’s earnings thresholds include $27.63 an hour for computer employees paid on an hourly basis.",
         "Covered employees must also be paid at least the federal minimum wage of $7.25 an hour. Many states also have minimum wage laws, and employers must comply with both.",
-        "Neither kind of pay comes with paid time off by law. The Fair Labor Standards Act doesn’t require payment for time not worked, such as vacations, sick leave or holidays; that’s up to the employer.",
+        "Neither kind of pay comes with paid time off under federal law. The Fair Labor Standards Act doesn’t require payment for time not worked, such as vacations, sick leave or holidays; federal law leaves it to agreement between employer and employee, and state law can differ.",
       ],
       sourceIndexes: [0, 1, 2, 4, 3],
     },
@@ -121,6 +121,22 @@ export const hourlyVsSalaryGuide: Guide = {
       },
     },
     {
+      id: "steady-pay-and-taxes",
+      heading: "Steady pay, hours cuts and taxes",
+      paragraphs: [
+        "An hourly paycheck follows the hours on the schedule. If hours are cut, pay falls with them, as Offer B at 40 hours shows; if they rise, pay rises, with overtime for covered, non-exempt employees. A salary is a set amount for each pay period, so it doesn’t move with the week’s hours.",
+        "Hours can also decide benefits. For the Affordable Care Act’s employer shared responsibility provisions, the IRS counts an employee as full time who averages at least 30 hours of service a week or 130 hours a month. Other benefits can have hour rules of their own; ask what applies before you accept fewer hours.",
+        "Are you taxed more on salary or hourly pay? Not because of the pay type. The IRS says wages subject to federal employment taxes include all pay for services, including salaries, and that it doesn’t matter how the pay is measured or paid. What you pay depends on how much you earn and your own tax situation, not on whether it’s quoted by the hour or the year.",
+      ],
+      sourceIndexes: [5, 6],
+      links: [
+        {
+          href: "/guides/how-many-work-hours-in-a-year",
+          label: "See how many hours a year a schedule really has",
+        },
+      ],
+    },
+    {
       id: "before-you-choose",
       heading: "Before you choose",
       checklist: [
@@ -134,6 +150,10 @@ export const hourlyVsSalaryGuide: Guide = {
         "Put each offer through the calculator with the same weekly hours, and compare the yearly pay and the pay per hour actually worked.",
       ],
       links: [
+        {
+          href: "/guides/60000-a-year-is-how-much-an-hour",
+          label: "See what a $60,000 salary pays per hour worked",
+        },
         {
           href: "/guides/salary-increase-vs-longer-commute",
           label: "Check whether a raise is worth a longer commute",
@@ -181,6 +201,16 @@ export const hourlyVsSalaryGuide: Guide = {
       title: "U.S. Department of Labor: Minimum Wage",
       url: "https://www.dol.gov/agencies/whd/minimum-wage",
       context: `Federal minimum wage $7.25 an hour since July 24, 2009; many states have their own; checked ${payGuidesChecked}.`,
+    },
+    {
+      title: "IRS: Identifying full-time employees",
+      url: "https://www.irs.gov/affordable-care-act/employers/identifying-full-time-employees",
+      context: `For the ACA employer shared responsibility provisions, a full-time employee averages at least 30 hours of service a week or 130 hours a month; page updated September 14, 2026, checked ${payGuidesChecked}. That rule only.`,
+    },
+    {
+      title: "IRS: Publication 15 (2026), Employer’s Tax Guide, section 5",
+      url: "https://www.irs.gov/publications/p15",
+      context: `“Wages subject to federal employment taxes generally include all pay you give to an employee for services performed … It includes salaries … It doesn’t matter how you measure or make the payments.” Checked ${payGuidesChecked}. Says nothing about any person’s tax bill.`,
     },
     {
       title: "RealCostTools: salary to hourly methodology",

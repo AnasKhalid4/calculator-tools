@@ -455,7 +455,7 @@ export const sourceRegistry = [
     org: "U.S. Department of Labor, Wage and Hour Division",
     title: "Minimum Wage",
     url: "https://www.dol.gov/agencies/whd/minimum-wage",
-    used: "$20-an-hour guide",
+    used: "$20-an-hour and hourly-vs-salary guides",
     period: "Federal minimum wage effective July 24, 2009",
     why: "The federal minimum wage is $7.25 an hour; many states have their own minimum wage laws, and employers must comply with both. We don’t list state rates.",
     checked: "2026-09-27",
@@ -471,11 +471,11 @@ export const sourceRegistry = [
   },
   {
     org: "U.S. Office of Personnel Management",
-    title: "Federal Holidays: 2027 Holiday Schedule",
+    title: "Federal Holidays: 2027 and 2028 Holiday Schedules",
     url: "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
     used: "Work-hours guide",
-    period: "2027 schedule; 5 U.S.C. 6103",
-    why: "Eleven federal holidays in 2027, with the dates most federal employees observe when a holiday falls on a weekend. Private employers set their own paid holidays.",
+    period: "2027 and 2028 schedules; 5 U.S.C. 6103",
+    why: "Eleven federal holidays on the 2027 schedule, and New Year’s Day 2028 observed on Friday, December 31, 2027, on the 2028 schedule, with the dates most federal employees observe when a holiday falls on a weekend. Private employers set their own paid holidays.",
     checked: "2026-09-27",
   },
   {
@@ -512,6 +512,25 @@ export const sourceRegistry = [
     used: "Work-hours guide",
     period: "Page last reviewed or updated September 14, 2026",
     why: "For the Affordable Care Act’s employer shared responsibility provisions, a full-time employee averages at least 30 hours of service a week, or 130 hours a month. A definition for that tax rule only, not a general definition of full-time work.",
+    checked: "2026-09-27",
+  },
+  {
+    org: "U.S. Bureau of Labor Statistics",
+    title:
+      "Employment Situation, Table B-2: Average weekly hours of all employees on private nonfarm payrolls",
+    url: "https://www.bls.gov/news.release/empsit.t18.htm",
+    used: "Work-hours guide",
+    period: "August 2026 (preliminary); page last modified September 4, 2026",
+    why: "Average weekly hours, seasonally adjusted: 34.4 total private, 40.5 manufacturing, 30.0 retail trade, 25.4 leisure and hospitality. Averages for groups of jobs, revised monthly; not anyone’s schedule.",
+    checked: "2026-09-27",
+  },
+  {
+    org: "Internal Revenue Service",
+    title: "Publication 15 (2026), (Circular E), Employer’s Tax Guide",
+    url: "https://www.irs.gov/publications/p15",
+    used: "Hourly-vs-salary guide",
+    period: "2026 edition, section 5 (Wages and Other Compensation)",
+    why: "Wages subject to federal employment taxes include all pay for services, including salaries, and it doesn’t matter how the pay is measured or made. Supports that pay type alone doesn’t change the tax; not a tax estimate.",
     checked: "2026-09-27",
   },
 ];
@@ -745,6 +764,7 @@ export const toolContent: Record<
       "The overtime option applies the federal rule to hourly pay only. State rules, employer policies, shift premiums and bonuses aren’t modeled, and the calculator doesn’t decide whether a job is exempt.",
       "Pay every two weeks, twice a month and per month are averages of the yearly pay; real paychecks can differ when hours or paid weeks change.",
       "Amounts keep full precision until display and are rounded to the cent.",
+      "The 2,080-hour line is a comparison only. Federal pay uses 2,087 hours (OPM, 5 U.S.C. 5504(b)); this calculator divides by the hours and paid weeks you enter.",
     ],
     faq: [
       {
@@ -756,7 +776,7 @@ export const toolContent: Record<
         a: "No. The Department of Labor says exemption generally requires both a salary of at least $684 a week and meeting job-duties tests, and that job titles don’t decide exempt status. This calculator doesn’t decide it; the overtime option applies to hourly pay.",
       },
     ],
-    sourceIndexes: [44, 45, 48, 50],
+    sourceIndexes: [44, 45, 46, 48, 50],
     related: "commute",
     relatedCopy:
       "Does the job come with a commute? See what it costs in a year, in money and time.",

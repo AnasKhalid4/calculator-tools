@@ -74,8 +74,10 @@ export const sixtyThousandGuide: Guide = {
         ],
         notes: [
           `Some employers use other divisors: federal pay, for example, divides by 2,087 hours, which gives ${usd(sixtyFederal)} an hour. Our guide to work hours in a year explains the counts.`,
+          "OPM’s rule is for federal pay; it doesn’t bind private employers.",
         ],
       },
+      sourceIndexes: [4],
       links: [
         {
           href: "/guides/how-many-work-hours-in-a-year",
@@ -104,7 +106,7 @@ export const sixtyThousandGuide: Guide = {
       id: "time-off-and-commute",
       heading: "Paid time off raises it; a commute lowers it",
       paragraphs: [
-        "Paid vacation and holidays are weeks you’re paid for but don’t work, so they raise what you earn per hour actually worked. The Department of Labor notes that federal law doesn’t require them; they’re up to your employer. Unpaid time the job takes pulls the other way. A commute isn’t work time, but if you count it as time the job costs you, it lowers the figure too.",
+        "Paid vacation and holidays are weeks you’re paid for but don’t work, so they raise what you earn per hour actually worked. The Department of Labor notes that federal law doesn’t require them and leaves them to agreement between you and your employer; state law can differ. Unpaid time the job takes pulls the other way. A commute isn’t work time, but if you count it as time the job costs you, it lowers the figure too.",
         `Take an example: 45 hours a week with 3 paid weeks off, so 49 weeks worked, and a 5-hour weekly commute. The salary is still $60,000.`,
       ],
       table: {
@@ -125,7 +127,7 @@ export const sixtyThousandGuide: Guide = {
       heading: "Does a $60,000 salary get overtime?",
       paragraphs: [
         `Not automatically either way. Under federal law, covered employees who aren’t exempt must get at least time and a half for hours over 40 in a workweek, and being paid a salary doesn’t by itself make a job exempt.`,
-        `To be exempt as an executive, administrative or professional employee, the Department of Labor says an employee generally must be paid on a salary basis of at least $684 a week (${usd0(salaryLevelYearly)} a year) and meet tests about their job duties; job titles don’t decide it. $60,000 a year is ${usd(sixtyWeekly)} a week, above that level, so for a salaried job paying $60,000 the duties tests are what decide. DOL also says the earnings thresholds don’t apply to certain employees, including doctors, lawyers, teachers and outside sales employees.`,
+        `To be exempt as an executive, administrative or professional employee, the Department of Labor says an employee generally must be paid on a salary basis of at least $684 a week (${usd0(salaryLevelYearly)} a year) and meet tests about their job duties; job titles don’t decide it. $60,000 a year is ${usd(sixtyWeekly)} a week, above that level, so for a salaried job paying $60,000 the duties tests and the salary-basis rules are what decide. DOL also says the earnings thresholds don’t apply to certain employees, including doctors, lawyers, teachers and outside sales employees.`,
         "The calculator doesn’t decide whether a job is exempt, and it doesn’t work out overtime for salaried non-exempt pay. If you think you’re owed overtime, the Department of Labor’s Wage and Hour Division is the place to ask.",
       ],
       sourceIndexes: [0, 1, 2],
@@ -166,6 +168,11 @@ export const sixtyThousandGuide: Guide = {
       title: "U.S. Department of Labor: Vacation Leave",
       url: "https://www.dol.gov/general/topic/workhours/vacation_leave",
       context: `The FLSA doesn’t require payment for time not worked, such as vacations, sick leave or holidays; checked ${payGuidesChecked}.`,
+    },
+    {
+      title: "OPM: Computing Hourly Rates of Pay Using the 2,087-Hour Divisor",
+      url: "https://www.opm.gov/policy-data-oversight/pay-leave/pay-administration/fact-sheets/computing-hourly-rates-of-pay-using-the-2087-hour-divisor/",
+      context: `Federal hourly rates = yearly basic pay ÷ 2,087 hours (5 U.S.C. 5504(b)); checked ${payGuidesChecked}. A federal pay rule only.`,
     },
     {
       title: "RealCostTools: salary to hourly methodology",

@@ -123,6 +123,12 @@ export const twentyAnHourGuide: Guide = {
         ],
       },
       sourceIndexes: [0],
+      links: [
+        {
+          href: "/guides/hourly-vs-salary",
+          label: "Compare an hourly job with overtime against a salary",
+        },
+      ],
     },
     {
       id: "before-tax",
