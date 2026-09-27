@@ -129,7 +129,9 @@ export function tripResult(input: unknown): ResultView {
   const who =
     d.people === 1
       ? "Driving alone, you cover it all."
-      : `Split ${r.payers} ${r.payers === 1 ? "way" : "ways"}, that’s ${money(r.perPerson, 2)} ${r.payers === 1 ? "for the passenger" : "each"}${d.split === "passengers" ? "; the driver doesn’t pay" : ", driver included"}.`;
+      : r.payers === 1
+        ? `The passenger pays all ${money(r.perPerson, 2)}; the driver doesn’t pay.`
+        : `Split ${r.payers} ways, that’s ${money(r.perPerson, 2)} each${d.split === "passengers" ? "; the driver doesn’t pay" : ", driver included"}.`;
   const other = d.split === "everyone" ? "passengers" : "everyone";
   const otherShare = r.shares[d.people - 1][other];
   return {
@@ -157,7 +159,7 @@ export function tripResult(input: unknown): ResultView {
         ? `Miles = ${number(d.distance, 2)} one way × 2 = ${number(r.miles, 2)} miles.`
         : `Miles = ${number(d.distance, 2)} one way.`,
       `Gallons = ${number(r.miles, 2)} miles ÷ ${number(d.mpg, 2)} MPG = ${number(r.gallons, 2)} gallons.`,
-      `Gas = ${number(r.gallons, 2)} gallons × ${perGallon(d.gas)} = ${money(r.fuel, 2)}.`,
+      `Gas = ${number(r.miles, 2)} miles ÷ ${number(d.mpg, 2)} MPG × ${perGallon(d.gas)} = ${money(r.fuel, 2)}.`,
       ...(d.tolls > 0
         ? [
             `Total = ${money(r.fuel, 2)} gas + ${money(d.tolls, 2)} tolls and parking = ${money(r.total, 2)}.`,

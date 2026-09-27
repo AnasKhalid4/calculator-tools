@@ -380,7 +380,7 @@ export const sourceRegistry = [
     title: "Driving more efficiently",
     url: "https://www.fueleconomy.gov/feg/driveHabits.jsp",
     used: "Trip gas cost limits; driving-speed guide",
-    period: "Current page, read September 27, 2026",
+    period: "Current page (undated)",
     why: "Aggressive driving can lower gas mileage by roughly 15% to 30% at highway speeds; slowing down 5 to 10 mph is shown as a 7% to 14% fuel economy benefit; a large roof-top cargo box can cut fuel economy by around 10% to 25% at 65 to 75 mph. Estimates for typical vehicles, not a measurement of yours.",
     checked: "2026-09-27",
   },
@@ -389,7 +389,7 @@ export const sourceRegistry = [
     title: "Find and compare cars",
     url: "https://www.fueleconomy.gov/feg/findacar.shtml",
     used: "Where to find your car’s MPG",
-    period: "Live lookup of EPA fuel economy ratings, checked September 27, 2026",
+    period: "Live lookup of EPA fuel economy ratings",
     why: "EPA city, highway and combined MPG by model year, make and model. A rating for comparison; your MPG on a given trip can differ.",
     checked: "2026-09-27",
   },
@@ -399,7 +399,7 @@ export const sourceRegistry = [
     url: "https://afdc.energy.gov/data/10312",
     used: "Driving-speed guide",
     period:
-      "Oak Ridge National Laboratory, Transportation Energy Data Book #39, Table 4.33; worksheet last updated May 2021; checked September 27, 2026",
+      "Oak Ridge National Laboratory, Transportation Energy Data Book #39, Table 4.33; worksheet last updated May 2021",
     why: "Modeled MPG for a midsize conventional gasoline car: 43 at 45 mph, 45 at 55, 38 at 65 and 32 at 75 (Argonne Autonomie model). A model of one car type, not a measurement of every vehicle.",
     checked: "2026-09-27",
   },
@@ -408,8 +408,7 @@ export const sourceRegistry = [
     title: "Route Log and Finder List, Table 1: Main Routes of the Interstate System",
     url: "https://www.fhwa.dot.gov/planning/national_highway_system/interstate_highway_system/routefinder/table01.cfm",
     used: "Cross-country driving cost guide",
-    period:
-      "Routes as of December 31, 2025; page updated March 10, 2026; checked September 27, 2026",
+    period: "Routes as of December 31, 2025; page updated March 10, 2026",
     why: "Official lengths of Interstate routes, for example I-80 at 2,891.59 miles, I-40 at 2,552.90 miles and I-10 at 2,457.62 miles. Route lengths, not door-to-door trip distances.",
     checked: "2026-09-27",
   },
@@ -419,7 +418,7 @@ export const sourceRegistry = [
     url: "https://www.bts.gov/newsroom/second-quarter-2026-average-air-fare-decreased-002-first-quarter-2026",
     used: "Drive-or-fly guide",
     period:
-      "Second quarter 2026, released September 25, 2026; next release on or around January 8, 2027; checked September 27, 2026",
+      "Second quarter 2026, released September 25, 2026; next release on or around January 8, 2027",
     why: "Average U.S. domestic itinerary fare of $436 ($535 for round trips, $307 for one-way trips), including taxes and required fees but not bag, seat or other optional fees. A national average, not the fare for any route.",
     checked: "2026-09-27",
   },
@@ -428,8 +427,7 @@ export const sourceRegistry = [
     title: "Standard mileage rates: 2026",
     url: "https://www.irs.gov/tax-professionals/standard-mileage-rates",
     used: "Gas money guide",
-    period:
-      "July 1 to December 31, 2026 (IR-2026-29); page updated July 28, 2026; checked September 27, 2026",
+    period: "July 1 to December 31, 2026 (IR-2026-29); page updated July 28, 2026",
     why: "76 cents a mile for business, 23.5 cents for medical or military moving, 14 cents for charity. Tax figures for those purposes; not the cost of the gas for a trip.",
     checked: "2026-09-27",
   },
@@ -609,8 +607,8 @@ export const toolContent: Record<
       "Work out the gas for one trip from the miles, your car’s MPG and a dated EIA gas price, then split it between the people in the car.",
     guideTitle: "Gas money is easier to agree on before the drive.",
     guide: [
-      "Most people know the miles from their map app but not how many gallons a trip will burn. Miles divided by MPG gives the gallons; gallons times the price per gallon gives the gas cost. That is all this calculator does, and it shows each step.",
-      "The split is where groups differ. Some divide the gas among everyone, the driver included; others let the passengers cover it because the driver brings the car. The calculator shows both, so the group can pick one before anyone fills up.",
+      "Your map app gives the miles, but not how many gallons the trip will burn. Miles divided by MPG gives the gallons; gallons times the price per gallon gives the gas cost. That is all this calculator does, and it shows each step.",
+      "The split is a choice. You can divide the gas among everyone, the driver included, or let the passengers cover it because the driver brings the car. The calculator shows both, so the group can agree on one before anyone fills up.",
       "The price matters as much as the MPG. The calculator opens on EIA’s latest weekly U.S. average and lets you choose a region, state or city average for the same week, each labeled with its date. On a long drive you’ll buy gas in more than one place, so use the average for the area where you’ll fill up most, or type the price you expect.",
     ],
     formula: [

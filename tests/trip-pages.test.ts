@@ -187,7 +187,8 @@ describe("trip tool page and result", () => {
       "Driving alone, you cover it all.",
     );
     const p = tripResult({ ...tripToolDefault, people: 2, split: "passengers" });
-    expect(p.interpretation).toContain("for the passenger; the driver doesn’t pay");
+    expect(p.interpretation).toContain("The passenger pays all $");
+    expect(p.interpretation).not.toContain("Split 1 way");
     expect(p.insights[0]).toMatchObject({ label: "If the driver paid a share too" });
   });
 });
