@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import { GuideLinks } from "@/components/guide-links";
 export const metadata = pageMetadata(
   "Free Cost Calculators: Driving, Housing, Energy & Work",
-  "Free U.S. calculators for driving, housing, home energy and work: car repair vs. replacement, trip gas cost, rent and move-in cash, electricity and commuting.",
+  "Free U.S. calculators for driving, housing, home energy and work: car repair vs. replacement, trip gas cost, rent and move-in cash, electricity, commuting and pay.",
   "/tools",
 );
 export default function ToolsPage() {
