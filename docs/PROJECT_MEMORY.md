@@ -1,6 +1,7 @@
 # RealCostTools project memory
 
-Last updated: **27 September 2026** (U.S. date) — week 01 (trip gas cost) built and ready.
+Last updated: **27 September 2026** (U.S. date) — weeks 01 (trip gas cost) and 02 (salary to
+hourly) built and ready.
 This file holds decisions, conventions and open items. What the next session should do is in
 `docs/HANDOVER.md`; the week plan is in `docs/ROADMAP.md`. The full dated log up to 24 Sep 2026
 is in `docs/archive/project-memory-log-2026-09.md`.
@@ -18,7 +19,7 @@ is in `docs/archive/project-memory-log-2026-09.md`.
   `npm run publish:week -- request NN`, which the GitHub workflow carries out); Claude pushes
   `main` only when the owner explicitly asks.
 - Site: https://realcosttools.online — live: 4 tools, 17 guides, 4 methodology pages, policies,
-  38 sitemap URLs. Week 01 adds 1 tool, 1 methodology page and 4 guides (44 URLs).
+  38 sitemap URLs. Week 01 adds 1 tool, 1 methodology page and 4 guides (44 URLs); week 02 the same again (50 URLs).
 
 ## The owner's standing rules
 
@@ -140,12 +141,39 @@ is in `docs/archive/project-memory-log-2026-09.md`.
 - **Catalog carries the 12-tool layout:** `group`, permanent `number`, `methodologyVersion`,
   `methodologyReviewed` (the tool and methodology pages read them; no hardcoded review dates).
   Methodology pages show each registry source's own `checked` date.
-- Registry entries 38–44 are week 01's; keep appending.
+- Registry entries 38–43 are week 01's and 44–57 week 02's (58 entries); keep appending.
 - **Images:** the owner makes guide images (1672×941 WebP, no text or numbers in the artwork) from
-  a brief; `reports/week01/make-guide-variants.mjs` (ignored) makes 480/800/1200 variants.
+  a brief; `reports/week01/make-guide-variants.mjs` (ignored) makes 480/800/1200 variants
+  (week 02: `reports/week02/make-guide-variants.mjs` copies from Downloads and checks the size).
+  Declare an image's real size on the page if it differs (week 02's hourly-vs-salary is 1671 wide).
 - Reddit is blocked by the Chrome extension; read forum threads elsewhere (MetaFilter worked) and
   SERP snippets. Keyword Surfer's volume sits in the search box: wait ~9 s, then read
   `.gap-2xs.flex.items-center .text-gray-base`.
+
+## Conventions from week 02 (27 Sep 2026)
+
+- **One pay formula:** `annualFromHourly(rate, hours, weeks)` in `lib/calculations/pay.ts`; the
+  rent engine (÷ 12) and the salary engine call it. Same wage, hours and weeks → same dollars.
+- **Salary tool model:** paid weeks (pay) are kept apart from paid weeks off and unpaid hours
+  (they change only "per hour you actually work"). Weekly pay × paid weeks; biweekly × 26,
+  semimonthly × 24, monthly × 12. Federal overtime (1.5× over 40 in a workweek) applies to hourly
+  pay only; the tool never decides exempt status and never computes salaried non-exempt overtime.
+- **No time-sensitive source of its own.** Rules quoted (DOL, OPM, IRS) change by rulemaking or
+  law; re-read the DOL salary-level page and the OPM holiday page on ship day. The work-hours
+  guide's OPM holiday table (2027, plus 31 Dec 2027 from the 2028 schedule) needs a new year in
+  late 2027; its BLS average workweek (August 2026, preliminary) is dated and may be refreshed.
+- **IRS overtime deduction (tax years 2025–2028):** the $20 and hourly-vs-salary guides state it
+  (IRS pages, registry 56–57); no calculation uses it. Revisit before 2029.
+- **Overtime and paid weeks off:** the premium is earned only in weeks worked; paid weeks off
+  count at straight time for the usual hours (an assumption stated on the page).
+- **Every later week carries week 01's weekly gas snapshot.** Each week's manifest lists
+  `eia-gasoline-weekly` and `eia-electricity-monthly`; the owner merges `main` into the week
+  branch after the previous publish, then refreshes gas if stale (`docs/PUBLISHING.md`).
+- A result can name its breakdown panel (`ResultView.breakdownTitle`, default "See the cost
+  breakdown").
+- JSON regexes in `data/seo-automation-policy.json` need `\\b` (a single `\b` is a backspace).
+- Browser identities change: on 27 Sep (week 02), "Browser 2" was A (kalsoom, Keyword Surfer) and
+  "Browser 1" was B (Search Console). Identify by content every session.
 
 ## Search rules as of 26 September 2026
 
@@ -292,3 +320,6 @@ like URL query strings or `key=value` pairs; format results without them.
 - 27 Sep: owner-triggered publishing. The owner declined a schedule. Added the gate record,
   `request` / `--yes` / `verify-live`, the local build crawl, the "Publish week" GitHub workflow,
   and e2e tests (21).
+- 27 Sep: week 02 built on `content/week-02-salary-to-hourly`: salary to hourly tool (06), four
+  guides (work hours, $20 an hour, $60,000, hourly vs salary), shared `annualFromHourly()`, fourteen
+  DOL/OPM/BLS/IRS sources, owner-made images, a fresh-eyes fix round.

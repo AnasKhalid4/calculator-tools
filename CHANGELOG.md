@@ -2,6 +2,27 @@
 
 Public-facing changes, newest first. Dates are U.S. (America/New_York) calendar dates.
 
+## Week 02 — salary to hourly (built 27 Sep 2026; dated when published)
+
+- **New tool: salary to hourly calculator** (`/tools/salary-to-hourly`, number 06, Work & pay).
+  Pay per hour, week, two weeks, twice a month, month or year in; every other unit out, before
+  tax. Weekly hours and paid weeks a year; optional federal overtime (time and a half over 40
+  hours) for hourly pay; optional paid weeks off and unpaid hours for the pay per hour actually
+  worked; the same pay at other weekly hours. Methodology at `/methodology/salary-to-hourly`.
+- **Four guides:** how many work hours are in a year, $20 an hour a year, $60,000 a year per
+  hour, and whether hourly or salary pays better (the break-even wage).
+- **One pay formula everywhere:** the rent calculator's hourly income now comes from the shared
+  `annualFromHourly()`; its results are byte-for-byte unchanged (1,440 input combinations
+  compared), and both tools give the same monthly pay for the same wage, hours and weeks.
+- **Sources:** fourteen U.S. primary sources added to `/sources` (DOL overtime, salary levels, Fact
+  Sheet #17A, minimum wage, full-time employment, vacation leave; OPM 2,087-hour divisor and
+  2027–2028 federal holidays; BLS average weekly hours; IRS Tax Withholding Estimator, ACA
+  full-time definition, Publication 15 and two pages on the 2025–2028 overtime deduction).
+- Links to the new tool and the $20 guide from the commute and rent tools, the hourly-wage rent
+  guide and the salary-vs-commute guide; homepage and `/tools` copy mention pay.
+- Internal: the SEO automation policy's trip and salary query patterns now hold regex word
+  boundaries (they held a JSON backspace and could never match).
+
 ## Week 01 — trip gas cost (built 27 Sep 2026; dated when published)
 
 - **New tool: trip gas cost calculator** (`/tools/trip-gas-cost`, number 05). Miles typed by the

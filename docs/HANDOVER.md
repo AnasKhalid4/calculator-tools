@@ -1,82 +1,90 @@
 # Handover
 
-**Week 01 ready** — 27 Sep 2026 (U.S. date). Built on `content/week-01-trip-gas-cost`, branched
-from `tooling/weekly-publish`. **Next: week 02, salary ↔ hourly**, on `content/week-02-<slug>`
-created from `content/week-01-trip-gas-cost` (the newest chain branch not in production).
+**Week 02 ready** — 27 Sep 2026 (U.S. date). Built on `content/week-02-salary-to-hourly`,
+branched from `content/week-01-trip-gas-cost` (week 01 isn't published yet). **Next: week 03,
+rent split**, on `content/week-03-<slug>` created from `content/week-02-salary-to-hourly` (the
+newest chain branch not in production), or from production if weeks 01 and 02 are both live by
+then; merge production in if it has commits the new branch lacks.
 
-Read this, then `docs/ROADMAP.md`, `docs/PROJECT_MEMORY.md` (rules, conventions from week 01,
-12-tool plan, open items) and `docs/ADD-A-TOOL-CHECKLIST.md`. The owner's session prompt
-(`docs/SESSION-PROMPT.md`, sections 1–11) is the process. Week 01's research, brief, page plan and
-checks: `docs/releases/week-01-trip-gas-cost.md`.
+Read this, then `docs/ROADMAP.md`, `docs/PROJECT_MEMORY.md` (rules, conventions from weeks 01 and
+02, 12-tool plan, open items) and `docs/ADD-A-TOOL-CHECKLIST.md`. The owner's session prompt
+(`docs/SESSION-PROMPT.md`, sections 1–11) is the process. Week 02's research, brief, page plan and
+checks: `docs/releases/week-02-salary-to-hourly.md` (week 01's: `week-01-trip-gas-cost.md`).
 
 ## State
 
-- Production (`main`, `origin/main`) is `87dfa51`. `tooling/weekly-publish` (publishing workflow,
-  docs) and `content/week-01-trip-gas-cost` are local and not pushed.
-- **Week 01 is ready to publish** with one command (owner, from the week branch):
-  `git switch content/week-01-trip-gas-cost`, then `npm run publish:week -- 01`. It carries
-  `tooling/weekly-publish` into production too. The gate record
-  `docs/releases/week-01-gate.json` is the branch's last commit.
-- Week 01 contents: `/tools/trip-gas-cost` (number 05, Car & driving), `/methodology/trip-gas-cost`,
-  four guides (`how-much-gas-money-to-give`, `cost-to-drive-across-the-country`,
-  `drive-or-fly-cost`, `does-driving-slower-save-gas`) with owner-made images, the shared
-  `fuelCost()` (commute and car results unchanged), the EIA weekly gasoline snapshot with
-  `npm run update:gas`, the grouped 12-tool layout, and the methodology checked-date correction.
+- Production (`main`, `origin/main`) is `87dfa51`. `tooling/weekly-publish`,
+  `content/week-01-trip-gas-cost` and `content/week-02-salary-to-hourly` are local and not
+  pushed. No `published/week-NN` tag exists.
+- **Week 01 must be published first** (the script checks the tag). Then week 02. Owner commands
+  and the gas-price steps are in `docs/PUBLISHING.md` ("Week 02 and later").
+- Week 02 contents: `/tools/salary-to-hourly` (number 06, Work & pay),
+  `/methodology/salary-to-hourly`, four guides (`how-many-work-hours-in-a-year`,
+  `20-an-hour-is-how-much-a-year`, `60000-a-year-is-how-much-an-hour`, `hourly-vs-salary`) with
+  owner-made images, the shared `annualFromHourly()` (rent results unchanged), fourteen DOL/OPM/BLS/IRS
+  registry sources (indexes 44–57), links from the commute and rent tools and two live guides.
+  The gate record `docs/releases/week-02-gate.json` is the branch's last commit.
 
 ## Deadlines the owner must know
 
-- **EIA weekly gasoline:** the snapshot is the week of 21 Sep 2026 (released 22 Sep). EIA's next
-  release is **Tue 29 Sep 2026** (about 10:00 a.m. ET), so the **last safe day to publish week 01
-  as built is Mon 28 Sep 2026** (New York date). After that, publishing stops with "Run SHIP DAY
-  for week 01 first". Fix: a SHIP DAY session, or the owner's plain steps in
-  `docs/PUBLISHING.md` ("If the gas price has gone stale"): `npm run update:gas`, `npm test`,
-  commit. Following weeks: releases on Tuesdays; 14 Oct 2026 is a Wednesday (Columbus Day).
-- **EIA electricity:** snapshot July 2026, next release **23 Oct 2026**; from that date every
+- **EIA weekly gasoline (week 01's data, carried by week 02):** snapshot week of 21 Sep 2026;
+  EIA's next release is **Tue 29 Sep 2026**, so the last day to publish week 01 as built is
+  **Mon 28 Sep 2026** (New York date). After that, refresh it (`npm run update:gas`, `npm test`,
+  commit) on the branch being published. Every later week goes stale on EIA's next Tuesday
+  release (Wednesday 14 Oct 2026 after Columbus Day).
+- **EIA electricity:** snapshot July 2026; next release **23 Oct 2026**. From that date every
   publish stops at source freshness until `data/eia-residential-electricity-rates.json` is
-  refreshed (no API key; a session does it).
-- **BTS airfares** quoted in the drive-or-fly guide are Q2 2026; the next BTS release is on or
-  around **8 Jan 2027**. Dated on the page, so not a publish blocker; refresh when a session runs.
-- **IRS mileage rates** (gas money guide, commute pages): July–Dec 2026; the 2027 rates usually
-  come out late in the year (week 06 plans for it).
+  refreshed (a session; there's no API key).
+- **Week 02's own data:** none time-sensitive. The DOL salary level ($684/week) and OPM's 2027
+  holiday schedule change only by rulemaking or law; re-read them on ship day. The work-hours
+  guide's calendar (2026–2028, federal holidays on 2027 weekdays) should move forward a year in
+  late 2027. Its BLS average workweek (34.4 hours, August 2026, preliminary) is dated on the page;
+  BLS revises it monthly, which doesn't block publishing. The IRS overtime deduction quoted in the
+  $20 and hourly-vs-salary guides covers tax years 2025–2028; revisit before 2029.
+- **BTS airfares** (week 01 drive-or-fly guide): Q2 2026; next release on or around 8 Jan 2027.
+- **IRS mileage rates** (gas money guide, commute pages): July–Dec 2026; 2027 rates expected late
+  in the year (week 06 plans for it).
 
-## Ship-day checks for week 01
+## Ship-day checks for week 02
 
-1. `npm run update:gas` (if EIA has released a newer week); rebuild; `npm test`; the tool opens on
-   the new week, FAQs and cost examples follow the snapshot automatically; guides keep their dated
-   21 Sep figures.
-2. `npm run check:sources` (electricity snapshot until 23 Oct 2026).
-3. Images: 16 files listed in `docs/releases/week-01.json` (all present).
-4. Rewrite the gate record after any change (the plain publish command shows but doesn't require
-   it).
-5. After publishing: Request Indexing (owner, by hand) for `/tools/trip-gas-cost`,
-   `/methodology/trip-gas-cost` and the four guides; `/tools` and `/guides` if quota allows.
+1. After week 01 is live: on the week-02 branch `git merge --no-edit main` (clean: week 02's
+   sitemap rows sit at the top of `data/public-pages.json`).
+2. `npm run publish:week -- 02 --dry-run`: gas price fresh? If stale, `npm run update:gas`,
+   `npm test`, commit. Electricity fresh until 23 Oct 2026.
+3. Re-read https://www.dol.gov/agencies/whd/overtime/salary-levels ($684 a week) and the OPM
+   2027 holiday page; if either changed, the guides and registry need a session.
+4. Images: 16 files listed in `docs/releases/week-02.json` (all present).
+5. After publishing: Request Indexing (owner, by hand) for `/tools/salary-to-hourly`,
+   `/methodology/salary-to-hourly` and the four guides; `/tools` and `/guides` if quota allows.
 
-## Next: week 02 — salary ↔ hourly
+## Next: week 03 — rent split
 
-- Reuse the rent engine's hourly → monthly conversion (pay × hours × weeks ÷ 12); link both ways
-  with `/guides/rent-affordability-hourly-wage` and don't compete with it.
-- Follow the week-01 pattern for a new tool (PROJECT_MEMORY, "Conventions from week 01"): own
-  schema file, engine, `lib/<tool>-tool.ts`, a client wrapper passing a `CalculatorModule`; add
-  it to the catalog as number 06 in the `work-pay` group; append registry entries after index 44.
-- The 12-tool layout already exists; only add the tool.
+- ROADMAP: pairs with the backlog guide "average utility bill for a 1–2 bedroom apartment"
+  (EIA/RECS primary data; RECS 2020 is the latest consumption year).
+- Follow the week-01/02 pattern: own schema file, engine, `lib/<tool>-tool.ts`, a client wrapper
+  passing a `CalculatorModule`; catalog number 07 in `housing-rent`; append registry entries
+  after index 57; new `data/public-pages.json` rows at the top.
+- Candidate reuse: the rent engine's housing costs; keep the rent tool's pinned results unchanged.
 
 ## Open issues
 
-- "Your result" jump on a real phone: still unverified (open item 6). The built-in pane and a
-  background Chrome tab don't scroll, so it can't be tested there.
-- Validation shows the "passengers only needs 2 people" message only after other field errors are
-  fixed (a Zod refine runs after the base checks). Acceptable; improve if a later tool needs
-  cross-field checks.
-- Request Indexing batch 2 (owner, 26 Sep): not re-checked in Search Console this session.
+- "Your result" jump on a real phone: still unverified (open item 6).
+- Validation shows cross-field messages (paid weeks off, 168-hour total) only after other field
+  errors are fixed (Zod refines run after the base checks). Acceptable.
+- Request Indexing batch 2 (owner, 26 Sep): not re-checked this session.
 - Publishing workflow's first real run: still unproven on GitHub (open item 7).
 
-## Lessons from week 01
+## Lessons from week 02
 
-- Reddit is blocked by the Chrome extension; MetaFilter and SERP snippets worked for real-people
-  evidence. GasBuddy shows a Cloudflare check (not bypassed).
-- Keyword Surfer's number sits in the search box; wait ~9 s before reading it.
-- Keep weekly prices out of titles and meta descriptions: the SEO policy test pins them.
-- A fresh-eyes subagent found real problems (a lead that contradicted its own table, a rounding
-  inconsistency, an unsourced IRS claim). Budget time for a fix pass and a verification pass.
-- Never run `oxfmt` on a glob of existing files; format only the files you changed.
-- `EBUSY` on `.vercel/output` during the build is transient; retry once.
+- Browser numbering flipped: "Browser 2" was the kalsoom profile (Keyword Surfer) and "Browser 1"
+  Search Console. Identify by content.
+- The extension blocks tool output that contains `=`, `&` or URLs; strip them before returning.
+- The permission classifier failed transiently several times on browser calls; retrying later
+  worked.
+- Shell one-liners with apostrophes or `$` in copy break; use the file editor for prose edits.
+- WebFetch summarizes; confirm quoted wording in the browser before quoting it on a page.
+- A fresh-eyes subagent review again found real problems over four rounds; budget for them. The
+  two that mattered: a holiday observed in the prior year (New Year's Day 2028 falls on Friday,
+  31 Dec 2027, on OPM's 2028 schedule), and a 2025–2028 tax rule (the IRS overtime deduction) that
+  changed a "no difference" answer. Check the next year's schedule and recent tax law before
+  stating a count or a tax answer.
