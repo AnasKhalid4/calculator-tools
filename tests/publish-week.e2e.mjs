@@ -45,9 +45,10 @@ const publish = (args, input = "") => {
   return { code: r.status, out: (r.stdout ?? "") + (r.stderr ?? "") };
 };
 // verify-live needs the test process free to answer the stand-in live site.
-const publishAsync = (args) =>
+const publishAsync = (args, input = "") =>
   new Promise((resolve) => {
     const child = spawn("node", ["scripts/publish-week.mjs", ...args], { cwd: work });
+    child.stdin.end(input);
     let out = "";
     child.stdout.on("data", (d) => (out += d));
     child.stderr.on("data", (d) => (out += d));
@@ -260,10 +261,12 @@ test("declining the push leaves production untouched", () => {
   assert.deepEqual(state(), before);
 });
 
-test("publishes week 1: --no-ff merge, today's date only on its own fields, push and tag", () => {
-  const { code, out } = publish(["1"], "y\n");
+test("publishes week 1: --no-ff merge, own dates only, push, tag and live check", async () => {
+  live.set("/tools/alpha", 200).set("/guides/alpha-guide", 200).set("/images/alpha.webp", 200);
+  const { code, out } = await publishAsync(["1"], "y\n");
   assert.equal(code, 0, out);
   assert.match(out, /Published week 01/);
+  assert.match(out, /Week 01 is live and checks out/);
   const merge = git("log", "--format=%s|%P", "--grep=^Publish week 01", "-1", "main");
   assert.equal(merge.split("|")[0], "Publish week 01: Alpha tool");
   assert.equal(merge.split("|")[1].split(" ").length, 2, "merge commit has two parents");
@@ -289,13 +292,15 @@ test("a failing check rolls production back and pushes nothing", () => {
   assert.deepEqual(state(), before);
 });
 
-test("publishes week 2 once the build passes", () => {
+test("publishes week 2 once the build passes; a failed live check says it was published", async () => {
   git("switch", "-q", "content/week-02-beta");
   write("lib/beta-guide.ts", 'export const beta = { published: "2000-01-01" };\n');
   commitAll("Fix build");
   git("switch", "-q", "main");
-  const { code, out } = publish(["2"], "y\n");
-  assert.equal(code, 0, out);
+  const { code, out } = await publishAsync(["2"], "y\n"); // week 2's URLs never go live
+  assert.equal(code, 1, out);
+  assert.match(out, /Week 02 WAS PUBLISHED, but the live check found a problem/);
+  assert.match(out, /Not live after/);
   assert.match(read("lib/beta-guide.ts"), new RegExp(`published: "${today}"`));
   assert.ok(run(bare, "git", ["tag", "-l", "published/week-02"]));
   const s = publish(["status"]).out;

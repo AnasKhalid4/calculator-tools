@@ -81,7 +81,15 @@ is in `docs/archive/project-memory-log-2026-09.md`.
   scheduled release (read from the publisher's page). `npm run check:sources` fails once that
   date arrives, when no next release is recorded for the snapshot's period, or past the age
   limit. The publish gate uses the same module.
-- **Owner-triggered publishing (decided 27 Sep 2026).** The owner declined a schedule: "make it
+- **Primary path (owner, later on 27 Sep 2026): one plain command, no Claude.** The owner's
+  Claude subscription ends about 1 Oct 2026, so publishing must not depend on a session:
+  `npm run publish:week -- NN` checks, merges, dates, verifies (including the build crawl), asks
+  y/N, pushes, tags, then checks the live site itself (`verifyLive`). The owner chose **no EIA
+  API key**, so stale data blocks publishing until a session refreshes it. The electricity
+  snapshot goes stale on **23 Oct 2026**, and from then every publish stops at source
+  freshness. Weeks can't be built without a session; only weeks already "ready" can be
+  published.
+- **Optional path: owner-triggered GitHub workflow (decided earlier on 27 Sep 2026).** The owner declined a schedule: "make it
   manual run … the workflow validate everything and push the code to prod", "publish when I run
   commands", and they follow results in GitHub Actions. So there is **no scheduled task, no hold
   window, no desktop notification**. The loop:

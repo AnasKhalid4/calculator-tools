@@ -210,7 +210,12 @@ async function prepare(nn, { strictGate, base = prod }) {
   }
   for (const image of manifest.images ?? [])
     if (!gitOk("cat-file", "-e", `${branch}:${image}`)) problems.push(`Missing image: ${image}`);
-  if (problems.length) stop(`Run SHIP DAY for week ${nn} first.\n  - ${problems.join("\n  - ")}`);
+  if (problems.length)
+    stop(
+      `Run SHIP DAY for week ${nn} first. Nothing was changed.\n  - ${problems.join("\n  - ")}\n` +
+        "Stale data or a missing image blocks publishing: the data must be refreshed from its " +
+        "source (or the image added) on the week branch, then run this command again.",
+    );
 
   const gate = gateProblems(nn, branch);
   if (strictGate && gate.length)
@@ -417,7 +422,21 @@ async function publish(nn) {
   // 7. Next steps
   say(`\nPublished week ${nn} and tagged ${tagFor(nn)}. New URLs:`);
   for (const u of manifest.urls ?? []) say(`  ${config.siteOrigin}${u}`);
-  say(`Now finish the SHIP DAY session: live check, then Request Indexing with your yes.`);
+  // The by-hand run checks the live site itself; the workflow (--yes) runs verify-live as its
+  // own step.
+  if (!yes) {
+    say(
+      `\nChecking the live site (waits for Vercel, up to ${config.liveWait.timeoutSeconds / 60} minutes) ...`,
+    );
+    try {
+      await verifyLive(nn);
+    } catch (error) {
+      if (error instanceof Stop)
+        stop(`Week ${nn} WAS PUBLISHED, but the live check found a problem:\n${error.message}`);
+      throw error;
+    }
+  }
+  say("Next: request indexing for the new URLs in Search Console (by hand).");
 }
 
 try {

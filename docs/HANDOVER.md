@@ -35,6 +35,16 @@ pages), and `/tools/appliance-electricity-cost` must open on 18.31¢ for July 20
 
 ## Publishing setup (done 27 Sep 2026, U.S. date)
 
+**Latest owner decision (27 Sep 2026):** the owner's Claude subscription ends in about 4 days, so
+publishing is **one plain command**: `npm run publish:week -- NN`. It checks, merges, verifies,
+asks y/N, pushes, and then checks the live site itself. There is no EIA API key. The GitHub
+workflow and gate record below remain optional. Whoever builds the next week must leave it
+fully "ready" (images present, data fresh), because the owner may publish it with no session
+available. Remind the owner that from **23 Oct 2026** the electricity snapshot is stale and
+blocks every publish until refreshed.
+
+The earlier design, still in the repo:
+
 The owner asked for automatic weekly publishing, then chose **owner-triggered, no schedule**.
 Their words: "make it manual run … the workflow validate everything and push the code to prod"
 and "publish when I run commands". They follow results in GitHub Actions. There is no scheduled
