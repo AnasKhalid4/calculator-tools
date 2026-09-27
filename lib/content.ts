@@ -533,6 +533,25 @@ export const sourceRegistry = [
     why: "Wages subject to federal employment taxes include all pay for services, including salaries, and it doesn’t matter how the pay is measured or made. Supports that pay type alone doesn’t change the tax; not a tax estimate.",
     checked: "2026-09-27",
   },
+  {
+    org: "Internal Revenue Service",
+    title: "What to know about the No Tax on Overtime deduction",
+    url: "https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction",
+    used: "$20-an-hour and hourly-vs-salary guides",
+    period: "Page last reviewed or updated September 10, 2026",
+    why: "Qualified overtime compensation above the regular rate may be deducted; up to $12,500 ($25,000 filing jointly); phases out above $150,000 MAGI ($300,000 jointly). Not applied in any calculation.",
+    checked: "2026-09-27",
+  },
+  {
+    org: "Internal Revenue Service",
+    title:
+      "Treasury, IRS issue FAQs on the deduction for qualified overtime compensation (IR-2026-10)",
+    url: "https://www.irs.gov/newsroom/treasury-irs-issue-faqs-to-address-the-new-deduction-for-qualified-overtime-compensation-under-the-one-big-beautiful-bill",
+    used: "$20-an-hour and hourly-vs-salary guides",
+    period: "News release IR-2026-10, January 2026; tax years 2025 through 2028",
+    why: "For tax years 2025 through 2028, the amount above the regular rate (generally the half of time and a half) may be deducted. A temporary rule; revisit before 2029.",
+    checked: "2026-09-27",
+  },
 ];
 export const toolContent: Record<
   ToolId,
@@ -752,9 +771,9 @@ export const toolContent: Record<
     ],
     formula: [
       "From an hourly rate: yearly pay = rate × hours a week × paid weeks a year (the same formula the rent calculator uses for hourly income).",
-      "With federal overtime: each paid week = rate × hours + rate × 0.5 × hours over 40; yearly pay = that × paid weeks.",
+      "With federal overtime: yearly pay = rate × hours × paid weeks + rate × 0.5 × hours over 40 × weeks worked (paid weeks − paid weeks off). Paid weeks off count at the straight rate, with no overtime.",
       "From a paycheck: yearly pay = weekly pay × paid weeks, pay every two weeks × 26, pay twice a month × 24, or monthly pay × 12.",
-      "Per paid hour = yearly pay ÷ (hours a week × paid weeks). Per month = yearly ÷ 12; every two weeks = yearly ÷ 26; twice a month = yearly ÷ 24.",
+      "Per paid hour = yearly pay ÷ (hours a week × paid weeks). Per month = yearly ÷ 12; every two weeks = yearly ÷ 26; twice a month = yearly ÷ 24. Per day = yearly ÷ paid weeks ÷ 5.",
       "Per hour you actually work = yearly pay ÷ ((hours a week + unpaid hours) × (paid weeks − paid weeks off)).",
       "On a 2,080-hour year = yearly pay ÷ 2,080 (40 hours × 52 weeks), for comparison only.",
     ],

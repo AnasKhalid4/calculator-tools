@@ -66,7 +66,7 @@ export const hourlyVsSalaryGuide: Guide = {
         ]),
         notes: [
           "Break-even wage = salary ÷ (52 × (hours + half the hours over 40)). A 45-hour week with overtime counts as 47.5 paid hours; a 50-hour week as 55.",
-          "The last column is for hourly jobs that don’t pay overtime (hourly jobs that pay straight time only): salary ÷ (45 × 52).",
+          "The last column is for hourly jobs that pay straight time only: salary ÷ (45 × 52).",
         ],
       },
       sourceIndexes: [0],
@@ -127,8 +127,9 @@ export const hourlyVsSalaryGuide: Guide = {
         "An hourly paycheck follows the hours on the schedule. If hours are cut, pay falls with them, as Offer B at 40 hours shows; if they rise, pay rises, with overtime for covered, non-exempt employees. A salary is a set amount for each pay period, so it doesn’t move with the week’s hours.",
         "Hours can also decide benefits. For the Affordable Care Act’s employer shared responsibility provisions, the IRS counts an employee as full time who averages at least 30 hours of service a week or 130 hours a month. Other benefits can have hour rules of their own; ask what applies before you accept fewer hours.",
         "Are you taxed more on salary or hourly pay? Not because of the pay type. The IRS says wages subject to federal employment taxes include all pay for services, including salaries, and that it doesn’t matter how the pay is measured or paid. What you pay depends on how much you earn and your own tax situation, not on whether it’s quoted by the hour or the year.",
+        "One federal income tax rule does turn on overtime. For tax years 2025 through 2028, the IRS says people who receive qualified overtime compensation, meaning overtime the Fair Labor Standards Act requires, may deduct the part above their regular rate, generally the “half” of time and a half. The deduction is capped at $12,500 a year ($25,000 filing jointly) and phases out above $150,000 of modified adjusted gross income ($300,000 jointly). So an hourly job that pays federal overtime and a salary with the same gross pay can owe different federal income tax. This guide doesn’t estimate any tax.",
       ],
-      sourceIndexes: [5, 6],
+      sourceIndexes: [5, 6, 7, 8],
       links: [
         {
           href: "/guides/how-many-work-hours-in-a-year",
@@ -211,6 +212,17 @@ export const hourlyVsSalaryGuide: Guide = {
       title: "IRS: Publication 15 (2026), Employer’s Tax Guide, section 5",
       url: "https://www.irs.gov/publications/p15",
       context: `“Wages subject to federal employment taxes generally include all pay you give to an employee for services performed … It includes salaries … It doesn’t matter how you measure or make the payments.” Checked ${payGuidesChecked}. Says nothing about any person’s tax bill.`,
+    },
+    {
+      title: "IRS: What to know about the No Tax on Overtime deduction",
+      url: "https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction",
+      context: `If you receive qualified overtime compensation, you may deduct the pay that exceeds your regular rate; maximum $12,500 a year ($25,000 filing jointly); phases out above $150,000 of modified adjusted gross income ($300,000 jointly); page updated September 10, 2026, checked ${payGuidesChecked}. Not a tax estimate.`,
+    },
+    {
+      title:
+        "IRS: Treasury, IRS issue FAQs on the deduction for qualified overtime compensation (IR-2026-10)",
+      url: "https://www.irs.gov/newsroom/treasury-irs-issue-faqs-to-address-the-new-deduction-for-qualified-overtime-compensation-under-the-one-big-beautiful-bill",
+      context: `For tax years 2025 through 2028, the amount above the regular rate (generally the “half” of time and a half) may be deducted; checked ${payGuidesChecked}.`,
     },
     {
       title: "RealCostTools: salary to hourly methodology",

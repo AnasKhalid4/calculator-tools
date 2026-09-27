@@ -101,7 +101,7 @@ export const workHoursGuide: Guide = {
       paragraphs: [
         `Forty hours a week for 52 weeks is ${count(standardYearHours)} hours. It’s the default in the salary-to-hourly calculators we tried in September 2026 (Omni and thecalculatorsite, and calculator.net’s unadjusted result), and it’s a schedule: it assumes 40 paid hours in every one of 52 weeks.`,
         "But 52 weeks is 364 days, and a year has 365 or 366. So a calendar year has 260, 261 or 262 weekdays, depending on the day it starts on and whether it’s a leap year. At 8 hours a weekday, that’s a little more or less than 2,080.",
-        "Does 2,080 include holidays? Yes. Forty hours in each of 52 weeks counts every weekday, holidays and vacation included, as a paid hour. If your holidays and vacation are paid, you’re paid for 2,080 hours but work fewer; if they’re unpaid, you’re paid for fewer.",
+        "Does 2,080 include holidays? Yes. Forty hours in each of 52 weeks counts 260 weekdays, holidays and vacation included, as paid hours. If your holidays and vacation are paid, you’re paid for 2,080 hours but work fewer; if they’re unpaid, you’re paid for fewer.",
       ],
       table: {
         caption:
@@ -162,7 +162,7 @@ export const workHoursGuide: Guide = {
       heading: "Hours a year on other weekly schedules",
       paragraphs: [
         "Multiply the hours you work in a typical week by the weeks you’re paid for. The second column assumes you’re paid all year; the third takes out two unpaid weeks.",
-        `Average workweeks are shorter than 40 hours. The Bureau of Labor Statistics measured an average workweek of ${blsWeeklyHours.total} hours for all employees on private nonfarm payrolls in August 2026 (preliminary, released September 4, 2026), which is ${count(blsYearHours)} hours over 52 weeks. Averages differ a lot by industry: ${blsWeeklyHours.manufacturing} hours in manufacturing, ${blsWeeklyHours.retail.toFixed(1)} in retail trade and ${blsWeeklyHours.leisure} in leisure and hospitality. They describe groups of jobs, not yours.`,
+        `Average workweeks are shorter than 40 hours. The Bureau of Labor Statistics measured an average workweek of ${blsWeeklyHours.total} hours for all employees on private nonfarm payrolls in August 2026 (a preliminary figure released September 4, 2026, which BLS revises), which is ${count(blsYearHours)} hours over 52 weeks. Averages differ a lot by industry: ${blsWeeklyHours.manufacturing} hours in manufacturing, ${blsWeeklyHours.retail.toFixed(1)} in retail trade and ${blsWeeklyHours.leisure} in leisure and hospitality. They describe groups of jobs, not yours.`,
         `There’s no single federal number of hours that makes a job full time. The Department of Labor says the Fair Labor Standards Act doesn’t define full-time or part-time employment, and that it’s generally for the employer to decide. One tax rule does set a line: for the Affordable Care Act’s employer shared responsibility provisions, the IRS counts an employee as full time who averages at least 30 hours of service a week, or 130 hours a month. Either way that’s ${count(acaWeekly)} hours a year (30 × 52, or 130 × 12), and it applies to that rule only.`,
       ],
       table: {

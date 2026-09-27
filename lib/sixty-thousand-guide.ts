@@ -131,6 +131,12 @@ export const sixtyThousandGuide: Guide = {
         "The calculator doesn’t decide whether a job is exempt, and it doesn’t work out overtime for salaried non-exempt pay. If you think you’re owed overtime, the Department of Labor’s Wage and Hour Division is the place to ask.",
       ],
       sourceIndexes: [0, 1, 2],
+      links: [
+        {
+          href: "/guides/hourly-vs-salary",
+          label: "Compare a salary with an hourly job that pays overtime",
+        },
+      ],
     },
     {
       id: "your-numbers",

@@ -136,8 +136,9 @@ export const twentyAnHourGuide: Guide = {
       paragraphs: [
         "Every figure here is gross pay. Income taxes, Social Security and Medicare, and deductions such as health insurance or retirement come out of your pay, and how much depends on your filing status, where you live and your benefits. This guide doesn’t estimate them.",
         "For a real figure, look at the net pay on a recent pay stub. For federal income tax, the IRS Tax Withholding Estimator works out what your employer should withhold.",
+        "If you’re paid federal overtime, one rule is worth knowing: for tax years 2025 through 2028, the IRS says the part of required overtime pay above your regular rate (generally the “half” of time and a half) may be deducted from federal income tax, up to $12,500 a year ($25,000 filing jointly), phasing out at higher incomes. It doesn’t change any gross amount on this page.",
       ],
-      sourceIndexes: [3],
+      sourceIndexes: [3, 4, 5],
     },
     {
       id: "rent-and-minimum-wage",
@@ -190,6 +191,17 @@ export const twentyAnHourGuide: Guide = {
       title: "IRS: Tax Withholding Estimator",
       url: "https://www.irs.gov/individuals/tax-withholding-estimator",
       context: `Estimates the federal income tax an employer should withhold; page updated June 27, 2026, checked ${payGuidesChecked}. We don’t estimate taxes.`,
+    },
+    {
+      title: "IRS: What to know about the No Tax on Overtime deduction",
+      url: "https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction",
+      context: `If you receive qualified overtime compensation, you may deduct the pay that exceeds your regular rate; maximum $12,500 a year ($25,000 filing jointly); phases out above $150,000 of modified adjusted gross income ($300,000 jointly); page updated September 10, 2026, checked ${payGuidesChecked}. Not a tax estimate.`,
+    },
+    {
+      title:
+        "IRS: Treasury, IRS issue FAQs on the deduction for qualified overtime compensation (IR-2026-10)",
+      url: "https://www.irs.gov/newsroom/treasury-irs-issue-faqs-to-address-the-new-deduction-for-qualified-overtime-compensation-under-the-one-big-beautiful-bill",
+      context: `For tax years 2025 through 2028, the amount above the regular rate (generally the “half” of time and a half) may be deducted; checked ${payGuidesChecked}.`,
     },
     {
       title: "RealCostTools: salary to hourly methodology",

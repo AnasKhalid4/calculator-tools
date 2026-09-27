@@ -110,7 +110,7 @@ describe("week-02 guides", () => {
     const t = text(workHoursGuide);
     expect(t).toContain("Either way that’s 1,560 hours a year (30 × 52, or 130 × 12)");
     expect(t).toContain(
-      "an average workweek of 34.4 hours for all employees on private nonfarm payrolls in August 2026 (preliminary, released September 4, 2026), which is 1,788.8 hours over 52 weeks",
+      "an average workweek of 34.4 hours for all employees on private nonfarm payrolls in August 2026 (a preliminary figure released September 4, 2026, which BLS revises), which is 1,788.8 hours over 52 weeks",
     );
     expect(34.4 * 52).toBeCloseTo(1788.8, 9);
     expect(t).toContain("40.5 hours in manufacturing, 30.0 in retail trade and 25.4 in leisure");
@@ -291,11 +291,28 @@ describe("salary to hourly tool page", () => {
       "https://www.irs.gov/individuals/tax-withholding-estimator",
     ]);
     expect(sourceRegistry.slice(44).every((s) => s.checked === "2026-09-27")).toBe(true);
-    expect(sourceRegistry).toHaveLength(56);
-    expect(sourceRegistry.slice(54).map((s) => s.url)).toEqual([
+    expect(sourceRegistry).toHaveLength(58);
+    expect(sourceRegistry.slice(54).map((x) => x.url)).toEqual([
       "https://www.bls.gov/news.release/empsit.t18.htm",
       "https://www.irs.gov/publications/p15",
+      "https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction",
+      "https://www.irs.gov/newsroom/treasury-irs-issue-faqs-to-address-the-new-deduction-for-qualified-overtime-compensation-under-the-one-big-beautiful-bill",
     ]);
+    expect(toolContent.salary.formula.join(" ")).toContain(
+      "× weeks worked (paid weeks − paid weeks off)",
+    );
+    expect(toolContent.salary.formula.join(" ")).toContain("Per day = yearly ÷ paid weeks ÷ 5.");
+    const t = text(hourlyVsSalaryGuide);
+    expect(t).toContain("For tax years 2025 through 2028");
+    expect(t).toContain(
+      "capped at $12,500 a year ($25,000 filing jointly) and phases out above $150,000",
+    );
+    expect(text(twentyAnHourGuide)).toContain("up to $12,500 a year ($25,000 filing jointly)");
+    expect(text(workHoursGuide)).toContain("counts 260 weekdays");
+    expect((40 * 52) / 8).toBe(260);
+    const cap = payResult({ ...payToolDefault, hours: 50, overtime: "federal", weeksOff: 3 }).table!
+      .caption;
+    expect(cap).toContain("3 weeks off paid without overtime");
   });
   it("pays no overtime premium in paid weeks off, and shows math a reader can redo", () => {
     // 20 × 50 × 52 = 52,000 straight + 10 × 10 × 49 worked weeks = 4,900 premium.

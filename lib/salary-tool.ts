@@ -288,7 +288,7 @@ export function payResult(input: unknown): ResultView {
     ],
     table: hourly
       ? {
-          caption: `Your pay before tax at other weekly hours, ${wks(d.weeks)} paid${ot ? ", with overtime over 40 hours" : ""}`,
+          caption: `Your pay before tax at other weekly hours, ${wks(d.weeks)} paid${ot ? ", with overtime over 40 hours" : ""}${ot && d.weeksOff > 0 ? `, ${wks(d.weeksOff)} off paid without overtime` : ""}`,
           headers: ["Hours a week", "Per year", "Per month"],
           rows: r.hoursRows.map((row) => [
             number(row.hours, 2),
