@@ -21,6 +21,28 @@ const publishConfig = {
         NEXT_PUBLIC_ALLOW_INDEXING: "true",
       },
     },
+    { name: "Local crawl of the build", command: "node scripts/crawl-build.mjs" },
   ],
+  // --yes (the GitHub workflow) publishes only when docs/releases/week-NN-gate.json on the week
+  // branch marks every one of these "pass" and the fresh-eyes review has zero open findings.
+  requiredGates: [
+    "checks-and-build",
+    "local-crawl",
+    "numbers-traced",
+    "quality-gate-7g",
+    "fresh-eyes-review",
+    "fresh-data",
+    "images",
+    "claims-verified",
+  ],
+  // `request NN` pushes this tag (plus -2, -3 … for later attempts) to start the workflow.
+  requestTagPrefix: "publish-request/week-",
+  // verify-live: wait for every new URL to answer 200 on siteOrigin, then run this crawl.
+  liveWait: { timeoutSeconds: 900, intervalSeconds: 20 },
+  liveCheck: {
+    name: "Live crawl",
+    command:
+      "node scripts/qa-http.mjs https://realcosttools.online --canonical-origin=https://realcosttools.online --expect-indexable --report=reports/qa-live-publish.json",
+  },
 };
 export default publishConfig;

@@ -1,0 +1,96 @@
+# Publishes one prepared week when the owner runs `npm run publish:week -- request NN`, which
+# pushes a publish-request/week-NN tag at the week branch's last commit. Plain steps:
+# docs/PUBLISHING.md. The job never publishes unless every gate passes:
+#   - the gate record docs/releases/week-NN-gate.json (written by the build session) marks every
+#     required gate "pass", the fresh-eyes review has 0 open findings, and nothing changed after
+#     the gate was checked;
+#   - production equals the remote, the previous week is published, sources are fresh, images
+#     exist, and the merge is clean;
+#   - after the merge and dating: TypeScript, oxlint, app tests, SEO-automation tests, source
+#     freshness, the production build and a local crawl of that build.
+# Any failure resets production and pushes nothing. After the push it waits for Vercel and crawls
+# the live site; if that fails it opens a fix/week-NN-live branch and fails the run (GitHub emails
+# the owner). It never pushes to production a second time.
+name: Publish week
+
+on:
+  push:
+    tags: ["publish-request/week-*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-week
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Read the publish request
+        id: request
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          nn=$(printf '%s' "$TAG" | sed -nE 's#^publish-request/week-([0-9]{2})(-[0-9]+)?$#\1#p')
+          if [ -z "$nn" ]; then echo "Not a publish-request tag: $TAG"; exit 1; fi
+          commit=$(git rev-parse "refs/tags/$TAG^{commit}")
+          branch=$(git show "$commit:docs/releases/week-$nn.json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).branch??""))')
+          case "$branch" in
+            content/week-"$nn"-*) ;;
+            *) echo "The week $nn manifest names branch '$branch', not content/week-$nn-*"; exit 1 ;;
+          esac
+          git branch "$branch" "$commit"
+          # Run the publish script as reviewed on the week branch (production may have an older
+          # copy), from outside the checkout so the working tree stays clean.
+          mkdir -p "$RUNNER_TEMP/publish/scripts/lib"
+          for f in scripts/publish-week.mjs scripts/publish-week.config.mjs scripts/lib/source-freshness.mjs; do
+            git show "$commit:$f" > "$RUNNER_TEMP/publish/$f"
+          done
+          # Commits are authored by whoever pushed the request, so Vercel deploys them.
+          git config user.name "$(git for-each-ref --format='%(taggername)' "refs/tags/$TAG")"
+          git config user.email "$(git for-each-ref --format='%(taggeremail)' "refs/tags/$TAG" | tr -d '<>')"
+          echo "nn=$nn" >> "$GITHUB_OUTPUT"
+          echo "Week $nn from $branch at ${commit:0:7}, requested by $(git config user.name)"
+
+      - run: npm ci
+
+      - name: Check, publish and push
+        env:
+          NN: ${{ steps.request.outputs.nn }}
+        run: |
+          set -o pipefail
+          node "$RUNNER_TEMP/publish/scripts/publish-week.mjs" "$NN" --yes 2>&1 | tee publish.log
+
+      - name: Check the live site
+        env:
+          NN: ${{ steps.request.outputs.nn }}
+        run: |
+          set -o pipefail
+          node "$RUNNER_TEMP/publish/scripts/publish-week.mjs" verify-live "$NN" --open-fix 2>&1 | tee live.log
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Publish week ${{ steps.request.outputs.nn }}"
+            for f in publish.log live.log; do
+              [ -f "$f" ] || continue
+              echo "### $f"
+              echo '```'
+              tail -n 80 "$f"
+              echo '```'
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
