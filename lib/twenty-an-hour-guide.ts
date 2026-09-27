@@ -46,7 +46,7 @@ export const twentyAnHourGuide: Guide = {
   reviewed: "2026-09-27",
   image: {
     src: "/images/guides/20-an-hour-is-how-much-a-year.webp",
-    alt: "A café worker hanging a green apron on a wall hook at closing time, chairs upturned on tables behind them in warm evening light.",
+    alt: "A café worker at closing time hanging a green apron on a wall hook while checking a phone, with chairs upturned on the tables behind and the sun setting outside.",
     caption:
       "An hourly wage becomes a yearly figure only once you know the hours and the paid weeks. The illustration shows no real pay; the tables below do the arithmetic.",
     width: 1672,

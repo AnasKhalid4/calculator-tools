@@ -38,10 +38,10 @@ export const hourlyVsSalaryGuide: Guide = {
   reviewed: "2026-09-27",
   image: {
     src: "/images/guides/hourly-vs-salary.webp",
-    alt: "Two plain closed folders, one green and one cream, side by side on a kitchen table in daylight, with a pen, a mug and a person’s hands resting between them.",
+    alt: "Two plain closed folders, one green and one cream, side by side on a wooden kitchen table in daylight, with a pen, a mug of coffee and a person’s hands resting between them.",
     caption:
       "Two ways to be paid for the same work. Which one pays more depends on your hours and on whether overtime applies, as the tables below show.",
-    width: 1672,
+    width: 1671,
     height: 941,
   },
   exampleId: "pay-vs",

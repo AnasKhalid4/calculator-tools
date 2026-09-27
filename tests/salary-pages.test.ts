@@ -41,7 +41,11 @@ describe("week-02 guides", () => {
       expect(g.title.length).toBeLessThanOrEqual(60);
       expect(g.description.length).toBeLessThanOrEqual(160);
       expect(g.image?.src).toBe(`/images/guides/${g.slug}.webp`);
-      expect([g.image?.width, g.image?.height]).toEqual([1672, 941]);
+      // The owner-made originals: 1672×941, except hourly-vs-salary at 1671×941.
+      expect([g.image?.width, g.image?.height]).toEqual([
+        g === hourlyVsSalaryGuide ? 1671 : 1672,
+        941,
+      ]);
       expect(g.reviewed).toBe("2026-09-27");
       expect(text(g)).toMatch(/AI-assisted research and drafting/);
       expect(text(g)).not.toMatch(/coming soon|TODO|TBD|placeholder|lorem/i);

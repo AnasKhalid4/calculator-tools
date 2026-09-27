@@ -78,7 +78,7 @@ export const workHoursGuide: Guide = {
   reviewed: "2026-09-27",
   image: {
     src: "/images/guides/how-many-work-hours-in-a-year.webp",
-    alt: "Twelve closed notebooks in muted colors standing in a row on a wooden desk, with a closed laptop, a mug and a plain wall clock in early-morning light.",
+    alt: "Twelve cloth-bound notebooks in muted colors standing in a row on a wooden desk, with a plain wall clock, a mug, a closed laptop and the sun rising outside the window.",
     caption:
       "Twelve months, one year of hours: how many of them you’re paid for depends on your schedule and your employer, not only the calendar. Every figure in this guide is in the tables below.",
     width: 1672,

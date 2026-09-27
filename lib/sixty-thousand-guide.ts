@@ -48,7 +48,7 @@ export const sixtyThousandGuide: Guide = {
   reviewed: "2026-09-27",
   image: {
     src: "/images/guides/60000-a-year-is-how-much-an-hour.webp",
-    alt: "An office desk in the evening with an open laptop, a lit desk lamp, a jacket over the chair and city lights through the window.",
+    alt: "An office desk at dusk with a lit desk lamp, an open laptop, a suit jacket over the chair, a plain wall clock and city lights through the window.",
     caption:
       "A salary pays the same for a 40-hour week and a 50-hour week, so its hourly value depends on the hours you actually work. Every figure in this guide comes from the tables below.",
     width: 1672,
