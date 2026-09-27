@@ -76,17 +76,12 @@ describe("week-01 guides quote the dated 21 Sep 2026 EIA price", () => {
       ["California", "203.08", "California", "$6.003", "$48.76"],
       ["Nevada", "410.46", "West Coast less California", "$5.106", "$83.83"],
       ["Utah, Wyoming", "597.36", "Rocky Mountain region", "$4.510", "$107.76"],
-      [
-        "Nebraska, Iowa, Illinois, Indiana, Ohio",
-        "1,300.92",
-        "Midwest region",
-        "$4.386",
-        "$228.23",
-      ],
+      ["Nebraska, Iowa, Illinois, Indiana", "1,063.81", "Midwest region", "$4.386", "$186.63"],
+      ["Ohio", "237.11", "Ohio", "$4.478", "$42.47"],
       ["Pennsylvania, New Jersey", "379.77", "Central Atlantic region", "$4.438", "$67.42"],
     ]);
-    // 48.7636 + 83.8323 + 107.7637 + 228.2334 + 67.4168 = 536.0098.
-    expect(t).toContain("I-80 at 25 MPG comes to $536.01, not $517.94");
+    // Rows as shown: 48.76 + 83.83 + 107.76 + 186.63 + 42.47 + 67.42 = 536.87.
+    expect(t).toContain("I-80 at 25 MPG comes to $536.87, not $517.94");
     expect(t).toContain("$1,035.88 for I-80 end to end and back");
     expect(table(crossCountryGuide, "split")).toEqual([
       ["1", "$517.94", "—"],
@@ -109,7 +104,10 @@ describe("week-01 guides quote the dated 21 Sep 2026 EIA price", () => {
       ["2", "$1,070", "7,168", "3,584"],
     ]);
     const t = text(driveOrFlyGuide);
-    expect(driveOrFlyGuide.intro).toMatch(/^In gas alone, driving usually costs less\./);
+    expect(driveOrFlyGuide.intro).toMatch(
+      /^In gas alone, driving costs less than one average airfare/,
+    );
+    expect(t).not.toMatch(/usually (costs|wins)/);
     expect(t).toContain("about 1,790 miles each way");
     expect(t).toContain("about 3,580 miles each way");
     expect(t).toContain("gas costs $0.14927 a mile");

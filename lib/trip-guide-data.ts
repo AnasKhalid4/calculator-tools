@@ -21,6 +21,7 @@ export const guideGas = {
   ] as [string, number][],
   // Areas used to price I-80 state by state (same week).
   westCoastLessCalifornia: 5.106,
+  ohio: 4.478,
   centralAtlantic: 4.438,
 };
 export const guidePriceText = `EIA’s U.S. average of $${guideGas.us.toFixed(3)} a gallon for the week of ${guideGas.week}`;

@@ -109,6 +109,8 @@ const tripModule: CalculatorModule = {
   // The gas price changes weekly, so only the car's MPG is remembered.
   preferenceKeys: ["mpg"],
   preferenceLabel: "Save my car’s MPG on this device when I calculate.",
+  preferenceHint:
+    "Miles, people and full results are saved only when you explicitly save a scenario.",
   scenarioExample: "For example: Weekend trip, 3 people.",
   headlineDigits: 2,
 };

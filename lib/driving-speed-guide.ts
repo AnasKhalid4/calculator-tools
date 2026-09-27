@@ -80,8 +80,8 @@ export const drivingSpeedGuide: Guide = {
       id: "mpg-by-speed",
       heading: "How much fuel economy drops with speed",
       paragraphs: [
-        "The Department of Energy’s Alternative Fuels Data Center publishes modeled fuel economy at four steady speeds for three midsize cars. The gasoline car’s figures, applied to a 500-mile drive:",
         "The model’s gasoline car gets its best fuel economy at 55 mph, so slowing below that doesn’t keep saving: at 45 mph it uses a little more gas than at 55. The savings come from coming down from highway speeds, not from crawling.",
+        "The Department of Energy’s Alternative Fuels Data Center publishes modeled fuel economy at four steady speeds for three midsize cars. The gasoline car’s figures, applied to a 500-mile drive:",
       ],
       table: {
         caption: `A midsize gasoline car at steady speeds (DOE model) over ${speedMiles} miles, at ${perGallonText(guideGas.us)} a gallon (EIA U.S. average, week of ${guideGas.week})`,

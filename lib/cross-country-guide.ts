@@ -20,8 +20,9 @@ export const interstates = [
 ];
 export const crossCountryMpgs = [20, 25, 30, 40];
 export const i80 = guideTrip({ distance: interstates[0].miles, mpg: 25, people: 4 });
-// I-80 priced state by state: FHWA's state miles, each at the EIA average for the area it lies
-// in (states in each region from EIA's "States and cities by PADD" map, read 27 Sep 2026).
+// I-80 priced state by state: FHWA's state miles, each at the state's own EIA average where EIA
+// publishes one (California, Ohio), otherwise at the average for the region it lies in (states in
+// each region from EIA's "States and cities by PADD" map, read 27 Sep 2026).
 export const i80BySegment = [
   { states: "California", miles: 203.08, area: "California", price: guideGas.areas[2][1] },
   {
@@ -37,11 +38,12 @@ export const i80BySegment = [
     price: guideGas.areas[3][1],
   },
   {
-    states: "Nebraska, Iowa, Illinois, Indiana, Ohio",
-    miles: 455.18 + 293.52 + 163.52 + 151.59 + 237.11,
+    states: "Nebraska, Iowa, Illinois, Indiana",
+    miles: 455.18 + 293.52 + 163.52 + 151.59,
     area: "Midwest region",
     price: guideGas.areas[4][1],
   },
+  { states: "Ohio", miles: 237.11, area: "Ohio", price: guideGas.ohio },
   {
     states: "Pennsylvania, New Jersey",
     miles: 311.21 + 68.56,
@@ -51,7 +53,8 @@ export const i80BySegment = [
 ].map((seg) => ({
   ...seg,
   miles: new D(seg.miles).toDecimalPlaces(2).toNumber(),
-  cost: fuelCost(new D(seg.miles).toDecimalPlaces(2), 25, seg.price).toNumber(),
+  // Each row is rounded to the cent; the total is the sum of the rows as shown.
+  cost: fuelCost(new D(seg.miles).toDecimalPlaces(2), 25, seg.price).toDecimalPlaces(2).toNumber(),
 }));
 export const i80Weighted = i80BySegment
   .reduce((sum, seg) => sum.plus(seg.cost), new D(0))
@@ -148,8 +151,8 @@ export const crossCountryGuide: Guide = {
           usd(seg.cost),
         ]),
         notes: [
-          `Total: ${usd(i80Weighted)}, compared with ${usd(i80.fuel)} at the U.S. average. Each row is its miles ÷ 25 MPG × its area’s price; the total adds the rows before rounding.`,
-          "Nevada is priced at EIA’s “West Coast less California” average and Pennsylvania and New Jersey at the Central Atlantic average, the EIA areas those states fall in. Where exactly you fill up still moves the total.",
+          `Total: ${usd(i80Weighted)}, the sum of the rows, compared with ${usd(i80.fuel)} at the U.S. average. Each row is its miles ÷ 25 MPG × its area’s price, rounded to the cent.`,
+          "California and Ohio use their own EIA state averages. The other states use the average for the EIA region they fall in: Nevada “West Coast less California”, Pennsylvania and New Jersey Central Atlantic. Where exactly you fill up still moves the total.",
         ],
       },
       sourceIndexes: [0, 1, 4],
@@ -252,7 +255,7 @@ export const crossCountryGuide: Guide = {
       title: "EIA: States and cities by PADD for retail motor gasoline",
       url: "https://www.eia.gov/petroleum/gasdiesel/gas_geographies.php#statesmap",
       context:
-        "EIA’s map of which states fall in each gasoline price region (Nevada in the West Coast region; Utah and Wyoming in Rocky Mountain; Nebraska to Ohio in the Midwest; Pennsylvania and New Jersey in Central Atlantic). Checked September 27, 2026.",
+        "EIA’s map of which states fall in each gasoline price region (Nevada in the West Coast region; Utah and Wyoming in Rocky Mountain; Nebraska, Iowa, Illinois and Indiana in the Midwest; Pennsylvania and New Jersey in Central Atlantic). Checked September 27, 2026.",
     },
   ],
 };

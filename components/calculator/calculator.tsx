@@ -462,8 +462,8 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
                 "Save gas price, rate, work weeks, or utilities on this device when I calculate."}
             </label>
             <p className="field-hint">
-              Income, debt, vehicle values, and full results are saved only when you explicitly save
-              a scenario.
+              {tool.preferenceHint ??
+                "Income, debt, vehicle values, and full results are saved only when you explicitly save a scenario."}
             </p>
             <button type="button" className="plain-button" onClick={loadPreferences}>
               Use remembered preferences

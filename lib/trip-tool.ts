@@ -17,7 +17,8 @@ export const gasReleased = longDate(snapshot.lastUpdated);
 export const gasRetrieved = longDate(snapshot.retrievedAt);
 /** EIA prints three decimals: $4.478. */
 export const perGallon = (n: number) => "$" + n.toFixed(3);
-const perMile = (n: number) => "$" + (Math.round(n * 1000) / 1000).toFixed(3);
+/** Four decimals, like the guides, so the per-mile cost can be multiplied back: $0.1493. */
+const perMile = (n: number) => "$" + (Math.round(n * 10000) / 10000).toFixed(4);
 /** EIA's region name without the "PADD" code: "East Coast (PADD1)" → "East Coast". */
 export const areaName = (a: GasArea) =>
   a.kind === "national" ? "U.S." : a.name.replace(/\s*\(PADD\w*\)/, "");
@@ -31,7 +32,7 @@ export function areaLabel(a: GasArea) {
 // gasoline" map (https://www.eia.gov/petroleum/gasdiesel/gas_geographies.php#statesmap, read
 // 27 Sep 2026), so a visitor whose state has no average of its own can find their region.
 export const regionStates: Record<string, string> = {
-  r10: "the New England, Central Atlantic and Lower Atlantic states below",
+  r10: "Connecticut, Delaware, Florida, Georgia, Maine, Maryland, Massachusetts, New Hampshire, New Jersey, New York, North Carolina, Pennsylvania, Rhode Island, South Carolina, Vermont, Virginia and West Virginia",
   r1x: "Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island and Vermont",
   r1y: "Delaware, Maryland, New Jersey, New York and Pennsylvania",
   r1z: "Florida, Georgia, North Carolina, South Carolina, Virginia and West Virginia",

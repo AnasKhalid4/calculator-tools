@@ -25,6 +25,8 @@ export type CalculatorModule = {
   headlineDigits?: number;
   /** "Remember useful preferences" checkbox text. */
   preferenceLabel?: string;
+  /** Note under that checkbox. */
+  preferenceHint?: string;
   /** Example under the "Scenario name" field. */
   scenarioExample?: string;
 };
