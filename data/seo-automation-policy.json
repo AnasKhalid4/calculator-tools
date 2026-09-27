@@ -73,7 +73,7 @@
     {
       "path": "/tools/trip-gas-cost",
       "variantId": "road-trip-per-person-v1",
-      "queryPattern": "\b(road trip|split|per person|gas money)\b",
+      "queryPattern": "\\b(road trip|split|per person|gas money)\\b",
       "before": {
         "title": "Gas Calculator for Trips | Split the Cost Per Person",
         "description": "Type the miles, your MPG and who’s riding. A 500-mile drive at 30 MPG burns 16.7 gallons; price it at EIA’s weekly gas average and split it per person."
@@ -81,6 +81,19 @@
       "after": {
         "title": "Road Trip Gas Calculator | Cost and Each Person’s Share",
         "description": "Enter the miles, your car’s MPG and a dated EIA gas price. See the trip’s gas cost and each person’s share, with or without the driver paying."
+      }
+    },
+    {
+      "path": "/tools/salary-to-hourly",
+      "variantId": "hourly-to-salary-v1",
+      "queryPattern": "\\b(hourly to salary|an hour is how much|an hour a year|hourly wage to)\\b",
+      "before": {
+        "title": "Salary to Hourly Calculator | Convert Pay Both Ways",
+        "description": "Convert a salary to an hourly wage or an hourly wage to a salary. $60,000 a year is $28.85 an hour at 40 hours a week, $25.64 at 45. Add overtime and paid time off."
+      },
+      "after": {
+        "title": "Hourly to Salary Calculator | Convert Pay Both Ways",
+        "description": "Turn an hourly wage into yearly, monthly and per-paycheck pay, or a salary into an hourly rate. Add overtime, paid time off and the hours you really work."
       }
     },
     {
@@ -100,6 +113,9 @@
     },
     {
       "path": "/methodology/trip-gas-cost"
+    },
+    {
+      "path": "/methodology/salary-to-hourly"
     },
     {
       "path": "/sources"
