@@ -138,7 +138,7 @@ export const crossCountryGuide: Guide = {
       id: "i80-by-region",
       heading: "I-80 priced where you’d actually buy the gas",
       paragraphs: [
-        "Using one national price for the whole drive is a shortcut. FHWA lists I-80’s miles in each state, and EIA publishes an average for each region, so the crossing can be priced piece by piece.",
+        "Using one national price for the whole drive is a shortcut. FHWA lists I-80’s miles in each state, and EIA publishes an average for each region and for some states, so the crossing can be priced piece by piece.",
       ],
       table: {
         caption: `I-80 end to end at 25 MPG, each stretch at EIA’s average for its area (week of ${guideGas.week})`,
