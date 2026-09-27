@@ -304,6 +304,10 @@ describe("salary to hourly tool page", () => {
     expect(toolContent.salary.formula.join(" ")).toContain("Per day = yearly ÷ paid weeks ÷ 5.");
     const t = text(hourlyVsSalaryGuide);
     expect(t).toContain("For tax years 2025 through 2028");
+    expect(t).not.toContain("not on whether it’s quoted by the hour or the year");
+    expect(t).toContain("with one exception for overtime in federal income tax");
+    expect(t).toContain("a valid Social Security number");
+    expect(text(twentyAnHourGuide)).toContain("a valid Social Security number");
     expect(t).toContain(
       "capped at $12,500 a year ($25,000 filing jointly) and phases out above $150,000",
     );

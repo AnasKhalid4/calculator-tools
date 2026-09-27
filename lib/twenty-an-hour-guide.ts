@@ -136,7 +136,7 @@ export const twentyAnHourGuide: Guide = {
       paragraphs: [
         "Every figure here is gross pay. Income taxes, Social Security and Medicare, and deductions such as health insurance or retirement come out of your pay, and how much depends on your filing status, where you live and your benefits. This guide doesn’t estimate them.",
         "For a real figure, look at the net pay on a recent pay stub. For federal income tax, the IRS Tax Withholding Estimator works out what your employer should withhold.",
-        "If you’re paid federal overtime, one rule is worth knowing: for tax years 2025 through 2028, the IRS says the part of required overtime pay above your regular rate (generally the “half” of time and a half) may be deducted from federal income tax, up to $12,500 a year ($25,000 filing jointly), phasing out at higher incomes. It doesn’t change any gross amount on this page.",
+        "If you’re paid federal overtime, one rule is worth knowing: for tax years 2025 through 2028, the IRS says the part of required overtime pay above your regular rate (generally the “half” of time and a half) may be deducted from federal income tax, up to $12,500 a year ($25,000 filing jointly), phasing out at higher incomes. Other conditions apply, such as a valid Social Security number and, if you’re married, filing jointly; the IRS page lists them. It doesn’t change any gross amount on this page.",
       ],
       sourceIndexes: [3, 4, 5],
     },
