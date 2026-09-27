@@ -8,6 +8,17 @@ import { calculateCommute } from "@/lib/calculations/commute";
 import { money, number } from "@/lib/results";
 import { calculateTrip } from "@/lib/calculations/trip";
 import { tripToolDefault, usGas, gasWeek, perGallon } from "@/lib/trip-tool";
+import { calculatePay } from "@/lib/calculations/salary";
+import { payToolDefault } from "@/lib/salary-tool";
+
+// Salary ↔ hourly examples: wages and salaries chosen as round examples, not averages.
+export const payExampleWages = [15, 20, 25, 30];
+export const payExampleSchedules = [
+  { hours: 40, weeks: 52, label: "40 hours, 52 paid weeks" },
+  { hours: 40, weeks: 50, label: "40 hours, 50 paid weeks" },
+  { hours: 32, weeks: 52, label: "32 hours, 52 paid weeks" },
+];
+export const payExampleSalaries = [40000, 50000, 60000, 75000, 100000];
 
 function ExampleTable({
   caption,
@@ -46,6 +57,52 @@ function ExampleTable({
 
 // Server-rendered illustrations share the interactive tools' production engines.
 export function CostExamples({ id }: { id: ToolId }) {
+  if (id === "salary") {
+    const wageRows = payExampleWages.map((amount) => [
+      money(amount, 2) + " an hour",
+      ...payExampleSchedules.map((s) =>
+        money(
+          calculatePay({ ...payToolDefault, amount, hours: s.hours, weeks: s.weeks }).annual,
+          2,
+        ),
+      ),
+    ]);
+    const salaryRows = payExampleSalaries.map((amount) => {
+      const at40 = calculatePay({ ...payToolDefault, amount, period: "year" });
+      const at45 = calculatePay({ ...payToolDefault, amount, period: "year", hours: 45 });
+      return [
+        money(amount) + " a year",
+        money(at40.perPaidHour, 2),
+        money(at45.perPaidHour, 2),
+        money(at40.biweekly, 2),
+      ];
+    });
+    return (
+      <section className="cost-examples">
+        <h3>What an hourly wage comes to in a year</h3>
+        <p>
+          Yearly pay before tax for four example wages on three schedules. The wages are round
+          examples, not averages for any job or place. Paid weeks are the weeks you’re paid for, so
+          50 means two unpaid weeks.
+        </p>
+        <ExampleTable
+          caption="Yearly pay before tax by hourly wage and schedule, no overtime"
+          headers={["Hourly wage", ...payExampleSchedules.map((s) => s.label)]}
+          rows={wageRows}
+        />
+        <h3>What a salary pays per hour</h3>
+        <p>
+          The same salary at 40 and at 45 hours a week, 52 paid weeks, before tax. The extra hours
+          don’t change the salary, so each hour pays less. The last column is the salary ÷ 26.
+        </p>
+        <ExampleTable
+          caption="Pay per hour and per two-week paycheck, before tax, for example salaries"
+          headers={["Salary", "Per hour at 40 hours", "Per hour at 45 hours", "Every two weeks"]}
+          rows={salaryRows}
+        />
+      </section>
+    );
+  }
   if (id === "trip") {
     const mpgs = [25, 30, 40];
     const rows = [100, 250, 500].map((distance) => [

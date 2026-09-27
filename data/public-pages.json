@@ -1,5 +1,29 @@
 [
   {
+    "path": "/tools/salary-to-hourly",
+    "modified": "2026-09-27"
+  },
+  {
+    "path": "/methodology/salary-to-hourly",
+    "modified": "2026-09-27"
+  },
+  {
+    "path": "/guides/how-many-work-hours-in-a-year",
+    "modified": "2026-09-27"
+  },
+  {
+    "path": "/guides/20-an-hour-is-how-much-a-year",
+    "modified": "2026-09-27"
+  },
+  {
+    "path": "/guides/60000-a-year-is-how-much-an-hour",
+    "modified": "2026-09-27"
+  },
+  {
+    "path": "/guides/hourly-vs-salary",
+    "modified": "2026-09-27"
+  },
+  {
     "path": "/tools/trip-gas-cost",
     "modified": "2026-09-27"
   },

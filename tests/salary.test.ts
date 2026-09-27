@@ -3,7 +3,14 @@ import { annualFromHourly } from "../lib/calculations/pay";
 import { calculateRent } from "../lib/calculations/rent";
 import { rentDefault } from "../lib/defaults";
 import { hourlyRentInput } from "../lib/hourly-rent-guide";
-import { calculatePay, annualPay, periodsPerYear } from "../lib/calculations/salary";
+import {
+  calculatePay,
+  annualPay,
+  periodsPerYear,
+  weekdaysInYear,
+  perHourOf,
+  breakEvenHourly,
+} from "../lib/calculations/salary";
 import { paySchema, type PayInput } from "../lib/validation/pay-schema";
 
 const pay = (over: Partial<PayInput> = {}): PayInput => ({
@@ -152,5 +159,34 @@ describe("pay units and edge cases", () => {
       expect(paySchema.safeParse(pay(bad)).success, JSON.stringify(bad)).toBe(false);
     expect(paySchema.safeParse(pay({ hours: 100, unpaidHours: 68 })).success).toBe(true);
     expect(paySchema.safeParse(pay({ weeks: 50, weeksOff: 49.5 })).success).toBe(true);
+  });
+});
+
+describe("helpers the pay guides use", () => {
+  it("counts weekdays on the U.S. calendar", () => {
+    // 2026 and 2027 start on a Thursday and a Friday: 52 weeks + 1 weekday = 261.
+    // 2028 is a leap year that starts on a Saturday: 52 weeks + Saturday and Sunday = 260.
+    expect(weekdaysInYear(2026)).toBe(261);
+    expect(weekdaysInYear(2027)).toBe(261);
+    expect(weekdaysInYear(2028)).toBe(260);
+    expect(weekdaysInYear(2032)).toBe(262); // leap year starting on a Thursday
+  });
+  it("spreads a salary over any number of hours", () => {
+    expect(perHourOf(60000, 2080).toFixed(4)).toBe("28.8462");
+    expect(perHourOf(60000, 2087).toFixed(4)).toBe("28.7494");
+    expect(perHourOf(60000, 2088).toFixed(4)).toBe("28.7356");
+    expect(perHourOf(60000, 2000).toNumber()).toBe(30);
+  });
+  it("finds the hourly wage that matches a salary, with and without overtime", () => {
+    expect(breakEvenHourly(60000, 40, 52, "federal").toFixed(4)).toBe("28.8462");
+    // 45 hours with 5 at time and a half count as 47.5 paid hours a week.
+    expect(breakEvenHourly(60000, 45, 52, "federal").toFixed(4)).toBe("24.2915");
+    expect(breakEvenHourly(60000, 50, 52, "federal").toFixed(4)).toBe("20.9790");
+    expect(breakEvenHourly(60000, 45, 52, "none").toFixed(4)).toBe("25.6410");
+    // Round trip: the break-even wage, paid with overtime, returns the salary.
+    const wage = breakEvenHourly(60000, 45, 52, "federal").toNumber();
+    expect(
+      Math.round(calculatePay(pay({ amount: wage, hours: 45, overtime: "federal" })).annual),
+    ).toBe(60000);
   });
 });

@@ -1,0 +1,307 @@
+import { describe, it, expect } from "vitest";
+import { guides, guideForTool, type Guide } from "../lib/guides";
+import { guideExample } from "../lib/guide-examples";
+import { searchContent } from "../lib/search-content";
+import { toolContent, sourceRegistry } from "../lib/content";
+import { tools } from "../lib/catalog";
+import { payResult, payToolDefault } from "../lib/salary-tool";
+import { calculatePay } from "../lib/calculations/salary";
+import { calculateRent } from "../lib/calculations/rent";
+import { rentDefault } from "../lib/defaults";
+import { workHoursGuide, federalHolidays2027, holidayWeekdays2027 } from "../lib/work-hours-guide";
+import { twentyAnHourGuide } from "../lib/twenty-an-hour-guide";
+import { sixtyThousandGuide } from "../lib/sixty-thousand-guide";
+import { hourlyVsSalaryGuide, offerA, offerB, offerBShort } from "../lib/hourly-vs-salary-guide";
+
+const week: Guide[] = [hourlyVsSalaryGuide, sixtyThousandGuide, twentyAnHourGuide, workHoursGuide];
+const text = (g: Guide) =>
+  [
+    g.title,
+    g.description,
+    g.intro,
+    ...(g.quickAnswer ?? []),
+    ...g.sections.flatMap((s) => [
+      s.heading,
+      ...s.paragraphs,
+      ...(s.checklist ?? []),
+      ...(s.table ? [s.table.caption, ...s.table.rows.flat(), ...s.table.notes] : []),
+    ]),
+    ...g.sources.map((s) => s.context),
+  ].join("\n");
+const rows = (g: Guide, id: string) => g.sections.find((s) => s.id === id)!.table!.rows;
+const pay = (over: Partial<typeof payToolDefault> = {}) =>
+  calculatePay({ ...payToolDefault, ...over });
+
+describe("week-02 guides", () => {
+  it("registers the four guides with unique slugs, dates, images, sources and the AI line", () => {
+    expect(guides.filter((g) => g.tool === "salary")).toEqual(week);
+    expect(guideForTool("salary")).toBe(hourlyVsSalaryGuide);
+    expect(new Set(guides.map((g) => g.slug)).size).toBe(guides.length);
+    for (const g of week) {
+      expect(g.title.length).toBeLessThanOrEqual(60);
+      expect(g.description.length).toBeLessThanOrEqual(160);
+      expect(g.image?.src).toBe(`/images/guides/${g.slug}.webp`);
+      expect([g.image?.width, g.image?.height]).toEqual([1672, 941]);
+      expect(g.reviewed).toBe("2026-09-27");
+      expect(text(g)).toMatch(/AI-assisted research and drafting/);
+      expect(text(g)).not.toMatch(/coming soon|TODO|TBD|placeholder|lorem/i);
+      for (const s of g.sections) {
+        for (const row of s.table?.rows ?? []) expect(row).toHaveLength(s.table!.headers.length);
+        for (const i of s.sourceIndexes ?? []) expect(g.sources[i]?.url).toMatch(/^https:\/\//);
+        // Links stay inside this week and earlier weeks (all published or in this release).
+        for (const l of s.links ?? [])
+          expect(
+            l.href.startsWith("/guides/")
+              ? guides.some((x) => l.href === "/guides/" + x.slug)
+              : tools.some((t) => l.href.startsWith("/tools/" + t.slug)),
+            l.href,
+          ).toBe(true);
+      }
+      expect(g.sections.some((s) => s.example)).toBe(true);
+    }
+  });
+
+  it("work hours: calendar counts, OPM holidays and divisors", () => {
+    // Each observed 2027 holiday is on a weekday; the three weekend holidays moved as OPM lists.
+    expect(federalHolidays2027).toHaveLength(11);
+    expect(holidayWeekdays2027).toBe(11);
+    const weekday = (iso: string) => new Date(iso + "T12:00:00Z").getUTCDay();
+    expect([weekday("2027-06-19"), weekday("2027-07-04"), weekday("2027-12-25")]).toEqual([
+      6, 0, 6,
+    ]);
+    expect(rows(workHoursGuide, "a-schedule-not-a-calendar")).toEqual([
+      ["2026", "261", "2,088"],
+      ["2027", "261", "2,088"],
+      ["2028", "260", "2,080"],
+    ]);
+    // 261 − 11 = 250 days = 2,000 hours; − 10 vacation days = 240 days = 1,920 hours.
+    expect(rows(workHoursGuide, "why-2087")).toEqual([
+      ["2,080", "40 hours × 52 weeks", "$28.85"],
+      ["2,087", "OPM’s divisor for federal pay", "$28.75"],
+      ["2,088", "2027 weekdays × 8 hours", "$28.74"],
+      ["2,000", "2027 weekdays less 11 federal holidays", "$30.00"],
+      ["1,920", "…and less 10 vacation days", "$31.25"],
+    ]);
+    expect(rows(workHoursGuide, "other-schedules").find((r) => r[0] === "37.5")).toEqual([
+      "37.5",
+      "1,950",
+      "1,875",
+    ]);
+    expect(text(workHoursGuide)).toContain(
+      "Either way that’s 1,560 hours a year (30 × 52, or 130 × 12)",
+    );
+    expect(workHoursGuide.description).toContain("261 weekdays (2,088 hours)");
+    expect(workHoursGuide.description).toContain("2,000 remain");
+    const ex = guideExample("pay-hours");
+    expect(ex.rows.map((r) => r[1])).toEqual(["2,080 hours", "$28.85", "1,960 hours", "$30.61"]);
+    expect(text(workHoursGuide)).toContain("$28.85 per paid hour and $30.61 per hour worked");
+  });
+
+  it("$20 an hour: every unit, schedule and overtime figure", () => {
+    expect(rows(twentyAnHourGuide, "every-pay-unit").map((r) => r[1])).toEqual([
+      "$20.00",
+      "$160.00",
+      "$800.00",
+      "$1,600.00",
+      "$1,733.33",
+      "$3,466.67",
+      "$41,600.00",
+    ]);
+    // Independent arithmetic: 20 × hours × weeks.
+    expect(rows(twentyAnHourGuide, "when-it-is-less")).toEqual(
+      [
+        [40, 52],
+        [40, 50],
+        [40, 48],
+        [36, 52],
+        [32, 52],
+        [30, 52],
+        [25, 52],
+        [20, 52],
+      ].map(([h, w]) => [
+        String(h),
+        String(w),
+        "$" + (20 * h * w).toLocaleString("en-US", { minimumFractionDigits: 2 }),
+        "$" +
+          (Math.round(((20 * h * w) / 12) * 100) / 100).toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+          }),
+      ]),
+    );
+    // 45 h: 20 × 45 + 10 × 5 = 950 a week; 50 h: 20 × 50 + 10 × 10 = 1,100; 42 h: 840 + 20 = 860.
+    expect(rows(twentyAnHourGuide, "overtime")).toEqual([
+      ["42", "$43,680.00", "$44,720.00", "$1,040.00"],
+      ["45", "$46,800.00", "$49,400.00", "$2,600.00"],
+      ["50", "$52,000.00", "$57,200.00", "$5,200.00"],
+    ]);
+    const t = text(twentyAnHourGuide);
+    expect(t).toContain("Each unpaid 40-hour week takes $800 off the year.");
+    expect(20 * 40).toBe(800);
+    expect(t).toContain("that’s $30 for each overtime hour");
+    expect(20 * 1.5).toBe(30);
+    expect(t).toContain("pays $950.00 ($900.00 for 45 hours at $20");
+    expect(t).toContain("At 40 hours for 52 weeks that’s $15,080 a year.");
+    expect(7.25 * 2080).toBe(15080);
+    expect(twentyAnHourGuide.description).toContain("$40,000; 32 hours a week, $33,280");
+    // Same monthly figure as the live rent tool's FAQ and engine.
+    expect(
+      calculateRent({ ...rentDefault, income: 20, incomePeriod: "hourly", hours: 40, weeks: 52 })
+        .gross,
+    ).toBe(pay().monthly);
+  });
+
+  it("$60,000: units, hours, time off and the salary level", () => {
+    expect(rows(sixtyThousandGuide, "every-pay-unit").map((r) => r[1])).toEqual([
+      "$28.85",
+      "$1,153.85",
+      "$2,307.69",
+      "$2,500.00",
+      "$5,000.00",
+    ]);
+    expect(rows(sixtyThousandGuide, "hours-you-actually-work")).toEqual([
+      ["40", "2,080", "$28.85"],
+      ["45", "2,340", "$25.64"],
+      ["50", "2,600", "$23.08"],
+      ["55", "2,860", "$20.98"],
+      ["60", "3,120", "$19.23"],
+    ]);
+    // 60,000 ÷ 2,340; 60,000 ÷ (45 × 49); 60,000 ÷ (50 × 49).
+    expect(rows(sixtyThousandGuide, "time-off-and-commute").map((r) => r.slice(1))).toEqual([
+      ["2,340", "$25.64"],
+      ["2,205", "$27.21"],
+      ["2,450", "$24.49"],
+    ]);
+    const t = text(sixtyThousandGuide);
+    expect(t).toContain("$60,000 a year is $1,153.85 a week, above that level");
+    expect(684 * 52).toBe(35568);
+    expect(t).toContain("which gives $28.75 an hour");
+    expect(guideExample("pay-60k").rows.map((r) => r[1])).toEqual([
+      "$25.64",
+      "49 weeks",
+      "2,450 hours",
+      "$24.49",
+      "$28.85",
+    ]);
+  });
+
+  it("hourly vs salary: break-even wages and the two offers", () => {
+    // Break-even = salary ÷ (52 × (hours + 0.5 × hours over 40)).
+    const be = (s: number, h: number) =>
+      "$" + (Math.round((s / (52 * (h + 0.5 * Math.max(0, h - 40)))) * 100) / 100).toFixed(2);
+    expect(rows(hourlyVsSalaryGuide, "break-even")).toEqual(
+      [50000, 60000, 75000].map((s) => [
+        "$" + s.toLocaleString("en-US"),
+        be(s, 40),
+        be(s, 45),
+        be(s, 50),
+        "$" + (Math.round((s / (45 * 52)) * 100) / 100).toFixed(2),
+      ]),
+    );
+    expect(offerA.annual).toBe(60000);
+    expect(offerA.perWorkedHour.toFixed(2)).toBe("27.21");
+    // 26 × 45 + 13 × 5 = 1,235 a week × 50 = 61,750; ÷ 2,250 hours = 27.444.
+    expect(offerB.annual).toBe(61750);
+    expect(offerB.perWorkedHour.toFixed(2)).toBe("27.44");
+    expect(offerBShort.annual).toBe(52000);
+    const t = text(hourlyVsSalaryGuide);
+    expect(t).toContain("Offer B pays $61,750 a year, $1,750 more than Offer A");
+    expect(t).toContain("it pays $52,000, $8,000 less than the salary");
+    expect(hourlyVsSalaryGuide.intro).toContain("an hourly wage of $24.29 pays the same $60,000");
+    expect(guideExample("pay-vs").rows.map((r) => r[1])).toEqual([
+      "$1,170.00",
+      "$65.00",
+      "$1,235.00",
+      "$61,750.00",
+      "$27.44",
+    ]);
+  });
+});
+
+describe("salary to hourly tool page", () => {
+  const answer = (q: string) => searchContent.salary.faq.find((f) => f.q === q)!.a;
+  it("answers People-also-ask questions with independently checkable numbers", () => {
+    expect(answer("How do I calculate my hourly rate from my salary?")).toContain(
+      "$50,000 a year is $24.04 an hour",
+    );
+    expect((50000 / 2080).toFixed(2)).toBe("24.04");
+    expect(answer("How do I calculate my hourly rate from my salary?")).toContain("pays $21.37");
+    expect((50000 / 2340).toFixed(2)).toBe("21.37");
+    expect(answer("What is a $40,000 salary per hour?")).toContain("$19.23 an hour");
+    expect(answer("What is a $40,000 salary per hour?")).toContain("it’s $17.09");
+    expect(answer("What is a $40,000 salary per hour?")).toContain("$1,538.46 a paycheck");
+    expect((40000 / 26).toFixed(2)).toBe("1538.46");
+    expect(answer("What is $70,000 a year hourly?")).toContain(
+      "$33.65 an hour on a 2,080-hour year",
+    );
+    expect(answer("What is $70,000 a year hourly?")).toContain("$5,833.33 a month and $2,692.31");
+    expect(answer("How much is $20 an hour a year?")).toContain(
+      "$41,600.00 before tax at 40 hours a week for 52 paid weeks. With two unpaid weeks (50 paid) it’s $40,000.00; at 32 hours a week for 52 weeks it’s $33,280.00.",
+    );
+    expect(answer("How much is time and a half for $20 an hour?")).toContain(
+      "pays $900.00 for the 45 hours at the regular rate, plus half the rate again for the 5 hours over 40 ($50.00), or $950.00 for the week: $49,400.00 a year",
+    );
+    expect(searchContent.salary.faq.length + toolContent.salary.faq.length).toBeGreaterThanOrEqual(
+      5,
+    );
+    expect(searchContent.salary.title.length).toBeLessThanOrEqual(60);
+    expect(searchContent.salary.description).toContain(
+      "$28.85 an hour at 40 hours a week, $25.64 at 45",
+    );
+  });
+  it("states only engine-backed figures in the context copy", () => {
+    const guide = toolContent.salary.guide.join(" ");
+    expect(guide).toContain("$20 an hour is $41,600 a year only at 40 hours for 52 paid weeks");
+    expect(pay().annual).toBe(41600);
+    expect(guide).toContain("two unpaid weeks take $1,600 off, and a 32-hour week takes a fifth");
+    expect(pay().annual - pay({ weeks: 50 }).annual).toBe(1600);
+    expect(pay({ hours: 32 }).annual / pay().annual).toBe(0.8);
+  });
+  it("cites the registry sources it lists, appended after week 01", () => {
+    expect(toolContent.salary.sourceIndexes.map((i) => sourceRegistry[i].url)).toEqual([
+      "https://www.dol.gov/agencies/whd/overtime",
+      "https://www.dol.gov/agencies/whd/overtime/salary-levels",
+      "https://www.opm.gov/policy-data-oversight/pay-leave/pay-administration/fact-sheets/computing-hourly-rates-of-pay-using-the-2087-hour-divisor/",
+      "https://www.irs.gov/individuals/tax-withholding-estimator",
+    ]);
+    expect(sourceRegistry.slice(44).every((s) => s.checked === "2026-09-27")).toBe(true);
+    expect(sourceRegistry).toHaveLength(54);
+  });
+  it("opens on the labeled example and shows the three brief scenarios", () => {
+    const opening = payResult(payToolDefault);
+    expect([opening.label, opening.primary, opening.unit]).toEqual([
+      "Your $20.00 an hour",
+      41600,
+      "a year before tax",
+    ]);
+    const salaried = payResult({
+      ...payToolDefault,
+      amount: 60000,
+      period: "year",
+      hours: 45,
+      weeksOff: 3,
+      unpaidHours: 5,
+    });
+    expect(salaried.metrics.map((m) => m.value)).toEqual([
+      "$25.64",
+      "$60,000.00",
+      "$5,000.00",
+      "$2,307.69",
+    ]);
+    expect(salaried.insights[0]).toEqual({ label: "Per hour you actually work", value: "$24.49" });
+    const overtime = payResult({
+      ...payToolDefault,
+      amount: 18,
+      hours: 45,
+      weeks: 50,
+      overtime: "federal",
+    });
+    expect(overtime.metrics.map((m) => m.value)).toEqual([
+      "$19.00",
+      "$42,750.00",
+      "$3,562.50",
+      "$1,644.23",
+    ]);
+    // Metric labels line up across modes, so saved scenarios compare row by row.
+    expect(opening.metrics.map((m) => m.label)).toEqual(salaried.metrics.map((m) => m.label));
+  });
+});

@@ -11,6 +11,8 @@ import { calculateCar } from "@/lib/calculations/car";
 import { Calculator } from "@/components/calculator/calculator";
 import { TripCalculator } from "@/components/calculator/trip-calculator";
 import { tripResult, tripToolDefault } from "@/lib/trip-tool";
+import { SalaryCalculator } from "@/components/calculator/salary-calculator";
+import { payResult, payToolDefault } from "@/lib/salary-tool";
 import { TrustRow, ToolIcon, Arrow } from "@/components/brand";
 import { searchContent } from "@/lib/search-content";
 import { CostExamples } from "@/components/cost-examples";
@@ -31,7 +33,12 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   if (!t) notFound();
   const content = toolContent[t.id],
     search = searchContent[t.id],
-    example = t.id === "trip" ? tripResult(tripToolDefault) : resultFor(t.id, defaults[t.id]),
+    example =
+      t.id === "trip"
+        ? tripResult(tripToolDefault)
+        : t.id === "salary"
+          ? payResult(payToolDefault)
+          : resultFor(t.id, defaults[t.id]),
     related = tools.find((x) => x.id === content.related)!,
     guide = guideForTool(t.id);
   // Repair-cost-over-time figures come from the same engine as the interactive result.
@@ -66,7 +73,13 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         <a href="#questions">Common questions</a>
       </nav>
       <div id="calculator" tabIndex={-1}>
-        {t.id === "trip" ? <TripCalculator key={t.id} /> : <Calculator id={t.id} key={t.id} />}
+        {t.id === "trip" ? (
+          <TripCalculator key={t.id} />
+        ) : t.id === "salary" ? (
+          <SalaryCalculator key={t.id} />
+        ) : (
+          <Calculator id={t.id} key={t.id} />
+        )}
       </div>
       <div className="tool-reading">
         <article>
@@ -221,6 +234,32 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                   </Link>
                 </p>
               ))}
+            {t.id === "salary" &&
+              [
+                [
+                  "/guides/how-many-work-hours-in-a-year",
+                  "See how many work hours a year really has",
+                ],
+                ["/guides/20-an-hour-is-how-much-a-year", "Work out $20 an hour on real schedules"],
+                [
+                  "/guides/60000-a-year-is-how-much-an-hour",
+                  "See what $60,000 pays per hour worked",
+                ],
+                ["/guides/rent-affordability-hourly-wage", "See what rent an hourly wage supports"],
+              ].map(([href, label]) => (
+                <p key={href}>
+                  <Link className="text-link" href={href}>
+                    {label} <Arrow />
+                  </Link>
+                </p>
+              ))}
+            {(t.id === "commute" || t.id === "rent") && (
+              <p>
+                <Link className="text-link" href="/tools/salary-to-hourly">
+                  Paid by the hour or on salary? Convert your pay first <Arrow />
+                </Link>
+              </p>
+            )}
             {(t.id === "commute" || t.id === "car") && (
               <p>
                 <Link className="text-link" href="/tools/trip-gas-cost">

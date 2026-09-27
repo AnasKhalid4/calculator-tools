@@ -8,6 +8,8 @@ import { eiaPeriodLabel } from "./eia-period";
 import { money, number } from "./results";
 import { calculateTrip } from "./calculations/trip";
 import { tripToolDefault, usGas, gasWeek, perGallon } from "./trip-tool";
+import { calculatePay } from "./calculations/salary";
+import { payToolDefault } from "./salary-tool";
 
 // Answers to the questions Google showed under "People also ask" on 23 Sep 2026. Every amount
 // is computed from the calculators and this page's own example inputs, never typed.
@@ -34,6 +36,25 @@ const trip500 = tripAt(500, 30),
   trip1000 = [25, 30, 35].map((mpg) => ({ mpg, r: tripAt(1000, mpg) })),
   twoHours = tripAt(120, 30, 2);
 const usPrice = `EIA’s U.S. average of ${perGallon(usGas.value)} a gallon for the week of ${gasWeek}`;
+
+// Salary ↔ hourly answers, all from the salary engine (People also ask, 27 Sep 2026).
+const payAt = (amount: number, over: Partial<typeof payToolDefault> = {}) =>
+  calculatePay({ ...payToolDefault, amount, period: "year", ...over });
+const hourlyAt = (over: Partial<typeof payToolDefault> = {}) =>
+  calculatePay({ ...payToolDefault, ...over });
+export const payFaq = {
+  s50: payAt(50000),
+  s50at45: payAt(50000, { hours: 45 }),
+  s40: payAt(40000),
+  s40at45: payAt(40000, { hours: 45 }),
+  s60: payAt(60000),
+  s60at45: payAt(60000, { hours: 45 }),
+  s70: payAt(70000),
+  h20: hourlyAt(),
+  h20at50weeks: hourlyAt({ weeks: 50 }),
+  h20at32: hourlyAt({ hours: 32 }),
+  h20ot45: hourlyAt({ hours: 45, overtime: "federal" }),
+};
 
 // These phrases describe supported tasks; search volume and ranking difficulty are unverified.
 export const searchContent: Record<
@@ -228,6 +249,40 @@ export const searchContent: Record<
       {
         q: "Should I enter one-way or round-trip miles?",
         a: "Enter the one-way miles and choose Round trip; the calculator doubles them. For a trip with several stops, add up all the legs and choose One way.",
+      },
+    ],
+  },
+  salary: {
+    title: "Salary to Hourly Calculator | Convert Pay Both Ways",
+    heading: "Salary to hourly calculator: convert your pay both ways",
+    description: `Convert a salary to an hourly wage or an hourly wage to a salary. $60,000 a year is ${money(payFaq.s60.perPaidHour, 2)} an hour at 40 hours a week, ${money(payFaq.s60at45.perPaidHour, 2)} at 45. Add overtime and paid time off.`,
+    intro:
+      "Turn an hourly wage, a paycheck or a yearly salary into every other pay unit, before tax. Enter the hours you really work and the weeks you’re paid; add federal overtime, paid time off or unpaid hours to see what each hour you work actually pays.",
+    steps: [
+      "Enter your pay before tax and how it’s quoted: per hour, per week, every two weeks, twice a month, per month or per year.",
+      "Enter the hours you work in a typical week and the weeks a year you’re paid. For hourly pay, choose whether you’re paid time and a half over 40 hours.",
+      "Optional: add paid weeks off and unpaid hours to see what you earn per hour you actually work.",
+    ],
+    faq: [
+      {
+        q: "How do I calculate my hourly rate from my salary?",
+        a: `Divide the yearly salary by the hours you’re paid for in a year: hours a week × paid weeks. At 40 hours for 52 weeks that’s 2,080 hours, so $50,000 a year is ${money(payFaq.s50.perPaidHour, 2)} an hour. If you actually work 45 hours a week, the same salary pays ${money(payFaq.s50at45.perPaidHour, 2)} for each hour.`,
+      },
+      {
+        q: "What is a $40,000 salary per hour?",
+        a: `${money(payFaq.s40.perPaidHour, 2)} an hour at 40 hours a week for 52 weeks (2,080 hours), before tax. At 45 hours a week it’s ${money(payFaq.s40at45.perPaidHour, 2)}. Paid every two weeks, $40,000 is ${money(payFaq.s40.biweekly, 2)} a paycheck before deductions.`,
+      },
+      {
+        q: "What is $70,000 a year hourly?",
+        a: `${money(payFaq.s70.perPaidHour, 2)} an hour on a 2,080-hour year, before tax. That’s ${money(payFaq.s70.monthly, 2)} a month and ${money(payFaq.s70.biweekly, 2)} every two weeks.`,
+      },
+      {
+        q: "How much is $20 an hour a year?",
+        a: `${money(payFaq.h20.annual, 2)} before tax at 40 hours a week for 52 paid weeks. With two unpaid weeks (50 paid) it’s ${money(payFaq.h20at50weeks.annual, 2)}; at 32 hours a week for 52 weeks it’s ${money(payFaq.h20at32.annual, 2)}.`,
+      },
+      {
+        q: "How much is time and a half for $20 an hour?",
+        a: `$30 an hour for each overtime hour. A 45-hour week at $20 an hour with federal overtime pays ${money(payFaq.h20ot45.straightWeek!, 2)} for the 45 hours at the regular rate, plus half the rate again for the 5 hours over 40 (${money(payFaq.h20ot45.perPaidWeek - payFaq.h20ot45.straightWeek!, 2)}), or ${money(payFaq.h20ot45.perPaidWeek, 2)} for the week: ${money(payFaq.h20ot45.annual, 2)} a year over 52 paid weeks.`,
       },
     ],
   },

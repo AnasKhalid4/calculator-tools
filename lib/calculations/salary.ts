@@ -33,6 +33,36 @@ export function annualPay(d: Pick<PayInput, "amount" | "period" | "hours" | "wee
   return annualFromHourly(d.amount, d.hours, d.weeks).plus(premium);
 }
 
+/** Monday-to-Friday days in a calendar year (U.S. calendar dates, no holidays taken out). */
+export function weekdaysInYear(year: number) {
+  let count = 0;
+  for (let day = new Date(Date.UTC(year, 0, 1)); day.getUTCFullYear() === year;) {
+    const weekday = day.getUTCDay();
+    if (weekday !== 0 && weekday !== 6) count++;
+    day = new Date(day.getTime() + 86400000);
+  }
+  return count;
+}
+
+/** Pay per hour when a yearly amount is spread over a given number of hours. */
+export const perHourOf = (annual: Decimal.Value, yearHours: Decimal.Value) =>
+  new D(annual).div(yearHours);
+
+/**
+ * The hourly wage that pays the same in a year as `annual`, for the same hours and paid weeks.
+ * With federal overtime, each hour over 40 counts one and a half times.
+ */
+export function breakEvenHourly(
+  annual: Decimal.Value,
+  hours: number,
+  weeks: Decimal.Value,
+  overtime: PayInput["overtime"],
+) {
+  const extra = overtime === "federal" ? Math.max(0, hours - overtimeThreshold) : 0;
+  const paidEquivalentHours = new D(hours).plus(new D(extra).mul(overtimeMultiple - 1));
+  return new D(annual).div(paidEquivalentHours.mul(weeks));
+}
+
 export function calculatePay(input: PayInput) {
   const d = paySchema.parse(input);
   const hourly = d.period === "hour";
