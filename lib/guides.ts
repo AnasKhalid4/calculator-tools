@@ -11,6 +11,10 @@ import { hourlyRentGuide } from "./hourly-rent-guide";
 import { nycRentGuide } from "./nyc-rent-guide";
 import { dryerFuelGuide } from "./dryer-fuel-guide";
 import { dryerElectricityGuide } from "./dryer-electricity-guide";
+import { gasMoneyGuide } from "./gas-money-guide";
+import { crossCountryGuide } from "./cross-country-guide";
+import { driveOrFlyGuide } from "./drive-or-fly-guide";
+import { drivingSpeedGuide } from "./driving-speed-guide";
 import type { ToolId } from "./catalog";
 
 export type Guide = {
@@ -30,7 +34,15 @@ export type Guide = {
   author?: string;
   showDefaultExample?: boolean;
   introSourceIndexes?: number[];
-  exampleId?: "commuter-benefit" | "electricity-rates" | "five-day-rto" | "space-heater";
+  exampleId?:
+    | "commuter-benefit"
+    | "electricity-rates"
+    | "five-day-rto"
+    | "space-heater"
+    | "trip-gas-money"
+    | "trip-cross-country"
+    | "trip-drive-fly"
+    | "trip-speed";
   image: {
     src: string;
     alt: string;
@@ -57,6 +69,10 @@ export type Guide = {
 };
 
 export const guides: Guide[] = [
+  gasMoneyGuide,
+  crossCountryGuide,
+  driveOrFlyGuide,
+  drivingSpeedGuide,
   nycRentGuide,
   dryerElectricityGuide,
   dryerFuelGuide,
@@ -649,6 +665,8 @@ export function guideForTool(id: ToolId) {
         ? guide.slug === "apartment-move-in-costs"
         : id === "car"
           ? guide.slug === "repair-car-or-replace"
-          : guide.tool === id,
+          : id === "trip"
+            ? guide.slug === "how-much-gas-money-to-give"
+            : guide.tool === id,
   )!;
 }
