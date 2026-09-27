@@ -1,0 +1,106 @@
+{
+  "week": "01",
+  "slug": "trip-gas-cost",
+  "branch": "content/week-01-trip-gas-cost",
+  "tool": "Trip gas cost calculator",
+  "urls": [
+    "/tools/trip-gas-cost",
+    "/methodology/trip-gas-cost",
+    "/guides/how-much-gas-money-to-give",
+    "/guides/cost-to-drive-across-the-country",
+    "/guides/drive-or-fly-cost",
+    "/guides/does-driving-slower-save-gas",
+    "/",
+    "/tools",
+    "/guides",
+    "/methodology",
+    "/about",
+    "/sources",
+    "/tools/commute-cost",
+    "/tools/car-repair-vs-replace",
+    "/methodology/car-repair-vs-replace",
+    "/methodology/rent-affordability",
+    "/methodology/appliance-electricity",
+    "/methodology/commute"
+  ],
+  "files": [
+    "lib/calculations/fuel.ts",
+    "lib/calculations/trip.ts",
+    "lib/validation/trip-schema.ts",
+    "lib/trip-tool.ts",
+    "lib/calculator-module.ts",
+    "lib/format.ts",
+    "components/calculator/trip-calculator.tsx",
+    "data/eia-gasoline-weekly.json",
+    "data/source-schedule.json",
+    "scripts/update-eia-gasoline.mjs",
+    "scripts/lib/eia-gasoline.mjs",
+    "lib/trip-guide-data.ts",
+    "lib/gas-money-guide.ts",
+    "lib/cross-country-guide.ts",
+    "lib/drive-or-fly-guide.ts",
+    "lib/driving-speed-guide.ts",
+    "components/tool-directory.tsx",
+    "tests/trip.test.ts",
+    "tests/trip-pages.test.ts",
+    "tests/eia-gasoline.test.ts"
+  ],
+  "dates": {
+    "publishedFields": [
+      "lib/gas-money-guide.ts",
+      "lib/cross-country-guide.ts",
+      "lib/drive-or-fly-guide.ts",
+      "lib/driving-speed-guide.ts"
+    ],
+    "publicPages": [
+      "/tools/trip-gas-cost",
+      "/methodology/trip-gas-cost",
+      "/guides/how-much-gas-money-to-give",
+      "/guides/cost-to-drive-across-the-country",
+      "/guides/drive-or-fly-cost",
+      "/guides/does-driving-slower-save-gas",
+      "/",
+      "/tools",
+      "/guides",
+      "/methodology",
+      "/about",
+      "/sources",
+      "/tools/commute-cost",
+      "/tools/car-repair-vs-replace",
+      "/methodology/car-repair-vs-replace",
+      "/methodology/rent-affordability",
+      "/methodology/appliance-electricity",
+      "/methodology/commute"
+    ]
+  },
+  "timeSensitiveSources": [
+    {
+      "id": "eia-gasoline-weekly",
+      "cadence": "weekly: Monday prices published Tuesday about 10:00 a.m. Eastern (Wednesday after a federal holiday, e.g. 14 Oct 2026)",
+      "recheck": "ship day: npm run update:gas, then rebuild, retest and rewrite the gate record"
+    },
+    {
+      "id": "eia-electricity-monthly",
+      "cadence": "monthly; next release 23 Oct 2026",
+      "recheck": "blocks every publish from 23 Oct 2026 until refreshed"
+    }
+  ],
+  "images": [
+    "public/images/guides/how-much-gas-money-to-give.webp",
+    "public/images/guides/how-much-gas-money-to-give-480.webp",
+    "public/images/guides/how-much-gas-money-to-give-800.webp",
+    "public/images/guides/how-much-gas-money-to-give-1200.webp",
+    "public/images/guides/cost-to-drive-across-the-country.webp",
+    "public/images/guides/cost-to-drive-across-the-country-480.webp",
+    "public/images/guides/cost-to-drive-across-the-country-800.webp",
+    "public/images/guides/cost-to-drive-across-the-country-1200.webp",
+    "public/images/guides/drive-or-fly-cost.webp",
+    "public/images/guides/drive-or-fly-cost-480.webp",
+    "public/images/guides/drive-or-fly-cost-800.webp",
+    "public/images/guides/drive-or-fly-cost-1200.webp",
+    "public/images/guides/does-driving-slower-save-gas.webp",
+    "public/images/guides/does-driving-slower-save-gas-480.webp",
+    "public/images/guides/does-driving-slower-save-gas-800.webp",
+    "public/images/guides/does-driving-slower-save-gas-1200.webp"
+  ]
+}
