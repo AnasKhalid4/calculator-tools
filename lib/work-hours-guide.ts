@@ -4,7 +4,7 @@ import { pay, salary, usd, usd0, count, payGuidesChecked } from "./pay-guide-dat
 
 // Federal holidays that fall on 2027 weekdays, as observed by most federal employees: the 11 on
 // OPM's 2027 schedule, plus New Year's Day 2028 (a Saturday), which OPM's 2028 schedule lists on
-// Friday, December 31, 2027 (both read 27 Sep 2026). A Saturday holiday is observed the Friday
+// Friday, December 31, 2027 (both read 27 Sep 2026, re-read 4 Oct 2026). A Saturday holiday is observed the Friday
 // before, a Sunday holiday the Monday after.
 export const federalHolidays2027 = [
   ["2027-01-01", "New Year’s Day"],

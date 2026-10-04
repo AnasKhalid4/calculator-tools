@@ -1,15 +1,16 @@
 # Handover
 
-**Audit, 4 Oct 2026 (U.S. date):** weeks 01 and 02 re-checked against their primary sources and
-Google; fixes made on both branches and both gate records rewritten. Report:
-`docs/audit-2026-10-04.md`. Week 01 is publishable until EIA's next gas release (**Tue 6 Oct
-2026, ~10:00 a.m. ET**); after that, refresh gas first (below).
+**Audit and publish, 4 Oct 2026 (U.S. date):** weeks 01 and 02 re-checked against their primary
+sources and Google; fixes made on both branches, a fresh-eyes review (0 open findings) and both
+gate records rewritten. Report: `docs/audit-2026-10-04.md`. At the owner's request ("push
+everything to prod after complete verification"), Claude ran `npm run publish:week -- 01`:
+**week 01 is live** (`main` = `c649e07`, tag `published/week-01`, 18 URLs 200 and live crawl
+passed). Week 02 is published by the same request right after this commit; confirm with
+`npm run publish:week -- status` (tag `published/week-02`) and mark it "published" in
+`docs/ROADMAP.md` in the next session's first commit.
 
-**Week 02 ready** — 27 Sep 2026 (U.S. date). Built on `content/week-02-salary-to-hourly`,
-branched from `content/week-01-trip-gas-cost` (week 01 isn't published yet). **Next: week 03,
-rent split**, on `content/week-03-<slug>` created from `content/week-02-salary-to-hourly` (the
-newest chain branch not in production), or from production if weeks 01 and 02 are both live by
-then; merge production in if it has commits the new branch lacks.
+**Next: week 03, rent split**, on `content/week-03-<slug>` created from production (`main`) once
+week 02 is live; if week 02 isn't live, from `content/week-02-salary-to-hourly`.
 
 Read this, then `docs/ROADMAP.md`, `docs/PROJECT_MEMORY.md` (rules, conventions from weeks 01 and
 02, 12-tool plan, open items) and `docs/ADD-A-TOOL-CHECKLIST.md`. The owner's session prompt
@@ -18,11 +19,12 @@ checks: `docs/releases/week-02-salary-to-hourly.md` (week 01's: `week-01-trip-ga
 
 ## State
 
-- Production (`main`, `origin/main`) is `87dfa51`. `tooling/weekly-publish`,
-  `content/week-01-trip-gas-cost` and `content/week-02-salary-to-hourly` are local and not
-  pushed. No `published/week-NN` tag exists.
-- **Week 01 must be published first** (the script checks the tag). Then week 02. Owner commands
-  and the gas-price steps are in `docs/PUBLISHING.md` ("Week 02 and later").
+- Production (`main`, `origin/main`) was `c649e07` after week 01 (published 4 Oct 2026, tag
+  `published/week-01`); week 02 follows (see above). The chain branches stay local; `main` and
+  the tags are on GitHub.
+- The by-hand publish path worked end to end on its first real run (4 Oct 2026): merge, dates,
+  seven checks, push, tag, Vercel deploy within a few minutes, live crawl. The GitHub "request"
+  workflow path is still unproven (open item 7).
 - Week 02 contents: `/tools/salary-to-hourly` (number 06, Work & pay),
   `/methodology/salary-to-hourly`, four guides (`how-many-work-hours-in-a-year`,
   `20-an-hour-is-how-much-a-year`, `60000-a-year-is-how-much-an-hour`, `hourly-vs-salary`) with

@@ -12,7 +12,8 @@ is in `docs/archive/project-memory-log-2026-09.md`.
   2026, at the owner's request, Claude pushed Session 0 to production: `fix/metadata-in-head`,
   `fix/eia-electricity-2026-07` and `tooling/weekly-publish` (fast-forward of `main`). The exact
   commit and live verification are in `docs/HANDOVER.md`.
-- **Chain:** production is `87dfa51`; `tooling/weekly-publish` holds the Saturday-automation
+- **Chain (4 Oct 2026):** week 01 published (tag `published/week-01`, `main` `c649e07`) and week 02
+  published right after it at the owner's request; before that, production was `87dfa51`; `tooling/weekly-publish` holds the Saturday-automation
   handover, `docs/SESSION-PROMPT.md` and (27 Sep) the owner-triggered publishing workflow, so `content/week-01-trip-gas-cost` is
   created from `tooling/weekly-publish`; later weeks from the newest unpublished week. Tags
   `published/week-NN` mark published weeks. **The owner publishes week branches** (via
@@ -285,8 +286,9 @@ Sources read 26 Sep 2026:
    (fetch failed 23 Sep); the NYC FARE Act local law text (DCWP page verified, law text not
    read); the DOE dryer test procedure (eCFR blocks automation — use Browser A); any guarantor
    income multiple or fee.
-7. **Publishing workflow's first real run** (week 01): confirm the push to `main`, the Vercel
-   deploy and the live check on GitHub; record the result here. (The Saturday schedule was
+7. **Publishing workflow's first real run:** the by-hand path (`npm run publish:week -- 01`)
+   worked end to end on 4 Oct 2026 (run by Claude at the owner's explicit request): push, tag,
+   Vercel deploy, live crawl. The GitHub "request" workflow path is still unproven. (The Saturday schedule was
    replaced on 27 Sep 2026 by owner-triggered publishing; see "Publishing".)
 8. `RESEARCH-EXPANSION-PROMPT.md` was never run; its method notes are folded into
    `docs/HANDOVER.md`.

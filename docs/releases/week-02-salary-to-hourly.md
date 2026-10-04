@@ -58,8 +58,8 @@ rate × (hours × weeks), Decimal. The rent engine's gross monthly income become
 engine adds pay periods, overtime and per-hour-worked around it.
 
 **Data.** No snapshot and no freshness row: nothing blocks publishing. Two dated citations: the
-BLS average workweek (Table B-2, August 2026, preliminary, released 4 Sep 2026; BLS revises it
-monthly; shown as dated, no refresh planned) and the IRS overtime deduction (tax years 2025–2028;
+BLS average workweek (Table B-2, September 2026, preliminary, released 2 Oct 2026; refreshed
+4 Oct from the 27 Sep build's August figure; BLS revises it monthly; shown as dated) and the IRS overtime deduction (tax years 2025–2028;
 revisit before 2029). Rules quoted with dated primary sources: DOL overtime page, DOL
 EAP salary levels ($684 a week), DOL Fact Sheet #17A (Revised September 2019), DOL federal
 minimum wage ($7.25 since 24 Jul 2009), OPM 2,087-hour divisor, OPM 2027–2028 federal holidays, BLS average weekly hours (dated). Ship
@@ -335,3 +335,10 @@ Owner's accuracy audit (4 Oct 2026, U.S. date); full report in `docs/audit-2026-
   queries, none on "salary to hourly calculator"; competitors as on 27 Sep. New People Also Ask:
   "Can you work 2000 hours in a year", "What does a $45,000 salary translate to hourly". Suggested
   additions are listed in the audit report; none was made without the owner's yes.
+- **Fresh-eyes review of the audit changes (4 Oct 2026):** an independent subagent re-read all 14
+  week-02 sources (BLS B-2 last modified 2 Oct; Publication 15 in a browser), recomputed the
+  derived figures and searched both branch tips for stale values. 0 must-fix. On week 02: the
+  "Data" paragraph above still described the August BLS figure (fixed), the OPM code comment
+  lacked the re-read (fixed), and the audit report wasn't committed yet (committed in
+  `2ffd2fc`). **Open findings: 0.**
+- Production (with week 01, published 4 Oct 2026) was merged in before the final gate (`f04c96d`).
