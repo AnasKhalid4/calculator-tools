@@ -1,0 +1,52 @@
+{
+  "week": "02",
+  "checkedCommit": "aa5cc74d9d8d8cc82127436c6a655967b39fc801",
+  "checkedOn": "2026-10-04",
+  "gates": [
+    {
+      "id": "checks-and-build",
+      "status": "pass",
+      "evidence": "On aa5cc74 (production with week 01 merged in): tsc clean, oxlint 0, vitest 18 files / 232 tests, SEO automation 20/20, source freshness OK (electricity next 2026-10-23, gasoline next 2026-10-06), Vercel/Nitro production build OK"
+    },
+    {
+      "id": "local-crawl",
+      "status": "pass",
+      "evidence": "scripts/crawl-build.mjs on the aa5cc74 build: 50 pages, 12 query checks, 51 internal paths, 8 assets, 0 failures; metadata in <head>"
+    },
+    {
+      "id": "numbers-traced",
+      "status": "pass",
+      "evidence": "Every tool and guide figure is pinned in tests/salary.test.ts and tests/salary-pages.test.ts (engine) or cited to a dated primary source on the page; BLS figures re-pinned to September 2026 (34.4 / 40.6 / 30.6 / 25.5); rent tool byte-identical over 1,440 cases (27 Sep); list in docs/releases/week-02-salary-to-hourly.md"
+    },
+    {
+      "id": "quality-gate-7g",
+      "status": "pass",
+      "evidence": "All 7G boxes ticked in docs/releases/week-02-salary-to-hourly.md; 4 Oct 2026 audit re-read Google U.S. page 1 for the five queries (section 'Audit, 4 Oct 2026')"
+    },
+    {
+      "id": "fresh-eyes-review",
+      "status": "pass",
+      "evidence": "27 Sep: subagent rounds 1-3 found 31 items: 29 fixed in 91a898d..b31a37b, 2 accepted by design (site-wide JSON-LD placement; no take-home estimate); a round 4 result was never recorded. 4 Oct: this session (not the author) re-audited all four guides and the tool against every source, and an independent subagent reviewed the audit changes: 0 must-fix; on week 02, 2 should-fix and 1 nit, all fixed in aa5cc74 and 2ffd2fc"
+    },
+    {
+      "id": "fresh-data",
+      "status": "pass",
+      "evidence": "Week 02 has no snapshot of its own. Carried data fresh on 4 Oct 2026: EIA gasoline week of 2026-09-28 (next release 2026-10-06), electricity July 2026 (next 2026-10-23). Ship-day re-reads done 4 Oct: DOL salary levels ($684/week) and OPM 2027/2028 holiday schedules unchanged"
+    },
+    {
+      "id": "images",
+      "status": "pass",
+      "evidence": "All 16 files in docs/releases/week-02.json exist at aa5cc74 (owner-supplied originals plus 480/800/1200 variants; hourly-vs-salary is 1671 wide and the page declares it); alt text and captions on the pages; no placeholders"
+    },
+    {
+      "id": "claims-verified",
+      "status": "pass",
+      "evidence": "All 14 week-02 sources re-read 4 Oct 2026 (BLS B-2; DOL overtime, salary levels, Fact Sheet #17A, minimum wage, full-time, vacation leave; OPM 2,087 divisor and holidays; IRS ACA, Tax Withholding Estimator, Publication 15 section 5, no-tax-on-overtime page, IR-2026-10): every quoted claim matches. Only pre-existing open item: phone-scroll check of the 'Your result' jump"
+    }
+  ],
+  "freshEyesReview": {
+    "openFindings": 0,
+    "findingsFixed": 32,
+    "summary": "27 Sep: 31 findings over three rounds, 29 fixed (holiday count, overtime in paid weeks off, IRS overtime deduction among them) and 2 accepted by design. 4 Oct: BLS citation, a stale release-notes line and an uncommitted audit report fixed; no must-fix."
+  }
+}
