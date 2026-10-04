@@ -19,6 +19,7 @@ const expectedHeadings = {
   "/tools/appliance-electricity-cost": "Appliance electricity cost calculator",
   "/tools/commute-cost": "Commute cost calculator",
   "/tools/trip-gas-cost": "Gas calculator for trips: cost and each person’s share",
+  "/tools/salary-to-hourly": "Salary to hourly calculator: convert your pay both ways",
 };
 const reports = [],
   failures = [],

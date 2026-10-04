@@ -12,6 +12,10 @@ import { i80 } from "./cross-country-guide";
 import { flyDrive } from "./drive-or-fly-guide";
 import { speedRows } from "./driving-speed-guide";
 import { guideGas } from "./trip-guide-data";
+import { salary as salaryAt } from "./pay-guide-data";
+import { twenty } from "./twenty-an-hour-guide";
+import { sixtyReal } from "./sixty-thousand-guide";
+import { offerB, offerBWage } from "./hourly-vs-salary-guide";
 
 // These are illustrative inputs, not averages or personal recommendations.
 export const rentGuideInput = {
@@ -53,7 +57,11 @@ export type GuideExampleId =
   | "trip-gas-money"
   | "trip-cross-country"
   | "trip-drive-fly"
-  | "trip-speed";
+  | "trip-speed"
+  | "pay-hours"
+  | "pay-20"
+  | "pay-60k"
+  | "pay-vs";
 const gallonPrice = `$${guideGas.us.toFixed(3)} a gallon (EIA U.S. average, week of ${guideGas.week})`;
 export function guideExample(id: GuideExampleId) {
   if (id === "trip-gas-money" || id === "trip") {
@@ -70,6 +78,64 @@ export function guideExample(id: GuideExampleId) {
       notes: [
         "Authored example inputs, not a typical trip. Shares are rounded to the cent. Tolls and parking would be added to the gas before splitting.",
       ],
+    };
+  }
+  if (id === "pay-hours") {
+    const r = salaryAt(60000, { weeksOff: 3 });
+    return {
+      caption: "$60,000 a year, 40 hours a week, 52 paid weeks, 3 of them paid weeks off",
+      rows: [
+        ["Paid hours a year: 40 × 52", `${r.paidHours.toLocaleString("en-US")} hours`],
+        ["Per paid hour: $60,000 ÷ 2,080", currency(r.perPaidHour)],
+        ["Hours worked a year: 40 × 49 weeks", `${r.workedHours.toLocaleString("en-US")} hours`],
+        ["Per hour actually worked: $60,000 ÷ 1,960", currency(r.perWorkedHour)],
+      ],
+      notes: [
+        "Example inputs, not a typical salary or amount of time off. Paid weeks off change only the pay per hour worked, never the salary.",
+      ],
+    };
+  }
+  if (id === "pay-20" || id === "salary") {
+    const r = twenty;
+    return {
+      caption: "$20 an hour, 40 hours a week, 52 paid weeks, no overtime",
+      rows: [
+        ["Paid hours a year: 40 × 52", `${r.paidHours.toLocaleString("en-US")} hours`],
+        ["Per year: $20 × 2,080", currency(r.annual)],
+        ["Per month: per year ÷ 12", currency(r.monthly)],
+        ["Every two weeks: per year ÷ 26", currency(r.biweekly)],
+      ],
+      notes: ["An example wage, not an average. Before tax and deductions."],
+    };
+  }
+  if (id === "pay-60k") {
+    const r = sixtyReal[2].r;
+    return {
+      caption: "$60,000 a year, 45 hours a week, 3 paid weeks off, a 5-hour weekly commute",
+      rows: [
+        ["Per paid hour: $60,000 ÷ (45 × 52)", currency(r.perPaidHour)],
+        ["Weeks worked: 52 − 3 paid weeks off", `${r.workedWeeks} weeks`],
+        ["Hours counted: (45 + 5) × 49", `${r.workedHours.toLocaleString("en-US")} hours`],
+        ["Per hour of work and commute: $60,000 ÷ 2,450", currency(r.perWorkedHour)],
+        ["On a 2,080-hour year: $60,000 ÷ 2,080", currency(r.standardHourly)],
+      ],
+      notes: [
+        "Example inputs, not typical hours, time off or commute. The commute is counted only because this example chooses to; it isn’t paid work time.",
+      ],
+    };
+  }
+  if (id === "pay-vs") {
+    const r = offerB;
+    return {
+      caption: `Offer B: $${offerBWage} an hour, 45 hours a week, time and a half over 40, 50 paid weeks`,
+      rows: [
+        [`Straight time: 45 × $${offerBWage}`, currency(r.straightWeek!)],
+        [`Overtime premium: 5 × $${offerBWage} × 0.5`, currency(r.perPaidWeek - r.straightWeek!)],
+        ["Each paid week", currency(r.perPaidWeek)],
+        ["Per year: each paid week × 50", currency(r.annual)],
+        ["Per hour worked: per year ÷ (45 × 50)", currency(r.perWorkedHour)],
+      ],
+      notes: ["An example offer, not an average wage. Before tax; benefits not included."],
     };
   }
   if (id === "trip-cross-country") {

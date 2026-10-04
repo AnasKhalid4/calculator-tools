@@ -15,6 +15,10 @@ import { gasMoneyGuide } from "./gas-money-guide";
 import { crossCountryGuide } from "./cross-country-guide";
 import { driveOrFlyGuide } from "./drive-or-fly-guide";
 import { drivingSpeedGuide } from "./driving-speed-guide";
+import { hourlyVsSalaryGuide } from "./hourly-vs-salary-guide";
+import { sixtyThousandGuide } from "./sixty-thousand-guide";
+import { twentyAnHourGuide } from "./twenty-an-hour-guide";
+import { workHoursGuide } from "./work-hours-guide";
 import type { ToolId } from "./catalog";
 
 export type Guide = {
@@ -42,7 +46,11 @@ export type Guide = {
     | "trip-gas-money"
     | "trip-cross-country"
     | "trip-drive-fly"
-    | "trip-speed";
+    | "trip-speed"
+    | "pay-hours"
+    | "pay-20"
+    | "pay-60k"
+    | "pay-vs";
   image: {
     src: string;
     alt: string;
@@ -69,6 +77,10 @@ export type Guide = {
 };
 
 export const guides: Guide[] = [
+  hourlyVsSalaryGuide,
+  sixtyThousandGuide,
+  twentyAnHourGuide,
+  workHoursGuide,
   gasMoneyGuide,
   crossCountryGuide,
   driveOrFlyGuide,
@@ -217,6 +229,10 @@ export const guides: Guide[] = [
           {
             href: "/guides/commuter-benefit-pretax-savings",
             label: "Understand pre-tax commuter benefits and employer funding",
+          },
+          {
+            href: "/tools/salary-to-hourly",
+            label: "Convert a salary offer to hourly, monthly and per-paycheck pay",
           },
         ],
       },
@@ -667,6 +683,8 @@ export function guideForTool(id: ToolId) {
           ? guide.slug === "repair-car-or-replace"
           : id === "trip"
             ? guide.slug === "how-much-gas-money-to-give"
-            : guide.tool === id,
+            : id === "salary"
+              ? guide.slug === "hourly-vs-salary"
+              : guide.tool === id,
   )!;
 }

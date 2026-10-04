@@ -1,0 +1,102 @@
+{
+  "week": "02",
+  "slug": "salary-to-hourly",
+  "branch": "content/week-02-salary-to-hourly",
+  "tool": "Salary to hourly calculator",
+  "urls": [
+    "/tools/salary-to-hourly",
+    "/methodology/salary-to-hourly",
+    "/guides/how-many-work-hours-in-a-year",
+    "/guides/20-an-hour-is-how-much-a-year",
+    "/guides/60000-a-year-is-how-much-an-hour",
+    "/guides/hourly-vs-salary",
+    "/",
+    "/tools",
+    "/guides",
+    "/methodology",
+    "/sources",
+    "/tools/commute-cost",
+    "/tools/rent-affordability-move-in",
+    "/guides/rent-affordability-hourly-wage",
+    "/guides/salary-increase-vs-longer-commute"
+  ],
+  "files": [
+    "lib/calculations/pay.ts",
+    "lib/calculations/rent.ts",
+    "lib/calculations/salary.ts",
+    "lib/validation/pay-schema.ts",
+    "lib/salary-tool.ts",
+    "components/calculator/salary-calculator.tsx",
+    "lib/pay-guide-data.ts",
+    "lib/work-hours-guide.ts",
+    "lib/twenty-an-hour-guide.ts",
+    "lib/sixty-thousand-guide.ts",
+    "lib/hourly-vs-salary-guide.ts",
+    "lib/catalog.ts",
+    "lib/content.ts",
+    "lib/search-content.ts",
+    "lib/guides.ts",
+    "lib/guide-examples.ts",
+    "components/cost-examples.tsx",
+    "app/tools/[slug]/page.tsx",
+    "data/public-pages.json",
+    "data/seo-automation-policy.json",
+    "tests/salary.test.ts",
+    "tests/salary-pages.test.ts"
+  ],
+  "dates": {
+    "publishedFields": [
+      "lib/work-hours-guide.ts",
+      "lib/twenty-an-hour-guide.ts",
+      "lib/sixty-thousand-guide.ts",
+      "lib/hourly-vs-salary-guide.ts"
+    ],
+    "publicPages": [
+      "/tools/salary-to-hourly",
+      "/methodology/salary-to-hourly",
+      "/guides/how-many-work-hours-in-a-year",
+      "/guides/20-an-hour-is-how-much-a-year",
+      "/guides/60000-a-year-is-how-much-an-hour",
+      "/guides/hourly-vs-salary",
+      "/",
+      "/tools",
+      "/guides",
+      "/methodology",
+      "/sources",
+      "/tools/commute-cost",
+      "/tools/rent-affordability-move-in",
+      "/guides/rent-affordability-hourly-wage",
+      "/guides/salary-increase-vs-longer-commute"
+    ]
+  },
+  "timeSensitiveSources": [
+    {
+      "id": "eia-gasoline-weekly",
+      "cadence": "weekly: Monday prices published Tuesday about 10:00 a.m. Eastern (Wednesday after a federal holiday, e.g. 14 Oct 2026). Week 02 adds no weekly data of its own, but it carries week 01's trip gas snapshot, which every build's source-freshness check reads.",
+      "recheck": "before publishing: on the week-02 branch, merge main first (git merge --no-edit main), then npm run update:gas if stale, npm test, commit (docs/PUBLISHING.md)"
+    },
+    {
+      "id": "eia-electricity-monthly",
+      "cadence": "monthly; next release 23 Oct 2026",
+      "recheck": "blocks every publish from 23 Oct 2026 until data/eia-residential-electricity-rates.json is refreshed (a session)"
+    }
+  ],
+  "images": [
+    "public/images/guides/how-many-work-hours-in-a-year.webp",
+    "public/images/guides/how-many-work-hours-in-a-year-480.webp",
+    "public/images/guides/how-many-work-hours-in-a-year-800.webp",
+    "public/images/guides/how-many-work-hours-in-a-year-1200.webp",
+    "public/images/guides/20-an-hour-is-how-much-a-year.webp",
+    "public/images/guides/20-an-hour-is-how-much-a-year-480.webp",
+    "public/images/guides/20-an-hour-is-how-much-a-year-800.webp",
+    "public/images/guides/20-an-hour-is-how-much-a-year-1200.webp",
+    "public/images/guides/60000-a-year-is-how-much-an-hour.webp",
+    "public/images/guides/60000-a-year-is-how-much-an-hour-480.webp",
+    "public/images/guides/60000-a-year-is-how-much-an-hour-800.webp",
+    "public/images/guides/60000-a-year-is-how-much-an-hour-1200.webp",
+    "public/images/guides/hourly-vs-salary.webp",
+    "public/images/guides/hourly-vs-salary-480.webp",
+    "public/images/guides/hourly-vs-salary-800.webp",
+    "public/images/guides/hourly-vs-salary-1200.webp"
+  ]
+}

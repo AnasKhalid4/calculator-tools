@@ -1,6 +1,7 @@
 # RealCostTools project memory
 
-Last updated: **27 September 2026** (U.S. date) — week 01 (trip gas cost) built and ready.
+Last updated: **4 October 2026** (U.S. date) — weeks 01 (trip gas cost) and 02 (salary to
+hourly) ready; accuracy audit and fixes on both (`docs/audit-2026-10-04.md`).
 This file holds decisions, conventions and open items. What the next session should do is in
 `docs/HANDOVER.md`; the week plan is in `docs/ROADMAP.md`. The full dated log up to 24 Sep 2026
 is in `docs/archive/project-memory-log-2026-09.md`.
@@ -11,14 +12,15 @@ is in `docs/archive/project-memory-log-2026-09.md`.
   2026, at the owner's request, Claude pushed Session 0 to production: `fix/metadata-in-head`,
   `fix/eia-electricity-2026-07` and `tooling/weekly-publish` (fast-forward of `main`). The exact
   commit and live verification are in `docs/HANDOVER.md`.
-- **Chain:** production is `87dfa51`; `tooling/weekly-publish` holds the Saturday-automation
+- **Chain (4 Oct 2026):** week 01 published (tag `published/week-01`, `main` `c649e07`) and week 02
+  published right after it at the owner's request; before that, production was `87dfa51`; `tooling/weekly-publish` holds the Saturday-automation
   handover, `docs/SESSION-PROMPT.md` and (27 Sep) the owner-triggered publishing workflow, so `content/week-01-trip-gas-cost` is
   created from `tooling/weekly-publish`; later weeks from the newest unpublished week. Tags
   `published/week-NN` mark published weeks. **The owner publishes week branches** (via
   `npm run publish:week -- request NN`, which the GitHub workflow carries out); Claude pushes
   `main` only when the owner explicitly asks.
 - Site: https://realcosttools.online — live: 4 tools, 17 guides, 4 methodology pages, policies,
-  38 sitemap URLs. Week 01 adds 1 tool, 1 methodology page and 4 guides (44 URLs).
+  38 sitemap URLs. Week 01 adds 1 tool, 1 methodology page and 4 guides (44 URLs); week 02 the same again (50 URLs).
 
 ## The owner's standing rules
 
@@ -140,16 +142,63 @@ is in `docs/archive/project-memory-log-2026-09.md`.
 - **Catalog carries the 12-tool layout:** `group`, permanent `number`, `methodologyVersion`,
   `methodologyReviewed` (the tool and methodology pages read them; no hardcoded review dates).
   Methodology pages show each registry source's own `checked` date.
-- Registry entries 38–44 are week 01's; keep appending.
+- Registry entries 38–43 are week 01's and 44–57 week 02's (58 entries); keep appending.
 - **Images:** the owner makes guide images (1672×941 WebP, no text or numbers in the artwork) from
-  a brief; `reports/week01/make-guide-variants.mjs` (ignored) makes 480/800/1200 variants.
+  a brief; `reports/week01/make-guide-variants.mjs` (ignored) makes 480/800/1200 variants
+  (week 02: `reports/week02/make-guide-variants.mjs` copies from Downloads and checks the size).
+  Declare an image's real size on the page if it differs (week 02's hourly-vs-salary is 1671 wide).
 - Reddit is blocked by the Chrome extension; read forum threads elsewhere (MetaFilter worked) and
   SERP snippets. Keyword Surfer's volume sits in the search box: wait ~9 s, then read
   `.gap-2xs.flex.items-center .text-gray-base`.
 
-## Search rules as of 26 September 2026
+## Conventions from week 02 (27 Sep 2026)
 
-Re-check when this section is more than a month old. Sources read 26 Sep 2026:
+- **One pay formula:** `annualFromHourly(rate, hours, weeks)` in `lib/calculations/pay.ts`; the
+  rent engine (÷ 12) and the salary engine call it. Same wage, hours and weeks → same dollars.
+- **Salary tool model:** paid weeks (pay) are kept apart from paid weeks off and unpaid hours
+  (they change only "per hour you actually work"). Weekly pay × paid weeks; biweekly × 26,
+  semimonthly × 24, monthly × 12. Federal overtime (1.5× over 40 in a workweek) applies to hourly
+  pay only; the tool never decides exempt status and never computes salaried non-exempt overtime.
+- **No time-sensitive source of its own.** Rules quoted (DOL, OPM, IRS) change by rulemaking or
+  law; re-read the DOL salary-level page and the OPM holiday page on ship day. The work-hours
+  guide's OPM holiday table (2027, plus 31 Dec 2027 from the 2028 schedule) needs a new year in
+  late 2027; its BLS average workweek (September 2026, preliminary; refreshed 4 Oct) is dated and
+  may be refreshed.
+- **IRS overtime deduction (tax years 2025–2028):** the $20 and hourly-vs-salary guides state it
+  (IRS pages, registry 56–57); no calculation uses it. Revisit before 2029.
+- **Overtime and paid weeks off:** the premium is earned only in weeks worked; paid weeks off
+  count at straight time for the usual hours (an assumption stated on the page).
+- **Every later week carries week 01's weekly gas snapshot.** Each week's manifest lists
+  `eia-gasoline-weekly` and `eia-electricity-monthly`; the owner merges `main` into the week
+  branch after the previous publish, then refreshes gas if stale (`docs/PUBLISHING.md`).
+- A result can name its breakdown panel (`ResultView.breakdownTitle`, default "See the cost
+  breakdown").
+- JSON regexes in `data/seo-automation-policy.json` need `\\b` (a single `\b` is a backspace).
+- Browser identities change: on 27 Sep (week 02), "Browser 2" was A (kalsoom, Keyword Surfer) and
+  "Browser 1" was B (Search Console). Identify by content every session.
+
+## Search rules as of 4 October 2026
+
+Re-check when this section is more than a month old. **4 Oct 2026 additions** (read that day):
+
+- **1 Oct 2026:** Google updated [using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)
+  "to align with the Search Quality Raters guidelines": fact-check and review AI-assisted content
+  before publishing, including `<title>`, meta descriptions, structured data and image alt text;
+  consider explaining how automation was used; it cites rater sections 4.6.5 (scaled content
+  abuse) and 4.6.6 (little effort/originality/added value). [Helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+  was updated the same day; Who/How/Why unchanged in substance (clear bylines; no fake
+  headshots, made-up names or false credentials; automation self-evident).
+- **Rater guidelines:** Google's PDF is still the **11 Sep 2025** edition. "Generative AI tools
+  alone" don't set the rating; Lowest is for copied/paraphrased/mass-produced pages with no added
+  value, and it names PAA-question pages answered with paraphrased content as a pattern. SEO blogs
+  describing a "June 2026" update ("Synthetic Authority" etc.) are not supported by the PDF.
+- **Status dashboard:** the September 2026 spam update (from 24 Sep) was still ongoing on 4 Oct;
+  no core update since May 2026.
+- Other docs changes 8–24 Sep: regional differences in Search features, Search profile badge,
+  local-business queries in aggregator units, VideoObject `creator`, multimodal performance
+  report in Search Console. None needs a change here.
+
+Sources read 26 Sep 2026:
 [documentation updates](https://developers.google.com/search/updates),
 [Search Status Dashboard](https://status.search.google.com/summary),
 [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) (updated
@@ -237,8 +286,9 @@ Re-check when this section is more than a month old. Sources read 26 Sep 2026:
    (fetch failed 23 Sep); the NYC FARE Act local law text (DCWP page verified, law text not
    read); the DOE dryer test procedure (eCFR blocks automation — use Browser A); any guarantor
    income multiple or fee.
-7. **Publishing workflow's first real run** (week 01): confirm the push to `main`, the Vercel
-   deploy and the live check on GitHub; record the result here. (The Saturday schedule was
+7. **Publishing workflow's first real run:** the by-hand path (`npm run publish:week -- 01`)
+   worked end to end on 4 Oct 2026 (run by Claude at the owner's explicit request): push, tag,
+   Vercel deploy, live crawl. The GitHub "request" workflow path is still unproven. (The Saturday schedule was
    replaced on 27 Sep 2026 by owner-triggered publishing; see "Publishing".)
 8. `RESEARCH-EXPANSION-PROMPT.md` was never run; its method notes are folded into
    `docs/HANDOVER.md`.
@@ -248,8 +298,10 @@ Re-check when this section is more than a month old. Sources read 26 Sep 2026:
 - EIA Electric Power Monthly: release date and "Next Release Date" on
   `https://www.eia.gov/electricity/monthly/`; the Table 5.6.A workbook
   (`xls/table_5_06_a.xlsx`) is a zip of XML; on 26 Sep it was parsed with `fflate`, which is only a nested dependency of vinext (not in `package.json`), from an ignored script in `reports/eia-2026-07/`. No EIA API key exists here.
-- EIA weekly gasoline: `https://www.eia.gov/petroleum/gasdiesel/` (U.S. regular $4.478/gal for the
-  week of 21 Sep 2026, released 22 Sep, next 29 Sep — re-check before use).
+- EIA weekly gasoline: `https://www.eia.gov/petroleum/gasdiesel/` (U.S. regular $4.465/gal for the
+  week of 28 Sep 2026, released 29 Sep, next 6 Oct — re-check before use).
+- BTS re-issues a fare release when carriers re-submit data (Q2 2026: 25 Sep release replaced on
+  29 Sep, new URL; old URL redirects). bts.gov returns 403 to fetches: read it in Browser A.
 - eCFR and federalregister.gov redirect automation to a CAPTCHA — use Browser A or report it.
 - Two HUD URLs 404 (`portal/glossary/glossary_a.html`, `pdredge/pdr-edge-featd-article-081417.html`);
   HUD burden bands are on `huduser.gov/portal/worstcase.html` (30–50% moderate, >50% severe; no
@@ -292,3 +344,9 @@ like URL query strings or `key=value` pairs; format results without them.
 - 27 Sep: owner-triggered publishing. The owner declined a schedule. Added the gate record,
   `request` / `--yes` / `verify-live`, the local build crawl, the "Publish week" GitHub workflow,
   and e2e tests (21).
+- 27 Sep: week 02 built on `content/week-02-salary-to-hourly`: salary to hourly tool (06), four
+  guides (work hours, $20 an hour, $60,000, hourly vs salary), shared `annualFromHourly()`, fourteen
+  DOL/OPM/BLS/IRS sources, owner-made images, a fresh-eyes fix round.
+- 4 Oct: accuracy audit of both weeks against primary sources and Google U.S. page 1: BTS revised
+  Q2 2026 fares fixed (week 01), gas refreshed to 28 Sep, BLS September 2026 workweeks (week 02),
+  search rules updated, gate records rewritten (`docs/audit-2026-10-04.md`).

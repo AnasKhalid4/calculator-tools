@@ -148,7 +148,7 @@ describe("week-01 guides quote the dated 21 Sep 2026 EIA price", () => {
   });
   it("registers the four guides with unique slugs, real dates, images and the AI line", () => {
     const week = [gasMoneyGuide, crossCountryGuide, driveOrFlyGuide, drivingSpeedGuide];
-    expect(guides.slice(0, 4)).toEqual(week);
+    expect(guides.filter((g) => g.tool === "trip")).toEqual(week);
     expect(guideForTool("trip")).toBe(gasMoneyGuide);
     for (const g of week) {
       expect(g.tool).toBe("trip");
@@ -261,6 +261,7 @@ describe("12-tool layout", () => {
       "03 electricity",
       "04 commute",
       "05 trip",
+      "06 salary",
     ]);
     expect(toolGroups.map((g) => g.title)).toEqual([
       "Car & driving",
@@ -269,6 +270,7 @@ describe("12-tool layout", () => {
       "Work & pay",
     ]);
     expect(toolsInGroup("car-driving").map((t) => t.id)).toEqual(["car", "trip"]);
+    expect(toolsInGroup("work-pay").map((t) => t.id)).toEqual(["commute", "salary"]);
     expect(toolGroups.flatMap((g) => toolsInGroup(g.id)).length).toBe(tools.length);
   });
 });

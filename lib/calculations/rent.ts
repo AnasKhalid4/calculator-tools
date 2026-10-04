@@ -1,5 +1,6 @@
 import { rentSchema, type RentInput } from "../validation/schemas";
 import { D, sum, finiteRatio } from "./shared";
+import { annualFromHourly } from "./pay";
 export function proratedRent(
   rent: number,
   mode: RentInput["proration"],
@@ -21,9 +22,9 @@ export function proratedRent(
 }
 export function calculateRent(input: RentInput) {
   const d = rentSchema.parse(input);
-  const gross = new D(d.income)
-    .mul(d.incomePeriod === "hourly" ? new D(d.hours).mul(d.weeks) : 1)
-    .div(d.incomePeriod === "monthly" ? 1 : 12);
+  const gross = (
+    d.incomePeriod === "hourly" ? annualFromHourly(d.income, d.hours, d.weeks) : new D(d.income)
+  ).div(d.incomePeriod === "monthly" ? 1 : 12);
   const housing = sum([d.utilities, d.insurance, d.parking, d.otherHousing]);
   const benchmark = gross.mul(d.benchmark).div(100),
     standard = gross.mul(0.3);

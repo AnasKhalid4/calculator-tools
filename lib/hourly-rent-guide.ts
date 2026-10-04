@@ -121,6 +121,14 @@ export const hourlyRentGuide: Guide = {
           href: "/about",
           label: "About RealCostTools and how the calculations are checked",
         },
+        {
+          href: "/guides/20-an-hour-is-how-much-a-year",
+          label: "See $20 an hour a year on other schedules and with overtime",
+        },
+        {
+          href: "/tools/salary-to-hourly",
+          label: "Convert any hourly wage to monthly and yearly pay",
+        },
       ],
     },
     {

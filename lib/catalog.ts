@@ -89,11 +89,27 @@ export const tools = [
     methodologyVersion: "1.0",
     methodologyReviewed: "2026-09-27",
   },
+  {
+    id: "salary",
+    slug: "salary-to-hourly",
+    number: "06",
+    category: "YOUR PAY",
+    title: "Salary to hourly",
+    question: "What does this pay come to per hour, month or year?",
+    description:
+      "Convert a salary, paycheck or hourly wage into every other pay unit, with overtime, paid time off and the hours you actually work.",
+    action: "Convert my pay",
+    unit: "Hourly, monthly and yearly pay",
+    methodology: "salary-to-hourly",
+    group: "work-pay",
+    methodologyVersion: "1.0",
+    methodologyReviewed: "2026-09-27",
+  },
 ] as const;
 export type ToolId = (typeof tools)[number]["id"];
 // The four calculators that share lib/results.ts, lib/defaults.ts and lib/validation/schemas.ts.
 // Tools added from week 01 on bring their own engine, defaults and schema, loaded only on their page.
-export type CoreToolId = Exclude<ToolId, "trip">;
+export type CoreToolId = Exclude<ToolId, "trip" | "salary">;
 export const toolsInGroup = (group: ToolGroupId) => tools.filter((t) => t.group === group);
 export const longDate = (iso: string) =>
   new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(

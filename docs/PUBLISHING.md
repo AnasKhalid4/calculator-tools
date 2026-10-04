@@ -116,6 +116,39 @@ The calculator and its FAQs follow the new price automatically; the guides keep 
 21 Sep 2026 figures, which say so. (The GitHub "request" path would refuse this, because the gate
 record predates the commit; the plain `npm run publish:week -- 01` doesn't need the record.)
 
+## Week 02 and later: bring in production first, then check the gas price
+
+Every week from 02 on is built on top of the previous week, and every build checks week 01's
+weekly gas price. So before publishing week NN (02, 03, …), after the week before it is live:
+
+```bash
+git switch content/week-NN-<slug>
+```
+
+```bash
+git merge --no-edit main
+```
+
+That brings the previous week's publish (and any gas refresh it had) into this week's branch. It
+should finish without a conflict; if it says "CONFLICT", run `git merge --abort` and don't
+publish; the week needs a session. Then:
+
+```bash
+npm run publish:week -- NN --dry-run
+```
+
+If it lists the gas price as STALE, refresh it on this branch exactly as for week 01 above
+(`npm run update:gas`, `npm test`, `git commit -am "Refresh EIA weekly gasoline price"`). Then
+publish:
+
+```bash
+npm run publish:week -- NN
+```
+
+For week 02 the branch is `content/week-02-salary-to-hourly`. Week 02 adds no time-sensitive data
+of its own; only the gas price (weekly) and the electricity data (stale from 23 Oct 2026) can
+block it.
+
 ## Optional: publishing through GitHub Actions
 
 `npm run publish:week -- request NN` pushes a `publish-request/week-NN` tag, and the "Publish week"

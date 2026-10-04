@@ -22,7 +22,8 @@ export default function Home() {
               before you <em>decide.</em>
             </h1>
             <p className="intro-copy">
-              Plan apartment move-in cash. Compare car, trip, commute and electricity costs.
+              Plan apartment move-in cash. Compare car, trip, commute and electricity costs. Convert
+              your pay.
               <br className="desktop-break" /> Your numbers. U.S. dollars. A clearer next step.
             </p>
             <TrustRow />
