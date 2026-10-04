@@ -64,7 +64,7 @@ export const drivingSpeedGuide: Guide = {
   cta: "Price my trip at two speeds",
   ctaNote:
     "Run the calculator twice: once with your usual MPG, once with a lower MPG for faster driving.",
-  published: "2026-09-27",
+  published: "2026-10-04",
   reviewed: "2026-09-27",
   image: {
     src: "/images/guides/does-driving-slower-save-gas.webp",

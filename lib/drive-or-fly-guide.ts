@@ -59,7 +59,7 @@ export const driveOrFlyGuide: Guide = {
   ],
   cta: "Price the gas for my drive",
   ctaNote: "Type your route’s miles, your car’s MPG and how many people are going.",
-  published: "2026-09-27",
+  published: "2026-10-04",
   reviewed: "2026-10-04",
   image: {
     src: "/images/guides/drive-or-fly-cost.webp",
@@ -176,7 +176,7 @@ export const driveOrFlyGuide: Guide = {
     {
       title: "EIA: Gasoline and Diesel Fuel Update",
       url: "https://www.eia.gov/petroleum/gasdiesel/",
-      context: `U.S. regular gasoline, $${guideGas.us.toFixed(3)} a gallon for the week of ${guideGas.week}, released ${guideGas.released}; all taxes included. Checked October 4, 2026.`,
+      context: `U.S. regular gasoline, $${guideGas.us.toFixed(3)} a gallon for the week of ${guideGas.week}, released ${guideGas.released}; all taxes included. Checked October 4, 2026; the trip calculator opens on EIA’s newest week.`,
     },
     {
       title: "FHWA: Route Log and Finder List, Table 1 (Main Routes)",

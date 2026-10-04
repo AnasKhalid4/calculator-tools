@@ -408,10 +408,10 @@ export const sourceRegistry = [
     org: "Federal Highway Administration",
     title: "Route Log and Finder List, Table 1: Main Routes of the Interstate System",
     url: "https://www.fhwa.dot.gov/planning/national_highway_system/interstate_highway_system/routefinder/table01.cfm",
-    used: "Cross-country driving cost guide",
+    used: "Cross-country driving cost and drive-or-fly guides",
     period: "Routes as of December 31, 2025; page updated March 10, 2026",
     why: "Official lengths of Interstate routes, for example I-80 at 2,891.59 miles, I-40 at 2,552.90 miles and I-10 at 2,457.62 miles. Route lengths, not door-to-door trip distances.",
-    checked: "2026-09-27",
+    checked: "2026-10-04",
   },
   {
     org: "Bureau of Transportation Statistics",
