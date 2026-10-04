@@ -85,7 +85,7 @@ export const crossCountryGuide: Guide = {
   cta: "Price my cross-country drive",
   ctaNote:
     "Type your own route’s miles from a map app. The calculator can split the gas between drivers and passengers.",
-  published: "2026-09-27",
+  published: "2026-10-04",
   reviewed: "2026-09-27",
   image: {
     src: "/images/guides/cost-to-drive-across-the-country.webp",

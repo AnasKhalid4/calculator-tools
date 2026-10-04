@@ -39,7 +39,7 @@ export const gasMoneyGuide: Guide = {
   cta: "Split the gas for my drive",
   ctaNote:
     "Type the miles from your map app, the car’s MPG and who’s paying. The calculator opens on EIA’s latest weekly price.",
-  published: "2026-09-27",
+  published: "2026-10-04",
   reviewed: "2026-09-27",
   image: {
     src: "/images/guides/how-much-gas-money-to-give.webp",

@@ -59,7 +59,7 @@ export const driveOrFlyGuide: Guide = {
   ],
   cta: "Price the gas for my drive",
   ctaNote: "Type your route’s miles, your car’s MPG and how many people are going.",
-  published: "2026-09-27",
+  published: "2026-10-04",
   reviewed: "2026-10-04",
   image: {
     src: "/images/guides/drive-or-fly-cost.webp",
