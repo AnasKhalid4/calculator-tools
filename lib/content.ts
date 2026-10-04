@@ -415,13 +415,13 @@ export const sourceRegistry = [
   },
   {
     org: "Bureau of Transportation Statistics",
-    title: "Second Quarter 2026 Average Air Fare Decreased 0.02% from First Quarter 2026",
-    url: "https://www.bts.gov/newsroom/second-quarter-2026-average-air-fare-decreased-002-first-quarter-2026",
+    title: "Second Quarter 2026 Average Air Fare Increased 2.0% from First Quarter 2026",
+    url: "https://www.bts.gov/newsroom/second-quarter-2026-average-air-fare-increased-20-first-quarter-2026",
     used: "Drive-or-fly guide",
     period:
-      "Second quarter 2026, released September 25, 2026; next release on or around January 8, 2027",
-    why: "Average U.S. domestic itinerary fare of $436 ($535 for round trips, $307 for one-way trips), including taxes and required fees but not bag, seat or other optional fees. A national average, not the fare for any route.",
-    checked: "2026-09-27",
+      "Second quarter 2026; BTS 26-73, dated September 29, 2026 (revises the September 25 release after carriers re-submitted data); next release on or around January 8, 2027",
+    why: "Average U.S. domestic itinerary fare of $445 ($549 for round trips, $312 for one-way trips), including taxes and required fees but not bag, seat or other optional fees. A national average, not the fare for any route.",
+    checked: "2026-10-04",
   },
 ];
 export const toolContent: Record<

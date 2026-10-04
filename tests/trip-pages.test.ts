@@ -92,24 +92,26 @@ describe("week-01 guides quote the dated 21 Sep 2026 EIA price", () => {
   });
   it("drive or fly: BTS fares against the gas for a 1,200-mile round trip", () => {
     expect(table(driveOrFlyGuide, "per-person")).toEqual([
-      ["1", "$535", "$179.12", "$179.12"],
-      ["2", "$1,070", "$179.12", "$89.56"],
-      ["3", "$1,605", "$179.12", "$59.71"],
-      ["4", "$2,140", "$179.12", "$44.78"],
-      ["5", "$2,675", "$179.12", "$35.82"],
+      ["1", "$549", "$179.12", "$179.12"],
+      ["2", "$1,098", "$179.12", "$89.56"],
+      ["3", "$1,647", "$179.12", "$59.71"],
+      ["4", "$2,196", "$179.12", "$44.78"],
+      ["5", "$2,745", "$179.12", "$35.82"],
     ]);
-    // $535 ÷ ($4.478 ÷ 30) = 3,584.2 miles.
+    // $549 ÷ ($4.478 ÷ 30) = 3,677.98 miles (BTS's revised Q2 2026 round-trip fare).
     expect(table(driveOrFlyGuide, "break-even")).toEqual([
-      ["1", "$535", "3,584", "1,792"],
-      ["2", "$1,070", "7,168", "3,584"],
+      ["1", "$549", "3,678", "1,839"],
+      ["2", "$1,098", "7,356", "3,678"],
     ]);
     const t = text(driveOrFlyGuide);
     expect(driveOrFlyGuide.intro).toMatch(
       /^In gas alone, driving costs less than one average airfare/,
     );
     expect(t).not.toMatch(/usually (costs|wins)/);
-    expect(t).toContain("about 1,790 miles each way");
-    expect(t).toContain("about 3,580 miles each way");
+    expect(t).toContain("about 1,840 miles each way");
+    expect(t).toContain("about 3,680 miles each way");
+    expect(t).toContain("For one-way tickets, the second quarter of 2026 average was $312.");
+    expect(t).not.toMatch(/\$436|\$535|\$307/);
     expect(t).toContain("gas costs $0.14927 a mile");
     expect(t).not.toContain("depends mostly on how many people");
     expect(t).toContain("is 20 hours behind the wheel");
@@ -147,7 +149,7 @@ describe("week-01 guides quote the dated 21 Sep 2026 EIA price", () => {
       expect(g.title.length).toBeLessThanOrEqual(60);
       expect(g.description.length).toBeLessThanOrEqual(160);
       expect(g.image?.src).toBe(`/images/guides/${g.slug}.webp`);
-      expect(g.reviewed).toBe("2026-09-27");
+      expect(g.reviewed).toBe(g === driveOrFlyGuide ? "2026-10-04" : "2026-09-27");
       expect(text(g)).toMatch(/AI-assisted research and drafting/);
       expect(text(g)).not.toMatch(/coming soon|TODO|TBD|placeholder/i);
       for (const s of g.sections)

@@ -11,12 +11,14 @@ import {
   usd,
 } from "./trip-guide-data";
 
-// BTS, "Second Quarter 2026 Average Air Fare Decreased 0.02% from First Quarter 2026",
-// released September 25, 2026 (read September 27, 2026). Domestic itinerary fares, dollars.
+// BTS, "Second Quarter 2026 Average Air Fare Increased 2.0% from First Quarter 2026" (BTS 26-73),
+// dated September 29, 2026 (read October 4, 2026). BTS revised its September 25 release after
+// carriers re-submitted data: $436 → $445, round trips $535 → $549, one-way $307 → $312.
+// Domestic itinerary fares, dollars.
 export const btsFare = {
-  average: 436,
-  roundTrip: 535,
-  oneWay: 307,
+  average: 445,
+  roundTrip: 549,
+  oneWay: 312,
   quarter: "second quarter of 2026",
 };
 // An authored example drive: 600 miles each way in a 30-MPG car.
@@ -58,7 +60,7 @@ export const driveOrFlyGuide: Guide = {
   cta: "Price the gas for my drive",
   ctaNote: "Type your route’s miles, your car’s MPG and how many people are going.",
   published: "2026-09-27",
-  reviewed: "2026-09-27",
+  reviewed: "2026-10-04",
   image: {
     src: "/images/guides/drive-or-fly-cost.webp",
     alt: "A family packing a car on one side and travelers waiting at an airport gate on the other, comparing driving with flying.",
@@ -161,26 +163,26 @@ export const driveOrFlyGuide: Guide = {
       id: "about-this-guide",
       heading: "About this guide",
       paragraphs: [
-        `Prepared by RealCostTools with AI-assisted research and drafting. Sources and calculations were checked September 27, 2026. Fares are BTS national averages for the ${btsFare.quarter}; gas uses EIA’s U.S. average for the week of ${guideGas.week}. The drive is an example, not a typical trip.`,
+        `Prepared by RealCostTools with AI-assisted research and drafting. Sources and calculations were checked October 4, 2026. Fares are BTS national averages for the ${btsFare.quarter}; gas uses EIA’s U.S. average for the week of ${guideGas.week}. The drive is an example, not a typical trip.`,
       ],
     },
   ],
   sources: [
     {
-      title: "BTS: Second Quarter 2026 Average Air Fare Decreased 0.02% from First Quarter 2026",
-      url: "https://www.bts.gov/newsroom/second-quarter-2026-average-air-fare-decreased-002-first-quarter-2026",
-      context: `Released September 25, 2026; checked September 27, 2026. Average domestic itinerary fare $436.36 in the ${btsFare.quarter}; round trips $${btsFare.roundTrip}, one-way trips $${btsFare.oneWay}. Includes taxes and fees required to board; excludes optional fees such as bags and seats. Next release on or around January 8, 2027.`,
+      title: "BTS: Second Quarter 2026 Average Air Fare Increased 2.0% from First Quarter 2026",
+      url: "https://www.bts.gov/newsroom/second-quarter-2026-average-air-fare-increased-20-first-quarter-2026",
+      context: `BTS 26-73, dated September 29, 2026, which revised the September 25 release after carriers re-submitted data; checked October 4, 2026. Average domestic itinerary fare $${btsFare.average} in the ${btsFare.quarter}; round trips $${btsFare.roundTrip}, one-way trips $${btsFare.oneWay}. Includes taxes and fees required to board; excludes optional fees such as bags and seats. Next release on or around January 8, 2027.`,
     },
     {
       title: "EIA: Gasoline and Diesel Fuel Update",
       url: "https://www.eia.gov/petroleum/gasdiesel/",
-      context: `U.S. regular gasoline, $${guideGas.us.toFixed(3)} a gallon for the week of ${guideGas.week}, released ${guideGas.released}; all taxes included. Checked September 27, 2026.`,
+      context: `U.S. regular gasoline, $${guideGas.us.toFixed(3)} a gallon for the week of ${guideGas.week}, released ${guideGas.released}; all taxes included. Checked October 4, 2026.`,
     },
     {
       title: "FHWA: Route Log and Finder List, Table 1 (Main Routes)",
       url: "https://www.fhwa.dot.gov/planning/national_highway_system/interstate_highway_system/routefinder/table01.cfm",
       context:
-        "I-80 is 2,891.59 miles end to end (routes as of December 31, 2025; page updated March 10, 2026). Checked September 27, 2026. Used only to put the break-even distance in context.",
+        "I-80 is 2,891.59 miles end to end (routes as of December 31, 2025; page updated March 10, 2026). Checked October 4, 2026. Used only to put the break-even distance in context.",
     },
     {
       title: "RealCostTools: trip gas cost methodology",
