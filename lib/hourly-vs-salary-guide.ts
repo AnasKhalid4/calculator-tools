@@ -34,7 +34,7 @@ export const hourlyVsSalaryGuide: Guide = {
   cta: "Compare my two offers",
   ctaNote:
     "Run each offer through the calculator with the same weekly hours: one as a salary, one as an hourly wage with overtime if it applies. Save both as scenarios to compare them side by side.",
-  published: "2026-09-27",
+  published: "2026-10-04",
   reviewed: "2026-10-04",
   image: {
     src: "/images/guides/hourly-vs-salary.webp",

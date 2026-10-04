@@ -84,7 +84,7 @@ export const workHoursGuide: Guide = {
   cta: "Convert my salary with my own hours",
   ctaNote:
     "Enter your pay, the hours you work in a typical week and the weeks you’re paid. Add paid weeks off to see what you earn per hour you actually work.",
-  published: "2026-09-27",
+  published: "2026-10-04",
   reviewed: "2026-10-04",
   image: {
     src: "/images/guides/how-many-work-hours-in-a-year.webp",
