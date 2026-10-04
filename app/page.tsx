@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { RecentCalculations } from "@/components/local-data";
 import { JsonLd, siteOrigin, pageMetadata } from "@/lib/seo";
-import { ToolDirectory } from "@/components/tool-directory";
+import { ToolCards } from "@/components/tool-directory";
 import { TrustRow, Arrow } from "@/components/brand";
 import { GuideLinks } from "@/components/guide-links";
 export const metadata = pageMetadata(
@@ -42,12 +42,21 @@ export default function Home() {
             decoding="async"
           />
         </section>
-        <section aria-label="Decision calculators">
-          <div className="section-label">
-            <span>FIND YOUR STARTING POINT</span>
-            <span>EVERY TOOL. ONE CLEARER PICTURE.</span>
+        <section aria-labelledby="calculators-heading">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">THE CALCULATORS</p>
+              <h2 id="calculators-heading">Pick the cost you’re deciding on</h2>
+              <p className="section-head-text">
+                Free calculators for driving, housing, home energy and work. Each one shows the
+                math behind your result.
+              </p>
+            </div>
+            <Link className="text-link" href="/tools">
+              Browse by area <Arrow />
+            </Link>
           </div>
-          <ToolDirectory />
+          <ToolCards />
         </section>
         <RecentCalculations />
         <GuideLinks />

@@ -79,9 +79,11 @@ Order must match the live tools (`docs/PROJECT_MEMORY.md`, standards).
 
 ## 5. Site-wide surfaces
 
-- [ ] Homepage `app/page.tsx` — tool card via `components/tool-directory.tsx`; section label and
-      JSON-LD description (count-free wording from week 01).
-- [ ] `/tools` `app/tools/page.tsx` — card, metadata description.
+- [ ] Homepage `app/page.tsx` — the tool's card appears automatically (`ToolCards` in
+      `components/tool-directory.tsx`, from `lib/catalog.ts`); check its `question` and
+      `description` fit the card, and the count-free section copy and JSON-LD description.
+- [ ] `/tools` `app/tools/page.tsx` — the tool's row and its group's chip count appear
+      automatically (`ToolDirectory`); check the metadata description.
 - [ ] `/guides` `app/guides/page.tsx` — the tool's guides appear (grouped from week 01).
 - [ ] Navigation/footer `app/layout.tsx` — only if the 12-tool plan says so.
 - [ ] About copy `lib/editorial.ts` ("four connected cost decisions" is replaced in week 01) and

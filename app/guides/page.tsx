@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { guides } from "@/lib/guides";
-import { tools, toolGroups } from "@/lib/catalog";
+import { guidesByGroup } from "@/lib/guide-groups";
 import { GuideImage } from "@/components/guide-image";
 import { ElectricityRateCover } from "@/components/electricity-rate-table";
 import { pageMetadata, JsonLd, siteOrigin } from "@/lib/seo";
@@ -12,17 +11,7 @@ export const metadata = pageMetadata(
 );
 
 // Guides sit under the same four groups as the tools, newest first within each group.
-const groupOf = (tool: string) => tools.find((t) => t.id === tool)!.group;
-const grouped = toolGroups
-  .map((group) => ({
-    group,
-    list: guides
-      .filter((g) => groupOf(g.tool) === group.id)
-      .map((guide, order) => ({ guide, order }))
-      .sort((a, b) => b.guide.published.localeCompare(a.guide.published) || a.order - b.order)
-      .map((x) => x.guide),
-  }))
-  .filter((x) => x.list.length > 0);
+const grouped = guidesByGroup();
 
 export default function GuidesPage() {
   return (

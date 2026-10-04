@@ -5,12 +5,15 @@ sources and Google; fixes made on both branches, a fresh-eyes review (0 open fin
 gate records rewritten. Report: `docs/audit-2026-10-04.md`. At the owner's request ("push
 everything to prod after complete verification"), Claude ran `npm run publish:week -- 01`:
 **week 01 is live** (`main` = `c649e07`, tag `published/week-01`, 18 URLs 200 and live crawl
-passed). Week 02 is published by the same request right after this commit; confirm with
-`npm run publish:week -- status` (tag `published/week-02`) and mark it "published" in
-`docs/ROADMAP.md` in the next session's first commit.
+passed), then `npm run publish:week -- 02`: **week 02 is live** (`main` = `c2802b5`, tag
+`published/week-02`, 15 URLs 200, live crawl passed; 50 sitemap URLs).
 
-**Next: week 03, rent split**, on `content/week-03-<slug>` created from production (`main`) once
-week 02 is live; if week 02 isn't live, from `content/week-02-salary-to-hourly`.
+**Homepage and /tools redesign, 4 Oct 2026** (owner: the grouped 4-column rows looked
+unprofessional): branch `fix/home-tools-redesign` from production — equal tool cards on the
+homepage, grouped full-width rows with area chips on /tools, and the guide list replaced by a
+four-column index by area. Decision and layout in `docs/PROJECT_MEMORY.md` ("Plan for 12 tools").
+
+**Next: week 03, rent split**, on `content/week-03-<slug>` created from production (`main`).
 
 Read this, then `docs/ROADMAP.md`, `docs/PROJECT_MEMORY.md` (rules, conventions from weeks 01 and
 02, 12-tool plan, open items) and `docs/ADD-A-TOOL-CHECKLIST.md`. The owner's session prompt

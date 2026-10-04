@@ -242,12 +242,19 @@ Sources read 26 Sep 2026:
   03 electricity, 04 commute, 05 trip gas, 06 salary ↔ hourly, 07 rent split, 08 prorated rent,
   09 3x rent, 10 mileage, 11 car affordability, 12 EV charging. The kicker stays
   "NN / YOUR <THING>" (e.g. "05 / YOUR TRIP"). Never renumber.
-- **Homepage:** keep the hero; the tools section shows every tool grouped under the four group
-  headings (existing 4-column tile grid, one row per group; groups with fewer tools leave the
-  row short). Section label becomes count-free: "EVERY TOOL. ONE CLEARER PICTURE." JSON-LD
-  description names the four areas, not a count.
-- **/tools:** the same grouped directory with an H2 per group and anchor ids (`#car-driving`,
-  `#housing-rent`, `#home-energy`, `#work-pay`); metadata names the four areas.
+- **Homepage (redesigned 4 Oct 2026 at the owner's request; the per-group 4-column rows left
+  most of each row empty and read as unfinished):** keep the hero; then "THE CALCULATORS" with
+  the H2 "Pick the cost you’re deciding on" and a "Browse by area" link to /tools; every tool as
+  an equal card (`ToolCards` in `components/tool-directory.tsx`) in a 3/2/1-column grid, in group
+  order, each card naming its group. Count-free copy. JSON-LD description names the four areas.
+- **/tools (same redesign):** area chips linking to the anchors, then an H2 per group with anchor
+  ids (`#car-driving`, `#housing-rent`, `#home-energy`, `#work-pay`) and a count, and each tool
+  as a full-width row (icon, title, question, description, result unit, action button), so a
+  group with one tool still looks complete. Metadata names the four areas.
+- **Guide index on home and /tools** (`components/guide-links.tsx`, same redesign): every guide in
+  four columns by group, newest first (`guidesByGroup()` in `lib/guide-groups.ts`, also used by
+  /guides), with "All N guides" linking to /guides. New tools and guides appear automatically
+  from `lib/catalog.ts` and `lib/guides.ts`.
 - **Navigation:** unchanged ("The tools", "Guides", "Our methodology", "About"); footer keeps "All
   calculators". No mega-menu.
 - **About** (`lib/editorial.ts`): replace "four connected cost decisions" with "connected cost
