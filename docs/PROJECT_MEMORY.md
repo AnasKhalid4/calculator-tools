@@ -1,7 +1,7 @@
 # RealCostTools project memory
 
-Last updated: **27 September 2026** (U.S. date) — weeks 01 (trip gas cost) and 02 (salary to
-hourly) built and ready.
+Last updated: **4 October 2026** (U.S. date) — weeks 01 (trip gas cost) and 02 (salary to
+hourly) ready; accuracy audit and fixes on both (`docs/audit-2026-10-04.md`).
 This file holds decisions, conventions and open items. What the next session should do is in
 `docs/HANDOVER.md`; the week plan is in `docs/ROADMAP.md`. The full dated log up to 24 Sep 2026
 is in `docs/archive/project-memory-log-2026-09.md`.
@@ -161,7 +161,8 @@ is in `docs/archive/project-memory-log-2026-09.md`.
 - **No time-sensitive source of its own.** Rules quoted (DOL, OPM, IRS) change by rulemaking or
   law; re-read the DOL salary-level page and the OPM holiday page on ship day. The work-hours
   guide's OPM holiday table (2027, plus 31 Dec 2027 from the 2028 schedule) needs a new year in
-  late 2027; its BLS average workweek (August 2026, preliminary) is dated and may be refreshed.
+  late 2027; its BLS average workweek (September 2026, preliminary; refreshed 4 Oct) is dated and
+  may be refreshed.
 - **IRS overtime deduction (tax years 2025–2028):** the $20 and hourly-vs-salary guides state it
   (IRS pages, registry 56–57); no calculation uses it. Revisit before 2029.
 - **Overtime and paid weeks off:** the premium is earned only in weeks worked; paid weeks off
@@ -175,9 +176,28 @@ is in `docs/archive/project-memory-log-2026-09.md`.
 - Browser identities change: on 27 Sep (week 02), "Browser 2" was A (kalsoom, Keyword Surfer) and
   "Browser 1" was B (Search Console). Identify by content every session.
 
-## Search rules as of 26 September 2026
+## Search rules as of 4 October 2026
 
-Re-check when this section is more than a month old. Sources read 26 Sep 2026:
+Re-check when this section is more than a month old. **4 Oct 2026 additions** (read that day):
+
+- **1 Oct 2026:** Google updated [using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)
+  "to align with the Search Quality Raters guidelines": fact-check and review AI-assisted content
+  before publishing, including `<title>`, meta descriptions, structured data and image alt text;
+  consider explaining how automation was used; it cites rater sections 4.6.5 (scaled content
+  abuse) and 4.6.6 (little effort/originality/added value). [Helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+  was updated the same day; Who/How/Why unchanged in substance (clear bylines; no fake
+  headshots, made-up names or false credentials; automation self-evident).
+- **Rater guidelines:** Google's PDF is still the **11 Sep 2025** edition. "Generative AI tools
+  alone" don't set the rating; Lowest is for copied/paraphrased/mass-produced pages with no added
+  value, and it names PAA-question pages answered with paraphrased content as a pattern. SEO blogs
+  describing a "June 2026" update ("Synthetic Authority" etc.) are not supported by the PDF.
+- **Status dashboard:** the September 2026 spam update (from 24 Sep) was still ongoing on 4 Oct;
+  no core update since May 2026.
+- Other docs changes 8–24 Sep: regional differences in Search features, Search profile badge,
+  local-business queries in aggregator units, VideoObject `creator`, multimodal performance
+  report in Search Console. None needs a change here.
+
+Sources read 26 Sep 2026:
 [documentation updates](https://developers.google.com/search/updates),
 [Search Status Dashboard](https://status.search.google.com/summary),
 [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) (updated
@@ -276,8 +296,10 @@ Re-check when this section is more than a month old. Sources read 26 Sep 2026:
 - EIA Electric Power Monthly: release date and "Next Release Date" on
   `https://www.eia.gov/electricity/monthly/`; the Table 5.6.A workbook
   (`xls/table_5_06_a.xlsx`) is a zip of XML; on 26 Sep it was parsed with `fflate`, which is only a nested dependency of vinext (not in `package.json`), from an ignored script in `reports/eia-2026-07/`. No EIA API key exists here.
-- EIA weekly gasoline: `https://www.eia.gov/petroleum/gasdiesel/` (U.S. regular $4.478/gal for the
-  week of 21 Sep 2026, released 22 Sep, next 29 Sep — re-check before use).
+- EIA weekly gasoline: `https://www.eia.gov/petroleum/gasdiesel/` (U.S. regular $4.465/gal for the
+  week of 28 Sep 2026, released 29 Sep, next 6 Oct — re-check before use).
+- BTS re-issues a fare release when carriers re-submit data (Q2 2026: 25 Sep release replaced on
+  29 Sep, new URL; old URL redirects). bts.gov returns 403 to fetches: read it in Browser A.
 - eCFR and federalregister.gov redirect automation to a CAPTCHA — use Browser A or report it.
 - Two HUD URLs 404 (`portal/glossary/glossary_a.html`, `pdredge/pdr-edge-featd-article-081417.html`);
   HUD burden bands are on `huduser.gov/portal/worstcase.html` (30–50% moderate, >50% severe; no
@@ -323,3 +345,6 @@ like URL query strings or `key=value` pairs; format results without them.
 - 27 Sep: week 02 built on `content/week-02-salary-to-hourly`: salary to hourly tool (06), four
   guides (work hours, $20 an hour, $60,000, hourly vs salary), shared `annualFromHourly()`, fourteen
   DOL/OPM/BLS/IRS sources, owner-made images, a fresh-eyes fix round.
+- 4 Oct: accuracy audit of both weeks against primary sources and Google U.S. page 1: BTS revised
+  Q2 2026 fares fixed (week 01), gas refreshed to 28 Sep, BLS September 2026 workweeks (week 02),
+  search rules updated, gate records rewritten (`docs/audit-2026-10-04.md`).

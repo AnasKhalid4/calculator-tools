@@ -314,3 +314,24 @@ is lit but blank).
       (site-wide JSON-LD placement; no take-home estimate by design), 7 new (1 must-fix: the
       2025–2028 IRS overtime deduction). Round 3: all 7 fixed, 2 new small items. Round 4: see the
       gate record. Commits 91a898d, 5b7a484, 22081cf, b31a37b.
+
+## Audit, 4 Oct 2026 (week not yet published)
+
+Owner's accuracy audit (4 Oct 2026, U.S. date); full report in `docs/audit-2026-10-04.md`.
+
+- **BLS Table B-2** (`[VERIFIED — https://www.bls.gov/news.release/empsit.t18.htm, last modified
+  2 Oct 2026, read 4 Oct 2026]`): September 2026 (p) total private 34.4, manufacturing 40.6,
+  retail trade 30.6, leisure and hospitality 25.5. August was revised (manufacturing 40.5→40.6,
+  retail 30.0→30.2), so the work-hours guide and `/sources` now quote September 2026. Its
+  34.4-hour total, and the 1,788.8 hours a year it gives, are unchanged.
+- Every other week-02 source was re-read on 4 Oct 2026 and still says what the pages quote: DOL
+  overtime, salary levels ($684 / $35,568 / $107,432 / $27.63), Fact Sheet #17A (Revised September
+  2019), minimum wage, full-time, vacation leave; OPM 2,087 divisor and 2027/2028 holidays; IRS ACA
+  full-time (14 Sep 2026), Tax Withholding Estimator (27 Jun 2026), Publication 15 (2026) section 5,
+  no-tax-on-overtime page (10 Sep 2026) and IR-2026-10 (23 Jan 2026). So `payGuidesChecked`, the four
+  guides' `reviewed` and registry entries 44–57 move to 4 Oct 2026.
+- Week 01's fixes (BTS revised Q2 2026 fares; gas week of 28 Sep 2026) were merged in (`7303efa`).
+- Google U.S. page 1 for the five week-02 queries (4 Oct 2026): AI Overviews on the four guide
+  queries, none on "salary to hourly calculator"; competitors as on 27 Sep. New People Also Ask:
+  "Can you work 2000 hours in a year", "What does a $45,000 salary translate to hourly". Suggested
+  additions are listed in the audit report; none was made without the owner's yes.

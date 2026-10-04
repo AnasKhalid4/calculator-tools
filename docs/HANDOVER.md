@@ -1,5 +1,10 @@
 # Handover
 
+**Audit, 4 Oct 2026 (U.S. date):** weeks 01 and 02 re-checked against their primary sources and
+Google; fixes made on both branches and both gate records rewritten. Report:
+`docs/audit-2026-10-04.md`. Week 01 is publishable until EIA's next gas release (**Tue 6 Oct
+2026, ~10:00 a.m. ET**); after that, refresh gas first (below).
+
 **Week 02 ready** — 27 Sep 2026 (U.S. date). Built on `content/week-02-salary-to-hourly`,
 branched from `content/week-01-trip-gas-cost` (week 01 isn't published yet). **Next: week 03,
 rent split**, on `content/week-03-<slug>` created from `content/week-02-salary-to-hourly` (the
@@ -27,21 +32,23 @@ checks: `docs/releases/week-02-salary-to-hourly.md` (week 01's: `week-01-trip-ga
 
 ## Deadlines the owner must know
 
-- **EIA weekly gasoline (week 01's data, carried by week 02):** snapshot week of 21 Sep 2026;
-  EIA's next release is **Tue 29 Sep 2026**, so the last day to publish week 01 as built is
-  **Mon 28 Sep 2026** (New York date). After that, refresh it (`npm run update:gas`, `npm test`,
-  commit) on the branch being published. Every later week goes stale on EIA's next Tuesday
-  release (Wednesday 14 Oct 2026 after Columbus Day).
+- **EIA weekly gasoline (week 01's data, carried by week 02):** refreshed 4 Oct 2026 to the week
+  of 28 Sep 2026 ($4.465); EIA's next release is **Tue 6 Oct 2026**, so the last day to publish
+  as built is **Mon 5 Oct 2026** (New York date). After that, refresh it (`npm run update:gas`,
+  `npm test`, commit) on the branch being published. The release after that is Wednesday
+  14 Oct 2026 (Columbus Day).
 - **EIA electricity:** snapshot July 2026; next release **23 Oct 2026**. From that date every
   publish stops at source freshness until `data/eia-residential-electricity-rates.json` is
   refreshed (a session; there's no API key).
 - **Week 02's own data:** none time-sensitive. The DOL salary level ($684/week) and OPM's 2027
   holiday schedule change only by rulemaking or law; re-read them on ship day. The work-hours
   guide's calendar (2026–2028, federal holidays on 2027 weekdays) should move forward a year in
-  late 2027. Its BLS average workweek (34.4 hours, August 2026, preliminary) is dated on the page;
-  BLS revises it monthly, which doesn't block publishing. The IRS overtime deduction quoted in the
+  late 2027. Its BLS average workweek (34.4 hours, September 2026, preliminary, released 2 Oct)
+  is dated on the page; BLS revises it monthly, which doesn't block publishing. The IRS overtime deduction quoted in the
   $20 and hourly-vs-salary guides covers tax years 2025–2028; revisit before 2029.
-- **BTS airfares** (week 01 drive-or-fly guide): Q2 2026; next release on or around 8 Jan 2027.
+- **BTS airfares** (week 01 drive-or-fly guide): Q2 2026 as **revised by BTS on 29 Sep 2026**
+  ($445; round trip $549; one-way $312); next release on or around 8 Jan 2027. BTS can re-issue a
+  release when carriers re-submit data: re-read the page on ship day.
 - **IRS mileage rates** (gas money guide, commute pages): July–Dec 2026; 2027 rates expected late
   in the year (week 06 plans for it).
 
@@ -73,6 +80,18 @@ checks: `docs/releases/week-02-salary-to-hourly.md` (week 01's: `week-01-trip-ga
   errors are fixed (Zod refines run after the base checks). Acceptable.
 - Request Indexing batch 2 (owner, 26 Sep): not re-checked this session.
 - Publishing workflow's first real run: still unproven on GitHub (open item 7).
+- From the 4 Oct audit, waiting for the owner's yes (details in `docs/audit-2026-10-04.md`):
+  a person byline on guides; `author` on the eight new guides' Article JSON-LD; five small
+  People-also-ask additions. The 2027 commuter-benefit limits: update the live guide on a fix
+  branch once the IRS publishes them (usually October–November).
+
+## Lessons from the 4 Oct audit
+
+- A dated primary source can change after it is checked: BTS re-issued its Q2 2026 fares four days
+  after release. Re-read every quoted release on ship day, not only the ones on a schedule.
+- SEO blogs reported a "June 2026" rater-guideline update that Google's own PDF (11 Sep 2025)
+  doesn't contain. Read Google's documents, not summaries of them.
+- Only Browser A (kalsoom) was connected; Search Console needs the other profile.
 
 ## Lessons from week 02
 
