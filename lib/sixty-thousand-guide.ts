@@ -45,7 +45,7 @@ export const sixtyThousandGuide: Guide = {
   ctaNote:
     "Enter your salary, the hours you actually work and your paid weeks off. The calculator shows pay per paid hour and per hour you actually work.",
   published: "2026-09-27",
-  reviewed: "2026-09-27",
+  reviewed: "2026-10-04",
   image: {
     src: "/images/guides/60000-a-year-is-how-much-an-hour.webp",
     alt: "An office desk at dusk with a lit desk lamp, an open laptop, a suit jacket over the chair, a plain wall clock and city lights through the window.",

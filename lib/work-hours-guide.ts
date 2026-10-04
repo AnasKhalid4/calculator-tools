@@ -58,8 +58,9 @@ export const weeklySchedules = [20, 25, 30, 32, 35, 37.5, 40, 45].map((hours) =>
   fifty: pay({ hours, weeks: 50 }).paidHours,
 }));
 // BLS Employment Situation Table B-2, average weekly hours of all employees on private nonfarm
-// payrolls, August 2026 (preliminary), last modified September 4, 2026. Dated; BLS revises it.
-export const blsWeeklyHours = { total: 34.4, retail: 30.0, leisure: 25.4, manufacturing: 40.5 };
+// payrolls, September 2026 (preliminary), last modified October 2, 2026 (read October 4, 2026).
+// Dated; BLS revises it.
+export const blsWeeklyHours = { total: 34.4, retail: 30.6, leisure: 25.5, manufacturing: 40.6 };
 export const blsYearHours = pay({ hours: blsWeeklyHours.total }).paidHours;
 // The IRS's ACA test in hours a year: 30 hours × 52 weeks, and 130 hours × 12 months.
 export const acaWeekly = pay({ hours: 30 }).paidHours;
@@ -84,7 +85,7 @@ export const workHoursGuide: Guide = {
   ctaNote:
     "Enter your pay, the hours you work in a typical week and the weeks you’re paid. Add paid weeks off to see what you earn per hour you actually work.",
   published: "2026-09-27",
-  reviewed: "2026-09-27",
+  reviewed: "2026-10-04",
   image: {
     src: "/images/guides/how-many-work-hours-in-a-year.webp",
     alt: "Twelve cloth-bound notebooks in muted colors standing in a row on a wooden desk, with a plain wall clock, a mug, a closed laptop and the sun rising outside the window.",
@@ -162,7 +163,7 @@ export const workHoursGuide: Guide = {
       heading: "Hours a year on other weekly schedules",
       paragraphs: [
         "Multiply the hours you work in a typical week by the weeks you’re paid for. The second column assumes you’re paid all year; the third takes out two unpaid weeks.",
-        `Average workweeks are shorter than 40 hours. The Bureau of Labor Statistics measured an average workweek of ${blsWeeklyHours.total} hours for all employees on private nonfarm payrolls in August 2026 (a preliminary figure released September 4, 2026, which BLS revises), which is ${count(blsYearHours)} hours over 52 weeks. Averages differ a lot by industry: ${blsWeeklyHours.manufacturing} hours in manufacturing, ${blsWeeklyHours.retail.toFixed(1)} in retail trade and ${blsWeeklyHours.leisure} in leisure and hospitality. They describe groups of jobs, not yours.`,
+        `Average workweeks are shorter than 40 hours. The Bureau of Labor Statistics measured an average workweek of ${blsWeeklyHours.total} hours for all employees on private nonfarm payrolls in September 2026 (a preliminary figure released October 2, 2026, which BLS revises), which is ${count(blsYearHours)} hours over 52 weeks. Averages differ a lot by industry: ${blsWeeklyHours.manufacturing} hours in manufacturing, ${blsWeeklyHours.retail.toFixed(1)} in retail trade and ${blsWeeklyHours.leisure} in leisure and hospitality. They describe groups of jobs, not yours.`,
         `There’s no single federal number of hours that makes a job full time. The Department of Labor says the Fair Labor Standards Act doesn’t define full-time or part-time employment, and that it’s generally for the employer to decide. One tax rule does set a line: for the Affordable Care Act’s employer shared responsibility provisions, the IRS counts an employee as full time who averages at least 30 hours of service a week, or 130 hours a month. Either way that’s ${count(acaWeekly)} hours a year (30 × 52, or 130 × 12), and it applies to that rule only.`,
       ],
       table: {
@@ -232,7 +233,7 @@ export const workHoursGuide: Guide = {
     {
       title: "BLS: Employment Situation, Table B-2 (average weekly hours)",
       url: "https://www.bls.gov/news.release/empsit.t18.htm",
-      context: `Average weekly hours of all employees on private nonfarm payrolls, seasonally adjusted: 34.4 total, 40.5 manufacturing, 30.0 retail trade, 25.4 leisure and hospitality, August 2026 (preliminary; page last modified September 4, 2026); checked ${payGuidesChecked}. Monthly and revised; averages, not a schedule.`,
+      context: `Average weekly hours of all employees on private nonfarm payrolls, seasonally adjusted: 34.4 total, 40.6 manufacturing, 30.6 retail trade, 25.5 leisure and hospitality, September 2026 (preliminary; page last modified October 2, 2026); checked ${payGuidesChecked}. Monthly and revised; averages, not a schedule.`,
     },
     {
       title: "RealCostTools: salary to hourly methodology",

@@ -430,7 +430,7 @@ export const sourceRegistry = [
     used: "Salary to hourly calculator overtime option; pay guides",
     period: "Current page (undated); Fair Labor Standards Act",
     why: "Unless exempt, covered employees get overtime for hours over 40 in a workweek at not less than time and one-half their regular rate; a workweek is a fixed, recurring 168 hours; hours can’t be averaged over two or more weeks; no overtime is required for weekends or holidays as such. Federal rule only; it doesn’t say who is exempt in a given job.",
-    checked: "2026-09-27",
+    checked: "2026-10-04",
   },
   {
     org: "U.S. Department of Labor, Wage and Hour Division",
@@ -439,7 +439,7 @@ export const sourceRegistry = [
     used: "Salary to hourly calculator; hourly-vs-salary and $60,000 guides",
     period: "Current page (undated)",
     why: "Standard salary level of $684 a week ($35,568 a year); $107,432 a year for highly compensated employees; $27.63 an hour for computer employees paid hourly. A salary level is one requirement for exemption, not the whole test.",
-    checked: "2026-09-27",
+    checked: "2026-10-04",
   },
   {
     org: "U.S. Department of Labor, Wage and Hour Division",
@@ -449,7 +449,7 @@ export const sourceRegistry = [
     used: "Hourly-vs-salary and $60,000 guides",
     period: "Revised September 2019",
     why: "To be exempt, employees generally must meet job-duties tests and be paid on a salary basis of at least $684 a week; job titles don’t decide exempt status. General information; the regulations (29 CFR Part 541) govern.",
-    checked: "2026-09-27",
+    checked: "2026-10-04",
   },
   {
     org: "U.S. Department of Labor, Wage and Hour Division",
@@ -458,7 +458,7 @@ export const sourceRegistry = [
     used: "$20-an-hour and hourly-vs-salary guides",
     period: "Federal minimum wage effective July 24, 2009",
     why: "The federal minimum wage is $7.25 an hour; many states have their own minimum wage laws, and employers must comply with both. We don’t list state rates.",
-    checked: "2026-09-27",
+    checked: "2026-10-04",
   },
   {
     org: "U.S. Office of Personnel Management",
@@ -467,7 +467,7 @@ export const sourceRegistry = [
     used: "Salary to hourly methodology; work-hours guide",
     period: "Current fact sheet (undated); 5 U.S.C. 5504(b)",
     why: "Federal employees’ hourly rate is annual basic pay divided by 2,087 hours, the average number of work hours in a calendar year over the 28-year calendar cycle (a 1981 GAO study). A federal pay rule, not a rule for private employers.",
-    checked: "2026-09-27",
+    checked: "2026-10-04",
   },
   {
     org: "U.S. Office of Personnel Management",
@@ -476,7 +476,7 @@ export const sourceRegistry = [
     used: "Work-hours guide",
     period: "2027 and 2028 schedules; 5 U.S.C. 6103",
     why: "Eleven federal holidays on the 2027 schedule, and New Year’s Day 2028 observed on Friday, December 31, 2027, on the 2028 schedule, with the dates most federal employees observe when a holiday falls on a weekend. Private employers set their own paid holidays.",
-    checked: "2026-09-27",
+    checked: "2026-10-04",
   },
   {
     org: "Internal Revenue Service",
@@ -485,7 +485,7 @@ export const sourceRegistry = [
     used: "Salary to hourly calculator (where to estimate tax)",
     period: "Page last reviewed or updated June 27, 2026",
     why: "Estimates the federal income tax an employer should withhold from W-2 pay. We don’t estimate taxes; this is where to do it.",
-    checked: "2026-09-27",
+    checked: "2026-10-04",
   },
   {
     org: "U.S. Department of Labor",
@@ -494,7 +494,7 @@ export const sourceRegistry = [
     used: "Work-hours guide",
     period: "Current page (undated)",
     why: "The FLSA doesn’t define full-time or part-time employment; it is generally for the employer to decide. Says nothing about how many hours a year full-time means.",
-    checked: "2026-09-27",
+    checked: "2026-10-04",
   },
   {
     org: "U.S. Department of Labor",
@@ -503,7 +503,7 @@ export const sourceRegistry = [
     used: "Pay guides (paid weeks and paid time off)",
     period: "Current page (undated)",
     why: "The FLSA doesn’t require payment for time not worked, such as vacations, sick leave or federal or other holidays; these are matters of agreement between employer and employee. Federal rule only.",
-    checked: "2026-09-27",
+    checked: "2026-10-04",
   },
   {
     org: "Internal Revenue Service",
@@ -512,7 +512,7 @@ export const sourceRegistry = [
     used: "Work-hours guide",
     period: "Page last reviewed or updated September 14, 2026",
     why: "For the Affordable Care Act’s employer shared responsibility provisions, a full-time employee averages at least 30 hours of service a week, or 130 hours a month. A definition for that tax rule only, not a general definition of full-time work.",
-    checked: "2026-09-27",
+    checked: "2026-10-04",
   },
   {
     org: "U.S. Bureau of Labor Statistics",
@@ -520,9 +520,9 @@ export const sourceRegistry = [
       "Employment Situation, Table B-2: Average weekly hours of all employees on private nonfarm payrolls",
     url: "https://www.bls.gov/news.release/empsit.t18.htm",
     used: "Work-hours guide",
-    period: "August 2026 (preliminary); page last modified September 4, 2026",
-    why: "Average weekly hours, seasonally adjusted: 34.4 total private, 40.5 manufacturing, 30.0 retail trade, 25.4 leisure and hospitality. Averages for groups of jobs, revised monthly; not anyone’s schedule.",
-    checked: "2026-09-27",
+    period: "September 2026 (preliminary); page last modified October 2, 2026",
+    why: "Average weekly hours, seasonally adjusted: 34.4 total private, 40.6 manufacturing, 30.6 retail trade, 25.5 leisure and hospitality. Averages for groups of jobs, revised monthly; not anyone’s schedule.",
+    checked: "2026-10-04",
   },
   {
     org: "Internal Revenue Service",
@@ -531,7 +531,7 @@ export const sourceRegistry = [
     used: "Hourly-vs-salary guide",
     period: "2026 edition, section 5 (Wages and Other Compensation)",
     why: "Wages subject to federal employment taxes include all pay for services, including salaries, and it doesn’t matter how the pay is measured or made. Supports that pay type alone doesn’t change the tax; not a tax estimate.",
-    checked: "2026-09-27",
+    checked: "2026-10-04",
   },
   {
     org: "Internal Revenue Service",
@@ -540,7 +540,7 @@ export const sourceRegistry = [
     used: "$20-an-hour and hourly-vs-salary guides",
     period: "Page last reviewed or updated September 10, 2026",
     why: "Qualified overtime compensation above the regular rate may be deducted; up to $12,500 ($25,000 filing jointly); phases out above $150,000 MAGI ($300,000 jointly). Not applied in any calculation.",
-    checked: "2026-09-27",
+    checked: "2026-10-04",
   },
   {
     org: "Internal Revenue Service",
@@ -550,7 +550,7 @@ export const sourceRegistry = [
     used: "$20-an-hour and hourly-vs-salary guides",
     period: "News release IR-2026-10, January 2026; tax years 2025 through 2028",
     why: "For tax years 2025 through 2028, the amount above the regular rate (generally the half of time and a half) may be deducted. A temporary rule; revisit before 2029.",
-    checked: "2026-09-27",
+    checked: "2026-10-04",
   },
 ];
 export const toolContent: Record<

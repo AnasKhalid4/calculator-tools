@@ -54,7 +54,7 @@ describe("week-02 guides", () => {
         g === hourlyVsSalaryGuide ? 1671 : 1672,
         941,
       ]);
-      expect(g.reviewed).toBe("2026-09-27");
+      expect(g.reviewed).toBe("2026-10-04");
       expect(text(g)).toMatch(/AI-assisted research and drafting/);
       expect(text(g)).not.toMatch(/coming soon|TODO|TBD|placeholder|lorem/i);
       for (const s of g.sections) {
@@ -110,10 +110,10 @@ describe("week-02 guides", () => {
     const t = text(workHoursGuide);
     expect(t).toContain("Either way that’s 1,560 hours a year (30 × 52, or 130 × 12)");
     expect(t).toContain(
-      "an average workweek of 34.4 hours for all employees on private nonfarm payrolls in August 2026 (a preliminary figure released September 4, 2026, which BLS revises), which is 1,788.8 hours over 52 weeks",
+      "an average workweek of 34.4 hours for all employees on private nonfarm payrolls in September 2026 (a preliminary figure released October 2, 2026, which BLS revises), which is 1,788.8 hours over 52 weeks",
     );
     expect(34.4 * 52).toBeCloseTo(1788.8, 9);
-    expect(t).toContain("40.5 hours in manufacturing, 30.0 in retail trade and 25.4 in leisure");
+    expect(t).toContain("40.6 hours in manufacturing, 30.6 in retail trade and 25.5 in leisure");
     expect(t).toContain("12 federal holiday dates fall on 2027 weekdays");
     expect(t).not.toMatch(/every online pay calculator/);
     expect(workHoursGuide.description).toContain("261 weekdays (2,088 hours)");
@@ -290,7 +290,7 @@ describe("salary to hourly tool page", () => {
       "https://www.opm.gov/policy-data-oversight/pay-leave/pay-administration/fact-sheets/computing-hourly-rates-of-pay-using-the-2087-hour-divisor/",
       "https://www.irs.gov/individuals/tax-withholding-estimator",
     ]);
-    expect(sourceRegistry.slice(44).every((s) => s.checked === "2026-09-27")).toBe(true);
+    expect(sourceRegistry.slice(44).every((s) => s.checked === "2026-10-04")).toBe(true);
     expect(sourceRegistry).toHaveLength(58);
     expect(sourceRegistry.slice(54).map((x) => x.url)).toEqual([
       "https://www.bls.gov/news.release/empsit.t18.htm",

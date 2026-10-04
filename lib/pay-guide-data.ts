@@ -26,4 +26,4 @@ export const count = (n: number, digits = 2) =>
   new Intl.NumberFormat("en-US", { maximumFractionDigits: digits }).format(n);
 
 /** Date the pay guides' sources and calculations were checked (U.S. date). */
-export const payGuidesChecked = "September 27, 2026";
+export const payGuidesChecked = "October 4, 2026";
