@@ -227,6 +227,19 @@ h3 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-bottom: 1px solid var(--foreground);
 }
+.tool-group + .tool-group {
+  margin-top: 36px;
+}
+.tool-group-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--foreground);
+  scroll-margin-top: 90px;
+}
 .tool-tile {
   padding: 28px 25px 27px 0;
   display: flex;
@@ -255,7 +268,7 @@ h3 {
   font-size: 10px;
   letter-spacing: 0.07em;
 }
-.tool-tile h2 {
+.tool-tile .tile-title {
   font-size: 1.5rem;
   line-height: 1.15;
   max-width: 210px;
@@ -426,7 +439,7 @@ h3 {
   .tool-tile:nth-child(4) {
     border-top: 1px solid var(--border);
   }
-  .tool-tile h2 {
+  .tool-tile .tile-title {
     max-width: none;
     min-height: 0;
   }
@@ -514,7 +527,7 @@ h3 {
   .tool-tile:nth-child(even) {
     padding-right: 0 !important;
   }
-  .tool-tile h2 {
+  .tool-tile .tile-title {
     font-size: 1.2rem;
     min-height: 45px;
   }
@@ -584,7 +597,7 @@ h3 {
     border-left: 0 !important;
     border-top: 1px solid var(--border);
   }
-  .tool-tile h2 {
+  .tool-tile .tile-title {
     min-height: 0;
   }
   .tile-question {
@@ -1413,8 +1426,14 @@ h3 {
   min-width: 176px;
   justify-content: space-between;
 }
-.guide-grid h2 {
+.guide-grid h3 {
   font-size: 1.6rem;
+}
+.guide-group + .guide-group {
+  margin-top: 40px;
+}
+.guide-group .tool-group-title {
+  margin-bottom: 8px;
 }
 .guide-grid p {
   margin-block: 18px;

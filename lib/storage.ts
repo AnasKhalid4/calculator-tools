@@ -11,7 +11,7 @@ export type SavedScenario = {
 };
 const scenarioSchema = z.object({
   id: z.string().min(1).max(100),
-  tool: z.enum(["car", "rent", "electricity", "commute"]),
+  tool: z.enum(["car", "rent", "electricity", "commute", "trip"]),
   name: z.string().trim().min(1).max(80),
   createdAt: z.iso.datetime(),
   input: z.unknown(),
@@ -29,7 +29,11 @@ export function decodeScenarios(raw: string | null): SavedScenario[] {
     return p.data.scenarios.flatMap((item) => {
       const s = scenarioSchema.safeParse(item);
       if (!s.success) return [];
-      const i = schemas[s.data.tool].safeParse(s.data.input);
+      // Tools added from week 01 on validate their own saved inputs in their calculator, so
+      // their schemas stay out of this shared module.
+      const schema = s.data.tool in schemas ? schemas[s.data.tool as keyof typeof schemas] : null;
+      if (!schema) return [s.data];
+      const i = schema.safeParse(s.data.input);
       return i.success ? [{ ...s.data, input: i.data }] : [];
     });
   } catch {

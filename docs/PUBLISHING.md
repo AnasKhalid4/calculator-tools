@@ -1,72 +1,128 @@
-# Publishing a week — plain steps for the owner
+# Publishing a week — one command, no Claude needed
 
-You publish; Claude never does. Each week is one branch, merged in order.
+Owner decision, 27 Sep 2026: publishing is plain terminal commands. No Claude, no schedule, no
+GitHub Actions needed.
 
-## Before a week can go live
+## The command
 
-Start a Claude session with **"SHIP DAY week NN"**. That session:
+Open a terminal in the project folder. Switch to the week's branch (it carries the newest copy of
+the script), then publish:
 
-1. merges the latest production into the week branch and fixes any conflicts,
-2. re-checks the week's time-sensitive data (for example the weekly EIA gas price) and refreshes
-   it if a newer release is out,
-3. confirms the images exist,
-4. then tells you: **Ready. Run: `npm run publish:week -- NN`**.
-
-## Publishing
-
-In a terminal in the project folder, on any branch, with no uncommitted changes to tracked files:
+```bash
+git switch content/week-NN-<slug>
+```
 
 ```bash
 npm run publish:week -- NN
 ```
 
-The script:
+For example, `npm run publish:week -- 01`. Once week 01 is live, `main` has the script too, so the
+command works from any branch.
 
-1. checks the working tree is clean, production (`main`) equals GitHub, the week branch exists and
-   isn't merged, and the previous week is published;
-2. stops with "Run SHIP DAY for week NN first" if data is stale or an image is missing;
-3. merges the week branch into `main` (message "Publish week NN: <tool>");
-4. sets today's date (New York time) on the week's own pages only;
-5. runs every check and the production build (several minutes) — if anything fails, it puts
-   `main` back exactly as it was and tells you what failed;
-6. shows a summary and asks **"Push to production? (y/N)"**. Type `y` to publish. Anything else
-   puts `main` back and pushes nothing.
+It does everything, in this order, and stops at the first problem:
 
-After `y`, Vercel deploys from GitHub as usual, and the script tags the release
-`published/week-NN`.
+1. **Checks:**
+   - no uncommitted changes to tracked files;
+   - your `main` equals GitHub's;
+   - the week branch exists and isn't published yet;
+   - the previous week is published.
+2. **Data and images:** the week's time-sensitive data (for example the weekly EIA gas price) is
+   still current, and every image exists. Otherwise: *"Run SHIP DAY for week NN first."*
+   Nothing is changed.
+3. **Merge:** the week branch goes into `main`.
+4. **Date:** today's New York date goes on the week's own pages only.
+5. **Verify:** TypeScript, oxlint, the app tests, the SEO tests, source freshness, the
+   production build, and a crawl of the built site. This takes several minutes. **If anything
+   fails, `main` is put back exactly as it was and nothing is pushed.**
+6. **Ask** "Push to production? (y/N)". Type `y` and press Enter. Vercel deploys from GitHub,
+   and the week is tagged `published/week-NN`.
+7. **Live check:** it waits up to 15 minutes for the new pages to appear on
+   realcosttools.online, then checks each one (page loads, canonical, indexable, sitemap,
+   images).
 
-Then tell the SHIP DAY session **"published"**. It checks every new URL on the live site and asks
-before requesting indexing in Search Console.
+When it prints "Week NN is live and checks out", you're done. Request Indexing in Search Console
+for the printed URLs, by hand.
 
-## Other commands
-
-```bash
-npm run publish:week -- status
-```
-
-Shows every week: planned, in progress, ready or published (with date).
+## Useful extras
 
 ```bash
 npm run publish:week -- NN --dry-run
 ```
 
-Shows what would happen (merge, date changes, checks, URLs) and changes nothing.
+Shows exactly what would happen and changes nothing. Run it first if you're unsure.
 
-`--force` skips only the "previous week is published" check. Use it only when you have decided to
-publish out of order.
+```bash
+npm run publish:week -- status
+```
 
-## If something goes wrong
+Lists every week: planned, in progress, ready or published (with date).
 
-- **"Merge conflict. Run SHIP DAY…"** — start a SHIP DAY session for that week; it merges
-  production into the week branch first.
-- **"Local main and origin/main differ"** — someone committed or pushed outside this flow. Ask a
-  session to look before publishing.
-- **A check failed** — nothing was pushed and `main` is unchanged. Ask a session to fix the week
-  branch.
-- **Push failed after "y"** — the merge and date commits are on your local `main` and nothing
-  reached GitHub. The script prints the three exact commands to run (push, tag, push the tag)
-  once the network or login issue is fixed. Use them as printed: the tag message ends with the
-  publish date, which `status` reads.
+## If it stops
 
-The script is tested end to end in a throwaway copy (`npm run test:publish`); it never touches
-GitHub during tests.
+- **"Run SHIP DAY for week NN first"**: some data is out of date or an image is missing. Nothing
+  was changed. The data has to be refreshed from its official source on the week branch (a
+  Claude session does this), or the image added, before this week can go live. The command
+  won't publish outdated numbers.
+- **"Check failed: …"**: a test or the build failed. `main` is unchanged and nothing was pushed.
+  The week branch needs a fix.
+- **"Merge conflict"**: production changed in a way that clashes with the week branch. The
+  branch needs production merged in first (SHIP DAY).
+- **"Local main and origin/main differ"**: run `git switch main`, then `git pull --ff-only`, and
+  try again.
+- **"Push failed"**: nothing reached GitHub. The script prints the three exact commands to run
+  once your connection or login works.
+- **"Week NN WAS PUBLISHED, but the live check found a problem"**: the site is live but
+  something looks wrong, or Vercel hasn't deployed yet. Look at the listed pages in your browser
+  and check the Vercel dashboard. Don't run the command again for this week; it is already
+  published.
+
+## Dates to know
+
+- **23 Oct 2026:** EIA's next electricity release is due, and the electricity calculator's data
+  becomes stale that day. From then, **every** publish stops at the source-freshness check until
+  that data is refreshed (`data/eia-residential-electricity-rates.json`, a Claude session or an
+  EIA API key). There is no API key; the owner chose not to register one on 27 Sep 2026.
+- Weeks with weekly data (week 01, EIA gas price) go stale on EIA's next release date, a Tuesday
+  (a Wednesday after a federal holiday, for example 14 Oct 2026). The last safe publish day is the
+  Monday before it (New York date). `npm run publish:week -- NN --dry-run` shows the date.
+
+## If the gas price has gone stale (week 01)
+
+EIA publishes a new weekly gasoline price every Tuesday at about 10:00 a.m. Eastern. After that,
+publishing week 01 stops with "Run SHIP DAY for week 01 first". A Claude SHIP DAY session is the
+normal fix. Without one, you can refresh the price yourself; this reads EIA's public page (no API
+key), checks it and rewrites `data/eia-gasoline-weekly.json`:
+
+```bash
+git switch content/week-01-trip-gas-cost
+```
+
+```bash
+npm run update:gas
+```
+
+Then, if it says "Wrote data/eia-gasoline-weekly.json", run the checks and commit the new price:
+
+```bash
+npm test
+```
+
+```bash
+git commit -am "Refresh EIA weekly gasoline price"
+```
+
+If `npm test` fails or `update:gas` stops with a message, don't publish; the week needs a session.
+The calculator and its FAQs follow the new price automatically; the guides keep their dated
+21 Sep 2026 figures, which say so. (The GitHub "request" path would refuse this, because the gate
+record predates the commit; the plain `npm run publish:week -- 01` doesn't need the record.)
+
+## Optional: publishing through GitHub Actions
+
+`npm run publish:week -- request NN` pushes a `publish-request/week-NN` tag, and the "Publish week"
+workflow (`.github/workflows/publish-week.yml`) does the same steps on GitHub. It needs the gate
+record `docs/releases/week-NN-gate.json` that a Claude build session writes (format:
+`docs/releases/README.md`). It has never run on GitHub. The one command above doesn't need any
+of this.
+
+The script is tested end to end in a throwaway copy (`npm run test:publish`). The tests never
+touch GitHub.

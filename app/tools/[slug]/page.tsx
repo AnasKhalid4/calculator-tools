@@ -2,13 +2,15 @@ import { AdSlot } from "@/components/ad-slot";
 import Link from "next/link";
 import { RelatedToolLink } from "@/components/related-tool-link";
 import { notFound } from "next/navigation";
-import { tools } from "@/lib/catalog";
+import { tools, longDate } from "@/lib/catalog";
 import { toolContent, sourceRegistry } from "@/lib/content";
 import { pageMetadata, siteOrigin, JsonLd } from "@/lib/seo";
 import { defaults } from "@/lib/defaults";
 import { resultFor, money } from "@/lib/results";
 import { calculateCar } from "@/lib/calculations/car";
 import { Calculator } from "@/components/calculator/calculator";
+import { TripCalculator } from "@/components/calculator/trip-calculator";
+import { tripResult, tripToolDefault } from "@/lib/trip-tool";
 import { TrustRow, ToolIcon, Arrow } from "@/components/brand";
 import { searchContent } from "@/lib/search-content";
 import { CostExamples } from "@/components/cost-examples";
@@ -29,7 +31,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   if (!t) notFound();
   const content = toolContent[t.id],
     search = searchContent[t.id],
-    example = resultFor(t.id, defaults[t.id]),
+    example = t.id === "trip" ? tripResult(tripToolDefault) : resultFor(t.id, defaults[t.id]),
     related = tools.find((x) => x.id === content.related)!,
     guide = guideForTool(t.id);
   // Repair-cost-over-time figures come from the same engine as the interactive result.
@@ -64,7 +66,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         <a href="#questions">Common questions</a>
       </nav>
       <div id="calculator" tabIndex={-1}>
-        <Calculator id={t.id} key={t.id} />
+        {t.id === "trip" ? <TripCalculator key={t.id} /> : <Calculator id={t.id} key={t.id} />}
       </div>
       <div className="tool-reading">
         <article>
@@ -192,7 +194,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             ))}
           </div>
           <p className="review-date">
-            Methodology reviewed September {t.id === "car" ? "8" : "5"}, 2026.{" "}
+            Methodology reviewed {longDate(t.methodologyReviewed)}.{" "}
             <Link href={"/methodology/" + t.methodology}>{t.title} methodology</Link> ·{" "}
             <Link href="/corrections-policy">Report a correction</Link>
           </p>
@@ -204,6 +206,28 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             <Link className="text-link" href={`/guides/${guide.slug}`}>
               Read the worked guide <Arrow />
             </Link>
+            {t.id === "trip" &&
+              [
+                [
+                  "/guides/cost-to-drive-across-the-country",
+                  "Price the gas for a cross-country drive",
+                ],
+                ["/guides/drive-or-fly-cost", "Compare driving with flying, per person"],
+                ["/guides/does-driving-slower-save-gas", "See what driving slower saves in gas"],
+              ].map(([href, label]) => (
+                <p key={href}>
+                  <Link className="text-link" href={href}>
+                    {label} <Arrow />
+                  </Link>
+                </p>
+              ))}
+            {(t.id === "commute" || t.id === "car") && (
+              <p>
+                <Link className="text-link" href="/tools/trip-gas-cost">
+                  Taking a road trip instead? Split its gas cost per person <Arrow />
+                </Link>
+              </p>
+            )}
             {t.id === "car" && (
               <p>
                 <Link className="text-link" href="/guides/transmission-replacement-cost">

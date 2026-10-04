@@ -1,4 +1,13 @@
 export const reviewed = "2026-09-05";
+// The four parts of life the tools cover, in the order the site shows them. Each tool keeps a
+// permanent number in launch order (docs/PROJECT_MEMORY.md, "Plan for 12 tools"); never renumber.
+export const toolGroups = [
+  { id: "car-driving", title: "Car & driving" },
+  { id: "housing-rent", title: "Housing & rent" },
+  { id: "home-energy", title: "Home energy" },
+  { id: "work-pay", title: "Work & pay" },
+] as const;
+export type ToolGroupId = (typeof toolGroups)[number]["id"];
 export const tools = [
   {
     id: "car",
@@ -12,6 +21,9 @@ export const tools = [
     action: "Compare my options",
     unit: "Ownership, over time",
     methodology: "car-repair-vs-replace",
+    group: "car-driving",
+    methodologyVersion: "1.1",
+    methodologyReviewed: "2026-09-08",
   },
   {
     id: "rent",
@@ -25,6 +37,9 @@ export const tools = [
     action: "Plan my move",
     unit: "Monthly budget + upfront cash",
     methodology: "rent-affordability",
+    group: "housing-rent",
+    methodologyVersion: "1.0",
+    methodologyReviewed: "2026-09-05",
   },
   {
     id: "electricity",
@@ -38,6 +53,9 @@ export const tools = [
     action: "Check my energy costs",
     unit: "One appliance or the whole home",
     methodology: "appliance-electricity",
+    group: "home-energy",
+    methodologyVersion: "1.0",
+    methodologyReviewed: "2026-09-05",
   },
   {
     id: "commute",
@@ -51,6 +69,33 @@ export const tools = [
     action: "Calculate my commute",
     unit: "Cash, time + hybrid schedules",
     methodology: "commute",
+    group: "work-pay",
+    methodologyVersion: "1.0",
+    methodologyReviewed: "2026-09-05",
+  },
+  {
+    id: "trip",
+    slug: "trip-gas-cost",
+    number: "05",
+    category: "YOUR TRIP",
+    title: "Trip gas cost",
+    question: "What will the drive cost in gas?",
+    description:
+      "Turn miles, MPG and a dated gas price into the trip’s fuel cost, then split it between everyone in the car.",
+    action: "Price my trip",
+    unit: "One trip, split per person",
+    methodology: "trip-gas-cost",
+    group: "car-driving",
+    methodologyVersion: "1.0",
+    methodologyReviewed: "2026-09-27",
   },
 ] as const;
 export type ToolId = (typeof tools)[number]["id"];
+// The four calculators that share lib/results.ts, lib/defaults.ts and lib/validation/schemas.ts.
+// Tools added from week 01 on bring their own engine, defaults and schema, loaded only on their page.
+export type CoreToolId = Exclude<ToolId, "trip">;
+export const toolsInGroup = (group: ToolGroupId) => tools.filter((t) => t.group === group);
+export const longDate = (iso: string) =>
+  new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(
+    new Date(iso + "T12:00:00Z"),
+  );

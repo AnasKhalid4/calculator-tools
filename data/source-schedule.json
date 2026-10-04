@@ -16,6 +16,17 @@
         "2026-06": { "nextRelease": "2026-09-24", "checked": "2026-09-26" },
         "2026-07": { "nextRelease": "2026-10-23", "checked": "2026-09-26" }
       }
+    },
+    {
+      "id": "eia-gasoline-weekly",
+      "name": "EIA Gasoline and Diesel Fuel Update, regular gasoline (weekly)",
+      "file": "data/eia-gasoline-weekly.json",
+      "periodField": "sourcePeriod",
+      "releasedField": "lastUpdated",
+      "cadence": "weekly (Monday prices, published Tuesday about 10:00 a.m. Eastern; Wednesday after federal holidays)",
+      "maxAgeDays": 10,
+      "scheduleSource": "https://www.eia.gov/petroleum/gasdiesel/ (\"Next Release Date\" beside \"Gasoline Release Date\")",
+      "nextReleaseField": "nextRelease"
     }
   ]
 }

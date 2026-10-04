@@ -42,6 +42,7 @@ export function Field({
   onChange,
   onBlur,
   path,
+  describedBy,
 }: {
   spec: FieldSpec;
   value: unknown;
@@ -50,6 +51,8 @@ export function Field({
   onBlur?: () => void;
   /** Validation path this input answers to; defaults to the spec key. */
   path?: string;
+  /** Id of another element that describes this input, such as a source note. */
+  describedBy?: string;
 }) {
   const id = useId(),
     s = spec;
@@ -75,7 +78,7 @@ export function Field({
           name={s.key}
           data-field={path ?? s.key}
           type={s.type ?? "number"}
-          inputMode={s.type ? "text" : "decimal"}
+          inputMode={s.type ? "text" : s.step === "1" ? "numeric" : "decimal"}
           value={
             value === null
               ? ""
@@ -89,7 +92,10 @@ export function Field({
           onChange={(e) => onChange(e.target.value)}
           onBlur={onBlur}
           aria-invalid={Boolean(error)}
-          aria-describedby={s.hint || error ? id + "-help" : undefined}
+          aria-describedby={
+            [s.hint || error ? id + "-help" : "", describedBy ?? ""].filter(Boolean).join(" ") ||
+            undefined
+          }
         />
         {s.unit && (
           <span className="field-unit" aria-hidden="true">

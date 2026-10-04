@@ -1,9 +1,10 @@
 import { commuteSchema, type CommuteInput } from "../validation/schemas";
 import { D } from "./shared";
+import { fuelCost } from "./fuel";
 export function commuteScenario(d: CommuteInput, days: number) {
   const officeDays = new D(days).mul(d.weeks),
     miles = new D(d.distance).mul(2).mul(officeDays),
-    fuel = miles.div(d.mpg).mul(d.gas),
+    fuel = fuelCost(miles, d.mpg, d.gas),
     parking = officeDays.mul(d.parking),
     tolls = officeDays.mul(d.tolls),
     wear = miles.mul(d.wear);

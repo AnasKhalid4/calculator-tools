@@ -7,6 +7,11 @@ import { calculateElectricity } from "./calculations/electricity";
 import { rtoGuideInput } from "./five-day-rto-guide";
 import { D } from "./calculations/shared";
 import { spaceHeaterInput } from "./space-heater-guide";
+import { gasMoneyWeekend } from "./gas-money-guide";
+import { i80 } from "./cross-country-guide";
+import { flyDrive } from "./drive-or-fly-guide";
+import { speedRows } from "./driving-speed-guide";
+import { guideGas } from "./trip-guide-data";
 
 // These are illustrative inputs, not averages or personal recommendations.
 export const rentGuideInput = {
@@ -39,9 +44,81 @@ const currency = (n: number) =>
     maximumFractionDigits: 2,
   }).format(n);
 
-export function guideExample(
-  id: ToolId | "commuter-benefit" | "electricity-rates" | "five-day-rto" | "space-heater",
-) {
+export type GuideExampleId =
+  | ToolId
+  | "commuter-benefit"
+  | "electricity-rates"
+  | "five-day-rto"
+  | "space-heater"
+  | "trip-gas-money"
+  | "trip-cross-country"
+  | "trip-drive-fly"
+  | "trip-speed";
+const gallonPrice = `$${guideGas.us.toFixed(3)} a gallon (EIA U.S. average, week of ${guideGas.week})`;
+export function guideExample(id: GuideExampleId) {
+  if (id === "trip-gas-money" || id === "trip") {
+    const r = gasMoneyWeekend;
+    return {
+      caption: `Weekend round trip: 120 miles each way, 30 MPG, ${gallonPrice}`,
+      rows: [
+        ["Miles driven", `${r.miles} miles`],
+        ["Gallons", `${r.gallons} gallons`],
+        ["Gas for the car", currency(r.fuel)],
+        ["Each of 3, driver included", currency(r.shares[2].everyone!)],
+        ["Each of 2 passengers, driver not paying", currency(r.shares[2].passengers!)],
+      ],
+      notes: [
+        "Authored example inputs, not a typical trip. Shares are rounded to the cent. Tolls and parking would be added to the gas before splitting.",
+      ],
+    };
+  }
+  if (id === "trip-cross-country") {
+    return {
+      caption: `I-80 end to end: 2,891.59 miles one way, 25 MPG, ${gallonPrice}`,
+      rows: [
+        [
+          "Gallons",
+          `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(i80.gallons)} gallons`,
+        ],
+        ["Gas for the car", currency(i80.fuel)],
+        ["Each of 2 people", currency(i80.shares[1].everyone!)],
+        ["Gas cost per mile", "$" + i80.costPerMile.toFixed(3)],
+      ],
+      notes: [
+        "Route length from FHWA; the car’s MPG is an example. Lodging, food, tolls and wear are not included.",
+      ],
+    };
+  }
+  if (id === "trip-drive-fly") {
+    const r = flyDrive;
+    return {
+      caption: `1,200-mile round trip (600 miles each way), 30 MPG, ${gallonPrice}`,
+      rows: [
+        ["Gallons", `${r.gallons} gallons`],
+        ["Gas for the car", currency(r.fuel)],
+        ["Gas per person, 4 travelers", currency(r.shares[3].everyone!)],
+        ["Gas cost per mile", "$" + r.costPerMile.toFixed(3)],
+      ],
+      notes: [
+        "Authored example drive. Compare the per-person gas with the fares for your route, and add the costs each option leaves out.",
+      ],
+    };
+  }
+  if (id === "trip-speed") {
+    const [, , at65, at75] = speedRows;
+    return {
+      caption: `500 miles at DOE’s modeled 38 MPG (65 mph) and 32 MPG (75 mph), ${gallonPrice}`,
+      rows: [
+        ["Gas at 65 mph", currency(at65.r.fuel)],
+        ["Gas at 75 mph", currency(at75.r.fuel)],
+        ["Extra gas for driving 75", currency(at75.r.fuel - at65.r.fuel)],
+        ["Time saved", `${Math.round(at65.minutes - at75.minutes)} minutes`],
+      ],
+      notes: [
+        "MPG by speed is modeled for one midsize gasoline car; use your own car’s MPG in the calculator.",
+      ],
+    };
+  }
   if (id === "space-heater") {
     const r = calculateElectricity(spaceHeaterInput);
     return {

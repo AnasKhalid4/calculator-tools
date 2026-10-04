@@ -2,17 +2,10 @@ import { calculateCar } from "./calculations/car";
 import { calculateRent } from "./calculations/rent";
 import { calculateElectricity } from "./calculations/electricity";
 import { calculateCommute } from "./calculations/commute";
-import type { ToolId } from "./catalog";
+import type { CoreToolId } from "./catalog";
 import { schemas } from "./validation/schemas";
-export const money = (n: number, digits = 0) =>
-  new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  }).format(Object.is(n, -0) ? 0 : n);
-export const number = (n: number, digits = 1) =>
-  new Intl.NumberFormat("en-US", { maximumFractionDigits: digits }).format(n);
+import { money, number } from "./format";
+export { money, number };
 export type Metric = { label: string; value: string };
 export type ResultView = {
   primary: number | null;
@@ -26,7 +19,14 @@ export type ResultView = {
   warnings: string[];
   insightTitle: string;
   insights: Metric[];
-  table?: { caption: string; headers: string[]; rows: string[][]; selected?: number };
+  table?: {
+    caption: string;
+    headers: string[];
+    rows: string[][];
+    selected?: number;
+    /** Added after the selected row's first cell. */
+    selectedNote?: string;
+  };
   comparisonValue: number | null;
   comparisonLabel: string;
 };
@@ -43,7 +43,7 @@ export function resultSummary(title: string, result: ResultView, example: boolea
       : `${result.label}: ${money(result.primary, 2)} ${result.unit}`;
   return `${title}\n${headline}\n${result.interpretation}\n${result.metrics.map((metric) => metric.label + ": " + metric.value).join("\n")}\nPlanning estimate. Review the inputs, assumptions, and methodology. ${example ? "Illustrative example." : ""}`;
 }
-export function resultFor(id: ToolId, input: unknown): ResultView {
+export function resultFor(id: CoreToolId, input: unknown): ResultView {
   if (id === "car") {
     const d = schemas.car.parse(input),
       r = calculateCar(d),

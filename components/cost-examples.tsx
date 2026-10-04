@@ -6,6 +6,8 @@ import { calculateRent } from "@/lib/calculations/rent";
 import { calculateAppliance } from "@/lib/calculations/electricity";
 import { calculateCommute } from "@/lib/calculations/commute";
 import { money, number } from "@/lib/results";
+import { calculateTrip } from "@/lib/calculations/trip";
+import { tripToolDefault, usGas, gasWeek, perGallon } from "@/lib/trip-tool";
 
 function ExampleTable({
   caption,
@@ -44,6 +46,36 @@ function ExampleTable({
 
 // Server-rendered illustrations share the interactive tools' production engines.
 export function CostExamples({ id }: { id: ToolId }) {
+  if (id === "trip") {
+    const mpgs = [25, 30, 40];
+    const rows = [100, 250, 500].map((distance) => [
+      `${number(distance)} miles each way`,
+      ...mpgs.map((mpg) => money(calculateTrip({ ...tripToolDefault, distance, mpg }).fuel, 2)),
+    ]);
+    const weekend = calculateTrip({ ...tripToolDefault, distance: 150, people: 4 });
+    return (
+      <section className="cost-examples">
+        <h3>How much gas does a round trip cost?</h3>
+        <p>
+          Round-trip gas at EIA’s U.S. average of {perGallon(usGas.value)} a gallon for the week of{" "}
+          {gasWeek}, the price this calculator opens on. Distances and MPG are examples, not typical
+          trips.
+        </p>
+        <ExampleTable
+          caption={`Round-trip gas cost by distance and fuel economy at ${perGallon(usGas.value)} a gallon`}
+          headers={["Trip", ...mpgs.map((mpg) => `At ${mpg} MPG`)]}
+          rows={rows}
+        />
+        <h3>Splitting the gas</h3>
+        <p>
+          A 150-mile-each-way round trip at 30 MPG uses {number(weekend.gallons, 1)} gallons, or{" "}
+          {money(weekend.fuel, 2)} at that price. Four people splitting it, driver included, pay{" "}
+          <strong>{money(weekend.shares[3].everyone!, 2)}</strong> each; if the three passengers
+          cover it, each pays <strong>{money(weekend.shares[3].passengers!, 2)}</strong>.
+        </p>
+      </section>
+    );
+  }
   if (id === "car") {
     const rows = [1500, 3000, 5000].map((repair) => {
       const result = calculateCar({ ...carDefault, repair });

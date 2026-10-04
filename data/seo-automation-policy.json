@@ -71,6 +71,19 @@
       }
     },
     {
+      "path": "/tools/trip-gas-cost",
+      "variantId": "road-trip-per-person-v1",
+      "queryPattern": "\b(road trip|split|per person|gas money)\b",
+      "before": {
+        "title": "Gas Calculator for Trips | Split the Cost Per Person",
+        "description": "Type the miles, your MPG and who’s riding. A 500-mile drive at 30 MPG burns 16.7 gallons; price it at EIA’s weekly gas average and split it per person."
+      },
+      "after": {
+        "title": "Road Trip Gas Calculator | Cost and Each Person’s Share",
+        "description": "Enter the miles, your car’s MPG and a dated EIA gas price. See the trip’s gas cost and each person’s share, with or without the driver paying."
+      }
+    },
+    {
       "path": "/methodology"
     },
     {
@@ -84,6 +97,9 @@
     },
     {
       "path": "/methodology/commute"
+    },
+    {
+      "path": "/methodology/trip-gas-cost"
     },
     {
       "path": "/sources"
