@@ -165,7 +165,7 @@ evidence on the pages.
 | `/tools/trip-gas-cost`, "Gas calculator for trips: cost and each person's share" | gas calculator for trip (22,200) | Top 3: fueleconomy.gov (vehicle first, map), calculator.net (no round trip, no split, undated price), AAA (preset cities, integer MPG, one city's price for the whole trip, no split). Ours: typed miles, round trip, decimal MPG with where-to-find help, a dated EIA price for the U.S. or 28 areas, a per-person split with and without the driver, tolls/parking, miles per $20, show-the-math, phone-first, no account. |
 | `/guides/how-much-gas-money-to-give` | how much gas money should i give (140; +170 for "…to drive 4 hours") | Top 3 are a Reddit thread, a calculator page and Quora: opinions without numbers. Ours answers with a worked number, converts hours to miles, shows both splits side by side for 2–5 people, handles tolls, and explains why the IRS rate is a different question (IRS 2026 rates cited). |
 | `/guides/cost-to-drive-across-the-country` | how much does it cost to drive across the country (210) | Top 3: AAA's calculator (preset cities), a Reddit thread, fueleconomy.gov's calculator. Ours: official FHWA lengths for I-80/I-40/I-10, a route × MPG gas table, the same week's regional price spread (Gulf $3.972 → West Coast $5.600), I-80 priced state by state from FHWA miles and EIA regional averages ($536.87 vs $517.94 at the U.S. average; California and Ohio at their own EIA averages), both splits, and what gas leaves out. |
-| `/guides/drive-or-fly-cost` | is it cheaper to drive or fly (720) | Top 3: Reddit, travelmath's calculator, AAA Club Alliance advice. Ours gives the gas-only verdict first (one BTS average fare buys gas for about 1,790 miles each way in a 30-MPG car; two buy more than I-80 end to end), uses BTS's Q2 2026 fares (released 25 Sep 2026) against engine-computed gas for 1–5 travelers, and lists what each side leaves out, with a checklist to compare real fares. |
+| `/guides/drive-or-fly-cost` | is it cheaper to drive or fly (720) | Top 3: Reddit, travelmath's calculator, AAA Club Alliance advice. Ours gives the gas-only verdict first (one BTS average fare buys gas for about 1,840 miles each way in a 30-MPG car; two buy more than I-80 end to end), uses BTS's Q2 2026 fares (revised release dated 29 Sep 2026) against engine-computed gas for 1–5 travelers, and lists what each side leaves out, with a checklist to compare real fares. |
 | `/guides/does-driving-slower-save-gas` | does driving slower save gas (480) | Top 3: Reddit ELI5, freeway.com, carparts.com: general tips. Ours puts dollars and minutes on 55/65/75 mph from DOE's model (500 miles: $11.05 more gas to save 61.5 minutes at 75 vs 65), the note that below 55 mph slower stops saving, the cost per hour saved, FuelEconomy.gov's 7–14% range for your own car, and other road-trip gas effects with sources. |
 
 Considered and dropped: U-Haul gas (brand owns page 1; no EPA rating for trucks; off-season),
@@ -182,8 +182,8 @@ its FAQ instead of a thin page). Backlog `commute-cost-per-year` stays in the co
   (`reports/week01/fp-before.json` vs `fp-after.json`, ignored folder) plus the golden tests.
 - Sources quoted on the pages: EIA weekly gasoline (week of 21 Sep 2026: U.S. 4.478; West Coast
   5.600; California 6.003; Rocky Mountain 4.510; Midwest 4.386; East Coast 4.285; Gulf Coast
-  3.972), FHWA Table 1 (I-80 2,891.59; I-40 2,552.90; I-10 2,457.62 mi; I-80 state miles), EIA's states-by-region map, BTS Q2 2026 fares ($436;
-  round trip $535; one-way $307), AFDC 10312 / ORNL TEDB #39 Table 4.33 (43/45/38/32 MPG at
+  3.972), FHWA Table 1 (I-80 2,891.59; I-40 2,552.90; I-10 2,457.62 mi; I-80 state miles), EIA's states-by-region map, BTS Q2 2026 fares ($445;
+  round trip $549; one-way $312 — revised by BTS on 29 Sep 2026, see "Audit, 4 Oct 2026"), AFDC 10312 / ORNL TEDB #39 Table 4.33 (43/45/38/32 MPG at
   45/55/65/75 mph), FuelEconomy.gov driving habits (15–30%, 7–14%, roof box 10–25% at 65–75 mph,
   rear-mount 1–5% highway, 100 lb ≈ 1%, idling ¼–½ gal/h), IRS 2026 July–Dec rates (76 / 23.5 /
   14 cents). Each is on the page that quotes it and in `/sources` with checked date 27 Sep 2026.
@@ -237,3 +237,33 @@ quality 82). Alt text and captions as in the briefs; no text or numbers in the a
       to coast; differences not matching shown figures; unsourced IRS "covers" claim). Round 2:
       all 18 resolved, 6 small new items. Round 3: all resolved, 1 wording item, fixed in
       `4da1b7d`. **Open findings: 0.** BTS (403 to curl) was verified in a browser this session.
+
+## Audit, 4 Oct 2026 (week not yet published)
+
+An accuracy audit re-read every primary source the week-01 pages quote (owner's request,
+4 Oct 2026, U.S. date). Findings and changes:
+
+- **BTS revised its Q2 2026 airfare release.** The 25 Sep release ("Decreased 0.02%", $436.36,
+  round trip $535, one-way $307) was replaced by BTS 26-73, dated 29 Sep 2026, "Second Quarter
+  2026 Average Air Fare Increased 2.0% from First Quarter 2026", after carriers re-submitted
+  data: **$445, round trip $549, one-way $312**; the old URL redirects to the new one
+  (`[VERIFIED — https://www.bts.gov/newsroom/second-quarter-2026-average-air-fare-increased-20-first-quarter-2026,
+  read in a browser 4 Oct 2026]`). The drive-or-fly guide, its source note and the `/sources`
+  entry now use the revised figures; break-even distances move from about 1,790 / 3,580 to
+  about **1,840 / 3,680** miles each way (still longer than I-80 for two travelers, so the
+  conclusions stand). The guide's "checked" date is 4 Oct 2026 because its three sources (BTS,
+  EIA, FHWA) were re-read that day.
+- **EIA weekly gasoline refreshed** with `npm run update:gas`: week of 28 Sep 2026, U.S.
+  $4.465, released 29 Sep, next release **6 Oct 2026**. The guides keep their dated 21 Sep
+  figures (EIA's page still shows 4.478 for that week).
+- Re-verified unchanged on 4 Oct 2026: IRS mileage rates (76 / 23.5 / 14 cents, page updated
+  28 Jul 2026, no 2027 rate yet), FHWA Table 1 (I-80 2,891.59, I-40 2,552.90, I-10 2,457.62),
+  AFDC 10312 (43/45/38/32 MPG, last updated May 2021; the hybrid wording is DOE's own),
+  FuelEconomy.gov driving habits (7%–14%, 15%–30% / 10%–40%, 10%–25%, 1%–5%, 1% per 100 lb,
+  ¼–½ gallon an hour, cruise control wording), EIA diesel above regular ($6.382 vs $4.465), so the
+  tool's "premium or diesel costs more" holds.
+- Google U.S. page 1 re-read 4 Oct 2026 (kalsoom profile, `gl=us&hl=en&pws=0`): largely the
+  same competitors as on 27 Sep; AI Overviews on all four guide queries, none on "gas calculator
+  for trip". People Also Ask now includes "Is $20 a good amount for gas", "Is $40 enough for gas
+  money", "Is it cheaper to fly or drive 12 hours"; the suggested additions are in
+  `docs/audit-2026-10-04.md` on the week-02 branch (not made: they need the owner's yes).
