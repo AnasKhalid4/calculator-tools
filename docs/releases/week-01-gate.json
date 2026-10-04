@@ -1,52 +1,52 @@
 {
   "week": "01",
-  "checkedCommit": "93dfd564d58c5d364634d444b9684382e22ba278",
-  "checkedOn": "2026-09-27",
+  "checkedCommit": "289e9f6c2152a988a10a4a18caa6cf72866a7427",
+  "checkedOn": "2026-10-04",
   "gates": [
     {
       "id": "checks-and-build",
       "status": "pass",
-      "evidence": "On 93dfd56: tsc clean, oxlint 0, vitest 16 files / 204 tests, SEO automation 20/20, source freshness OK (electricity next 2026-10-23, gasoline next 2026-09-29), Vercel/Nitro production build OK"
+      "evidence": "On 289e9f6: tsc clean, oxlint 0, vitest 16 files / 204 tests, SEO automation 20/20, source freshness OK (electricity next 2026-10-23, gasoline next 2026-10-06), Vercel/Nitro production build OK"
     },
     {
       "id": "local-crawl",
       "status": "pass",
-      "evidence": "scripts/crawl-build.mjs on the 93dfd56 build: 44 pages, 10 query checks, 45 internal paths, 0 failures; metadata in <head>"
+      "evidence": "scripts/crawl-build.mjs on the 289e9f6 build: 44 pages, 10 query checks, 45 internal paths, 8 assets, 0 failures; metadata in <head>"
     },
     {
       "id": "numbers-traced",
       "status": "pass",
-      "evidence": "Every tool and guide figure is pinned in tests/trip.test.ts and tests/trip-pages.test.ts (engine) or cited to a dated primary source on the page (EIA, FHWA, BTS, AFDC/ORNL, FuelEconomy.gov, IRS); list in docs/releases/week-01-trip-gas-cost.md; commute/car outputs byte-identical over 416 cases"
+      "evidence": "Every tool and guide figure is pinned in tests/trip.test.ts and tests/trip-pages.test.ts (engine) or cited to a dated primary source on the page; drive-or-fly tables re-pinned to BTS's revised Q2 2026 fares ($549 round trip: 3,678 / 1,839 miles) and checked by hand and by an independent reviewer; list in docs/releases/week-01-trip-gas-cost.md"
     },
     {
       "id": "quality-gate-7g",
       "status": "pass",
-      "evidence": "All 7G boxes ticked with evidence in docs/releases/week-01-trip-gas-cost.md (Section 7G quality gate)"
+      "evidence": "All 7G boxes ticked in docs/releases/week-01-trip-gas-cost.md; 4 Oct 2026 audit re-read Google U.S. page 1 for the five queries (section 'Audit, 4 Oct 2026')"
     },
     {
       "id": "fresh-eyes-review",
       "status": "pass",
-      "evidence": "Independent subagent review against 7G and the top 3 competitors per query, three rounds: 18 findings, then 6, then 1; all fixed and re-verified (last fix 4da1b7d)"
+      "evidence": "27 Sep: three rounds, 25 findings fixed. 4 Oct: independent subagent review of the audit changes (BTS, EIA, FHWA re-read; arithmetic recomputed; stale-value search on both branch tips): 0 must-fix; 1 should-fix and 3 nits on week 01, all fixed in 289e9f6; 1 wording nit needed no change"
     },
     {
       "id": "fresh-data",
       "status": "pass",
-      "evidence": "EIA gasoline page re-read 27 Sep 2026 (npm run update:gas -- --check): week of 2026-09-21 is the latest, next release 2026-09-29; electricity July 2026, next 2026-10-23"
+      "evidence": "EIA gasoline page re-read 4 Oct 2026 (npm run update:gas -- --check): week of 2026-09-28 is the latest ($4.465), next release 2026-10-06; electricity July 2026, next 2026-10-23 (EIA page re-read 4 Oct); BTS Q2 2026 revised release (BTS 26-73, 29 Sep 2026) read in a browser 4 Oct"
     },
     {
       "id": "images",
       "status": "pass",
-      "evidence": "All 16 files in docs/releases/week-01.json exist in git at 93dfd56 (owner-supplied 1672x941 originals plus 480/800/1200 variants); alt text and captions on the pages; no placeholders"
+      "evidence": "All 16 files in docs/releases/week-01.json exist at 289e9f6 (owner-supplied 1672x941 originals plus 480/800/1200 variants); alt text and captions on the pages; no placeholders"
     },
     {
       "id": "claims-verified",
       "status": "pass",
-      "evidence": "No unverified claim on any page: quotes checked against EIA, FHWA, AFDC, FuelEconomy.gov and IRS pages, BTS read in a browser; behavior claims removed; open item left in notes is only the pre-existing phone-scroll check of the 'Your result' jump"
+      "evidence": "Re-read 4 Oct 2026: BTS (browser), EIA, FHWA, AFDC 10312, FuelEconomy.gov driving habits, IRS mileage rates; every quoted figure matches. Only pre-existing open item: phone-scroll check of the 'Your result' jump"
     }
   ],
   "freshEyesReview": {
     "openFindings": 0,
-    "findingsFixed": 25,
-    "summary": "Round 1 found 4 must-fix issues (drive-or-fly lead contradicting its table, I-40 called coast to coast, differences not matching shown figures, unsourced IRS claim) and 14 should-fix; rounds 2-3 found 7 small items; all fixed and re-verified."
+    "findingsFixed": 29,
+    "summary": "27 Sep: 25 findings over three rounds, all fixed. 4 Oct audit review: no must-fix; FHWA /sources date and usage, release-notes dates, an EIA note readable as today's price and a stale-value test gap fixed; one wording nit kept."
   }
 }
