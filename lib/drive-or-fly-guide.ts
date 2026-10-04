@@ -176,7 +176,7 @@ export const driveOrFlyGuide: Guide = {
     {
       title: "EIA: Gasoline and Diesel Fuel Update",
       url: "https://www.eia.gov/petroleum/gasdiesel/",
-      context: `U.S. regular gasoline, $${guideGas.us.toFixed(3)} a gallon for the week of ${guideGas.week}, released ${guideGas.released}; all taxes included. Checked October 4, 2026.`,
+      context: `U.S. regular gasoline, $${guideGas.us.toFixed(3)} a gallon for the week of ${guideGas.week}, released ${guideGas.released}; all taxes included. Checked October 4, 2026; the trip calculator opens on EIA’s newest week.`,
     },
     {
       title: "FHWA: Route Log and Finder List, Table 1 (Main Routes)",

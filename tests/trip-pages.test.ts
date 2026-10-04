@@ -6,6 +6,7 @@ import { drivingSpeedGuide } from "../lib/driving-speed-guide";
 import { guideExample } from "../lib/guide-examples";
 import { guides, guideForTool, type Guide } from "../lib/guides";
 import { searchContent } from "../lib/search-content";
+import { sourceRegistry } from "../lib/content";
 import { tripResult, tripToolDefault, usGas, normalizeTrip } from "../lib/trip-tool";
 import { tools, toolGroups, toolsInGroup } from "../lib/catalog";
 import gas from "../data/eia-gasoline-weekly.json";
@@ -111,7 +112,12 @@ describe("week-01 guides quote the dated 21 Sep 2026 EIA price", () => {
     expect(t).toContain("about 1,840 miles each way");
     expect(t).toContain("about 3,680 miles each way");
     expect(t).toContain("For one-way tickets, the second quarter of 2026 average was $312.");
-    expect(t).not.toMatch(/\$436|\$535|\$307/);
+    const notes = driveOrFlyGuide.sources.map((s) => s.context).join(" ");
+    const bts = sourceRegistry.find((s) => s.org === "Bureau of Transportation Statistics")!;
+    for (const s of [t, notes, bts.why + bts.period])
+      expect(s).not.toMatch(/\$436|\$535|\$307|Decreased 0\.02/);
+    expect(notes).toContain("$445 in the second quarter of 2026; round trips $549, one-way trips $312");
+    expect(bts.checked).toBe("2026-10-04");
     expect(t).toContain("gas costs $0.14927 a mile");
     expect(t).not.toContain("depends mostly on how many people");
     expect(t).toContain("is 20 hours behind the wheel");

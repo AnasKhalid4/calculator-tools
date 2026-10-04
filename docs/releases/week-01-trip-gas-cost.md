@@ -186,7 +186,8 @@ its FAQ instead of a thin page). Backlog `commute-cost-per-year` stays in the co
   round trip $549; one-way $312 — revised by BTS on 29 Sep 2026, see "Audit, 4 Oct 2026"), AFDC 10312 / ORNL TEDB #39 Table 4.33 (43/45/38/32 MPG at
   45/55/65/75 mph), FuelEconomy.gov driving habits (15–30%, 7–14%, roof box 10–25% at 65–75 mph,
   rear-mount 1–5% highway, 100 lb ≈ 1%, idling ¼–½ gal/h), IRS 2026 July–Dec rates (76 / 23.5 /
-  14 cents). Each is on the page that quotes it and in `/sources` with checked date 27 Sep 2026.
+  14 cents). Each is on the page that quotes it and in `/sources` with checked date 27 Sep 2026 (BTS, EIA
+  gasoline and FHWA: 4 Oct 2026).
 - Examples labeled as examples: 60 mph average for hours → miles; 30 MPG; 120/250/600-mile trips.
 
 ## Browser checks (27 Sep 2026, local production build)
@@ -267,3 +268,10 @@ An accuracy audit re-read every primary source the week-01 pages quote (owner's 
   for trip". People Also Ask now includes "Is $20 a good amount for gas", "Is $40 enough for gas
   money", "Is it cheaper to fly or drive 12 hours"; the suggested additions are in
   `docs/audit-2026-10-04.md` on the week-02 branch (not made: they need the owner's yes).
+- **Fresh-eyes review of the audit changes (4 Oct 2026):** an independent subagent re-read BTS (in
+  a browser), EIA and FHWA, recomputed every derived figure and checked for stale values on both
+  branch tips. 0 must-fix; on week 01 it found 1 should-fix (FHWA's `/sources` date and "used"
+  didn't match the drive-or-fly page) and 3 nits (release-notes dates, an EIA note that could be
+  read as today's price, a stale-value test that skipped source notes). All fixed. One wording
+  nit ("revises the September 25 release") needed no change: the old URL redirects to BTS 26-73.
+  **Open findings: 0.**
