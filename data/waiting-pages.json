@@ -1,6 +1,6 @@
 {
   "about": "Finished pages that aren't live yet, in the order they go live. GitHub moves the first one into public-pages.json when the rule in docs/ROADMAP.md allows it (scripts/publish-next.mjs). Set paused to true to stop that.",
-  "paused": true,
+  "paused": false,
   "pages": [
     {
       "name": "Mileage reimbursement calculator",
