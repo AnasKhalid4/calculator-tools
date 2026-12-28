@@ -1,19 +1,31 @@
 {
   "about": "Finished pages that aren't live yet, in the order they go live. GitHub moves the first one into public-pages.json when the rule in docs/ROADMAP.md allows it (scripts/publish-next.mjs). Set paused to true to stop that.",
-  "paused": false,
+  "paused": true,
   "pages": [
     {
       "name": "Mileage reimbursement calculator",
-      "paths": ["/tools/mileage-reimbursement", "/methodology/mileage-reimbursement"],
+      "paths": [
+        "/tools/mileage-reimbursement",
+        "/methodology/mileage-reimbursement"
+      ],
       "finished": "2026-12-28",
-      "sources": ["eia-gasoline-weekly", "irs-mileage-rate"],
+      "sources": [
+        "eia-gasoline-weekly",
+        "irs-mileage-rate"
+      ],
       "publishBy": "2027-12-31"
     },
     {
       "name": "EV charging cost calculator",
-      "paths": ["/tools/ev-charging-cost", "/methodology/ev-charging-cost"],
+      "paths": [
+        "/tools/ev-charging-cost",
+        "/methodology/ev-charging-cost"
+      ],
       "finished": "2026-12-28",
-      "sources": ["eia-gasoline-weekly", "eia-electricity-monthly"],
+      "sources": [
+        "eia-gasoline-weekly",
+        "eia-electricity-monthly"
+      ],
       "publishBy": "2027-12-31"
     }
   ]
