@@ -17,6 +17,8 @@ import { SalaryCalculator } from "@/components/calculator/salary-calculator";
 import { payResult, payToolDefault } from "@/lib/salary-tool";
 import { MileageCalculator } from "@/components/calculator/mileage-calculator";
 import { mileageResult, mileageToolDefault } from "@/lib/mileage-tool";
+import { EvCalculator } from "@/components/calculator/ev-calculator";
+import { evResult, evToolDefault } from "@/lib/ev-tool";
 import { TrustRow, ToolIcon, Arrow } from "@/components/brand";
 import { searchContent } from "@/lib/search-content";
 import { CostExamples } from "@/components/cost-examples";
@@ -26,6 +28,7 @@ const ownModules = {
   trip: { Calculator: TripCalculator, example: () => tripResult(tripToolDefault) },
   salary: { Calculator: SalaryCalculator, example: () => payResult(payToolDefault) },
   mileage: { Calculator: MileageCalculator, example: () => mileageResult(mileageToolDefault) },
+  ev: { Calculator: EvCalculator, example: () => evResult(evToolDefault) },
 };
 export function generateStaticParams() {
   return tools.map((t) => ({ slug: t.slug }));
@@ -239,6 +242,13 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               <p>
                 <Link className="text-link" href="/tools/mileage-reimbursement">
                   Driving for work? Check your mileage pay <Arrow />
+                </Link>
+              </p>
+            )}
+            {(t.id === "trip" || t.id === "electricity") && (
+              <p>
+                <Link className="text-link" href="/tools/ev-charging-cost">
+                  Drive an electric car? Price the charging <Arrow />
                 </Link>
               </p>
             )}

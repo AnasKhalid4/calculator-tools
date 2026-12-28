@@ -13,7 +13,9 @@ import { Calculator } from "../components/calculator/calculator";
 import { TripCalculator } from "../components/calculator/trip-calculator";
 import { SalaryCalculator } from "../components/calculator/salary-calculator";
 import { MileageCalculator } from "../components/calculator/mileage-calculator";
+import { EvCalculator } from "../components/calculator/ev-calculator";
 import { mileageForm, mileageToolDefault } from "../lib/mileage-tool";
+import { evForm, evToolDefault } from "../lib/ev-tool";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { eiaPeriodLabel } from "../lib/eia-period";
 import { formFields, forms } from "../lib/form-specs";
@@ -106,6 +108,7 @@ describe("calculator layout", () => {
     trip: <TripCalculator />,
     salary: <SalaryCalculator />,
     mileage: <MileageCalculator />,
+    ev: <EvCalculator />,
   };
   const follows = (a: Node, b: Node) =>
     Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -138,6 +141,9 @@ describe("calculator layout", () => {
     expect(keys(formFields(forms.commute))).toEqual(Object.keys(commuteDefault).sort());
     expect(keys(formFields(payForm))).toEqual(Object.keys(payToolDefault).sort());
     expect(keys(formFields(mileageForm))).toEqual(Object.keys(mileageToolDefault).sort());
+    expect(
+      [...keys(formFields(evForm)), "state", "rateSource", "rate", "gasSource", "gas"].sort(),
+    ).toEqual(Object.keys(evToolDefault).sort());
     expect(
       [...keys([...tripFields.drive, ...tripFields.payers]), "gas", "priceArea"].sort(),
     ).toEqual(Object.keys(tripToolDefault).sort());

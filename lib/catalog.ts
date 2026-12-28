@@ -121,11 +121,27 @@ export const tools = [
     methodologyVersion: "1.0",
     methodologyReviewed: "2026-12-28",
   },
+  {
+    id: "ev",
+    slug: "ev-charging-cost",
+    number: "08",
+    category: "YOUR ELECTRIC CAR",
+    title: "EV charging cost",
+    question: "What does it cost to charge an electric car at home?",
+    description:
+      "Price a month of driving and a full charge at your state’s electricity rate, next to the same miles in a gas car.",
+    action: "Price my charging",
+    unit: "Per month, per charge and per mile",
+    methodology: "ev-charging-cost",
+    group: "home-energy",
+    methodologyVersion: "1.0",
+    methodologyReviewed: "2026-12-28",
+  },
 ] as const;
 export type ToolId = (typeof tools)[number]["id"];
 // The four calculators that share lib/results.ts, lib/defaults.ts and lib/validation/schemas.ts.
 // Tools added from week 01 on bring their own engine, defaults and schema, loaded only on their page.
-export type CoreToolId = Exclude<ToolId, "trip" | "salary" | "mileage">;
+export type CoreToolId = Exclude<ToolId, "trip" | "salary" | "mileage" | "ev">;
 export const toolsInGroup = (group: ToolGroupId) => tools.filter((t) => t.group === group);
 export const longDate = (iso: string) =>
   new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(

@@ -110,6 +110,19 @@
       }
     },
     {
+      "path": "/tools/ev-charging-cost",
+      "variantId": "ev-charge-at-home-v1",
+      "queryPattern": "\\b(charge|charging)\\b.*\\b(tesla|electric car|ev|home)\\b",
+      "before": {
+        "title": "EV Charging Cost Calculator | At Home, by State",
+        "description": "Work out what it costs to charge an electric car at home, per month, per full charge and per mile, at your state’s electricity price. Compare it with gas."
+      },
+      "after": {
+        "title": "Cost to Charge an Electric Car at Home | Calculator",
+        "description": "Pick your state and enter your miles and kWh per 100 miles. See the cost per month, per full charge and per mile, next to a gas car for the same miles."
+      }
+    },
+    {
       "path": "/methodology"
     },
     {
@@ -132,6 +145,9 @@
     },
     {
       "path": "/methodology/mileage-reimbursement"
+    },
+    {
+      "path": "/methodology/ev-charging-cost"
     },
     {
       "path": "/sources"

@@ -1,5 +1,13 @@
 [
   {
+    "path": "/tools/ev-charging-cost",
+    "modified": "2026-12-28"
+  },
+  {
+    "path": "/methodology/ev-charging-cost",
+    "modified": "2026-12-28"
+  },
+  {
     "path": "/tools/mileage-reimbursement",
     "modified": "2026-12-28"
   },

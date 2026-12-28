@@ -14,6 +14,8 @@ import { moveInCash, moveInExample } from "@/lib/search-content";
 
 import { calculateMileage } from "@/lib/calculations/mileage";
 import { irsPeriods, mileageToolDefault, perMile, periodName } from "@/lib/mileage-tool";
+import { calculateEv } from "@/lib/calculations/ev";
+import { cheapestHome, dearestHome, evToolDefault, usHomePrice } from "@/lib/ev-tool";
 
 // Salary ↔ hourly examples: wages and salaries chosen as round examples, not averages.
 export const payExampleWages = [15, 20, 25, 30];
@@ -109,6 +111,53 @@ export function CostExamples({ id }: { id: ToolId }) {
         <p>
           In this car, a rate below {perMile(thousand.breakEvenCents, 1)} a mile doesn’t even cover
           gas and upkeep.
+        </p>
+      </section>
+    );
+  }
+  if (id === "ev") {
+    const places = [
+      { name: cheapestHome.state, rate: cheapestHome.value },
+      { name: "U.S. average", rate: usHomePrice.value },
+      { name: dearestHome.state, rate: dearestHome.value },
+    ];
+    const evRows = [25, 30, 35, 45].map((kwh100) => [
+      `${kwh100} kWh per 100 miles`,
+      ...places.map(({ rate }) =>
+        money(calculateEv({ ...evToolDefault, kwh100, rate, rateSource: "own" }).month.charging, 2),
+      ),
+    ]);
+    const gasRows = [20, 25, 30, 40, 50].map((mpg) => [
+      `${mpg} MPG`,
+      money(calculateEv({ ...evToolDefault, mpg }).month.gas, 2),
+    ]);
+    const opening = calculateEv(evToolDefault);
+    return (
+      <section className="cost-examples">
+        <h3>What charging for 1,000 miles costs</h3>
+        <p>
+          At EIA’s average home prices for {eiaPeriodLabel}, in the cheapest state, the whole U.S.
+          and the most expensive state. The more kWh per 100 miles, the more electricity the car
+          uses.
+        </p>
+        <ExampleTable
+          caption="Home charging for 1,000 miles, by car and price per kWh"
+          headers={["The car uses", ...places.map((p) => `${p.name}: ${p.rate}¢`)]}
+          rows={evRows}
+        />
+        <h3>What the same 1,000 miles cost in gas</h3>
+        <p>
+          At EIA’s U.S. average of {perGallon(usGas.value)} a gallon for the week of {gasWeek}.
+        </p>
+        <ExampleTable
+          caption="Gas for 1,000 miles, by fuel economy"
+          headers={["Gas car", "Gas"]}
+          rows={gasRows}
+        />
+        <p>
+          An EV that uses {evToolDefault.kwh100} kWh per 100 miles costs as much to run as a{" "}
+          {evToolDefault.mpg} MPG car only when electricity reaches{" "}
+          <strong>{number(opening.evenRate, 1)}¢ per kWh</strong>.
         </p>
       </section>
     );

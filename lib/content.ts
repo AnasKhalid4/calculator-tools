@@ -3,6 +3,7 @@ import { eiaPeriodLabel, eiaReleaseLabel } from "./eia-period";
 import type { SourceKey } from "./sources";
 import { calculateMileage } from "./calculations/mileage";
 import { irsLatest, mileageToolDefault, perMile } from "./mileage-tool";
+import { cheapestHome, dearestHome } from "./ev-tool";
 import { usGas, perGallon } from "./trip-tool";
 export const toolContent: Record<
   ToolId,
@@ -286,5 +287,43 @@ export const toolContent: Record<
     sources: ["irsMileage", "irsPub463", "aaaCosts", "eiaGasoline", "caWorkCosts"],
     related: "commute",
     relatedCopy: "Driving to your own workplace? See what the commute costs in a year",
+  },
+  ev: {
+    intro:
+      "Price the electricity for a month of driving, and compare it with the gas for the same miles.",
+    guideTitle: "What decides the cost of charging",
+    guide: [
+      `Two numbers do most of the work: your price per kWh and how many kWh the car uses per 100 miles. Average home prices run from ${cheapestHome.value}¢ in ${cheapestHome.state} to ${dearestHome.value}¢ in ${dearestHome.state}, so the same driving costs ${(dearestHome.value / cheapestHome.value).toFixed(1)} times as much in ${dearestHome.state}.`,
+      "Your utility may have a lower night price or an EV plan. If you charge on a timer, use that price instead of the state average. If extra electricity is billed at a higher tier, use the price of that tier.",
+      "This compares fuel, not cars. The price, the charger, insurance and upkeep can make either car the cheaper one to own.",
+    ],
+    formula: [
+      "Electricity = miles × kWh per 100 miles ÷ 100.",
+      "Charging = kWh at home × home price + kWh away from home × away price. The away share applies to miles.",
+      "One full charge at home = EPA range × kWh per 100 miles ÷ 100 × home price.",
+      "Gas car = miles ÷ MPG × price per gallon (the same fuel formula the trip and commute calculators use).",
+      "Electricity price at which both cost the same = (gas price ÷ MPG) ÷ (kWh per 100 miles ÷ 100).",
+    ],
+    assumptions: [
+      `Home prices are EIA’s averages for ${eiaPeriodLabel}, with fixed charges spread over every kWh. An extra kWh on your own bill can cost less than that average.`,
+      "Gas prices are EIA’s weekly averages. EIA reports nine states on their own. For the others, the calculator uses the smallest EIA region the state belongs to.",
+      "kWh per 100 miles follows EPA’s rating: city and highway driving combined, measured at the outlet with Level 2 charging.",
+      "Public charging uses the same kWh per 100 miles. Session, parking and idle fees aren’t counted.",
+      "Energy only. The price of the car, the charger and its installation, insurance, maintenance, taxes and state EV fees are left out.",
+      "Amounts keep full precision until display and are rounded to the cent.",
+    ],
+    faq: [
+      {
+        q: "Why does it ask for kWh per 100 miles instead of battery size?",
+        a: "Because you pay for the energy that comes out of the outlet, and that’s what EPA’s number measures. Battery size leaves out the energy lost while charging.",
+      },
+      {
+        q: "Can I use it for a plug-in hybrid?",
+        a: "Yes, for the miles you drive on electricity. Enter those miles and the car’s electric kWh per 100 miles. Price the gas miles with the trip gas cost calculator.",
+      },
+    ],
+    sources: ["eiaElectricity", "eiaGasoline", "epaEvEnergy", "epaEvLabel"],
+    related: "electricity",
+    relatedCopy: "What else is on the electric bill? Price your appliances",
   },
 };
