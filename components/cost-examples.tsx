@@ -12,6 +12,11 @@ import { calculatePay } from "@/lib/calculations/salary";
 import { payToolDefault } from "@/lib/salary-tool";
 import { moveInCash, moveInExample } from "@/lib/search-content";
 
+import { calculateMileage } from "@/lib/calculations/mileage";
+import { irsPeriods, mileageToolDefault, perMile, periodName } from "@/lib/mileage-tool";
+import { calculateEv } from "@/lib/calculations/ev";
+import { cheapestHome, dearestHome, evToolDefault, usHomePrice } from "@/lib/ev-tool";
+
 // Salary ↔ hourly examples: wages and salaries chosen as round examples, not averages.
 export const payExampleWages = [15, 20, 25, 30];
 export const payExampleSchedules = [
@@ -58,6 +63,105 @@ function ExampleTable({
 
 // Server-rendered illustrations share the interactive tools' production engines.
 export function CostExamples({ id }: { id: ToolId }) {
+  if (id === "mileage") {
+    const periods = irsPeriods.slice(0, 3);
+    const milesRows = [100, 250, 500, 1000, 5000].map((miles) => [
+      `${number(miles)} miles`,
+      ...periods.map((p) =>
+        money(calculateMileage({ ...mileageToolDefault, miles, period: p.id }).paid, 2),
+      ),
+    ]);
+    const thousand = calculateMileage({ ...mileageToolDefault, miles: 1000 });
+    const rateRows = [30, 40, 50, 60, irsPeriods[0].business].map((cents) => {
+      const row = thousand.atRate(cents);
+      return [
+        perMile(cents) + (cents === irsPeriods[0].business ? " (IRS)" : ""),
+        money(row.paid, 2),
+        money(row.left, 2),
+      ];
+    });
+    return (
+      <section className="cost-examples">
+        <h3>What work miles pay at the IRS rate</h3>
+        <p>
+          Miles × the IRS business rate for the dates you drove. Parking and tolls for work come on
+          top.
+        </p>
+        <ExampleTable
+          caption="Mileage pay at the IRS business rate"
+          headers={[
+            "Work miles",
+            ...periods.map((p) => `${periodName(p.id)}: ${perMile(p.business)}`),
+          ]}
+          rows={milesRows}
+        />
+        <h3>What different rates leave after gas and upkeep</h3>
+        <p>
+          For 1,000 miles in a car that gets {mileageToolDefault.mpg} MPG, gas is{" "}
+          {money(thousand.gas, 2)} at EIA’s U.S. average of {perGallon(usGas.value)} a gallon (week
+          of {gasWeek}). Maintenance, repairs and tires are {money(thousand.upkeep, 2)} at AAA’s
+          average of {perMile(mileageToolDefault.upkeep)} a mile. What’s left goes toward insurance,
+          registration and the value the car loses.
+        </p>
+        <ExampleTable
+          caption="1,000 work miles at five rates"
+          headers={["Rate per mile", "Mileage pay", "Left after gas and upkeep"]}
+          rows={rateRows}
+        />
+        <p>
+          In this car, a rate below {perMile(thousand.breakEvenCents, 1)} a mile doesn’t even cover
+          gas and upkeep.
+        </p>
+      </section>
+    );
+  }
+  if (id === "ev") {
+    const places = [
+      { name: cheapestHome.state, rate: cheapestHome.value },
+      { name: "U.S. average", rate: usHomePrice.value },
+      { name: dearestHome.state, rate: dearestHome.value },
+    ];
+    const evRows = [25, 30, 35, 45].map((kwh100) => [
+      `${kwh100} kWh per 100 miles`,
+      ...places.map(({ rate }) =>
+        money(calculateEv({ ...evToolDefault, kwh100, rate, rateSource: "own" }).month.charging, 2),
+      ),
+    ]);
+    const gasRows = [20, 25, 30, 40, 50].map((mpg) => [
+      `${mpg} MPG`,
+      money(calculateEv({ ...evToolDefault, mpg }).month.gas, 2),
+    ]);
+    const opening = calculateEv(evToolDefault);
+    return (
+      <section className="cost-examples">
+        <h3>What charging for 1,000 miles costs</h3>
+        <p>
+          At EIA’s average home prices for {eiaPeriodLabel}, in the cheapest state, the whole U.S.
+          and the most expensive state. The more kWh per 100 miles, the more electricity the car
+          uses.
+        </p>
+        <ExampleTable
+          caption="Home charging for 1,000 miles, by car and price per kWh"
+          headers={["The car uses", ...places.map((p) => `${p.name}: ${p.rate}¢`)]}
+          rows={evRows}
+        />
+        <h3>What the same 1,000 miles cost in gas</h3>
+        <p>
+          At EIA’s U.S. average of {perGallon(usGas.value)} a gallon for the week of {gasWeek}.
+        </p>
+        <ExampleTable
+          caption="Gas for 1,000 miles, by fuel economy"
+          headers={["Gas car", "Gas"]}
+          rows={gasRows}
+        />
+        <p>
+          An EV that uses {evToolDefault.kwh100} kWh per 100 miles costs as much to run as a{" "}
+          {evToolDefault.mpg} MPG car only when electricity reaches{" "}
+          <strong>{number(opening.evenRate, 1)}¢ per kWh</strong>.
+        </p>
+      </section>
+    );
+  }
   if (id === "salary") {
     const wageRows = payExampleWages.map((amount) => [
       money(amount, 2) + " an hour",

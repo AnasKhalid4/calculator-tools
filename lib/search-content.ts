@@ -10,6 +10,17 @@ import { calculateTrip } from "./calculations/trip";
 import { tripToolDefault, usGas, gasWeek, perGallon } from "./trip-tool";
 import { calculatePay } from "./calculations/salary";
 import { payToolDefault } from "./salary-tool";
+import { calculateMileage } from "./calculations/mileage";
+import { irsLatest, irsPeriods, mileageToolDefault, perMile, periodName } from "./mileage-tool";
+import { calculateEv, kwh100FromMpge } from "./calculations/ev";
+import {
+  cheapestHome,
+  dearestHome,
+  evToolDefault,
+  gasFor,
+  homePrices,
+  usHomePrice,
+} from "./ev-tool";
 
 // Answers to the questions Google showed under "People also ask" on 23 Sep 2026. Every amount
 // is computed from the calculators and this page's own example inputs, never typed.
@@ -68,6 +79,32 @@ export const payFaq = {
   h20at32: hourlyAt({ hours: 32 }),
   h20ot45: hourlyAt({ hours: 45, overtime: "federal" }),
 };
+
+// Mileage answers, all from the mileage engine and data/irs-mileage-rates.json.
+const workMiles = calculateMileage(mileageToolDefault);
+const irsYear = irsLatest.from.slice(0, 4);
+/** The IRS changed its rate in the middle of some years, so a year can have two. */
+const irsThisYear = irsPeriods.filter((p) => p.from.startsWith(irsYear));
+const perDates = (pick: (p: (typeof irsPeriods)[number]) => number) =>
+  irsThisYear.length === 1
+    ? perMile(pick(irsLatest))
+    : irsThisYear.map((p) => `${perMile(pick(p))} from ${periodName(p.id)}`).join(" and ");
+
+// EV answers: the opening example, priced in the cheapest and dearest places and in all 51.
+const evAt = (code: string) =>
+  calculateEv({
+    ...evToolDefault,
+    state: code,
+    rate: homePrices.find((r) => r.code === code)!.value,
+    gas: gasFor(code).value,
+  });
+const evUs = evAt("US");
+/** Places where charging costs more than gas for the opening example's two cars. */
+export const evCostsMore = homePrices.filter(
+  (r) => r.code !== "US" && evAt(r.code).month.saved < 0,
+);
+const listed = (names: string[]) =>
+  names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names.at(-1);
 
 // These phrases describe supported tasks; search volume and ranking difficulty are unverified.
 export const searchContent: Record<
@@ -295,6 +332,83 @@ export const searchContent: Record<
       {
         q: "How much is time and a half for $20 an hour?",
         a: `$30 an hour for each overtime hour. A 45-hour week at $20 an hour with federal overtime pays ${money(payFaq.h20ot45.straightWeek!, 2)} for the 45 hours at the regular rate, plus half the rate again for the 5 hours over 40 (${money(payFaq.h20ot45.perPaidWeek - payFaq.h20ot45.straightWeek!, 2)}), or ${money(payFaq.h20ot45.perPaidWeek, 2)} for the week: ${money(payFaq.h20ot45.annual, 2)} a year over 52 paid weeks.`,
+      },
+    ],
+  },
+  mileage: {
+    title: `Mileage Reimbursement Calculator | ${irsYear} IRS Rates`,
+    heading: "Mileage reimbursement calculator: does your rate cover the drive?",
+    description: `Multiply your work miles by the IRS rate or your employer’s own. ${number(mileageToolDefault.miles)} miles at ${perMile(irsLatest.business)} is ${money(workMiles.paid, 2)}. Then see what gas and upkeep take out of it.`,
+    intro:
+      "Work out what you’re owed for work miles at the IRS rate or your employer’s, and whether it covers what the drive costs you.",
+    steps: [
+      "Enter the work miles from your log and when you drove them. The IRS rate for those dates fills in by itself.",
+      "If your employer pays its own rate, type it in cents per mile. Then check your car’s MPG, the gas price and the upkeep.",
+      "Did you pay for parking or tolls, or drive while another IRS rate applied? Add those in the section below the result.",
+    ],
+    faq: [
+      {
+        q: "How do I calculate mileage reimbursement?",
+        a: `Multiply your work miles by the rate per mile. ${number(mileageToolDefault.miles)} miles at the IRS rate of ${perMile(irsLatest.business)} is ${money(workMiles.paid, 2)}. Add business parking and tolls if your employer pays those back. Leave out the drive between home and your regular workplace.`,
+      },
+      {
+        q: `What is the IRS mileage rate for ${irsYear}?`,
+        a: `For business driving it’s ${perDates((p) => p.business)}. For medical and military moving miles it’s ${perDates((p) => p.medical)}. For charity it’s ${perMile(irsLatest.charity)} all year. The day you drove decides which rate applies.`,
+      },
+      {
+        q: "Does the IRS mileage rate include gas?",
+        a: "Yes. It covers gas, oil, maintenance, repairs, insurance, registration, and depreciation or lease payments. So you can’t claim the rate and your gas receipts for the same miles. Business parking and tolls are separate.",
+      },
+      {
+        q: "Is mileage reimbursement taxable?",
+        a: "Not up to the IRS rate, as long as you report the miles, dates and business reason to your employer and return anything extra. The part above the IRS rate counts as wages and goes in box 1 of your W-2. Without those records, the IRS treats the whole payment as pay.",
+      },
+      {
+        q: "Does my employer have to pay the IRS mileage rate?",
+        a: "No. The IRS rate is a tax figure, so an employer can pay less or more. A state can still make employers cover work costs. California does: they must pay back necessary expenses. Check your own state’s rule and your employer’s policy.",
+      },
+      {
+        q: "Can I deduct the difference if my employer pays less than the IRS rate?",
+        a: "No, most employees can’t on a federal return. The deduction for unreimbursed job expenses has been suspended since 2018. The exceptions are Armed Forces reservists, qualified performing artists, state or local officials paid by fees, and employees with work expenses related to an impairment.",
+      },
+    ],
+  },
+  ev: {
+    title: "EV Charging Cost Calculator | At Home, by State",
+    heading: "EV charging cost calculator: what a month of driving costs",
+    description:
+      "Work out what it costs to charge an electric car at home, per month, per full charge and per mile, at your state’s electricity price. Compare it with gas.",
+    intro:
+      "See what charging at home costs at your state’s electricity price, and what the same miles would cost in gas.",
+    steps: [
+      "Choose your state. EIA’s average prices for home electricity and for gas in your area fill in. You can type your own instead.",
+      "Enter the miles you drive a month and your EV’s kWh per 100 miles, from its window sticker.",
+      "Enter the MPG of the gas car you’d drive instead. For a full charge or public charging, use the section below the result.",
+    ],
+    faq: [
+      {
+        q: "How much does it cost to charge an electric car at home?",
+        a: `About ${money(evUs.month.charging, 2)} a month for ${number(evToolDefault.miles)} miles, or ${number(evUs.centsPerMile, 1)} cents a mile. That’s a car that uses ${evToolDefault.kwh100} kWh per 100 miles, at EIA’s U.S. average of ${usHomePrice.value}¢ per kWh for ${eiaPeriodLabel}. The same driving costs ${money(evAt(cheapestHome.code).month.charging, 2)} in ${cheapestHome.state} and ${money(evAt(dearestHome.code).month.charging, 2)} in ${dearestHome.state}, the cheapest and most expensive states.`,
+      },
+      {
+        q: "How much does it cost to fully charge an electric car?",
+        a: `About ${money(evUs.fullCharge, 2)} at home for a car with ${number(evToolDefault.range)} miles of range that uses ${evToolDefault.kwh100} kWh per 100 miles. It takes ${number(evUs.fullKwh, 0)} kWh from the outlet, priced at EIA’s U.S. average of ${usHomePrice.value}¢ for ${eiaPeriodLabel}. To work out yours, multiply the range by the kWh per 100 miles, divide by 100, and multiply by your price.`,
+      },
+      {
+        q: "Is charging an EV at home cheaper than buying gas?",
+        a: `${evCostsMore.length === 0 ? "Yes, at average prices in every state." : `Yes, at average prices in every state except ${listed(evCostsMore.map((r) => r.state))}.`} That compares an EV that uses ${evToolDefault.kwh100} kWh per 100 miles with a gas car that gets ${evToolDefault.mpg} MPG. At U.S. averages, ${number(evToolDefault.miles)} miles cost ${money(evUs.month.charging, 2)} in electricity (${eiaPeriodLabel}) and ${money(evUs.month.gas, 2)} in gas (week of ${gasWeek}).${evCostsMore.some((r) => gasFor(r.code).kind === "region") ? " EIA doesn’t report a gas price for every state, so some are measured against their region’s." : ""}`,
+      },
+      {
+        q: "How do I find my EV’s kWh per 100 miles?",
+        a: `It’s on the window sticker, next to MPGe. If you only know the MPGe, divide 3,370 by it: 112 MPGe is about ${number(kwh100FromMpge(112), 0)} kWh per 100 miles. EPA counts 33.7 kWh as the energy in a gallon of gas.`,
+      },
+      {
+        q: "Does kWh per 100 miles include charging losses?",
+        a: "Yes. EPA measures the energy at the outlet, so what’s lost while charging is already in the number. If you use the figure on your car’s screen instead, check whether it counts those losses.",
+      },
+      {
+        q: "What does public charging cost?",
+        a: "It depends on the station, and we haven’t found an official national average. Take the price per kWh from the charger or its app. Enter it with the share of your miles you charge away from home, and the calculator adds both together.",
       },
     ],
   },

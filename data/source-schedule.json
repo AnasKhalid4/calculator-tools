@@ -28,6 +28,17 @@
       "maxAgeDays": 10,
       "scheduleSource": "https://www.eia.gov/petroleum/gasdiesel/ (\"Next Release Date\" beside \"Gasoline Release Date\")",
       "nextReleaseField": "nextRelease"
+    },
+    {
+      "id": "irs-mileage-rate",
+      "name": "IRS standard mileage rates",
+      "file": "data/irs-mileage-rates.json",
+      "periodField": "sourcePeriod",
+      "releasedField": "retrievedAt",
+      "cadence": "yearly, usually announced in the second half of December; sometimes changed in the middle of a year",
+      "maxAgeDays": 370,
+      "scheduleSource": "https://www.irs.gov/tax-professionals/standard-mileage-rates (the current rate's last day)",
+      "nextReleaseField": "newRateFrom"
     }
   ]
 }

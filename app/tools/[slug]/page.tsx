@@ -2,11 +2,11 @@ import { AdSlot } from "@/components/ad-slot";
 import Link from "next/link";
 import { RelatedToolLink } from "@/components/related-tool-link";
 import { notFound } from "next/navigation";
-import { tools, longDate } from "@/lib/catalog";
+import { tools, longDate, type CoreToolId, type ToolId } from "@/lib/catalog";
 import { toolContent } from "@/lib/content";
 import { toolSources } from "@/lib/sources";
 import { pageMetadata, siteOrigin, JsonLd, authorRef, publisherRef } from "@/lib/seo";
-import { modifiedOn } from "@/lib/page-dates";
+import { modifiedOn } from "@/lib/public-pages";
 import { defaults } from "@/lib/defaults";
 import { resultFor, money } from "@/lib/results";
 import { calculateCar } from "@/lib/calculations/car";
@@ -15,10 +15,36 @@ import { TripCalculator } from "@/components/calculator/trip-calculator";
 import { tripResult, tripToolDefault } from "@/lib/trip-tool";
 import { SalaryCalculator } from "@/components/calculator/salary-calculator";
 import { payResult, payToolDefault } from "@/lib/salary-tool";
+import { MileageCalculator } from "@/components/calculator/mileage-calculator";
+import { mileageResult, mileageToolDefault } from "@/lib/mileage-tool";
+import { EvCalculator } from "@/components/calculator/ev-calculator";
+import { evResult, evToolDefault } from "@/lib/ev-tool";
 import { TrustRow, ToolIcon, Arrow } from "@/components/brand";
 import { searchContent } from "@/lib/search-content";
 import { CostExamples } from "@/components/cost-examples";
 import { guideForTool, moreGuidesForTool } from "@/lib/guides";
+// Calculators with their own engine: the component, and the example the page opens with.
+const ownModules = {
+  trip: { Calculator: TripCalculator, example: () => tripResult(tripToolDefault) },
+  salary: { Calculator: SalaryCalculator, example: () => payResult(payToolDefault) },
+  mileage: { Calculator: MileageCalculator, example: () => mileageResult(mileageToolDefault) },
+  ev: { Calculator: EvCalculator, example: () => evResult(evToolDefault) },
+};
+// One-line links to a neighbouring calculator. A calculator that isn't live yet gets no link.
+const alsoUseful: { on: ToolId[]; to: ToolId; text: string }[] = [
+  {
+    on: ["commute", "rent"],
+    to: "salary",
+    text: "Paid by the hour or on salary? Convert your pay first",
+  },
+  { on: ["trip", "commute"], to: "mileage", text: "Driving for work? Check your mileage pay" },
+  { on: ["trip", "electricity"], to: "ev", text: "Drive an electric car? Price the charging" },
+  {
+    on: ["commute", "car"],
+    to: "trip",
+    text: "Taking a road trip instead? Split its gas cost per person",
+  },
+];
 export function generateStaticParams() {
   return tools.map((t) => ({ slug: t.slug }));
 }
@@ -35,12 +61,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   if (!t) notFound();
   const content = toolContent[t.id],
     search = searchContent[t.id],
-    example =
-      t.id === "trip"
-        ? tripResult(tripToolDefault)
-        : t.id === "salary"
-          ? payResult(payToolDefault)
-          : resultFor(t.id, defaults[t.id]),
+    own = t.id in ownModules ? ownModules[t.id as keyof typeof ownModules] : null,
+    example = own ? own.example() : resultFor(t.id as CoreToolId, defaults[t.id as CoreToolId]),
     related = tools.find((x) => x.id === content.related)!,
     guide = guideForTool(t.id),
     faq = [...search.faq, ...content.faq],
@@ -69,13 +91,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         <ToolIcon id={t.id} size={44} />
       </header>
       <div id="calculator" tabIndex={-1}>
-        {t.id === "trip" ? (
-          <TripCalculator key={t.id} />
-        ) : t.id === "salary" ? (
-          <SalaryCalculator key={t.id} />
-        ) : (
-          <Calculator id={t.id} key={t.id} />
-        )}
+        {own ? <own.Calculator key={t.id} /> : <Calculator id={t.id} key={t.id} />}
       </div>
       <nav className="page-jumps" aria-label="On this page">
         <a href="#examples">Cost examples</a>
@@ -230,20 +246,20 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 </Link>
               </p>
             ))}
-            {(t.id === "commute" || t.id === "rent") && (
-              <p>
-                <Link className="text-link" href="/tools/salary-to-hourly">
-                  Paid by the hour or on salary? Convert your pay first <Arrow />
-                </Link>
-              </p>
-            )}
-            {(t.id === "commute" || t.id === "car") && (
-              <p>
-                <Link className="text-link" href="/tools/trip-gas-cost">
-                  Taking a road trip instead? Split its gas cost per person <Arrow />
-                </Link>
-              </p>
-            )}
+            {alsoUseful
+              .filter((link) => link.on.includes(t.id))
+              .map((link) => {
+                const to = tools.find((x) => x.id === link.to);
+                return (
+                  to && (
+                    <p key={to.id}>
+                      <Link className="text-link" href={"/tools/" + to.slug}>
+                        {link.text} <Arrow />
+                      </Link>
+                    </p>
+                  )
+                );
+              })}
           </section>
           <span className="eyebrow">THE NEXT USEFUL QUESTION</span>
           <ToolIcon id={related.id} />

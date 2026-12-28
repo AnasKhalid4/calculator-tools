@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { searchContent } from "../lib/search-content";
 import { tripResult, tripToolDefault, usGas, normalizeTrip } from "../lib/trip-tool";
-import { tools, toolGroups, toolsInGroup } from "../lib/catalog";
+import { allTools, tools, toolGroups, toolsInGroup } from "../lib/catalog";
 import gas from "../data/eia-gasoline-weekly.json";
 import { renderToStaticMarkup } from "react-dom/server";
 import { CostExamples } from "../components/cost-examples";
@@ -98,13 +98,15 @@ describe("tool page cost examples", () => {
 
 describe("12-tool layout", () => {
   it("keeps permanent numbers and puts every tool in one of four groups", () => {
-    expect(tools.map((t) => `${t.number} ${t.id}`)).toEqual([
+    expect(allTools.map((t) => `${t.number} ${t.id}`)).toEqual([
       "01 car",
       "02 rent",
       "03 electricity",
       "04 commute",
       "05 trip",
       "06 salary",
+      "07 mileage",
+      "08 ev",
     ]);
     expect(toolGroups.map((g) => g.title)).toEqual([
       "Car & driving",
@@ -112,8 +114,10 @@ describe("12-tool layout", () => {
       "Home energy",
       "Work & pay",
     ]);
-    expect(toolsInGroup("car-driving").map((t) => t.id)).toEqual(["car", "trip"]);
-    expect(toolsInGroup("work-pay").map((t) => t.id)).toEqual(["commute", "salary"]);
+    const group = (id: string) => allTools.filter((t) => t.group === id).map((t) => t.id);
+    expect(group("car-driving")).toEqual(["car", "trip", "mileage"]);
+    expect(group("home-energy")).toEqual(["electricity", "ev"]);
+    expect(group("work-pay")).toEqual(["commute", "salary"]);
     expect(toolGroups.flatMap((g) => toolsInGroup(g.id)).length).toBe(tools.length);
   });
 });

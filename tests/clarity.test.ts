@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import energy from "../data/state-energy-prices.json";
-import { tools } from "../lib/catalog";
+import { allTools as tools } from "../lib/catalog";
 import { toolContent } from "../lib/content";
 import { editorialPages } from "../lib/editorial";
-import { guides } from "../lib/guides";
+import { allGuides as guides } from "../lib/guides";
 import { searchContent } from "../lib/search-content";
 
 // Pages people and AI assistants can quote: plain headings, the answer first, nothing vague.

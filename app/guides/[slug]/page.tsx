@@ -7,6 +7,11 @@ import { ElectricityRateComparison } from "@/components/electricity-rate-compari
 import { tools, longDate } from "@/lib/catalog";
 import { guideExample } from "@/lib/guide-examples";
 import { pageMetadata, JsonLd, siteOrigin, authorRef, publisherRef } from "@/lib/seo";
+import { isLive } from "@/lib/public-pages";
+
+// A link to a page that isn't live yet stays hidden until it is.
+const leadsSomewhere = ({ href }: { href: string }) =>
+  href.startsWith("/reference/") || isLive(href.split("#")[0]);
 
 export function generateStaticParams() {
   return guides.map(({ slug }) => ({ slug }));
@@ -201,7 +206,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                   ))}
                 </ul>
               )}
-              {section.links?.map((link) => (
+              {section.links?.filter(leadsSomewhere).map((link) => (
                 <p key={link.href}>
                   <GuideLink {...link} />
                 </p>

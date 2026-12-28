@@ -5,7 +5,7 @@ import { pageMetadata, JsonLd, siteOrigin } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "Cost Guides: Driving, Rent, Home Energy & Pay",
-  "Fifteen guides that answer one money question each: driving or flying, rent and move-in cash, dryers and heaters, car repairs, pay and commuting.",
+  "Guides that answer one money question each: driving or flying, rent and move-in cash, dryers and heaters, car repairs, pay and commuting.",
   "/guides",
 );
 

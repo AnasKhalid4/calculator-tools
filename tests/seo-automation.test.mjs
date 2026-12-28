@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import publicPages from "../data/public-pages.json" with { type: "json" };
+import waiting from "../data/waiting-pages.json" with { type: "json" };
 import {
   analyticsBody,
   applyDecision,
@@ -56,7 +57,8 @@ test("reviewed variants, canonical inventory, and current overrides validate", a
     JSON.parse(await readFile(new URL("../data/seo-overrides.json", import.meta.url), "utf8")),
   );
   assert.equal(new Set(policy.pages.map((p) => p.path)).size, policy.pages.length);
-  assert.ok(policy.pages.every((p) => publicPages.some((entry) => entry.path === p.path)));
+  const finished = [...publicPages.map((p) => p.path), ...waiting.pages.flatMap((p) => p.paths)];
+  assert.ok(policy.pages.every((p) => finished.includes(p.path)));
 });
 test("public inventory can grow without allowing arbitrary or duplicate experiment paths", () => {
   const expanded = structuredClone(policy);

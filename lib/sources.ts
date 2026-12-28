@@ -2,6 +2,7 @@ import { eiaPeriodLabel, eiaReleaseLabel } from "./eia-period";
 import electricity from "../data/eia-residential-electricity-rates.json";
 import gasSnapshot from "../data/eia-gasoline-weekly.json";
 import { longDate } from "./catalog";
+import { isLive } from "./public-pages";
 
 export type Source = {
   org: string;
@@ -73,16 +74,54 @@ export const toolSources = {
     org: "Internal Revenue Service",
     title: "Standard mileage rates",
     url: "https://www.irs.gov/tax-professionals/standard-mileage-rates",
-    used: "Why the calculators don’t use the IRS rate",
+    used: isLive("/tools/mileage-reimbursement")
+      ? "The mileage reimbursement calculator. The other calculators don’t use this rate"
+      : "Why the calculators don’t use the IRS rate",
     period: "Rates for July 1 to December 31, 2026: 76 cents a mile for business",
     why: "These rates are for tax deductions and reimbursements. They aren’t what a commute or a trip’s gas costs you.",
+    checked: "2026-12-28",
+  },
+  irsPub463: {
+    org: "Internal Revenue Service",
+    title: "Publication 463: Travel, Gift, and Car Expenses",
+    url: "https://www.irs.gov/publications/p463",
+    used: "What the IRS rate covers, which miles count and when mileage pay is taxed",
+    period: "For 2025 tax returns",
+    why: "The rules for employees and the self-employed. It doesn’t say what an employer has to pay.",
+    checked: "2026-12-28",
+  },
+  caWorkCosts: {
+    org: "California Legislative Information",
+    title: "Labor Code section 2802",
+    url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=2802",
+    used: "An example of a state that makes employers pay back work costs",
+    period: "In effect since January 1, 2016",
+    why: "Employers in California must cover the necessary costs employees have because of their work.",
+    checked: "2026-12-28",
+  },
+  epaEvEnergy: {
+    org: "U.S. Environmental Protection Agency",
+    title: "Fuel economy and EV range testing",
+    url: "https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing",
+    used: "Charging losses, and turning MPGe into kWh per 100 miles",
+    period: "Page updated July 1, 2026",
+    why: "EPA’s ratings measure the energy at the outlet, so charging losses are included. A gallon of gas counts as 33.7 kWh.",
+    checked: "2026-12-28",
+  },
+  epaEvLabel: {
+    org: "U.S. Environmental Protection Agency",
+    title: "Text version of the electric vehicle label",
+    url: "https://www.epa.gov/fueleconomy/text-version-electric-vehicle-label",
+    used: "Where to find an EV’s kWh per 100 miles and its range",
+    period: "Page updated May 22, 2026",
+    why: "Explains each number on the window sticker. Your own driving can use more or less.",
     checked: "2026-12-28",
   },
   eiaGasoline: {
     org: eia,
     title: "Gasoline and Diesel Fuel Update: regular gasoline, weekly",
     url: "https://www.eia.gov/petroleum/gasdiesel/",
-    used: "The gas price the trip calculator opens on",
+    used: "The average gas price a calculator opens on",
     period: `Week of ${longDate(gasSnapshot.sourcePeriod)} · released ${longDate(gasSnapshot.lastUpdated)} · next release ${longDate(gasSnapshot.nextRelease)}`,
     why: "Weekly average price of regular gas, all taxes included, for the U.S., nine regions, nine states and ten cities. An average for an area, not a price at one station or a forecast.",
     checked: gasSnapshot.retrievedAt,

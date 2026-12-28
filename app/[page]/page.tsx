@@ -3,11 +3,19 @@ import { notFound } from "next/navigation";
 import { editorialPages } from "@/lib/editorial";
 import { toolSources } from "@/lib/sources";
 import { guides } from "@/lib/guides";
-import { longDate } from "@/lib/catalog";
+import { longDate, tools } from "@/lib/catalog";
+import { toolContent } from "@/lib/content";
 import { TrustNav } from "@/components/trust-nav";
 import { pageMetadata } from "@/lib/seo";
 import { ClearStorage } from "@/components/local-data";
 import { ContactDetails } from "@/components/contact-details";
+// The sources of the live calculators only.
+function calculatorSources() {
+  const inUse = new Set<string>(tools.flatMap((t) => toolContent[t.id].sources));
+  return Object.entries(toolSources)
+    .filter(([key]) => inUse.has(key))
+    .map(([, source]) => source);
+}
 export function generateStaticParams() {
   return [...Object.keys(editorialPages), "sources"].map((page) => ({ page }));
 }
@@ -49,7 +57,7 @@ export default async function EditorialPage({ params }: { params: Promise<{ page
           {page === "sources" ? (
             <>
               <h2>Calculators</h2>
-              {Object.values(toolSources).map((s) => (
+              {calculatorSources().map((s) => (
                 <section className="source-entry" key={s.url}>
                   <p className="eyebrow">{s.org}</p>
                   <h3>

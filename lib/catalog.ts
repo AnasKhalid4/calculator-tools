@@ -1,3 +1,5 @@
+import { isLive } from "./public-pages";
+
 export const reviewed = "2026-09-05";
 // The four parts of life the tools cover, in the order the site shows them. Each tool keeps a
 // permanent number in launch order (docs/PROJECT_MEMORY.md, "Plan for 12 tools"); never renumber.
@@ -8,7 +10,8 @@ export const toolGroups = [
   { id: "work-pay", title: "Work & pay" },
 ] as const;
 export type ToolGroupId = (typeof toolGroups)[number]["id"];
-export const tools = [
+/** Every finished calculator, live or still waiting. The site shows `tools`. */
+export const allTools = [
   {
     id: "car",
     slug: "car-repair-vs-replace",
@@ -105,11 +108,45 @@ export const tools = [
     methodologyVersion: "1.0",
     methodologyReviewed: "2026-09-27",
   },
+  {
+    id: "mileage",
+    slug: "mileage-reimbursement",
+    number: "07",
+    category: "YOUR WORK MILES",
+    title: "Mileage reimbursement",
+    question: "How much should I be paid for work miles, and does it cover the drive?",
+    description:
+      "Multiply your work miles by the IRS rate or your employer’s own, then see what gas and upkeep take out of it.",
+    action: "Check my mileage pay",
+    unit: "Mileage pay, gas and upkeep",
+    methodology: "mileage-reimbursement",
+    group: "car-driving",
+    methodologyVersion: "1.0",
+    methodologyReviewed: "2026-12-28",
+  },
+  {
+    id: "ev",
+    slug: "ev-charging-cost",
+    number: "08",
+    category: "YOUR ELECTRIC CAR",
+    title: "EV charging cost",
+    question: "What does it cost to charge an electric car at home?",
+    description:
+      "Price a month of driving and a full charge at your state’s electricity rate, next to the same miles in a gas car.",
+    action: "Price my charging",
+    unit: "Per month, per charge and per mile",
+    methodology: "ev-charging-cost",
+    group: "home-energy",
+    methodologyVersion: "1.0",
+    methodologyReviewed: "2026-12-28",
+  },
 ] as const;
-export type ToolId = (typeof tools)[number]["id"];
+export type ToolId = (typeof allTools)[number]["id"];
+/** The live calculators. */
+export const tools = allTools.filter((t) => isLive("/tools/" + t.slug));
 // The four calculators that share lib/results.ts, lib/defaults.ts and lib/validation/schemas.ts.
 // Tools added from week 01 on bring their own engine, defaults and schema, loaded only on their page.
-export type CoreToolId = Exclude<ToolId, "trip" | "salary">;
+export type CoreToolId = Exclude<ToolId, "trip" | "salary" | "mileage" | "ev">;
 export const toolsInGroup = (group: ToolGroupId) => tools.filter((t) => t.group === group);
 export const longDate = (iso: string) =>
   new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(

@@ -14,6 +14,7 @@ import { nycRentGuide } from "./nyc-rent-guide";
 import { bostonMoveInGuide } from "./boston-move-in-guide";
 import { seattleMoveInGuide } from "./seattle-move-in-guide";
 import type { ToolId } from "./catalog";
+import { isLive } from "./public-pages";
 import type { GuideExampleId } from "./guide-examples";
 
 export type Guide = {
@@ -70,9 +71,10 @@ export type Guide = {
   };
 };
 
-// Fifteen guides, one per question. Before adding one, check that no guide here already answers
-// it: overlapping guides were merged on 28 Dec 2026 (redirects in lib/merged-guides.mjs).
-export const guides: Guide[] = [
+// Every finished guide, live or still waiting: one per question. Before adding one, check that no
+// guide here already answers it: overlapping guides were merged on 28 Dec 2026 (redirects in
+// lib/merged-guides.mjs). The site shows `guides`.
+export const allGuides: Guide[] = [
   salaryHourlyGuide,
   gasMoneyGuide,
   driveOrFlyGuide,
@@ -90,16 +92,22 @@ export const guides: Guide[] = [
   seattleMoveInGuide,
 ];
 
-// The guide each calculator links to first.
-const primaryGuide: Record<ToolId, string> = {
-  car: "transmission-replacement-cost",
-  rent: "apartment-move-in-costs",
-  electricity: "energyguide-appliance-cost",
-  commute: "salary-increase-vs-longer-commute",
-  trip: "how-much-gas-money-to-give",
-  salary: "60000-a-year-is-how-much-an-hour",
+/** The live guides. */
+export const guides = allGuides.filter((g) => isLive("/guides/" + g.slug));
+
+// The guide each calculator links to first: the first one here that is live.
+const primaryGuides: Record<ToolId, string[]> = {
+  car: ["transmission-replacement-cost"],
+  rent: ["apartment-move-in-costs"],
+  electricity: ["energyguide-appliance-cost"],
+  commute: ["salary-increase-vs-longer-commute"],
+  trip: ["how-much-gas-money-to-give"],
+  salary: ["60000-a-year-is-how-much-an-hour"],
+  mileage: ["how-much-gas-money-to-give"],
+  ev: ["electricity-rates-by-state-2026"],
 };
-export const guideForTool = (id: ToolId) => guides.find((g) => g.slug === primaryGuide[id])!;
+export const guideForTool = (id: ToolId) =>
+  primaryGuides[id].map((slug) => guides.find((g) => g.slug === slug)).find(Boolean)!;
 /** Every other guide for a calculator, for its "read next" list. */
 export const moreGuidesForTool = (id: ToolId) =>
-  guides.filter((g) => g.tool === id && g.slug !== primaryGuide[id]);
+  guides.filter((g) => g.tool === id && g.slug !== guideForTool(id).slug);

@@ -97,6 +97,32 @@
       }
     },
     {
+      "path": "/tools/mileage-reimbursement",
+      "variantId": "irs-mileage-pay-v1",
+      "queryPattern": "\\b(irs mileage|mileage rate|cents per mile|mileage pay)\\b",
+      "before": {
+        "title": "Mileage Reimbursement Calculator | 2026 IRS Rates",
+        "description": "Multiply your work miles by the IRS rate or your employer’s own. 500 miles at 76¢ is $380.00. Then see what gas and upkeep take out of it."
+      },
+      "after": {
+        "title": "IRS Mileage Calculator 2026 | 76¢ and 72.5¢ a Mile",
+        "description": "Work miles × the IRS rate for the day you drove: 76¢ from July 2026, 72.5¢ before that. Compare your employer’s rate and see what gas and upkeep leave."
+      }
+    },
+    {
+      "path": "/tools/ev-charging-cost",
+      "variantId": "ev-charge-at-home-v1",
+      "queryPattern": "\\b(charge|charging)\\b.*\\b(tesla|electric car|ev|home)\\b",
+      "before": {
+        "title": "EV Charging Cost Calculator | At Home, by State",
+        "description": "Work out what it costs to charge an electric car at home, per month, per full charge and per mile, at your state’s electricity price. Compare it with gas."
+      },
+      "after": {
+        "title": "Cost to Charge an Electric Car at Home | Calculator",
+        "description": "Pick your state and enter your miles and kWh per 100 miles. See the cost per month, per full charge and per mile, next to a gas car for the same miles."
+      }
+    },
+    {
       "path": "/methodology"
     },
     {
@@ -116,6 +142,12 @@
     },
     {
       "path": "/methodology/salary-to-hourly"
+    },
+    {
+      "path": "/methodology/mileage-reimbursement"
+    },
+    {
+      "path": "/methodology/ev-charging-cost"
     },
     {
       "path": "/sources"

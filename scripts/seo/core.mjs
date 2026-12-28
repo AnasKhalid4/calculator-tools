@@ -1,5 +1,12 @@
 import { createHash } from "node:crypto";
 import publicPages from "../../data/public-pages.json" with { type: "json" };
+import waiting from "../../data/waiting-pages.json" with { type: "json" };
+
+// Live pages and finished ones that aren't live yet (data/waiting-pages.json).
+const finishedPages = new Set([
+  ...publicPages.map((entry) => entry.path),
+  ...waiting.pages.flatMap((entry) => entry.paths),
+]);
 
 export const fingerprint = (value) =>
   createHash("sha256").update(JSON.stringify(value)).digest("hex");
@@ -61,7 +68,7 @@ export function validatePolicy(policy) {
   for (const page of policy.pages) {
     if (
       seen.has(page.path) ||
-      !publicPages.some((entry) => entry.path === page.path) ||
+      !finishedPages.has(page.path) ||
       !page.path.startsWith("/") ||
       /[?#\\]/.test(page.path) ||
       new URL(page.path, policy.origin).origin !== policy.origin

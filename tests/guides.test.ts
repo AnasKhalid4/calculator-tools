@@ -12,11 +12,12 @@ import nextConfig from "../next.config";
 import { tools } from "../lib/catalog";
 import { editorialPages } from "../lib/editorial";
 import { guideExample } from "../lib/guide-examples";
-import { guideForTool, guides, moreGuidesForTool, type Guide } from "../lib/guides";
+import { allGuides, guideForTool, guides, moreGuidesForTool, type Guide } from "../lib/guides";
 import { mergedGuides } from "../lib/merged-guides.mjs";
+import { waitingPages } from "./waiting";
 import { stateCsv } from "../lib/electricity-state-guide";
 
-const guide = (slug: string) => guides.find((g) => g.slug === slug)!;
+const guide = (slug: string) => allGuides.find((g) => g.slug === slug)!;
 const table = (g: Guide, id: string) => g.sections.find((s) => s.id === id)!.table!;
 const text = (g: Guide) =>
   [
@@ -49,13 +50,13 @@ const upkeep = 0.117; // AAA 2026, dollars a mile
 
 describe("every guide", () => {
   it("has a unique address, a title and description that fit, and dated authorship", () => {
-    expect(guides).toHaveLength(15);
-    expect(new Set(guides.map((g) => g.slug)).size).toBe(guides.length);
-    expect(new Set(guides.map((g) => g.title)).size).toBe(guides.length);
-    for (const g of guides) {
+    expect(guides.length).toBeGreaterThanOrEqual(15);
+    expect(new Set(allGuides.map((g) => g.slug)).size).toBe(allGuides.length);
+    expect(new Set(allGuides.map((g) => g.title)).size).toBe(allGuides.length);
+    for (const g of allGuides) {
       expect(g.title.length, g.slug).toBeLessThanOrEqual(60);
       expect(g.description.length, g.slug).toBeLessThanOrEqual(160);
-      expect(g.published, g.slug).toMatch(/^2026-(09|10)-\d\d$/);
+      expect(g.published, g.slug).toMatch(/^\d{4}-\d\d-\d\d$/);
       expect(g.reviewed, g.slug).toMatch(/^\d{4}-\d\d-\d\d$/);
       // Weekly and monthly prices go stale in search results, so they stay out of both.
       for (const stale of [price.toFixed(3), rate.toFixed(2), `$${price.toFixed(2)}`])
@@ -63,7 +64,7 @@ describe("every guide", () => {
     }
   });
   it("has its picture in every size", () => {
-    for (const { slug, image } of guides) {
+    for (const { slug, image } of allGuides) {
       expect(image.alt.length, slug).toBeGreaterThan(30);
       const base = "public" + image.src.replace(/\.webp$/, "");
       for (const file of [".webp", "-480.webp", "-800.webp", "-1200.webp"])
@@ -71,8 +72,12 @@ describe("every guide", () => {
     }
   });
   it("has complete tables, real source references and links that exist", () => {
-    const pages = new Set(publicPages.map((p) => p.path));
-    for (const g of guides) {
+    // A link to a waiting page is hidden until that page goes live.
+    const pages = new Set([
+      ...publicPages.map((p) => p.path),
+      ...waitingPages.flatMap((p) => p.paths),
+    ]);
+    for (const g of allGuides) {
       expect(text(g), g.slug).not.toMatch(
         /\bundefined\b|\bNaN\b|\bnull\b|TODO|TBD|lorem ipsum|coming soon/,
       );
@@ -96,13 +101,11 @@ describe("every guide", () => {
   });
   it("is linked from its calculator", () => {
     for (const tool of tools) {
-      const listed = [guideForTool(tool.id), ...moreGuidesForTool(tool.id)];
-      expect(listed.map((g) => g.slug).sort()).toEqual(
-        guides
-          .filter((g) => g.tool === tool.id)
-          .map((g) => g.slug)
-          .sort(),
-      );
+      const listed = [guideForTool(tool.id), ...moreGuidesForTool(tool.id)].map((g) => g.slug);
+      const written = guides.filter((g) => g.tool === tool.id).map((g) => g.slug);
+      // A calculator without a guide of its own points to one related guide.
+      if (written.length === 0) expect(listed).toHaveLength(1);
+      else expect(listed.sort()).toEqual(written.sort());
     }
   });
 });

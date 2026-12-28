@@ -10,7 +10,7 @@ import {
   TableCell,
   TableCaption,
 } from "@/components/ui/table";
-import { tools, type ToolId } from "@/lib/catalog";
+import { allTools, type ToolId } from "@/lib/catalog";
 import { money } from "@/lib/format";
 import type { ResultView, Metric } from "@/lib/results";
 export function MetricList({ items }: { items: Metric[] }) {
@@ -147,7 +147,7 @@ export const ResultPanel = forwardRef<
       </div>
       <Link
         className="method-link"
-        href={"/methodology/" + tools.find((t) => t.id === id)!.methodology}
+        href={"/methodology/" + allTools.find((t) => t.id === id)!.methodology}
       >
         Read the full methodology ↗
       </Link>

@@ -20,6 +20,9 @@ const expectedHeadings = {
   "/tools/commute-cost": "Commute cost calculator",
   "/tools/trip-gas-cost": "Gas calculator for trips: cost and each person’s share",
   "/tools/salary-to-hourly": "Salary to hourly calculator: convert your pay both ways",
+  "/tools/mileage-reimbursement":
+    "Mileage reimbursement calculator: does your rate cover the drive?",
+  "/tools/ev-charging-cost": "EV charging cost calculator: what a month of driving costs",
 };
 const reports = [],
   failures = [],
