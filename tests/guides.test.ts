@@ -342,7 +342,7 @@ describe("clothes dryer guide", () => {
     const sorted = [...states].sort((a, b) => a.current - b.current);
     const spread = sorted.at(-1)!.current / sorted[0].current;
     expect(text(g)).toContain(
-      `Electricity costs ${Math.round(spread * 10) / 10} times as much in ${sorted.at(-1)!.state} as in ${sorted[0].state}`,
+      `Electricity costs ${Math.round(spread * 10 + 1e-9) / 10} times as much in ${sorted.at(-1)!.state} as in ${sorted[0].state}`,
     );
     expect(text(g).includes("sits in between at")).toBe(
       (ventless * rate) / 100 > therms * perTherm(energy.us.gas),
@@ -486,9 +486,11 @@ describe("gas money guide", () => {
     );
     expect(table(g, "driver-share").notes[0]).toContain(usd((trip + 12) / 3));
   });
-  it("wording: about 11 and 17 cents a mile", () => {
+  it("gives the cost per mile in whole cents", () => {
+    // From tenths of a cent, so an exact half rounds up as it does on paper.
+    const mills = Math.round(price * 1000);
     expect(g.quickAnswer!.join(" ")).toContain(
-      `about ${Math.round((price / 30) * 100)} cents. A 20-MPG car costs about ${Math.round((price / 20) * 100)} cents`,
+      `about ${Math.round(mills / 300)} cents. A 20-MPG car costs about ${Math.round(mills / 200)} cents`,
     );
   });
 });

@@ -105,6 +105,14 @@ export const evCostsMore = homePrices.filter(
 );
 const listed = (names: string[]) =>
   names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names.at(-1);
+/** The first words of the EV answer, true however many places there are. */
+function evBeatsGas(places: string[]) {
+  if (places.length === 0) return "Yes, at average prices in every state.";
+  if (places.length <= 6) return `Yes, at average prices in every state except ${listed(places)}.`;
+  if (places.length <= 25)
+    return `Yes, at average prices in most states. It costs more in ${listed(places)}.`;
+  return `No, not at today’s average prices. It costs more than gas in ${places.length} of 51 places.`;
+}
 
 // These phrases describe supported tasks; search volume and ranking difficulty are unverified.
 export const searchContent: Record<
@@ -396,7 +404,7 @@ export const searchContent: Record<
       },
       {
         q: "Is charging an EV at home cheaper than buying gas?",
-        a: `${evCostsMore.length === 0 ? "Yes, at average prices in every state." : `Yes, at average prices in every state except ${listed(evCostsMore.map((r) => r.state))}.`} That compares an EV that uses ${evToolDefault.kwh100} kWh per 100 miles with a gas car that gets ${evToolDefault.mpg} MPG. At U.S. averages, ${number(evToolDefault.miles)} miles cost ${money(evUs.month.charging, 2)} in electricity (${eiaPeriodLabel}) and ${money(evUs.month.gas, 2)} in gas (week of ${gasWeek}).${evCostsMore.some((r) => gasFor(r.code).kind === "region") ? " EIA doesn’t report a gas price for every state, so some are measured against their region’s." : ""}`,
+        a: `${evBeatsGas(evCostsMore.map((r) => r.state))} That compares an EV that uses ${evToolDefault.kwh100} kWh per 100 miles with a gas car that gets ${evToolDefault.mpg} MPG. At U.S. averages, ${number(evToolDefault.miles)} miles cost ${money(evUs.month.charging, 2)} in electricity (${eiaPeriodLabel}) and ${money(evUs.month.gas, 2)} in gas (week of ${gasWeek}).${evCostsMore.some((r) => gasFor(r.code).kind === "region") ? " EIA doesn’t report a gas price for every state, so some are measured against their region’s." : ""}`,
       },
       {
         q: "How do I find my EV’s kWh per 100 miles?",

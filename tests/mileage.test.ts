@@ -175,6 +175,8 @@ describe("mileage page", () => {
       for (const rate of [0.76, 0.725, 0.7]) expect(html).toContain(usd(miles * rate));
     const cost = (1000 / 30) * price + 117;
     for (const rate of [30, 40, 50, 60, 76]) expect(html).toContain(usd(rate * 10 - cost));
-    expect(html).toContain(`a rate below ${Math.round(((price / 30) * 100 + 11.7) * 10) / 10}¢`);
+    // In whole numbers, so an exact half rounds up as it does on paper: price ÷ 30 MPG + 11.7¢.
+    const tenths = Math.floor((2 * Math.round(price * 1000) + 7050) / 60);
+    expect(html).toContain(`a rate below ${tenths / 10}¢`);
   });
 });

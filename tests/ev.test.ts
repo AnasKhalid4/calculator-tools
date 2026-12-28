@@ -150,9 +150,19 @@ describe("EV page", () => {
       .map((r) => r.state);
     expect(evCostsMore.map((r) => r.state)).toEqual(more);
     const text = answer("Is charging an EV at home cheaper than buying gas?");
-    for (const name of more) expect(text).toContain(name);
-    expect(text).toMatch(/^Yes, at average prices in every state/);
-    expect(more.length).toBeLessThanOrEqual(3); // More than that needs a different first sentence.
+    if (more.length <= 25) {
+      for (const name of more) expect(text).toContain(name);
+      expect(text).toMatch(
+        more.length <= 6
+          ? /^Yes, at average prices in every state/
+          : /^Yes, at average prices in most states/,
+      );
+    } else
+      expect(text).toContain(
+        `^No, not at today’s average prices. It costs more than gas in ${more.length} of 51`.slice(
+          1,
+        ),
+      );
   });
   it("shows example tables that plain arithmetic repeats", () => {
     const html = renderToStaticMarkup(CostExamples({ id: "ev" }));

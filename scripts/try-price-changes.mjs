@@ -16,6 +16,11 @@ const files = {
 };
 const today = todayIn("America/New_York");
 const inDays = (n) => new Date(Date.parse(today) + n * 86400000).toISOString().slice(0, 10);
+/** EIA publishes a month's electricity prices about 55 days after the month ends. */
+const releaseOf = (period) =>
+  new Date(Date.UTC(Number(period.slice(0, 4)), Number(period.slice(5)) + 1, 25))
+    .toISOString()
+    .slice(0, 10);
 const round = (value, digits) => Number(value.toFixed(digits));
 
 /** All gas prices times `factor`, with a small difference between areas. */
@@ -40,7 +45,7 @@ function electricity(factor, { period, spread = 0, fall } = {}) {
   Object.assign(state.electricity, {
     currentPeriod: period,
     previousPeriod: `${Number(period.slice(0, 4)) - 1}${period.slice(4)}`,
-    released: today,
+    released: releaseOf(period),
   });
   state.checked = today;
   [state.us, ...state.states].forEach((s, i) => {
@@ -50,11 +55,15 @@ function electricity(factor, { period, spread = 0, fall } = {}) {
     if (fall === "none" && s.current <= s.previous) s.previous = round(s.current * 0.97, 2);
     if (fall === "all") s.previous = round(s.current * 1.05, 2);
   });
-  Object.assign(rates, { sourcePeriod: period, lastUpdated: today, retrievedAt: today });
+  Object.assign(rates, {
+    sourcePeriod: period,
+    lastUpdated: releaseOf(period),
+    retrievedAt: today,
+  });
   for (const r of rates.rates)
     r.value = (r.code === "US" ? state.us : state.states.find((s) => s.code === r.code)).current;
   schedule.sources.find((s) => s.id === "eia-electricity-monthly").nextReleaseByPeriod[period] = {
-    nextRelease: inDays(30),
+    nextRelease: new Date(Date.parse(releaseOf(period)) + 30 * 86400000).toISOString().slice(0, 10),
     checked: today,
   };
   writeJson(files.state, state);
