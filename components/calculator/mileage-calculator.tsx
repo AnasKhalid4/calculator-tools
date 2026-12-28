@@ -35,7 +35,7 @@ function MileageFields(props: FieldsProps) {
       <FieldGrid {...props} update={change} fields={mileageForm.main} />
       <p className="source-note">
         IRS business rate for {periodName(period)}: {perMile(irsRate(period))} a mile.{" "}
-        <a href={irsUrl} target="_blank" rel="noreferrer">
+        <a href={irsUrl(period)} target="_blank" rel="noreferrer">
           Source ↗
         </a>
       </p>

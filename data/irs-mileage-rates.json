@@ -1,13 +1,23 @@
 {
-  "source": "Internal Revenue Service, Standard mileage rates",
-  "sourceUrl": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
-  "sourcePeriod": "2026-07-01 to 2026-12-31",
+  "source": "Internal Revenue Service, Notice 2027-2, sections 3 and 7",
+  "sourceUrl": "https://www.irs.gov/pub/irs-drop/n-27-02.pdf",
+  "historyUrl": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
+  "sourcePeriod": "2027-01-01 to 2027-12-31",
+  "lastUpdated": "2026-12-28",
   "retrievedAt": "2026-12-28",
-  "validThrough": "2026-12-31",
-  "newRateFrom": "2027-01-01",
+  "validThrough": "2027-12-31",
+  "newRateFrom": "2028-01-01",
   "unit": "cents a mile",
-  "limitations": "Optional federal tax rates for business, medical, military moving and charity driving. Not a legal minimum for employers and not a measure of anyone's own costs. On 28 December 2026 the IRS had not published a rate for 2027.",
+  "limitations": "Optional federal tax rates for business, medical, eligible moving and charitable travel. The medical rate also applies to qualifying moves. The IRS rate does not set employer pay or measure a driver's own costs.",
   "periods": [
+    {
+      "id": "2027",
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "business": 76.5,
+      "medical": 22.5,
+      "charity": 14
+    },
     {
       "id": "2026b",
       "from": "2026-07-01",

@@ -1,6 +1,7 @@
 import { eiaPeriodLabel, eiaReleaseLabel } from "./eia-period";
 import electricity from "../data/eia-residential-electricity-rates.json";
 import gasSnapshot from "../data/eia-gasoline-weekly.json";
+import irs from "../data/irs-mileage-rates.json";
 import { longDate } from "./catalog";
 import { isLive } from "./public-pages";
 
@@ -72,13 +73,22 @@ export const toolSources = {
   },
   irsMileage: {
     org: "Internal Revenue Service",
-    title: "Standard mileage rates",
-    url: "https://www.irs.gov/tax-professionals/standard-mileage-rates",
+    title: "Standard mileage rates for 2027 (Notice 2027-2)",
+    url: irs.sourceUrl,
     used: isLive("/tools/mileage-reimbursement")
       ? "The mileage reimbursement calculator. The other calculators don’t use this rate"
       : "Why the calculators don’t use the IRS rate",
-    period: "Rates for July 1 to December 31, 2026: 76 cents a mile for business",
+    period: `${longDate(irs.periods[0].from)} through ${longDate(irs.validThrough)} at ${irs.periods[0].business} cents per business mile`,
     why: "These rates are for tax deductions and reimbursements. They aren’t what a commute or a trip’s gas costs you.",
+    checked: irs.retrievedAt,
+  },
+  irsMileageHistory: {
+    org: "Internal Revenue Service",
+    title: "Standard mileage rates for earlier years",
+    url: irs.historyUrl,
+    used: "The business rate for miles driven before 2027",
+    period: "2024 through 2026",
+    why: "The rate changed on July 1, 2026. Select the period that includes the day you drove.",
     checked: "2026-12-28",
   },
   irsPub463: {

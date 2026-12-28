@@ -1,6 +1,6 @@
 # Plan for new tools and guides
 
-Updated 28 December 2026, evening. **This replaces every older publishing plan.**
+Updated 29 December 2026 (Pakistan). **This replaces every older publishing plan.**
 
 ## The rule: nothing new until Google trusts the site again
 
@@ -33,7 +33,7 @@ Dates are Pakistan dates. If a day is missed, everything after it moves by a day
 
 | Day | Work | Done |
 |---|---|---|
-| Tue 29 Dec | With Anas: the 12 indexing requests (`docs/HANDOVER.md`). Give him the five picture prompts | |
+| Tue 29 Dec | Complete the 12 indexing requests with Anas (`docs/HANDOVER.md`). The assistant finished all five guide pictures. | |
 | Wed 30 Dec | Check the first automatic gas refresh. List 20 places that could link to the state electricity table, with a personal message for each | |
 | Thu 31 Dec | Guide 3: charging an EV at home, in every state | |
 | Fri 1 Jan | Calculator 4: rent split | |
@@ -50,8 +50,8 @@ Dates are Pakistan dates. If a day is missed, everything after it moves by a day
 | Fri 15 Jan | Go through `docs/PUBLISHING.md` with Anas and answer his last questions | |
 | Sat 16 Jan | Spare day | |
 
-Every session also looks once whether the IRS has announced the 2027 mileage rate. The mileage calculator
-can't go live without it.
+The 2027 rates are in `data/irs-mileage-rates.json`. Check the IRS once per session for any revision.
+Keep the calculator on the waiting list until the publishing rule is met.
 
 ## What goes live, in order
 
@@ -59,7 +59,7 @@ One a week once the rule is met. The order is the order in `data/waiting-pages.j
 
 | Order | Page | State | Why it is here |
 |---|---|---|---|
-| 1 | Calculator: mileage reimbursement | Finished, waits for the 2027 IRS rate | Tax season, and the new IRS rate |
+| 1 | Calculator: mileage reimbursement | Finished with 2027 rates, waiting | Tax season, and the new IRS rate |
 | 2 | Calculator: EV charging cost | Finished | Uses electricity prices we already keep for every state |
 | 3 | Guide: what it costs to charge an EV at home, in every state | 31 Dec | A 51-row table others can link to |
 | 4 | Calculator: rent split | 1 Jan | Roommates plan summer moves in spring |
@@ -77,7 +77,7 @@ Each keeps its number for good. 01 to 06 are live.
 
 | No. | Tool | Address | What it answers that others don't | Data | Watch out for |
 |---|---|---|---|---|---|
-| 07 | Mileage reimbursement | `/tools/mileage-reimbursement` | Does your employer's rate cover what the drive really costs you? Shows the payment, the gas and the wear side by side | IRS mileage rate (yearly), EIA gas, AAA upkeep | Add the IRS rate for 2027 first in `data/irs-mileage-rates.json`; the tests then name the texts that still say 2026. The IRS rate is a tax figure, not your cost; the page says so |
+| 07 | Mileage reimbursement | `/tools/mileage-reimbursement` | Does your employer's rate cover what the drive really costs you? Shows the payment, the gas and the wear side by side | IRS mileage rate (yearly), EIA gas, AAA upkeep | Use the rate for the date driven. Keep the IRS tax figure separate from the driver's costs. |
 | 08 | EV charging cost | `/tools/ev-charging-cost` | Cost per charge, per month and per 1,000 miles at your state's price, next to a gas car | EIA electricity (monthly), EIA gas, EPA kWh per 100 miles | Public fast charging has no official average price, so people type theirs |
 | 09 | Rent split | `/tools/rent-split` | Fair shares by room size, income or equally, with utilities, so roommates can agree on one | none needed | Show the methods side by side; don't call one "fairest" |
 | 10 | Prorated rent | `/tools/prorated-rent` | Both common methods for the same date, and which one your lease means | none | Reuse `proratedRent()` so it always matches the rent calculator |
@@ -117,8 +117,9 @@ and Seattle bring visitors, and more "$X an hour" pages (the pay guide has them 
    `publishBy`, and let gas and electricity sentences follow the price files.
 6. The picture: realistic, 16:9, a U.S. setting, warm light, wood, cream and deep green. No text,
    numbers, logos or readable screens, and nobody recognizable. 1672 × 941 WebP under 160 KB, plus
-   480, 800 and 1200 pixel copies. Anas makes it from our prompt with an image tool. If he can't, draw a
-   simple one, so that the page isn't held up. Caption it as an illustration.
+   480, 800 and 1200 pixel copies. The assistant creates it with the image tool using
+   `docs/picture-prompts.md`. Inspect it closely and regenerate if any text or odd details appear.
+   Use the checked files when ready. Caption each as an illustration.
 7. Put it on the waiting list and run the checks (`docs/PUBLISHING.md`, "Adding a finished page").
 8. Link to it from two or three existing pages where a reader would want it. The links stay hidden until
    it is live.
@@ -130,7 +131,7 @@ less. GitHub sends Anas a reminder with the exact steps on the dates in `data/re
 
 | What changes | When | Who |
 |---|---|---|
-| IRS mileage rate for 2027 | any day; not announced on 28 Dec 2026 | AI, before 16 January |
+| IRS mileage rate for 2027 | [IRS Notice 2027-2](https://www.irs.gov/pub/irs-drop/n-27-02.pdf), effective 1 January 2027 | Added and checked on 28 December 2026 (U.S.) |
 | Airline fares (BTS), third quarter 2026 | about 8 Jan 2027 | AI |
 | Seattle's new rental fee law, EIA household survey 2024 | reminder on 21 June 2027 | Anas with any AI assistant |
 | The domain name: it runs out on 6 September 2027 | reminder on 2 August 2027 | Anas, at Namecheap |

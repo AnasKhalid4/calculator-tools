@@ -1,4 +1,6 @@
 import type { Guide } from "./guides";
+import irs from "../data/irs-mileage-rates.json";
+import { longDate } from "./catalog";
 import { wholeCents } from "./format";
 import {
   aaaUpkeepCents,
@@ -116,7 +118,7 @@ export const gasMoneyGuide: Guide = {
       heading: "Gas isn’t all the driver pays for",
       paragraphs: [
         `Every mile also wears the car. AAA’s 2026 average for maintenance, repairs and tires on a new car is ${aaaUpkeepCents} cents a mile, on top of about ${wholeCents(perMile)} cents for gas in our example car. You don’t have to pay it, but it’s a good reason to round up.`,
-        "The IRS mileage rate isn’t the right number for this. It’s a tax figure for business driving: 76 cents a mile from July 1 through December 31, 2026. The IRS hadn’t announced the 2027 rate when we checked on December 28.",
+        `For a shared ride, split the cost of the fuel you use. The IRS business rate of ${irs.periods[0].business} cents a mile for ${irs.periods[0].from.slice(0, 4)} includes other costs of running a car, too.`,
       ],
       sourceIndexes: [3, 1],
     },
@@ -147,10 +149,9 @@ export const gasMoneyGuide: Guide = {
       context: `U.S. regular gasoline for the week of ${guideGas.week}, released ${guideGas.released}. All taxes included.`,
     },
     {
-      title: "IRS: standard mileage rates",
-      url: "https://www.irs.gov/tax-professionals/standard-mileage-rates",
-      context:
-        "76 cents a mile for business use, July 1 to December 31, 2026. No 2027 rate was listed on December 28, 2026.",
+      title: "IRS standard mileage rates",
+      url: irs.sourceUrl,
+      context: `The business rate covers fixed and variable costs from ${longDate(irs.periods[0].from)} through ${longDate(irs.validThrough)}. Checked ${longDate(irs.retrievedAt)}.`,
     },
     {
       title: "FuelEconomy.gov: find a car’s MPG",

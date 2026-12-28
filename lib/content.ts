@@ -284,7 +284,7 @@ export const toolContent: Record<
         a: "Yes, for miles × rate. For you the result is a tax deduction, not money someone pays you: it lowers the profit you’re taxed on. IRS Publication 463 explains when you can use the rate and when to use your actual costs.",
       },
     ],
-    sources: ["irsMileage", "irsPub463", "aaaCosts", "eiaGasoline", "caWorkCosts"],
+    sources: ["irsMileage", "irsMileageHistory", "irsPub463", "aaaCosts", "eiaGasoline", "caWorkCosts"],
     related: "commute",
     relatedCopy: "Driving to your own workplace? See what the commute costs in a year",
   },

@@ -1,20 +1,23 @@
 # Handover
 
-Updated 28 December 2026, evening. The October handover is in `docs/archive/handover-2026-10-04.md`.
+Updated 29 December 2026 (Pakistan). The October handover is in `docs/archive/handover-2026-10-04.md`.
 
 ## Do this first: 12 pages to submit to Google (from 29 December 2026)
 
 Anas asked for this on 28 December. Search Console accepted 11 pages that day and then hit its daily
-limit. **If any box below is empty, ask him: "Twelve pages still have to be submitted to Google. Shall I
-do it now?" When he says yes, do it.**
+limit. **At 6:45 p.m. Pakistan time on 29 December, the one-time ChatGPT task “RealCostTools Google
+indexing” will ask him, “Twelve pages still have to be submitted to Google. Shall I do it now?”**
+Wait for his yes. No other AI has a reminder set. Leave this to that task and its follow-up if needed.
 
 1. Open Google Search Console in his Chrome, property `realcosttools.online` (`sc-domain:realcosttools.online`).
 2. Paste one address from the list into the box at the top ("Inspect any URL") and press Enter.
 3. Wait for the result, click **Request indexing**, and wait until it says the request was added.
 4. Go on in this order. Stop when Google says the quota is exceeded, and finish the next day.
-5. Change nothing else in Search Console. Tick the boxes here, commit, and tell him which were accepted.
+5. Change nothing else in Search Console. Tick only confirmed requests, run the checks, commit and tell
+   him which requests were accepted. A request can be accepted before the page is indexed.
 
-If you can't use his Chrome, give him these steps and the list; it takes him about 15 minutes.
+If his signed-in browser is unavailable, give him these steps and the remaining addresses in order.
+Wait for him to confirm which requests Google accepted before ticking those boxes.
 
 - [ ] https://realcosttools.online/tools/appliance-electricity-cost
 - [ ] https://realcosttools.online/tools/trip-gas-cost
@@ -32,10 +35,10 @@ If you can't use his Chrome, give him these steps and the list; it takes him abo
 Already accepted on 28 December, so don't send them again: the guides on state electricity, pay, drive or
 fly, longer commute, commuter benefits, space heaters, car repair, dryers and appliances; the About page;
 the homepage. Asking twice for the same page doesn't help. The sitemap is healthy (last read 21 December,
-no errors). A Claude reminder for the same job is set for 29 December, 18:45 Pakistan time.
+no errors).
 
-**The same day, give him the five picture prompts** in `docs/picture-prompts.md` and ask him to send the
-pictures by 5 January.
+The assistant made and checked the five guide pictures on 29 December. The WebP files are in
+`public/images/guides/`. See `docs/picture-prompts.md` for the filenames and alt text.
 
 ## Decisions of 28 December 2026
 
@@ -81,13 +84,16 @@ no technical fault. The pages were read and not kept. Three releases on 28 Decem
 3. **Runs without AI:** sentences and tests follow the prices, finished pages wait hidden in the main code,
    and GitHub does the regular work.
 
-40 pages are live. Two calculators are finished and waiting (`npm run waiting` shows the list):
-mileage reimbursement needs the IRS rate for 2027 first, EV charging cost needs nothing.
+40 pages are live. Two calculators are finished and waiting (`npm run waiting` shows the list).
+Mileage reimbursement includes the 2027 rates from IRS Notice 2027-2. Both it and EV charging cost
+remain subject to the publishing rule and fresh prices.
 
 ## Next
 
-Follow the **build calendar** in `docs/ROADMAP.md`, one line a day. Tick the line, commit and push at the end
-of each session, and tell Anas in two or three plain sentences what is finished.
+The ChatGPT task “RealCostTools daily work” runs at 6:45 p.m. Pakistan time from 30 December through
+16 January 2027. Follow the **build calendar** in `docs/ROADMAP.md`, at most one new page a day.
+If indexing awaits Anas or Google's quota, leave it open and continue the independent work due that day.
+Tick only completed work, check it before pushing and report in at most five short lines.
 
 ## Not re-checked on 28 December (older check dates kept on the pages)
 

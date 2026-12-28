@@ -25,7 +25,9 @@ export function periodName(id: string) {
 export { irsRate };
 export const irsPeriods = irs.periods;
 export const irsLatest = irs.periods[0];
-export const irsUrl = irs.sourceUrl;
+// The IRS posts the new notice before it adds the year to the historical table.
+export const irsUrl = (period: string) =>
+  period === irsLatest.id ? irs.sourceUrl : irs.historyUrl;
 /** "76¢", "72.5¢" */
 export const perMile = (cents: number, digits = 2) => number(cents, digits) + "¢";
 
@@ -208,7 +210,7 @@ export function mileageResult(input: unknown): ResultView {
     warnings: [
       "Work miles only. The IRS counts the drive between home and your regular workplace as commuting, not business.",
       "What’s left isn’t profit. Insurance, registration and the value the car loses still come out of it, and they depend on your car.",
-      `The IRS rate is a tax figure for the dates shown, not a minimum your employer has to pay. Miles driven from ${longDate(irs.newRateFrom)} need the next rate, which the IRS hadn’t published when we last looked, on ${longDate(irs.retrievedAt)}.`,
+      `The IRS rate is a tax figure. Your employer’s rate may differ. This calculator covers trips through ${longDate(irs.validThrough)}. Choose the dates you drove.`,
       ...(r.aboveIrs > 0
         ? [
             `${money(r.aboveIrs, 2)} of this is above the IRS rate. The IRS treats that part as wages, so it’s added to box 1 of your W-2.`,

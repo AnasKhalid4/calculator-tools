@@ -101,12 +101,12 @@
       "variantId": "irs-mileage-pay-v1",
       "queryPattern": "\\b(irs mileage|mileage rate|cents per mile|mileage pay)\\b",
       "before": {
-        "title": "Mileage Reimbursement Calculator | 2026 IRS Rates",
-        "description": "Multiply your work miles by the IRS rate or your employer’s own. 500 miles at 76¢ is $380.00. Then see what gas and upkeep take out of it."
+        "title": "Mileage Reimbursement Calculator | 2027 IRS Rates",
+        "description": "At the 2027 IRS business rate of 76.5¢ a mile, 500 miles pay $382.50. Compare your employer’s rate and see what’s left after gas and upkeep."
       },
       "after": {
-        "title": "IRS Mileage Calculator 2026 | 76¢ and 72.5¢ a Mile",
-        "description": "Work miles × the IRS rate for the day you drove: 76¢ from July 2026, 72.5¢ before that. Compare your employer’s rate and see what gas and upkeep leave."
+        "title": "IRS Mileage Calculator 2027 | 76.5¢ per Business Mile",
+        "description": "Calculate pay for business miles at the 2027 IRS rate of 76.5¢ per mile or choose an earlier travel date. Compare pay with gas and upkeep."
       }
     },
     {

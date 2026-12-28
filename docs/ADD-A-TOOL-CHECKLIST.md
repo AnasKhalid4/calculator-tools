@@ -108,9 +108,9 @@ Order must match the live tools (`docs/PROJECT_MEMORY.md`, standards).
 - [ ] `lib/<slug>-guide.ts` + registration in `allGuides` in `lib/guides.ts`. `published` is
       `publishedOn("/guides/<slug>") ?? "<the day it was finished>"`; `reviewed` is the real day the
       sources were checked.
-- [ ] Hero image: exact original + 480/800/1200 WebP (q82), 1672×941, alt text, honest caption
-      (pipeline: `reports/optimize-guide-images-2026-09-23.mjs`, local). If not made in-session,
-      a precise brief in the release notes; final alt text and caption on the page now.
+- [ ] Use the assistant's checked picture from `docs/picture-prompts.md`, or generate it with the
+      image tool. Inspect it at full size and regenerate if needed. Save a 1672×941 WebP under
+      160 KB and 480/800/1200 copies. Add accurate alt text and call it an illustration in the caption.
 - [ ] Every table recomputed in `tests/guides.test.ts` from raw data with plain arithmetic, plus a
       "wording" test for each sentence a price change could make untrue.
 - [ ] The byline, AI line, sources and dates come from the page template. Fill in `sources` with the

@@ -133,9 +133,10 @@ waiting list. Rules that matter when changing it:
 - **Catalog carries the 12-tool layout:** `group`, permanent `number`, `methodologyVersion`,
   `methodologyReviewed` (the tool and methodology pages read them; no hardcoded review dates).
   Methodology pages show each registry source's own `checked` date.
-- **Images:** the owner makes guide images (1672×941 WebP, no text or numbers in the artwork) from
-  a brief; `reports/week01/make-guide-variants.mjs` (ignored) makes 480/800/1200 variants
-  (week 02: `reports/week02/make-guide-variants.mjs` copies from Downloads and checks the size).
+- **Images (updated 29 Dec 2026, Pakistan):** the assistant creates and checks guide illustrations
+  with its image tool using `docs/picture-prompts.md`. Save each 1672×941 WebP under 160 KB and
+  its 480/800/1200 variants in `public/images/guides/`. Regenerate any with text, numbers, logos,
+  recognizable faces or odd details.
   Declare an image's real size on the page if it differs (week 02's hourly-vs-salary is 1671 wide).
 - Reddit is blocked by the Chrome extension; read forum threads elsewhere (MetaFilter worked) and
   SERP snippets. Keyword Surfer's volume sits in the search box: wait ~9 s, then read

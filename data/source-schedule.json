@@ -59,10 +59,10 @@
       "name": "IRS standard mileage rates",
       "file": "data/irs-mileage-rates.json",
       "periodField": "sourcePeriod",
-      "releasedField": "retrievedAt",
+      "releasedField": "lastUpdated",
       "cadence": "yearly, usually announced in the second half of December; sometimes changed in the middle of a year",
       "maxAgeDays": 370,
-      "scheduleSource": "https://www.irs.gov/tax-professionals/standard-mileage-rates (the current rate's last day)",
+      "scheduleSource": "https://www.irs.gov/pub/irs-drop/n-27-02.pdf (sections 3 and 7 cover 2027. Stop using the rates for trips after December 31.)",
       "nextReleaseField": "newRateFrom",
       "pages": ["/tools/mileage-reimbursement", "/guides/how-much-gas-money-to-give"]
     }

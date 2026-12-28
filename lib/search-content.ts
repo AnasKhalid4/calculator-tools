@@ -347,9 +347,8 @@ export const searchContent: Record<
   mileage: {
     title: `Mileage Reimbursement Calculator | ${irsYear} IRS Rates`,
     heading: "Mileage reimbursement calculator: does your rate cover the drive?",
-    description: `Multiply your work miles by the IRS rate or your employer’s own. ${number(mileageToolDefault.miles)} miles at ${perMile(irsLatest.business)} is ${money(workMiles.paid, 2)}. Then see what gas and upkeep take out of it.`,
-    intro:
-      "Work out what you’re owed for work miles at the IRS rate or your employer’s, and whether it covers what the drive costs you.",
+    description: `At the ${irsYear} IRS business rate of ${perMile(irsLatest.business)} a mile, ${number(mileageToolDefault.miles)} miles pay ${money(workMiles.paid, 2)}. Compare your employer’s rate and see what’s left after gas and upkeep.`,
+    intro: `Mileage reimbursement for ${number(mileageToolDefault.miles)} business miles at the ${irsYear} IRS rate of ${perMile(irsLatest.business)} a mile is ${money(workMiles.paid, 2)}. Enter the dates you drove and the rate your employer pays to see what’s left after gas and upkeep.`,
     steps: [
       "Enter the work miles from your log and when you drove them. The IRS rate for those dates fills in by itself.",
       "If your employer pays its own rate, type it in cents per mile. Then check your car’s MPG, the gas price and the upkeep.",
@@ -358,11 +357,11 @@ export const searchContent: Record<
     faq: [
       {
         q: "How do I calculate mileage reimbursement?",
-        a: `Multiply your work miles by the rate per mile. ${number(mileageToolDefault.miles)} miles at the IRS rate of ${perMile(irsLatest.business)} is ${money(workMiles.paid, 2)}. Add business parking and tolls if your employer pays those back. Leave out the drive between home and your regular workplace.`,
+        a: `Multiply your work miles by the rate per mile. For ${number(mileageToolDefault.miles)} miles at the ${irsYear} IRS business rate of ${perMile(irsLatest.business)}, that comes to ${money(workMiles.paid, 2)}. Add business parking and tolls if your employer pays those back. Leave out the drive between home and your regular workplace.`,
       },
       {
         q: `What is the IRS mileage rate for ${irsYear}?`,
-        a: `For business driving it’s ${perDates((p) => p.business)}. For medical and military moving miles it’s ${perDates((p) => p.medical)}. For charity it’s ${perMile(irsLatest.charity)} all year. The day you drove decides which rate applies.`,
+        a: `The IRS business rate for ${irsYear} is ${perDates((p) => p.business)} per mile. The rate for medical travel and qualifying moves is ${perDates((p) => p.medical)} per mile. For charity it’s ${perMile(irsLatest.charity)} per mile. Only certain military and intelligence community moves qualify.`,
       },
       {
         q: "Does the IRS mileage rate include gas?",
@@ -378,7 +377,7 @@ export const searchContent: Record<
       },
       {
         q: "Can I deduct the difference if my employer pays less than the IRS rate?",
-        a: "No, most employees can’t on a federal return. The deduction for unreimbursed job expenses has been suspended since 2018. The exceptions are Armed Forces reservists, qualified performing artists, state or local officials paid by fees, and employees with work expenses related to an impairment.",
+        a: "No, most employees can’t deduct the shortfall on a federal return. Special rules apply to some workers, including eligible educators, Armed Forces reservists, qualified performing artists and certain state or local officials paid by fees. A lower reimbursement alone doesn’t qualify you.",
       },
     ],
   },

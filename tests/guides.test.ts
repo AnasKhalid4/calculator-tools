@@ -459,6 +459,12 @@ describe("drive or fly guide", () => {
 
 describe("gas money guide", () => {
   const g = guide("how-much-gas-money-to-give");
+  it("distinguishes the IRS business rate from the price of gas", () => {
+    const text = g.sections.find((s) => s.id === "beyond-gas")!.paragraphs.join(" ");
+    expect(text).toContain("IRS business rate of 76.5 cents a mile for 2027");
+    expect(g.sources[1].url).toBe("https://www.irs.gov/pub/irs-drop/n-27-02.pdf");
+    expect(g.sources[1].context).toContain("January 1, 2027 through December 31, 2027");
+  });
   it("splits miles ÷ MPG × price", () => {
     expect(table(g, "by-hours").rows).toEqual(
       [1, 2, 3, 4, 6, 8].map((hours) => {

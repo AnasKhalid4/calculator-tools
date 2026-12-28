@@ -57,9 +57,9 @@
       "title": "Add the IRS mileage rate for 2028",
       "why": "The IRS usually announces the next year's rate in the second half of December. The mileage calculator can't be used for 2028 trips without it.",
       "steps": [
-        "Open https://www.irs.gov/tax-professionals/standard-mileage-rates and look for 2028. If it isn't there, look again a week later.",
-        "Put the new rates first in data/irs-mileage-rates.json and change sourcePeriod, retrievedAt, validThrough and newRateFrom.",
-        "Update the IRS sentence in lib/gas-money-guide.ts and irsMileage in lib/sources.ts."
+        "Check the IRS newsroom and https://www.irs.gov/tax-professionals/standard-mileage-rates for 2028. Open the official notice. If it isn't there, look again a week later.",
+        "Put the new rates first in data/irs-mileage-rates.json. Update source, sourceUrl, sourcePeriod, lastUpdated, retrievedAt, validThrough and newRateFrom. Check the historical table and the schedule source in data/source-schedule.json.",
+        "Check the gas money guide, mileage calculator, sources and search descriptions. Update the tests against the notice and run all checks before pushing."
       ],
       "pages": ["/tools/mileage-reimbursement", "/guides/how-much-gas-money-to-give"]
     },

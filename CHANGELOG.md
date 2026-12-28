@@ -2,6 +2,12 @@
 
 Public-facing changes, newest first. Dates are U.S. (America/New_York) calendar dates.
 
+## IRS mileage rates — 28 December 2026
+
+- The gas money guide explains why the 2027 IRS business rate includes more than fuel.
+- The waiting mileage calculator uses [Notice 2027-2](https://www.irs.gov/pub/irs-drop/n-27-02.pdf)
+  for 2027 trips and keeps the earlier rates for earlier trips.
+
 ## Runs without AI — 28 December 2026
 
 - **Gas and electricity prices refresh by themselves** on weekdays. The pages that show them get a new date.
@@ -19,7 +25,7 @@ Public-facing changes, newest first. Dates are U.S. (America/New_York) calendar 
   car. Public charging takes the visitor's own price. Catches MPGe, miles per kWh and dollars typed as cents.
 - **Mileage reimbursement calculator** (`/tools/mileage-reimbursement`, number 07, Car & driving): work miles at
   the IRS rate for the dates driven, or at an employer's own rate, next to the gas and upkeep for those miles.
-  Handles both 2026 rates, parking and tolls, and shows what counts as wages above the IRS rate.
+  Handles the 2027 rate, both 2026 rates, parking and tolls, and shows what counts as wages above the IRS rate.
 
 ## Clear answers — 28 December 2026
 
