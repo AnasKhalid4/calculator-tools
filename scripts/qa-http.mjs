@@ -1,6 +1,7 @@
 import { JSDOM } from "jsdom";
 import { writeFile, mkdir } from "node:fs/promises";
 import publicPages from "../data/public-pages.json" with { type: "json" };
+import waiting from "../data/waiting-pages.json" with { type: "json" };
 const args = process.argv.slice(2);
 const origin = new URL(args.find((a) => !a.startsWith("--")) || "http://localhost:3001").origin;
 const canonicalOrigin = new URL(
@@ -170,8 +171,13 @@ for (const asset of assets) {
   const response = await get(asset);
   if (!response.ok) failures.push("Broken asset " + new URL(asset).pathname);
 }
+// A finished page that isn't live yet must not be reachable, whatever links to it later.
+for (const path of waiting.pages.flatMap((page) => page.paths)) {
+  const response = await get(path);
+  if (response.status !== 404) failures.push(`Waiting page ${path} answers ${response.status}`);
+}
 const queryChecks = [];
-for (const path of Object.keys(expectedHeadings))
+for (const path of paths.filter((path) => expectedHeadings[path]))
   for (const query of ["?utm_source=seo-qa", "?qa=1"]) {
     const response = await get(path + query);
     const dom = new JSDOM(await response.text());
