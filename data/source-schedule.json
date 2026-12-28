@@ -1,5 +1,5 @@
 {
-  "about": "Time-sensitive sources. A snapshot is stale when its publisher's next scheduled release date has arrived (America/New_York), not only when it is old. nextRelease values are read from the publisher's own page when the snapshot is retrieved; never estimate them.",
+  "about": "Time-sensitive sources. A snapshot is stale when its publisher's next scheduled release date has arrived (America/New_York), not only when it is old. nextRelease values are read from the publisher's own page when the snapshot is retrieved; never estimate them. pages lists the calculators and guides that show the source's numbers: they get a new date when it changes. tests/price-pages.test.tsx keeps the two EIA lists right.",
   "timeZone": "America/New_York",
   "sources": [
     {
@@ -13,10 +13,27 @@
       "maxAgeDays": 120,
       "scheduleSource": "https://www.eia.gov/electricity/monthly/ (\"Next Release Date\")",
       "nextReleaseByPeriod": {
-        "2026-06": { "nextRelease": "2026-09-24", "checked": "2026-09-26" },
-        "2026-07": { "nextRelease": "2026-10-23", "checked": "2026-09-26" },
-        "2026-10": { "nextRelease": "2027-01-25", "checked": "2026-12-28" }
-      }
+        "2026-06": {
+          "nextRelease": "2026-09-24",
+          "checked": "2026-09-26"
+        },
+        "2026-07": {
+          "nextRelease": "2026-10-23",
+          "checked": "2026-09-26"
+        },
+        "2026-10": {
+          "nextRelease": "2027-01-25",
+          "checked": "2026-12-28"
+        }
+      },
+      "pages": [
+        "/tools/appliance-electricity-cost",
+        "/tools/ev-charging-cost",
+        "/guides/electricity-rates-by-state-2026",
+        "/guides/energyguide-appliance-cost",
+        "/guides/clothes-dryer-electricity-cost",
+        "/guides/space-heater-electricity-cost"
+      ]
     },
     {
       "id": "eia-gasoline-weekly",
@@ -27,7 +44,15 @@
       "cadence": "weekly (Monday prices, published Tuesday about 10:00 a.m. Eastern; Wednesday after federal holidays)",
       "maxAgeDays": 10,
       "scheduleSource": "https://www.eia.gov/petroleum/gasdiesel/ (\"Next Release Date\" beside \"Gasoline Release Date\")",
-      "nextReleaseField": "nextRelease"
+      "nextReleaseField": "nextRelease",
+      "pages": [
+        "/tools/trip-gas-cost",
+        "/tools/mileage-reimbursement",
+        "/tools/ev-charging-cost",
+        "/guides/how-much-gas-money-to-give",
+        "/guides/drive-or-fly-cost",
+        "/guides/salary-increase-vs-longer-commute"
+      ]
     },
     {
       "id": "irs-mileage-rate",
@@ -38,7 +63,8 @@
       "cadence": "yearly, usually announced in the second half of December; sometimes changed in the middle of a year",
       "maxAgeDays": 370,
       "scheduleSource": "https://www.irs.gov/tax-professionals/standard-mileage-rates (the current rate's last day)",
-      "nextReleaseField": "newRateFrom"
+      "nextReleaseField": "newRateFrom",
+      "pages": ["/tools/mileage-reimbursement", "/guides/how-much-gas-money-to-give"]
     }
   ]
 }

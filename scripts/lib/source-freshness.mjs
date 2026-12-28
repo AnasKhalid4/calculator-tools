@@ -1,7 +1,7 @@
 // Release-aware freshness for time-sensitive sources listed in data/source-schedule.json.
 // A snapshot is stale once its publisher's next scheduled release date has arrived, even if the
 // snapshot is young; the age limit is a second, independent rule. Shared by
-// scripts/check-source-freshness.mjs and the publish gate in scripts/publish-week.mjs.
+// scripts/check-source-freshness.mjs and the jobs GitHub runs (refresh-prices, monday-reply).
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const DAY_MS = 86400000;

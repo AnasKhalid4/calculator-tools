@@ -1,0 +1,42 @@
+# Runs every automatic job on GitHub's machines without publishing or sending anything. To use it,
+# push a branch named rehearsal/<anything>; delete the branch afterwards. docs/PUBLISHING.md.
+name: Rehearsal (publishes nothing)
+
+on:
+  push:
+    branches: ["rehearsal/**"]
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      REHEARSAL: "1"
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Tests
+        run: npm test && npm run test:automation
+      - name: Every waiting page, built and checked
+        run: npm run waiting -- check
+      - name: Price refresh
+        run: node scripts/refresh-prices.mjs
+      - name: Put the price files back
+        run: git checkout --quiet HEAD -- data public/reference
+      - name: Monday message
+        run: node scripts/monday-check.mjs
+      - name: Monday answer
+        env:
+          REPLY: "12"
+          ISSUE: "0"
+        run: node scripts/monday-reply.mjs

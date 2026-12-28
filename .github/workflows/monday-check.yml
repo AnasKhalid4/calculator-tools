@@ -1,0 +1,35 @@
+# Every Monday morning in Pakistan: checks the live site and sends Anas one message with one
+# question. His answer is read by monday-reply.yml. Steps: scripts/monday-check.mjs.
+name: Monday check
+
+on:
+  schedule:
+    # 9:43 a.m. in Pakistan.
+    - cron: "43 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  ask:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: node scripts/monday-check.mjs

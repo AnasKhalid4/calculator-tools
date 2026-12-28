@@ -1,0 +1,57 @@
+# Puts EIA's new gas and electricity prices on the site by itself. It looks every weekday and stops
+# at once when no new price is due. Nothing is pushed unless every check passes, and a release is
+# taken back if the live site is wrong afterwards. Steps: scripts/refresh-prices.mjs.
+name: Refresh gas and electricity prices
+
+on:
+  schedule:
+    # 12:17 p.m. in New York in winter, 1:17 p.m. in summer. EIA publishes gas prices on Tuesdays at
+    # about 10 a.m. (Wednesdays after a holiday) and electricity prices around the 25th.
+    - cron: "17 17 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      accept_big_change:
+        description: "I compared the price with EIA's page, and the big change is right"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ACCEPT_BIG_CHANGE: ${{ inputs.accept_big_change }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Is a new price due?
+        id: prices
+        run: node scripts/refresh-prices.mjs --due
+      - name: Install
+        if: steps.prices.outputs.due == 'true'
+        run: npm ci
+      - name: Fetch, check and publish
+        if: steps.prices.outputs.due == 'true'
+        env:
+          OWNER: ${{ github.repository_owner }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          git config user.name "$OWNER"
+          git config user.email "$OWNER_ID+$OWNER@users.noreply.github.com"
+          node scripts/refresh-prices.mjs

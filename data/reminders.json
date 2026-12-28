@@ -1,0 +1,87 @@
+{
+  "about": "Dates that need a person. The Monday job opens an issue for each one when its day comes and assigns it to Anas (scripts/monday-check.mjs). A reminder he closed doesn't come back, so give a new year a new title.",
+  "reminders": [
+    {
+      "on": "2027-06-21",
+      "title": "Update the Seattle guide before 1 July 2027",
+      "why": "Seattle's new law on rental fees takes effect on July 1, 2027. From that day our Seattle guide has to show the new rules.",
+      "steps": [
+        "Read the law on Seattle's own site (the link is in the guide's sources).",
+        "Change the fee rules and the example in lib/seattle-move-in-guide.ts, and the date the source was checked.",
+        "While you are there: EIA's 2024 household survey should be out. If it is, update the yearly kWh in lib/energy-guide-data.ts."
+      ],
+      "pages": [
+        "/guides/seattle-apartment-move-in-costs",
+        "/guides/energyguide-appliance-cost",
+        "/guides/clothes-dryer-electricity-cost"
+      ]
+    },
+    {
+      "on": "2027-08-02",
+      "title": "Renew the domain realcosttools.online before 6 September 2027",
+      "why": "The domain is registered at Namecheap until September 6, 2027. If it isn't renewed, the site disappears and its place in Google is lost.",
+      "steps": [
+        "Sign in at namecheap.com and open Domain List.",
+        "Look at realcosttools.online. If Auto-Renew is on, check that the payment card is still valid.",
+        "If it is off, press Renew. Renewing usually costs more than the first year."
+      ],
+      "pages": ["every page"]
+    },
+    {
+      "on": "2027-11-15",
+      "title": "Yearly update: the figures for 2028",
+      "why": "The IRS, the Social Security Administration, AAA and others publish their figures for the next year in autumn. Our pages still show the ones for 2027.",
+      "steps": [
+        "The easy way is one month of an AI plan that can open GitHub. Paste the text below into it.",
+        "Commuter benefit limit for 2028: lib/commuter-benefit-guide.ts (IRS Revenue Procedure, October or November).",
+        "Social Security wage limit and tax brackets for 2028: lib/commute-raise-guide.ts (ssa.gov and irs.gov).",
+        "AAA driving costs for 2027: lib/trip-guide-data.ts, lib/mileage-tool.ts, lib/content.ts, lib/form-specs.ts and lib/car-repair-guide.ts.",
+        "Federal hotel and meal rates since October 1, 2027 (gsa.gov) and the newest airline fares (bts.gov): lib/drive-or-fly-guide.ts.",
+        "Median weekly earnings (bls.gov): lib/salary-hourly-guide.ts.",
+        "Rent rules in New York, Boston and Seattle: open each source in the three city guides and check that nothing changed."
+      ],
+      "pages": [
+        "/guides/commuter-benefit-pretax-savings",
+        "/guides/salary-increase-vs-longer-commute",
+        "/guides/transmission-replacement-cost",
+        "/guides/drive-or-fly-cost",
+        "/guides/how-much-gas-money-to-give",
+        "/guides/60000-a-year-is-how-much-an-hour",
+        "/guides/nyc-rent-affordability-40x",
+        "/guides/boston-apartment-move-in-costs",
+        "/guides/seattle-apartment-move-in-costs"
+      ]
+    },
+    {
+      "on": "2027-12-20",
+      "title": "Add the IRS mileage rate for 2028",
+      "why": "The IRS usually announces the next year's rate in the second half of December. The mileage calculator can't be used for 2028 trips without it.",
+      "steps": [
+        "Open https://www.irs.gov/tax-professionals/standard-mileage-rates and look for 2028. If it isn't there, look again a week later.",
+        "Put the new rates first in data/irs-mileage-rates.json and change sourcePeriod, retrievedAt, validThrough and newRateFrom.",
+        "Update the IRS sentence in lib/gas-money-guide.ts and irsMileage in lib/sources.ts."
+      ],
+      "pages": ["/tools/mileage-reimbursement", "/guides/how-much-gas-money-to-give"]
+    },
+    {
+      "on": "2028-08-01",
+      "title": "Check that the domain is renewed for 2028",
+      "why": "If realcosttools.online was renewed for one year, it runs out again in September 2028.",
+      "steps": [
+        "Sign in at namecheap.com, open Domain List and look at the date beside realcosttools.online.",
+        "Renew it if it runs out this year."
+      ],
+      "pages": ["every page"]
+    },
+    {
+      "on": "2028-11-13",
+      "title": "Yearly update: the figures for 2029",
+      "why": "The new figures for 2029 are out. Also, the federal tax deduction for overtime pay ends after tax year 2028 unless Congress extends it, and the pay guide describes it.",
+      "steps": [
+        "Do the same list as last year: open the closed issue \"Yearly update: the figures for 2028\".",
+        "Check the overtime deduction in lib/salary-hourly-guide.ts."
+      ],
+      "pages": ["/guides/60000-a-year-is-how-much-an-hour"]
+    }
+  ]
+}

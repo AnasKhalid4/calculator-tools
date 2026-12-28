@@ -1,0 +1,11 @@
+{
+  "about": "How many of our pages are in Google's index, once a week: Search Console, Indexing, Pages, the number beside Indexed. Anas answers the Monday message and GitHub writes it here (scripts/monday-reply.mjs). pages is how many the site had that day.",
+  "counts": [
+    {
+      "date": "2026-12-28",
+      "indexed": 5,
+      "pages": 40,
+      "note": "The report said 9, but four of those were already out when checked one by one."
+    }
+  ]
+}

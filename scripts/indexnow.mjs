@@ -2,7 +2,8 @@
 //   node scripts/indexnow.mjs --since=<commit>  pages added, re-dated or removed since that commit
 //   node scripts/indexnow.mjs --all             every page
 //   add --dry-run to print the list and send nothing
-// GitHub runs it after each release (.github/workflows/indexnow.yml). It needs open internet.
+// GitHub runs it after each release (.github/workflows/indexnow.yml, scripts/lib/release.mjs). It
+// needs open internet. Exit code 3 means the release never went live; 1, that IndexNow refused.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import {
@@ -68,7 +69,7 @@ for (;;) {
   if (liveKey?.trim() === key && sitemap && sitemapMatches(sitemap, pages)) break;
   if (Date.now() > deadline) {
     console.error("The live site doesn't show this release after 12 minutes. Nothing was sent.");
-    process.exit(1);
+    process.exit(3);
   }
   await new Promise((resolve) => setTimeout(resolve, 20000));
 }
