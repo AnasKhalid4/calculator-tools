@@ -11,6 +11,9 @@ Since 28 December 2026 GitHub does the regular work. No AI and no computer has t
 
 GitHub starts these jobs up to an hour late when it is busy. That is normal.
 
+It is free. The repository can be made private again at any time and everything keeps working: a private one
+gets 2,000 free minutes a month, and these jobs need about 200.
+
 ## The Monday email (one minute)
 
 1. Open the email **Monday check: reply with one number**.

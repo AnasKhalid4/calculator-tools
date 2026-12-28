@@ -20,6 +20,8 @@ const day = (iso) =>
     year: "numeric",
     timeZone: "UTC",
   }).format(new Date(iso + "T12:00:00Z"));
+/** "2026-10" → "October 2026". */
+const month = (period) => day(period + "-01").slice(2);
 const times = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 /** Where the rule for new pages stands, in one or two sentences. */
@@ -47,18 +49,20 @@ export function mondayMessage(data) {
   const { ready, blocked } = readyPages(waiting.pages, { today, live, fresh });
   const last = history.at(-1);
   return [
-    `**How many of our pages are in Google today?** (Last number: ${last.indexed}, on ${day(last.date)}.)`,
+    `**How many of our ${livePages.length} pages are in Google today?** (Last number: ${last.indexed}, on ${day(last.date)}.)`,
     `1. Open ${countLink}\n2. Look for the number beside **Indexed**.\n3. Reply to this email with only that number, for example \`${last.indexed + 1}\`.`,
     "**The site this week**",
     [
       problem
         ? "- Site check: **found a problem.** You get a separate message about it."
         : `- Site check: all ${livePages.length} pages work.`,
-      `- Gas price: week of ${day(gas.sourcePeriod)}. Electricity price: ${electricity.sourcePeriod}.`,
+      `- Gas price: week of ${day(gas.sourcePeriod)}. Electricity price: ${month(electricity.sourcePeriod)}.`,
       `- ${whereWeStand(history, waiting.paused)}`,
-      ready.length
-        ? `- Next page: ${ready[0].name} (${times(ready.length, "page is", "pages are")} ready).`
-        : "- No finished page is ready to go live.",
+      !waiting.pages.length
+        ? "- Every finished page is live. From now on the number is only for your own record."
+        : ready.length
+          ? `- Next page: ${ready[0].name} (${times(ready.length, "page is", "pages are")} ready).`
+          : "- No finished page is ready to go live.",
       ...blocked.map(({ page, why }) => `- ${page.name} has to wait: ${why}.`),
     ].join("\n"),
   ].join("\n\n");

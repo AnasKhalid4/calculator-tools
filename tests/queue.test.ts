@@ -192,6 +192,8 @@ describe("the words he reads", () => {
     expect(message).toContain("all 8 pages work");
     expect(message).toContain("Next page: A calculator (2 pages are ready)");
     expect(message).toContain("B guide has to wait: /tools/a has to be live first.");
+    expect(message).toContain("How many of our 8 pages are in Google today?");
+    expect(message).toContain("Electricity price: November 2026.");
     expect(message).not.toMatch(/undefined|NaN|null|\[object/);
   });
 });

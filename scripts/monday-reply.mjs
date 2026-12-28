@@ -11,6 +11,7 @@ import {
   push,
   readJson,
   release,
+  run,
   undoLocalChanges,
   writeJson,
 } from "./lib/release.mjs";
@@ -31,8 +32,8 @@ function save(message) {
 }
 
 async function publishNext() {
-  const waiting = readJson(files.waiting),
-    livePages = readJson(files.live);
+  const waiting = readJson(files.waiting);
+  let livePages = readJson(files.live);
   if (waiting.paused || !gate(readJson(files.history).counts).open) return [];
   const newest = livePages
     .map((p) => p.published ?? "")
@@ -40,6 +41,9 @@ async function publishNext() {
     .at(-1);
   if (newest && daysBetween(newest, today) < 6)
     return ["A page went live less than a week ago, so the next one follows next Monday."];
+  // On a Tuesday or later a newer price may be out. This does nothing when the prices are current.
+  console.log(run("node scripts/refresh-prices.mjs").tail);
+  livePages = readJson(files.live);
   const { results } = await evaluateSchedule({ readText: (path) => readFile(path, "utf8") });
   const { ready } = readyPages(waiting.pages, {
     today,

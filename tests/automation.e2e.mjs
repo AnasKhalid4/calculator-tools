@@ -371,9 +371,10 @@ test("monday: asks in one conversation, reports a broken site and opens each rem
   assert.equal(talk.assignee, "owner");
   assert.match(
     talk.comments[0],
-    /How many of our pages are in Google today\?\*\* \(Last number: 3/,
+    /How many of our 7 pages are in Google today\?\*\* \(Last number: 3/,
   );
   assert.match(talk.comments[0], /Next page: Page A \(2 pages are ready\)/);
+  assert.match(talk.comments[0], /Electricity price: October 2026/);
   assert.equal(titled("Renew the domain").length, 1);
   assert.equal(titled("Too early").length, 0);
   flag("live-broken");
@@ -479,6 +480,20 @@ test("reply: skips a page whose facts or figures are out of date", () => {
   reply("5");
   assert.equal(dates()["/tools/a"], undefined);
   assert.equal(dates()["/tools/b"], today);
+});
+
+test("reply: refreshes a stale price before it publishes a page that shows it", () => {
+  start({
+    "data/index-history.json": history(1, 2, 3, 4),
+    "data/eia-gasoline-weekly.json": gasFile(3.3, 0),
+  });
+  newGas(3.4);
+  job("monday-check.mjs");
+  reply("5");
+  assert.equal(log()[0], "Publish Page A");
+  assert.match(log()[1], /^Refresh gas prices: week of /);
+  assert.equal(dates()["/tools/old"], today);
+  assert.equal(dates()["/tools/a"], today);
 });
 
 test("reply: pause and resume", () => {
