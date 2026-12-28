@@ -21,11 +21,19 @@ const nextConfig: NextConfig = {
   // Google accepts rel="canonical" only in <head>.
   htmlLimitedBots: /.*/,
   async redirects() {
-    return Object.entries(mergedGuides).map(([from, to]) => ({
-      source: `/guides/${from}`,
-      destination: `/guides/${to}`,
-      permanent: true,
-    }));
+    return [
+      ...Object.entries(mergedGuides).map(([from, to]) => ({
+        source: `/guides/${from}`,
+        destination: `/guides/${to}`,
+        permanent: true,
+      })),
+      // The June 2026 download, replaced by a table that stays current.
+      {
+        source: "/reference/electricity-rate-comparison-june-2026.csv",
+        destination: "/reference/electricity-cost-by-state.csv",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [

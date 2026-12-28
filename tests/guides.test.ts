@@ -129,12 +129,18 @@ describe("addresses", () => {
       expect(live.has(from), from).toBe(false);
       expect(live.has(to), to).toBe(true);
     }
-    expect(await nextConfig.redirects!()).toEqual(
-      Object.entries(mergedGuides).map(([from, to]) => ({
-        source: "/guides/" + from,
-        destination: "/guides/" + to,
-        permanent: true,
-      })),
+    const redirects = await nextConfig.redirects!();
+    expect(redirects.every((r) => "permanent" in r && r.permanent)).toBe(true);
+    expect(
+      Object.fromEntries(
+        redirects
+          .filter((r) => r.source.startsWith("/guides/"))
+          .map((r) => [r.source.slice(8), r.destination.slice(8)]),
+      ),
+    ).toEqual(mergedGuides);
+    // The old data file leads to the new one.
+    expect(redirects.find((r) => r.source.endsWith("june-2026.csv"))?.destination).toBe(
+      "/reference/electricity-cost-by-state.csv",
     );
   });
 });
