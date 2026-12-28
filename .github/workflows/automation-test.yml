@@ -1,0 +1,23 @@
+# Temporary: sends the Monday message once, to test it. Deleted with its branch.
+name: Test the Monday message once
+on:
+  push:
+    branches: ["automation-test/**"]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  ask:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: node scripts/monday-check.mjs
