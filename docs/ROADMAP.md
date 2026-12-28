@@ -18,7 +18,7 @@ Write the number down every Monday (Search Console → Indexing → Pages):
 
 | Date | Indexed | Not indexed | Note |
 |---|---:|---:|---|
-| 28 Dec 2026 | 9 | 44 | Before this release (53 known addresses, 10 of them now merged) |
+| 28 Dec 2026 | 9 | 44 | Before this release. The report runs behind: checked one by one, four of the nine (About and three guides) were already out, so the real start is 5 or fewer |
 | 4 Jan 2027 | | | |
 | 11 Jan 2027 | | | |
 | 18 Jan 2027 | | | |

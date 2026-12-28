@@ -4,9 +4,10 @@ Written 28 December 2026 (U.S. date). The October handover is in `docs/archive/h
 
 ## Where things stand
 
-Google dropped most pages in late October 2026: 9 of 53 known addresses were indexed on 28 December.
-There was no penalty and no technical fault. The pages were read and not kept. This release
-(`fix/recovery-2026-12`) is the answer to that:
+Google dropped most pages in late October 2026: its report showed 9 of 53 known addresses indexed on
+28 December, and four of those nine were already out when checked one by one. There was no penalty and
+no technical fault. The pages were read and not kept. This release is the answer to that. It went live
+on 28 December 2026 (`ba02cb6`), and the live site was checked: 40 pages, all redirects, all pictures.
 
 - **25 guides became 15.** Ten were merged into stronger ones and redirect permanently
   (`lib/merged-guides.mjs`, used by `next.config.ts`). All 15 were rewritten in plain words, each with a
@@ -17,6 +18,16 @@ There was no penalty and no technical fault. The pages were read and not kept. T
   structured data. No photo yet; he needs to send one.
 - **Calculators on phones:** 5 to 9 main inputs first, the result right after them, everything else below.
 - **Pages survive a failed script** (`lib/page-guard.ts`): before, one blocked file could blank a page.
+
+## Indexing requests
+
+Requested on 28 December 2026 (Google allows about 11 a day): the guides on state electricity, pay,
+drive or fly, longer commute, commuter benefits, space heaters, car repair, dryers and appliances; the
+About page; the homepage.
+
+Still to request, in this order: the electricity, trip, salary, rent, car and commute calculators, then
+the guides on move-in costs, hourly-wage rent, New York, gas money, Seattle and Boston. Asking twice for
+the same page doesn't help. The sitemap is healthy (last read 21 December, no errors).
 
 ## Next
 
