@@ -1,12 +1,38 @@
 # RealCostTools project memory
 
-Last updated: **4 October 2026** (U.S. date) — weeks 01 (trip gas cost) and 02 (salary to
-hourly) ready; accuracy audit and fixes on both (`docs/audit-2026-10-04.md`).
-This file holds decisions, conventions and open items. What the next session should do is in
-`docs/HANDOVER.md`; the week plan is in `docs/ROADMAP.md`. The full dated log up to 24 Sep 2026
+Last updated: **28 December 2026** (U.S. date), with the recovery release.
+This file holds decisions, conventions and open items. What to do next is in `docs/HANDOVER.md`; the
+plan for tools and guides is in `docs/ROADMAP.md`. The full dated log up to 24 Sep 2026
 is in `docs/archive/project-memory-log-2026-09.md`.
 
-## Where things are
+## Decisions of 28 December 2026 (they win over anything older below)
+
+- **Hold on new pages.** Nothing new goes live until indexed pages rise four weeks in a row; then one
+  page a week at most (`docs/ROADMAP.md`). The "one tool a week" chain and any daily plan are over.
+- **15 guides.** Ten were merged; `lib/merged-guides.mjs` holds the redirects. Never reuse those
+  addresses, never remove a redirect, and never point one at another redirect (a test checks this).
+- **Guides compute their numbers.** Gas and electricity figures in guides come from the same snapshot
+  files as the calculators (`lib/trip-guide-data.ts`, `lib/energy-guide-data.ts`), so one refresh
+  updates every page. No guide quotes a frozen week any more.
+- **Tests guard the words.** `tests/guides.test.ts` recomputes every table by hand arithmetic from the
+  raw data. Tests named "wording" fail when a refresh makes a sentence untrue: rewrite the sentence.
+- **Two refresh commands, no key:** `npm run update:gas` and `npm run update:electricity`. The second
+  rewrites the calculator snapshot, its public copy, `data/state-energy-prices.json` and the next
+  release date. The old API-key script is gone.
+- **Sources live where they're used.** Calculators: `lib/sources.ts` (keyed, no array positions).
+  Guides: each guide's own `sources`. `/sources` shows both, so nothing is typed twice.
+- **Forms have two parts** (`lib/form-specs.ts`: `main` and `more`). Keep `main` to 5 to 9 inputs that
+  move the result most. On a phone the result comes right after them.
+- **The list of input errors waits for a Calculate tap.** Showing it when a field lost focus moved the
+  button away from under the visitor's finger.
+- **Byline:** every guide names Anas Khalid and links to `/about`. `/about` uses only facts from his own
+  public pages, claims no expertise and says how AI is used. Don't add facts he hasn't published or sent.
+- **Pictures carry no year, price or highlighted state,** so they can't go out of date.
+- **Voice:** plain U.S. English. Answer first, short sentences, no jargon, no filler.
+- The page address `/guides/electricity-rates-by-state-2026` keeps its year for now because it is the
+  address people already link to. Moving it to one without a year needs a redirect and the owner's yes.
+
+## Where things were in October 2026
 
 - **Production:** `main` on Vercel (Nitro preset `vercel`; a push to `main` deploys). On 26 Sep
   2026, at the owner's request, Claude pushed Session 0 to production: `fix/metadata-in-head`,
@@ -69,9 +95,8 @@ is in `docs/archive/project-memory-log-2026-09.md`.
   report in `reports/qa-build-crawl.json`); `npm run test:publish` when the publish script
   changes.
 - `gh` is not installed; verify deployments by fetching live pages.
-- Guide fixtures are frozen: eight guides spread `electricityDefault` / `commuteDefault` /
-  `rentDefault` / `carDefault`. Tools open on `defaults.*` (`toolElectricityDefault`,
-  `toolCommuteDefault`). A test pins this.
+- Tools open on `defaults.*` (`toolElectricityDefault`, `toolCommuteDefault`). Some guides start from
+  the plain fixtures and override what they show. A test pins the opening values.
 
 ## Publishing (built in Session 0)
 
@@ -142,7 +167,6 @@ is in `docs/archive/project-memory-log-2026-09.md`.
 - **Catalog carries the 12-tool layout:** `group`, permanent `number`, `methodologyVersion`,
   `methodologyReviewed` (the tool and methodology pages read them; no hardcoded review dates).
   Methodology pages show each registry source's own `checked` date.
-- Registry entries 38–43 are week 01's and 44–57 week 02's (58 entries); keep appending.
 - **Images:** the owner makes guide images (1672×941 WebP, no text or numbers in the artwork) from
   a brief; `reports/week01/make-guide-variants.mjs` (ignored) makes 480/800/1200 variants
   (week 02: `reports/week02/make-guide-variants.mjs` copies from Downloads and checks the size).

@@ -15,7 +15,7 @@ Sources were checked September 5, 2026. `lib/content.ts` is the public source re
 
 - **18.34 cents/kWh** is the checked EIA U.S. residential average for June 2026. California is 34.74 and Texas is 15.94 cents/kWh. The snapshot contains 52 unique codes, including DC and US, and excludes territories.
 - **18.44 cents/kWh** is an editable example from the supplied product brief. It remains in calculation fixtures and starting example copy; it must never be labeled the current EIA average.
-- **$0.1104/mile** is the optional AAA 2025 maintenance, repair, and tire reference. Its vehicle population and time/mileage assumptions differ from many users' cars. It is not a full ownership rate.
+- **$0.117/mile** is the AAA 2026 maintenance, repair, and tire reference. Its vehicle population and time/mileage assumptions differ from many users' cars. It is not a full ownership rate.
 - **$0.10/mile** is the illustrative commute wear input. **$3.50/gallon**, **48 work weeks**, car/resale costs, income, rent, and appliance usage examples are not live market averages or surveyed household norms.
 - **30%** is the total-housing comparison benchmark. **25%** is an editorial comparison point. Neither guarantees that a rent is affordable for a particular household.
 - The input-quality values 25, 65, and 100, the 120-day freshness threshold, and the 365.2425-day weekly annualization convention are disclosed modeling/editorial choices, not claims drawn from an external dataset.
@@ -24,7 +24,8 @@ Sources were checked September 5, 2026. `lib/content.ts` is the public source re
 
 The bundled file records `source`, `sourceUrl`, `downloadUrl`, `sourcePeriod`, `lastUpdated`, `retrievedAt`, `sector`, `unit`, limitations, and each state code/value/unit. `lastUpdated` records the source release date; `retrievedAt` records the actual retrieval. Do not conflate either with a page build date.
 
-The optional `npm run update:eia` command is a maintainer-side process. `EIA_API_KEY` remains a secret environment value and is never required in the client. Validate the entire response before writing either bundled file: 52 unique expected codes, residential sector, consistent period, known cents/kWh units, finite nonnegative values, and valid dates. Missing credentials, network errors, partial coverage, or invalid data must leave the last good snapshot unchanged.
+`npm run update:electricity` refreshes the snapshot from EIA's public pages. It checks all 52 rows, the
+month and the units before writing, and leaves the last good files alone if anything is missing.
 
 After updating, review both the data import and public reference copy, displayed source period, source-registry copy, and relevant tests. EIA averages are historical and may be preliminary or revised. An age over 120 days since release is flagged as stale under this site's maintenance policy. Continue allowing a manually entered bill rate when the reference request fails or becomes stale.
 

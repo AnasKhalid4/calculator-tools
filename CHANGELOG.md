@@ -2,6 +2,24 @@
 
 Public-facing changes, newest first. Dates are U.S. (America/New_York) calendar dates.
 
+## Recovery release — 28 December 2026
+
+- **25 guides are now 15.** Ten short or overlapping guides were merged into stronger ones; their old
+  addresses redirect. Every guide was rewritten in plain language around a table or calculation.
+- **New state data:** the electricity guide shows what a heater, a dryer and a refrigerator cost to run in
+  all 50 states and D.C., with a download.
+- **Fresh numbers:** October 2026 electricity prices, gas for the week of 21 December, 2027 commuter
+  limits ($350) and Social Security wage base, AAA 2026 driving costs, third-quarter 2026 earnings.
+- **Calculators on phones:** the main inputs come first and the result right after them. The Calculate
+  button no longer moves away when a field has a mistake.
+- **Who runs the site:** a new About page, and the author's name on every guide.
+- **Correction:** the clothes dryer guide said gas dryers pull down EIA's 680 kWh average. That average
+  covers electric dryers only.
+- **Sturdier pages:** a blocked or failed script no longer blanks the page.
+- Two illustrations no longer show an old year, old limits or June's fastest-rising states.
+- Internal: one source list for calculators, guides keep their own; keyless monthly price refresh;
+  `tests/guides.test.ts` recomputes every guide table from raw data.
+
 ## Week 02 — salary to hourly (built 27 Sep 2026; dated when published)
 
 - **New tool: salary to hourly calculator** (`/tools/salary-to-hourly`, number 06, Work & pay).

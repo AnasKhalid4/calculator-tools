@@ -1,38 +1,130 @@
-# Roadmap — 8 new tools, one a week
+# Plan for new tools and guides
 
-Confirmed order from the owner (session prompt, 26 Sep 2026). Status: **planned → in progress →
-ready → published**. Update the row on the week branch as it moves. `npm run publish:week --
-status` reads the first two columns of this table.
+Written 28 December 2026. **This replaces every older publishing plan**, including "one tool a week"
+and "one guide a day" in older notes and in `docs/SESSION-PROMPT.md`.
 
-Week N goes live about N weeks after week 01 — each tool session writes guides that are useful
-in the 1–3 months after that.
+## The rule: nothing new until Google trusts the site again
 
-| Week | Tool | Slug | Branch | Status | Data sources | Known overlaps and rules |
-|---|---|---|---|---|---|---|
-| 01 | Trip gas cost | `/tools/trip-gas-cost` | `content/week-01-trip-gas-cost` | published 4 Oct 2026 | EIA *Gasoline and Diesel Fuel Update*, U.S. regular retail, **weekly** (Mondays); snapshot + `nextRelease` in `data/source-schedule.json`; re-check on ship day | Extract the fuel formula from `commuteScenario` into a shared function — commute golden values must not move. No route API: the user types miles, and the page says so. Also builds the 12-tool layout. |
-| 02 | Salary ↔ hourly | `/tools/salary-to-hourly` | `content/week-02-salary-to-hourly` | published 4 Oct 2026 | none time-sensitive (DOL, OPM, IRS rules; BLS workweek as a dated citation) | Reuse the rent engine's pay × hours × weeks ÷ 12 conversion; link both ways with `/guides/rent-affordability-hourly-wage` and don't compete with it. |
-| 03 | Rent split | `/tools/rent-split` (confirm) | `content/week-03-…` | planned | none required; utility figures would be EIA/RECS | Pairs with the backlog guide "average utility bill for a 1–2 bedroom apartment". |
-| 04 | Prorated rent | `/tools/prorated-rent` (confirm) | `content/week-04-…` | planned | none | Reuse `proratedRent()` (calendar-day and 30-day) so both tools always agree; the standalone tool must add clear value. Google reads "move in cost calculator" as proration. |
-| 05 | 3x rent income check | `/tools/rent-income-requirement` (confirm) | `content/week-05-…` | planned | NYS HCR Mitchell-Lama (40x/36x ceiling) already cited by the NYC guide | Rent tool says it doesn't model landlord income rules; NYC 40x guide exists. Guarantor multiples and fees are unverified — find primary evidence or leave them out. |
-| 06 | Mileage reimbursement | `/tools/mileage-reimbursement` (confirm) | `content/week-06-…` | planned | IRS standard mileage rates (irs.gov), **annual**; the 2027 rate is usually announced late in the year — plan the update | Keep consistent with the commute tool: the IRS rate is not your commute cost. |
-| 07 | Car affordability | `/tools/car-affordability` (confirm) | `content/week-07-…` | planned | none required; any rate default needs a dated primary source | Connects to car repair vs. replace. `loan()` in `shared.ts`; loan maths needs its own tests. Plain labels, no jargon. |
-| 08 | EV charging cost | `/tools/ev-charging-cost` (confirm) | `content/week-08-…` | planned | EIA Electric Power Monthly Table 5.6.A, **monthly** (same snapshot as the electricity tool); re-check on ship day | Pairs with trip gas cost (gas vs. EV) and the electricity tool. Uses the electricity engine. |
+Google dropped most of our pages in late October 2026. It read them and chose not to keep them. More
+pages now would make that worse.
 
-## Backlog guides (not tied to a tool)
+- **No new guide or calculator goes live** until the number of indexed pages in Search Console has
+  gone up **four weeks in a row**.
+- After that, **one new page a week at most**.
+- If the number falls two weeks in a row, stop and fix the existing pages first.
+- Improving an existing page is always allowed, and always comes before a new one.
 
-Use one in a tool session only if it belongs to that tool's cluster; otherwise suggest a
-guides-only session.
+Write the number down every Monday (Search Console → Indexing → Pages):
 
-- `commute-cost-per-year` — the commute hub (guides-plan #1). Fits week 01 or 06.
-- Average utility bill for a 1–2 bedroom apartment — EIA/RECS. Fits week 03.
-- Heat pump, electric blanket, hot tub running costs — best published **October–February**.
-  Fits week 08 or a guides-only session now.
-- Security deposit limits by state — read every statute.
-- Air conditioner running cost — **not before March**.
+| Date | Indexed | Not indexed | Note |
+|---|---:|---:|---|
+| 28 Dec 2026 | 9 | 44 | Before this release (53 known addresses, 10 of them now merged) |
+| 4 Jan 2027 | | | |
+| 11 Jan 2027 | | | |
+| 18 Jan 2027 | | | |
+| 25 Jan 2027 | | | |
+| 1 Feb 2027 | | | Earliest possible date for the first new page |
 
-## Fixes (not chain weeks)
+## What gets published, in order
 
-| Branch | What | Status |
+The dates are the best case. If the rule above isn't met, everything moves back; the order stays.
+
+| Order | Page | Best case | Why it is here |
+|---|---|---|---|
+| 1 | Calculator: mileage reimbursement | 1 Feb 2027 | Tax season, and the new IRS rate for 2027 |
+| 2 | Calculator: EV charging cost | 8 Feb | Uses electricity prices we already keep for every state |
+| 3 | Guide: what it costs to charge an EV at home, in every state | 15 Feb | A 51-row table others can link to |
+| 4 | Calculator: rent split | 22 Feb | Roommates plan summer moves in spring |
+| 5 | Guide: average utility bill for a 1- or 2-bedroom apartment | 1 Mar | Goes with rent split |
+| 6 | Guide: what an air conditioner costs to run, in every state | 15 Mar to 15 Apr | People look for it as it gets warm |
+| 7 | Calculator: prorated rent | after 6 | Simple, exact question; the math is already built |
+| 8 | Guide: security deposit limits in every state | when all 51 laws are read | The most useful page we could make, and the slowest |
+| 9 | Calculator: 3x rent income check | after 8 | Goes with the 40x and hourly-wage guides |
+| 10 | Calculator: car affordability | after 9 | Banks and car sites own this search; do it last |
+| 11 | Guide: heat pump or gas furnace, which costs less in your state | September 2027 | We hold both prices for every state; ready before winter |
+
+Calculators can be built on a branch while we wait. They don't go live early.
+
+## The calculators
+
+The first two columns are read by `npm run publish:week -- status`; keep the format. Numbers follow
+launch order, so 07 to 12 changed with the new order.
+
+| Week | Tool | Address | What it answers that others don't | Data | Watch out for |
+|---|---|---|---|---|---|
+| 01 | Trip gas cost | `/tools/trip-gas-cost` | live since 4 Oct 2026 | EIA gasoline, weekly | |
+| 02 | Salary ↔ hourly | `/tools/salary-to-hourly` | live since 4 Oct 2026 | none that changes often | |
+| 03 | Mileage reimbursement (number 07) | `/tools/mileage-reimbursement` | Does your employer's rate cover what the drive really costs you? Shows the payment, the gas and the wear side by side | IRS mileage rate (yearly), EIA gas, AAA upkeep | On 28 Dec 2026 the IRS page still had no 2027 rate. Don't build on a guess. The IRS rate is a tax figure, not your cost; say so |
+| 04 | EV charging cost (08) | `/tools/ev-charging-cost` | Cost per charge, per month and per 1,000 miles at your state's price, next to a gas car | EIA electricity (monthly), EIA gas, FuelEconomy.gov kWh per 100 miles | Public fast charging has no official average price; let people type theirs |
+| 05 | Rent split (09) | `/tools/rent-split` | Fair shares by room size, income or equally, with utilities, so roommates can agree on one | none needed | Show the methods side by side; don't call one "fairest" |
+| 06 | Prorated rent (10) | `/tools/prorated-rent` | Both common methods for the same date, and which one your lease means | none | Reuse `proratedRent()` so it always matches the rent calculator |
+| 07 | 3x rent income check (11) | `/tools/rent-income-requirement` | The rent you'd pass at and the rent you can live with | HUD burden definitions, New York HCR rule | Income tests are landlord policy, not law. No guarantor rules without an official source |
+| 08 | Car affordability (12) | `/tools/car-affordability` | The whole monthly cost, not only the loan payment | AAA costs, a dated official loan rate | Needs its own loan tests |
+
+## The guides
+
+A guide is worth writing only if all five are true:
+
+1. People in the U.S. really search for it (Search Console, People also ask, autocomplete).
+2. We have a table, a number or a calculation that the pages on page one don't.
+3. It doesn't repeat one of our 15 guides or belong inside one of them.
+4. Every fact has an official source we have opened ourselves.
+5. It has a finished picture.
+
+| Guide | What only we would have | Sources to open | Picture |
+|---|---|---|---|
+| Cost to charge an EV at home, in every state | Cost per 1,000 miles in 51 places, next to a gas car at that region's price | EIA Table 5.6.A, EIA gasoline, FuelEconomy.gov, EIA household survey (2,363 kWh a year at home) | An electric car plugged into a wall charger in a home garage, evening light |
+| Average utility bill, 1- or 2-bedroom apartment | EIA's survey use for apartments, priced at today's rates in every state | EIA household survey (the 2024 results are due in spring 2027: use them if they're out), EIA prices | A small apartment kitchen, a bill and a phone on the counter, nothing readable |
+| Air conditioner running cost, in every state | Window, portable and central units, priced for 51 places | ENERGY STAR model lists, EIA prices, EIA household survey | A window unit in a bright room, curtains moving |
+| Security deposit limits in every state | One table: the limit, the deadline to return it, the law and the day we read it | 51 state laws, each opened on the state's own site | Keys and a deposit receipt beside a lease on a table |
+| Heat pump or gas furnace, by state | Cost of the same heat from each, in 51 places | EIA electricity and gas prices, DOE test procedures | A heat pump outside a house in light snow |
+
+**Not planning:** a page on yearly commute cost (the longer-commute guide covers it), separate pages for
+electric blankets and hot tubs (add them to the appliance guide), more city move-in guides until Boston
+and Seattle bring visitors, and more "$X an hour" pages (the pay guide has them all).
+
+## How each new page is made
+
+1. Read page one of Google for the question and write down what's missing there.
+2. Collect the data and open every source. Save the date.
+3. Build the table or calculation first, with tests that check it by hand arithmetic.
+4. Write the page: the answer in the first two sentences, the table next, then how to use it.
+5. Make the picture: realistic, 16:9, a U.S. setting, warm light, wood, cream and deep green. No text,
+   numbers, logos or readable screens, and nobody recognizable. 1672 × 941 WebP under 160 KB, plus
+   480, 800 and 1200 pixel copies. Caption it as an illustration.
+6. Run every check, read it once on a phone, publish it, then request indexing for that one address.
+7. Link to it from two or three existing guides where a reader would want it.
+
+## Keeping the numbers current
+
+Do this once a month, right after EIA's electricity release, and before any other publish:
+
+```bash
+npm run update:gas
+npm run update:electricity
+npm test
+```
+
+Neither needs a key. The guides and calculators read those files, so no page needs editing. If a test
+named "wording" fails, a sentence is no longer true at the new price: rewrite the sentence, not the test.
+
+| What changes | Next date | Where it's used |
 |---|---|---|
-| `fix/metadata-in-head` | Serve title/description/canonical/robots/OG in `<head>` for every visitor (Google ignores a body canonical). | published 26 Sep 2026 (with Session 0) |
-| `fix/eia-electricity-2026-07` | EIA snapshot → July 2026 (released 24 Sep); electricity tool opens on 18.31¢. | published 26 Sep 2026 (with Session 0) |
+| IRS mileage rate for 2027 | any day; not announced on 28 Dec 2026 | gas money guide, commute and trip calculators |
+| EIA gas price | every Tuesday (next: 29 Dec 2026) | trip calculator, driving guides, commute guide |
+| Airline fares (BTS), third quarter 2026 | about 8 Jan 2027 | drive-or-fly guide |
+| EIA electricity prices | 25 Jan 2027, then monthly | electricity calculator, all four energy guides |
+| BLS earnings, fourth quarter 2026 | January 2027 (check the BLS calendar) | pay guide |
+| EIA household survey, 2024 results | spring 2027 | dryer and appliance guides |
+| Seattle's new rental fee law | 1 July 2027 | Seattle guide |
+| Federal hotel rate (GSA) and AAA driving costs | autumn 2027 | drive-or-fly, commute, gas money, car guides |
+| Commuter benefit limit for 2028 | October to November 2027 | commuter benefit guide |
+| Overtime tax deduction ends | after tax year 2028 | pay guide |
+
+## Also next (week 4 of the recovery plan)
+
+- A real photo of Anas and two or three sentences in his own words for the About page.
+- Links to the site from his portfolio, GitHub profile and LinkedIn.
+- A list of 20 places that could link to the state electricity table, with a short personal message for
+  each. He sends them himself, one at a time. No paid links and no mass email.
+- Bing Webmaster Tools.

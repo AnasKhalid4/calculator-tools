@@ -1,4 +1,36 @@
-# Publishing a week — one command, no Claude needed
+# Publishing
+
+## Once a month: refresh the prices
+
+EIA publishes electricity prices around the 25th and gas prices every Tuesday. Right after the
+electricity release (next: **25 January 2027**), and before publishing anything else:
+
+```bash
+git switch main
+git pull --ff-only
+npm run update:gas
+npm run update:electricity
+npm test
+```
+
+Both read EIA's public pages; no key is needed. If `npm test` passes:
+
+```bash
+git commit -am "Refresh EIA prices"
+git push
+```
+
+Vercel puts it live within a few minutes. Every calculator and guide picks up the new prices. If a test
+named "wording" fails, a sentence is no longer true at the new price: change that sentence first. If a
+script stops with a message, nothing was changed; ask for a session.
+
+From the day a newer release is out, `npm run check:sources` fails and the publish command below stops.
+
+## Publishing a new calculator or guide
+
+Check `docs/ROADMAP.md` first: nothing new goes live until indexed pages have risen four weeks in a row.
+
+### The weekly command (built in September 2026)
 
 Owner decision, 27 Sep 2026: publishing is plain terminal commands. No Claude, no schedule, no
 GitHub Actions needed.
@@ -76,16 +108,6 @@ Lists every week: planned, in progress, ready or published (with date).
   and check the Vercel dashboard. Don't run the command again for this week; it is already
   published.
 
-## Dates to know
-
-- **23 Oct 2026:** EIA's next electricity release is due, and the electricity calculator's data
-  becomes stale that day. From then, **every** publish stops at the source-freshness check until
-  that data is refreshed (`data/eia-residential-electricity-rates.json`, a Claude session or an
-  EIA API key). There is no API key; the owner chose not to register one on 27 Sep 2026.
-- Weeks with weekly data (week 01, EIA gas price) go stale on EIA's next release date, a Tuesday
-  (a Wednesday after a federal holiday, for example 14 Oct 2026). The last safe publish day is the
-  Monday before it (New York date). `npm run publish:week -- NN --dry-run` shows the date.
-
 ## If the gas price has gone stale (week 01)
 
 EIA publishes a new weekly gasoline price every Tuesday at about 10:00 a.m. Eastern. After that,
@@ -112,8 +134,7 @@ git commit -am "Refresh EIA weekly gasoline price"
 ```
 
 If `npm test` fails or `update:gas` stops with a message, don't publish; the week needs a session.
-The calculator and its FAQs follow the new price automatically; the guides keep their dated
-21 Sep 2026 figures, which say so. (The GitHub "request" path would refuse this, because the gate
+The calculator, its FAQs and the guides all follow the new price. (The GitHub "request" path would refuse this, because the gate
 record predates the commit; the plain `npm run publish:week -- 01` doesn't need the record.)
 
 ## Week 02 and later: bring in production first, then check the gas price

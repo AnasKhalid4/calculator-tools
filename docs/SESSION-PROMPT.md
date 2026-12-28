@@ -1,3 +1,8 @@
+> **28 December 2026:** the schedule in this prompt (one tool and up to four guides a week) is over.
+> `docs/ROADMAP.md` replaces it: nothing new goes live until indexed pages have risen four weeks in a
+> row, then one page a week at most. Where this file and `docs/PROJECT_MEMORY.md` disagree, the memory
+> file wins. The rules on truth, sources and testing below still hold.
+
 ## 1. The project and your job
 
 RealCostTools (https://realcosttools.online) is a set of free, transparent U.S. cost calculators with decision guides, for people making everyday money decisions about housing, driving, commuting and energy. Its promise: *The cost. The context. Your call.* Live today: 4 tools (car repair vs. replace, rent affordability & move-in, appliance electricity cost, commute & hybrid work), 17 guides, a methodology page per tool, a source registry, and editorial, corrections and accessibility policies. The site is run by Anas and claims no expert credentials. Its trust comes from math you can inspect, dated primary sources and honest limits.

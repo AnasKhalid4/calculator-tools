@@ -45,7 +45,8 @@ The supplied product brief proposed Next.js/Vercel. A Vercel release requires a 
 | `npm run lint`             | Authored application lint checks                                                     |
 | `npm run format`           | Repository formatter; review its diff before committing                              |
 | `npm run qa:http`          | HTTP route and metadata checks; inspect its script options for the preview origin    |
-| `npm run update:eia`       | Optional maintainer-side electricity snapshot update                                 |
+| `npm run update:gas`       | Refresh the weekly EIA gas prices (no key needed)                                    |
+| `npm run update:electricity` | Refresh the monthly EIA electricity prices everywhere they are used (no key needed) |
 
 Vitest is limited to one worker to keep resource use modest. Browser QA used one isolated installed Edge session through an already bundled Playwright library when the in-app control tool was unavailable; no browser download was needed. The published automated suite does not require a Playwright installation. `?qa=1` enables the development accessibility observer. Automated accessibility checks complement keyboard and responsive review. Test counts and measured results belong in `docs/final-audit.md`, not an assumed quality score.
 
@@ -85,19 +86,16 @@ Remote analytics and advertising are disabled. Feature flags are not consent or 
 | `NEXT_PUBLIC_CONTACT_EMAIL`     | Optional real address; demo contact form requested for now                                    |
 | `NEXT_PUBLIC_ADS_ENABLED`       | Defaults to `false`; no ad provider is configured                                        |
 | `NEXT_PUBLIC_ANALYTICS_ENABLED` | Defaults to `false`; no remote analytics provider is configured                          |
-| `EIA_API_KEY`                   | Optional secret for the maintainer-side update script; never expose as a public variable |
 
 The owner supplied the RealCostTools brand and https://realcosttools.online domain. Copy .env.example to the ignored .env.local to use that canonical origin with indexing disabled. The owner requested a demo contact form; no operator identity or working inbox is claimed. Verify DNS, hosting, HTTPS and public content before deliberately enabling production indexing and rebuilding. Do not invent author credentials, reviewers, ratings, or a working inbox.
 
-## Electricity reference maintenance
+## Price maintenance
 
-The checked snapshot contains **52 rows: 50 states, D.C., and the U.S. total**. It is EIA July 2026 residential data, released September 24, 2026 and retrieved September 26, 2026 from the Table 5.6.A workbook. The U.S. value is **18.31 cents/kWh**, and the electricity calculator opens on it. Guides keep their own dated figures (for example the June 2026 state ranking and the 18.44 cents/kWh illustrative fixture); a snapshot refresh does not change them.
-
-Without an `EIA_API_KEY`, refresh from the workbook linked as `downloadUrl` in the snapshot, and take the release date from the Electric Power Monthly page.
-
-The optional `npm run update:eia` script runs outside the user calculator, using `EIA_API_KEY` when supplied. It must validate the complete snapshot before replacing bundled data and retain the last good files on missing credentials, fetch failure, incomplete data, or validation failure. An API key is unnecessary to run the site with its existing snapshot.
-
-After a successful update, review the period, release/retrieval dates, units, state coverage, and changed values. Keep `data/eia-residential-electricity-rates.json` and `public/reference/eia-residential-electricity-rates.json` consistent. Re-run relevant tests, review the displayed source labels and stale-data notice, and commit the reviewed snapshot. The 120-day freshness threshold is an editorial maintenance rule, not an EIA validity guarantee. Do not reset a review date just because the app rebuilt.
+`npm run update:gas` and `npm run update:electricity` read EIA's public pages, check them and rewrite the
+data files. Calculators and guides both read those files, so one refresh updates every page. The scripts
+stop without writing anything if a page has changed, a state is missing or a price looks impossible. Run
+`npm test` afterwards. `docs/PUBLISHING.md` has the monthly steps, and `npm run check:sources` fails once
+a newer release is out.
 
 ## Maintaining and extending the site
 
@@ -106,8 +104,6 @@ Read `docs/product-spec.md`, `docs/calculation-spec.md`, `docs/source-registry.m
 To add a fifth calculator, add its catalog entry, schema, documented defaults, pure engine and independent fixtures first. Then add form specifications, a result adapter, source and methodology content, route metadata, and the directory/related-tool links. Extend storage and WebMCP tool validation deliberately. Run engine, storage, route, keyboard, accessibility, and responsive checks for the new flow.
 
 Supabase is intentionally absent. Add a backend only for a concrete feature such as authenticated cross-device saving; doing so requires explicit data modeling, access controls, failure states, deletion/export behavior, privacy updates, and new security tests. It should not become a dependency for basic calculations.
-
-The EIA refresh also requires EIA_PERIOD=YYYY-MM and EIA_RELEASE_DATE=YYYY-MM-DD, checked against the official publication. The script never invents the release date from the retrieval date. Run npm run check:sources to verify the two snapshot copies, 52-row coverage, and 120-day age threshold. Request/validation failures preserve the bundle; inspect both files if a filesystem write is interrupted. EIA API docs: https://www.eia.gov/opendata/documentation.php .
 
 Use npm run qa:http -- http://localhost:3001 --canonical-origin=https://realcosttools.online to check the production preview. It writes docs/qa-http-report.json.
 On Windows, stop the running production preview before rebuilding; its watcher holds the dist folder open. The development server does not require a production build.

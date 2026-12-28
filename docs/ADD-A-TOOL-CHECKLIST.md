@@ -31,11 +31,10 @@ weeks only add their tool to it.
 - [ ] `lib/validation/schemas.ts` — schema + exported input type + `schemas` map.
 - [ ] `lib/validation/normalize.ts` — tool-specific resets, if any.
 - [ ] `lib/validation/messages.ts` — plain field labels; limits stated in messages.
-- [ ] `lib/form-specs.ts` — `formGroups` (labels, units, min/max, help: "where to find this
-      number").
+- [ ] `lib/form-specs.ts` (or the tool's own module) — a `FormSpec`: `main` holds the 5 to 9 inputs
+      that move the result most, `more` holds the rest (labels, units, min/max, short help).
 - [ ] `lib/defaults.ts` — a **tool** default (`tool<Name>Default`) plus the `defaults` map entry.
-      Sourced example defaults carry source, period, publication and retrieval dates. Guide
-      fixtures are frozen: never change the existing `*Default` fixtures eight guides spread.
+      Sourced example defaults carry source, period, publication and retrieval dates.
 - [ ] `lib/results.ts` — `resultFor(id)`: headline in words first, breakdown, comparison table,
       show-the-math, assumptions and limits.
 - [ ] `components/calculator/calculator.tsx` — `qualityGroups` (input-quality meter) and any
@@ -56,13 +55,14 @@ Order must match the live tools (`docs/PROJECT_MEMORY.md`, standards).
       number), H1 `heading` ("… calculator"), `intro`, steps, FAQs with engine-computed numeric
       answers (pinned in `tests/tool-page-faq.test.tsx`).
 - [ ] `lib/content.ts` `toolContent` — `guideTitle`/`guide` ("The context behind the cost"),
-      `formula`, `assumptions`, `sourceIndexes`, `related` + `relatedCopy` ("The next useful
-      question").
+      `formula`, `assumptions`, `sources` (keys from `lib/sources.ts`), `related` + `relatedCopy`
+      ("The next useful question").
 - [ ] `components/cost-examples.tsx` — cost examples and worked example from the same engine.
 - [ ] Tool-specific blocks in `app/tools/[slug]/page.tsx` (it branches on `t.id` for car, rent,
       commute asides) and the "Methodology reviewed …" line, which is hardcoded by tool id
       today — move it to data rather than adding another branch.
-- [ ] `lib/guides.ts` `guideForTool` — the tool's primary "Before you decide" guide.
+- [ ] `lib/guides.ts` `primaryGuide` — the tool's first "Before you decide" guide; its other guides are
+      listed automatically.
 - [ ] Reverse link: set `related` on at least one existing tool, and add "Before you decide"
       contextual links from related tools.
 
@@ -71,11 +71,8 @@ Order must match the live tools (`docs/PROJECT_MEMORY.md`, standards).
 - [ ] `app/methodology/[slug]/page.tsx` — built from `toolContent`; version/reviewed line is
       hardcoded by tool id (same fix as above). "Methodology version 1.0 · Reviewed <real date>".
 - [ ] `/methodology` hub (`app/methodology/page.tsx`) lists `tools` automatically — check it.
-- [ ] `lib/content.ts` `sourceRegistry` — **append** new sources at the end (`sourceIndexes`
-      point at array positions; inserting shifts every tool's sources). Fields: org, title, url,
-      used, period, why (supports / limits), checked (real date).
-- [ ] `tests/seo-guides.test.ts` pins the first six registry entries' dates — extend, don't
-      loosen.
+- [ ] `lib/sources.ts` `toolSources` — add each new source under its own key: org, title, url, used,
+      period, why (supports / limits), checked (real date). A test fails if one is unused.
 
 ## 5. Site-wide surfaces
 
@@ -86,11 +83,9 @@ Order must match the live tools (`docs/PROJECT_MEMORY.md`, standards).
       automatically (`ToolDirectory`); check the metadata description.
 - [ ] `/guides` `app/guides/page.tsx` — the tool's guides appear (grouped from week 01).
 - [ ] Navigation/footer `app/layout.tsx` — only if the 12-tool plan says so.
-- [ ] About copy `lib/editorial.ts` ("four connected cost decisions" is replaced in week 01) and
-      `app/not-found.tsx` ("the four calculators").
 - [ ] `components/local-data.tsx` recent calculations — works from `tools`; check the label.
-- [ ] Social cards: no per-page `og:image` exists today (`twitter:card` summary). Don't add a
-      text-heavy image as the preferred preview (Google image SEO guidance, 2 Mar 2026).
+- [ ] Social cards: guides share their own picture; other pages share the homepage picture
+      (`pageMetadata` in `lib/seo.tsx`).
 
 ## 6. Sitemap, SEO automation, QA
 
@@ -101,20 +96,22 @@ Order must match the live tools (`docs/PROJECT_MEMORY.md`, standards).
 - [ ] Image sitemap: `app/sitemap.ts` adds guide images automatically from `lib/guides.ts`.
 - [ ] `scripts/qa-http.mjs` `expectedHeadings` — the new H1 (the crawl also requires cost
       examples and ≥5 FAQ `details` on tool pages).
-- [ ] `data/seo-automation-policy.json` — a per-tool entry; `tests/seo-guides.test.ts` pins its
+- [ ] `data/seo-automation-policy.json` — a per-tool entry; `tests/tool-page-faq.test.tsx` pins its
       `before` to the live copy.
 - [ ] `scripts/qa-security.mjs` — only if the new page needs a security-header probe.
 - [ ] Tool counts in copy: grep for `four`, `Four`, `4 tools`.
 
-## 7. Guides (up to 4)
+## 7. Guides (one at a time; see the five tests in `docs/ROADMAP.md`)
 
 - [ ] `lib/<slug>-guide.ts` + registration in `lib/guides.ts` (`published` = placeholder; the
       publish script sets it; `reviewed` = real source-check date).
 - [ ] Hero image: exact original + 480/800/1200 WebP (q82), 1672×941, alt text, honest caption
       (pipeline: `reports/optimize-guide-images-2026-09-23.mjs`, local). If not made in-session,
       a precise brief in the release notes; final alt text and caption on the page now.
-- [ ] Engine-backed examples pinned in `tests/seo-guides.test.ts`.
-- [ ] AI-assistance line, "Sources and calculation notes", "Published … · Sources checked …".
+- [ ] Every table recomputed in `tests/guides.test.ts` from raw data with plain arithmetic, plus a
+      "wording" test for each sentence a price change could make untrue.
+- [ ] The byline, AI line, sources and dates come from the page template. Fill in `sources` with the
+      date each one was opened.
 - [ ] Links: tool ↔ guides ↔ siblings; 2–4 contextual links from live pages with impressions
       (`docs/gsc-baseline-*.md`); never link to a later week.
 
