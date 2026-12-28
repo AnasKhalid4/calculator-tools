@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { mergedGuides } from "./lib/merged-guides.mjs";
 const securityHeaders = [
   // Compatible with streamed React scripts and future certified advertising CMPs.
   // This baseline does not claim to replace a nonce-based script policy.
@@ -19,6 +20,13 @@ const nextConfig: NextConfig = {
   // <body> for all but a list of "HTML-limited" bots, and that list excludes Googlebot;
   // Google accepts rel="canonical" only in <head>.
   htmlLimitedBots: /.*/,
+  async redirects() {
+    return Object.entries(mergedGuides).map(([from, to]) => ({
+      source: `/guides/${from}`,
+      destination: `/guides/${to}`,
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       { source: "/", headers: securityHeaders },

@@ -2,7 +2,7 @@ import { calculatePay, annualPay, standardYearHours } from "./calculations/salar
 import { paySchema, type PayInput, type PayPeriod } from "./validation/pay-schema";
 import { money, number } from "./format";
 import type { ResultView, Metric } from "./results";
-import type { GroupSpec } from "./form-specs";
+import { formFields, type FormSpec } from "./form-specs";
 
 // Everything the salary ↔ hourly calculator needs apart from React. The page, tests and guides
 // import it on the server; components/calculator/salary-calculator.tsx is the only client code
@@ -37,82 +37,58 @@ const periodOptions = [
   { value: "year", label: "Per year (salary)" },
 ];
 
-export const payGroups: { pay: GroupSpec; hours: GroupSpec; real: GroupSpec } = {
-  pay: {
-    title: "Your pay",
-    description:
-      "Enter the pay you know, before tax, and how often it’s quoted. The starting amounts are an example, not an average wage.",
-    fields: [
-      {
-        key: "amount",
-        label: "Pay before tax",
-        unit: "$",
-        max: 10000000,
-        hint: "From your offer letter, job ad or pay stub (the gross pay, before deductions).",
-      },
-      { key: "period", label: "Paid", options: periodOptions },
-    ],
-  },
-  hours: {
-    title: "Your hours",
-    description: "Hours and paid weeks turn one pay unit into another.",
-    fields: [
-      {
-        key: "hours",
-        label: "Hours you work in a typical week",
-        unit: "hours",
-        max: 168,
-        hint: "For a salary, the hours you actually work, not the 40 in the offer. Hourly pay uses your scheduled hours.",
-      },
-      {
-        key: "weeks",
-        label: "Paid weeks a year",
-        unit: "weeks",
-        max: 52,
-        hint: "52 if you’re paid through holidays and vacation. Take off unpaid weeks: two unpaid weeks make 50.",
-      },
-      {
-        key: "overtime",
-        label: "Overtime",
-        options: [
-          { value: "none", label: "No overtime pay" },
-          { value: "federal", label: "Time and a half for hours over 40 a week" },
-        ],
-      },
-    ],
-  },
-  real: {
-    title: "Pay per hour you actually work (optional)",
-    description:
-      "These change the pay per hour you actually work. Your pay stays the same, except that no overtime is counted in paid weeks off. Leave them at 0 to skip.",
-    advanced: true,
-    fields: [
-      {
-        key: "weeksOff",
-        label: "Paid weeks off a year",
-        unit: "weeks",
-        max: 52,
-        hint: "Paid vacation and holidays you don’t work. 10 paid holidays and 5 vacation days make 3 weeks.",
-      },
-      {
-        key: "unpaidHours",
-        label: "Unpaid hours for the job each week",
-        unit: "hours",
-        max: 168,
-        hint: "Unpaid extra hours, or your commute if you want to count it.",
-      },
-    ],
-  },
+const paidWeeksHint = "Subtract any weeks you aren’t paid.";
+export const payForm: FormSpec = {
+  main: [
+    { key: "amount", label: "Pay before tax", unit: "$", max: 10000000 },
+    { key: "period", label: "Paid", options: periodOptions },
+    {
+      key: "hours",
+      label: "Hours you work in a week",
+      unit: "hours",
+      max: 168,
+      hint: "The real number, not the one in the offer.",
+    },
+    { key: "weeks", label: "Paid weeks a year", unit: "weeks", max: 52, hint: paidWeeksHint },
+    {
+      key: "overtime",
+      label: "Overtime",
+      options: [
+        { value: "none", label: "No overtime pay" },
+        { value: "federal", label: "Time and a half over 40 hours" },
+      ],
+    },
+  ],
+  more: [
+    {
+      title: "Pay per hour you actually work (optional)",
+      description:
+        "These change only the pay per hour you actually work. Your yearly pay stays the same, except that weeks off have no overtime.",
+      advanced: true,
+      fields: [
+        {
+          key: "weeksOff",
+          label: "Paid weeks off a year",
+          unit: "weeks",
+          max: 52,
+          hint: "10 paid holidays and 5 vacation days make 3 weeks.",
+        },
+        {
+          key: "unpaidHours",
+          label: "Unpaid hours for the job each week",
+          unit: "hours",
+          max: 168,
+          hint: "Extra hours, or your commute.",
+        },
+      ],
+    },
+  ],
 };
 /** The paid-weeks hint for a salary or a fixed paycheck, whose yearly pay doesn’t change. */
-export const fixedPayWeeksHint =
-  "Usually 52 for a salary or a regular paycheck. Your yearly pay stays the same; this changes only the pay per paid hour.";
+export const fixedPayWeeksHint = "Usually 52. Yearly pay stays the same.";
 export const payQualityGroups = ["Pay and how often it’s paid", "Hours a week", "Paid weeks"];
 const labels: Record<string, string> = Object.fromEntries(
-  [...payGroups.pay.fields, ...payGroups.hours.fields, ...payGroups.real.fields].map((f) => [
-    f.key,
-    f.label,
-  ]),
+  formFields(payForm).map((f) => [f.key, f.label]),
 );
 export const payFieldLabel = (path: PropertyKey[]) => labels[String(path[0])] ?? String(path[0]);
 

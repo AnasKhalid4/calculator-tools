@@ -35,6 +35,8 @@ export function AnalyticsConsent() {
   const settingsButton = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDialogElement>(null);
   const visible = open || (choice === null && !blocked);
+  // With analytics off there is nothing to choose, so the first visit gets one line and an OK.
+  const notice = !analyticsConfigured && !open;
   useEffect(() => {
     if (open) panel.current?.focus({ preventScroll: true });
   }, [open]);
@@ -81,7 +83,7 @@ export function AnalyticsConsent() {
           aria-modal="false"
           ref={panel}
           tabIndex={-1}
-          className="analytics-consent"
+          className={"analytics-consent" + (notice ? " storage-notice" : "")}
           aria-labelledby="analytics-heading"
           onKeyDown={(event) => {
             if (event.key === "Escape" && open) close();
@@ -93,13 +95,13 @@ export function AnalyticsConsent() {
               ? "Analytics is off because your browser sends a privacy signal."
               : analyticsConfigured
                 ? "May we use Google Analytics cookies to count visits and calculator actions? Your calculator inputs and saved scenario names are not sent. Calculators work with either choice."
-                : "We use browser storage for saved scenarios, preferences, and this choice. No optional cookies are requested. Your calculator inputs stay in your browser."}{" "}
+                : "Saved scenarios and settings stay in this browser. No tracking cookies."}{" "}
             <Link href="/privacy">Privacy details</Link>
           </p>
           <div className="actions">
             {!blocked && (
               <button className="button secondary" type="button" onClick={() => choose("declined")}>
-                {analyticsConfigured ? "Decline analytics" : "Continue with necessary storage"}
+                {analyticsConfigured ? "Decline analytics" : "OK"}
               </button>
             )}
             {!blocked && analyticsConfigured && (

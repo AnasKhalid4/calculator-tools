@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { RecentCalculations } from "@/components/local-data";
-import { JsonLd, siteOrigin, pageMetadata } from "@/lib/seo";
+import { JsonLd, siteOrigin, pageMetadata, organizationId, personId } from "@/lib/seo";
+import { author } from "@/lib/author";
 import { ToolCards } from "@/components/tool-directory";
 import { TrustRow, Arrow } from "@/components/brand";
 import { GuideLinks } from "@/components/guide-links";
@@ -48,8 +49,8 @@ export default function Home() {
               <p className="eyebrow">THE CALCULATORS</p>
               <h2 id="calculators-heading">Pick the cost you’re deciding on</h2>
               <p className="section-head-text">
-                Free calculators for driving, housing, home energy and work. Each one shows the
-                math behind your result.
+                Free calculators for driving, housing, home energy and work. Each one shows the math
+                behind your result.
               </p>
             </div>
             <Link className="text-link" href="/tools">
@@ -111,8 +112,15 @@ export default function Home() {
           inLanguage: "en-US",
           publisher: {
             "@type": "Organization",
+            "@id": organizationId,
             name: "RealCostTools",
             url: siteOrigin,
+            founder: {
+              "@type": "Person",
+              "@id": personId,
+              name: author.name,
+              url: siteOrigin + author.path,
+            },
             logo: {
               "@type": "ImageObject",
               url: `${siteOrigin}/images/real-cost-tools-logo.webp`,

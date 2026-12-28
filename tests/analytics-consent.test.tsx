@@ -36,13 +36,13 @@ describe("optional analytics activation", () => {
   it("offers necessary storage settings without enabling an unconfigured provider", () => {
     state.enabled = false;
     const { unmount } = render(<AnalyticsConsent />);
-    expect(screen.getByText(/No optional cookies are requested/)).toBeVisible();
+    expect(screen.getByText(/No tracking cookies/)).toBeVisible();
     expect(screen.queryByRole("button", { name: "Allow analytics" })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Continue with necessary storage" }));
-    expect(screen.queryByText(/No optional cookies are requested/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "OK" }));
+    expect(screen.queryByText(/No tracking cookies/)).not.toBeInTheDocument();
     unmount();
     render(<AnalyticsConsent />);
-    expect(screen.queryByText(/No optional cookies are requested/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/No tracking cookies/)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Cookie settings" }));
     expect(screen.getByRole("dialog", { name: "Cookies and browser storage" })).toHaveFocus();
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { RelatedToolLink } from "@/components/related-tool-link";
 import { notFound } from "next/navigation";
 import { tools, longDate } from "@/lib/catalog";
-import { toolContent, sourceRegistry } from "@/lib/content";
+import { toolContent } from "@/lib/content";
+import { toolSources } from "@/lib/sources";
 import { pageMetadata, siteOrigin, JsonLd } from "@/lib/seo";
 import { defaults } from "@/lib/defaults";
 import { resultFor, money } from "@/lib/results";
@@ -16,7 +17,7 @@ import { payResult, payToolDefault } from "@/lib/salary-tool";
 import { TrustRow, ToolIcon, Arrow } from "@/components/brand";
 import { searchContent } from "@/lib/search-content";
 import { CostExamples } from "@/components/cost-examples";
-import { guideForTool } from "@/lib/guides";
+import { guideForTool, moreGuidesForTool } from "@/lib/guides";
 export function generateStaticParams() {
   return tools.map((t) => ({ slug: t.slug }));
 }
@@ -64,14 +65,6 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         </div>
         <ToolIcon id={t.id} size={44} />
       </header>
-      <nav className="page-jumps" aria-label="On this page">
-        <a href="#calculator">Calculator</a>
-        <a href="#result">Your result</a>
-        {repairCost && <a href="#repair-cost">Repair cost over time</a>}
-        <a href="#examples">Cost examples</a>
-        <a href="#formulas">Formulas</a>
-        <a href="#questions">Common questions</a>
-      </nav>
       <div id="calculator" tabIndex={-1}>
         {t.id === "trip" ? (
           <TripCalculator key={t.id} />
@@ -81,9 +74,18 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           <Calculator id={t.id} key={t.id} />
         )}
       </div>
+      <nav className="page-jumps" aria-label="On this page">
+        <a href="#how-to">How to use it</a>
+        {repairCost && <a href="#repair-cost">Repair cost over time</a>}
+        <a href="#examples">Cost examples</a>
+        <a href="#formulas">Formulas</a>
+        <a href="#questions">Common questions</a>
+      </nav>
       <div className="tool-reading">
         <article>
-          <h2>How to use this calculator</h2>
+          <h2 id="how-to" tabIndex={-1}>
+            How to use this calculator
+          </h2>
           <ol className="calculator-steps">
             {search.steps.map((step) => (
               <li key={step}>{step}</li>
@@ -178,22 +180,20 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             </p>
           )}
           <ul className="source-links">
-            {content.sourceIndexes.map((i) => (
-              <li key={i}>
-                <a href={sourceRegistry[i].url} target="_blank" rel="noreferrer">
-                  {sourceRegistry[i].org}: {sourceRegistry[i].title} ↗
-                </a>
-                <span>
-                  {sourceRegistry[i].period} · Checked{" "}
-                  <time dateTime={sourceRegistry[i].checked}>
-                    {new Intl.DateTimeFormat("en-US", {
-                      dateStyle: "long",
-                      timeZone: "UTC",
-                    }).format(new Date(sourceRegistry[i].checked + "T12:00:00Z"))}
-                  </time>
-                </span>
-              </li>
-            ))}
+            {content.sources.map((key) => {
+              const source = toolSources[key];
+              return (
+                <li key={key}>
+                  <a href={source.url} target="_blank" rel="noreferrer">
+                    {source.org}: {source.title} ↗
+                  </a>
+                  <span>
+                    {source.period} · Checked{" "}
+                    <time dateTime={source.checked}>{longDate(source.checked)}</time>
+                  </span>
+                </li>
+              );
+            })}
           </ul>
           <h2 id="questions" tabIndex={-1}>
             Common questions
@@ -217,42 +217,15 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             <span className="eyebrow">BEFORE YOU DECIDE</span>
             <h2>{guide.heading}</h2>
             <Link className="text-link" href={`/guides/${guide.slug}`}>
-              Read the worked guide <Arrow />
+              Read the guide <Arrow />
             </Link>
-            {t.id === "trip" &&
-              [
-                [
-                  "/guides/cost-to-drive-across-the-country",
-                  "Price the gas for a cross-country drive",
-                ],
-                ["/guides/drive-or-fly-cost", "Compare driving with flying, per person"],
-                ["/guides/does-driving-slower-save-gas", "See what driving slower saves in gas"],
-              ].map(([href, label]) => (
-                <p key={href}>
-                  <Link className="text-link" href={href}>
-                    {label} <Arrow />
-                  </Link>
-                </p>
-              ))}
-            {t.id === "salary" &&
-              [
-                [
-                  "/guides/how-many-work-hours-in-a-year",
-                  "See how many work hours a year really has",
-                ],
-                ["/guides/20-an-hour-is-how-much-a-year", "Work out $20 an hour on real schedules"],
-                [
-                  "/guides/60000-a-year-is-how-much-an-hour",
-                  "See what $60,000 pays per hour worked",
-                ],
-                ["/guides/rent-affordability-hourly-wage", "See what rent an hourly wage supports"],
-              ].map(([href, label]) => (
-                <p key={href}>
-                  <Link className="text-link" href={href}>
-                    {label} <Arrow />
-                  </Link>
-                </p>
-              ))}
+            {moreGuidesForTool(t.id).map((g) => (
+              <p key={g.slug}>
+                <Link className="text-link" href={`/guides/${g.slug}`}>
+                  {g.heading} <Arrow />
+                </Link>
+              </p>
+            ))}
             {(t.id === "commute" || t.id === "rent") && (
               <p>
                 <Link className="text-link" href="/tools/salary-to-hourly">
@@ -264,76 +237,6 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               <p>
                 <Link className="text-link" href="/tools/trip-gas-cost">
                   Taking a road trip instead? Split its gas cost per person <Arrow />
-                </Link>
-              </p>
-            )}
-            {t.id === "car" && (
-              <p>
-                <Link className="text-link" href="/guides/transmission-replacement-cost">
-                  Weigh a transmission quote against another car <Arrow />
-                </Link>
-              </p>
-            )}
-            {t.id === "rent" && (
-              <p>
-                <Link className="text-link" href="/guides/rent-affordability-hourly-wage">
-                  See what rent an hourly wage supports each month <Arrow />
-                </Link>
-              </p>
-            )}
-            {t.id === "rent" && (
-              <p>
-                <Link className="text-link" href="/guides/nyc-rent-affordability-40x">
-                  See what the NYC 40x screening rule allows <Arrow />
-                </Link>
-              </p>
-            )}
-            {t.id === "rent" && (
-              <p>
-                <Link className="text-link" href="/guides/seattle-apartment-move-in-costs">
-                  Plan Seattle move-in cash and deposit installments <Arrow />
-                </Link>
-              </p>
-            )}
-            {t.id === "rent" && (
-              <p>
-                <Link className="text-link" href="/guides/boston-apartment-move-in-costs">
-                  Plan Boston move-in cash, deposits and broker fees <Arrow />
-                </Link>
-              </p>
-            )}
-            {t.id === "electricity" && (
-              <p>
-                <Link className="text-link" href="/guides/clothes-dryer-electricity-cost">
-                  See how much electricity a clothes dryer uses <Arrow />
-                </Link>
-              </p>
-            )}
-            {t.id === "electricity" && (
-              <p>
-                <Link className="text-link" href="/guides/gas-vs-electric-dryer-cost">
-                  Put a gas and an electric dryer on the same scale <Arrow />
-                </Link>
-              </p>
-            )}
-            {t.id === "electricity" && (
-              <p>
-                <Link className="text-link" href="/guides/appliance-repair-vs-replace">
-                  Compare appliance repair and replacement costs <Arrow />
-                </Link>
-              </p>
-            )}
-            {t.id === "electricity" && (
-              <p>
-                <Link className="text-link" href="/guides/space-heater-electricity-cost">
-                  Estimate space heater cost and understand thermostat runtime <Arrow />
-                </Link>
-              </p>
-            )}
-            {t.id === "electricity" && (
-              <p>
-                <Link className="text-link" href="/guides/electricity-rates-by-state-2026">
-                  Compare state price increases and your bill impact <Arrow />
                 </Link>
               </p>
             )}

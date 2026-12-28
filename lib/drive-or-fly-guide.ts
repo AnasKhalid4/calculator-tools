@@ -1,193 +1,263 @@
 import type { Guide } from "./guides";
 import { D } from "./calculations/shared";
 import {
+  aaaUpkeepCents,
   dollars,
   guideGas,
   guidePriceText,
   guideTrip,
   number,
   perGallonText,
-  perMileText,
+  routeMiles,
   usd,
 } from "./trip-guide-data";
 
-// BTS, "Second Quarter 2026 Average Air Fare Increased 2.0% from First Quarter 2026" (BTS 26-73),
-// dated September 29, 2026 (read October 4, 2026). BTS revised its September 25 release after
-// carriers re-submitted data: $436 → $445, round trips $535 → $549, one-way $307 → $312.
-// Domestic itinerary fares, dollars.
-export const btsFare = {
-  average: 445,
-  roundTrip: 549,
-  oneWay: 312,
-  quarter: "second quarter of 2026",
-};
-// An authored example drive: 600 miles each way in a 30-MPG car.
-export const flyDrive = guideTrip({ distance: 600, tripType: "round", mpg: 30, people: 5 });
-export const flyDrivePeople = [1, 2, 3, 4, 5].map((people) => ({
-  people,
-  fares: new D(btsFare.roundTrip).mul(people).toNumber(),
-  gasEach: flyDrive.shares[people - 1].everyone!,
-}));
-// How many round-trip miles of gas the same fares would buy, at the example car's cost per mile.
-export const breakEven = [1, 2].map((people) => {
-  const fares = new D(btsFare.roundTrip).mul(people);
-  const miles = fares.div(flyDrive.costPerMile);
+// Fares: BTS, second quarter 2026 (BTS 26-73, 29 September 2026). Round trip, per person.
+export const roundTripFare = 549;
+export const oneWayFare = 312;
+// GSA standard rates for federal travel in fiscal year 2027: lodging per night, meals per day.
+export const hotelNight = 113;
+export const mealsPerDay = 68;
+export const milesPerDay = 600; // ten hours at 60 mph
+
+/** A round trip by car: gas, upkeep at AAA's rate and a hotel for each night on the road. */
+export function driveCost(oneWay: number) {
+  const trip = guideTrip({ distance: oneWay, tripType: "round" });
+  const upkeep = new D(trip.miles).mul(aaaUpkeepCents).div(100).toNumber();
+  const nights = 2 * (Math.ceil(oneWay / milesPerDay) - 1);
+  const hotel = nights * hotelNight;
   return {
-    people,
-    fares: fares.toNumber(),
-    miles: miles.toNumber(),
-    eachWay: miles.div(2).toNumber(),
+    oneWay,
+    gas: trip.fuel,
+    upkeep,
+    nights,
+    hotel,
+    total: new D(trip.fuel).plus(upkeep).plus(hotel).toNumber(),
   };
-});
-const tens = (n: number) => number(Math.round(n / 10) * 10, 0);
-// FHWA Route Log Table 1: I-80 end to end, the longest of the guide's cross-country examples.
-export const i80Miles = 2891.59;
-export const drivingHours = new D(flyDrive.miles).div(60).toNumber();
+}
+export const distances = [300, 600, 900, 1200, 1500, 1800, 2400, 2900];
+export const driveRows = distances.map(driveCost);
+export const cheaperFor = (people: number, total: number) =>
+  total < people * roundTripFare ? "Drive" : "Fly";
+/** The longest one-way distance in the table at which driving is cheaper. */
+export const drivesUpTo = (people: number) =>
+  Math.max(
+    ...driveRows.filter((r) => cheaperFor(people, r.total) === "Drive").map((r) => r.oneWay),
+  );
+
+// Interstates end to end: FHWA Route Log, Table 1.
+export const routes = [
+  { name: "I-80, San Francisco area to New Jersey", miles: 2891.59 },
+  { name: "I-40, California to North Carolina", miles: 2552.9 },
+  { name: "I-10, Los Angeles area to Florida", miles: 2457.62 },
+];
+export const crossing = (miles: number, mpg: number) => guideTrip({ distance: miles, mpg }).fuel;
+export const i80 = guideTrip({ distance: 2891.59, mpg: 25, people: 2 });
+// I-80's miles in each EIA price area, from the same FHWA table.
+export const i80Areas = [
+  { miles: 203.08, price: guideGas.california },
+  { miles: 410.46, price: guideGas.westCoastLessCalifornia },
+  { miles: 597.36, price: guideGas.rockyMountain },
+  { miles: 1063.81, price: guideGas.midwest },
+  { miles: 237.11, price: guideGas.ohio },
+  { miles: 379.77, price: guideGas.centralAtlantic },
+];
+export const i80ByArea = i80Areas
+  .reduce((s, a) => s.plus(guideTrip({ distance: a.miles, mpg: 25, gas: a.price }).fuel), new D(0))
+  .toNumber();
+
+// Speed: U.S. Department of Energy, Fact of the Week #1240: about 27% lower fuel economy at
+// 80 mph than at 60, from Oak Ridge National Laboratory's tests of 74 vehicles.
+export const at60 = guideTrip({ distance: 500, mpg: 30 });
+export const at80 = guideTrip({ distance: 500, mpg: 30 * 0.73 });
+export const hoursSaved = 500 / 60 - 500 / 80;
+export const gasPerHourSaved = (at80.fuel - at60.fuel) / hoursSaved;
+
+const lodgingNote = (nights: number) =>
+  nights === 0 ? "None" : `${nights} nights, $${number(nights * hotelNight, 0)}`;
 
 export const driveOrFlyGuide: Guide = {
   slug: "drive-or-fly-cost",
   tool: "trip",
-  title: "Is It Cheaper to Drive or Fly? Gas vs. Airfare Per Person",
+  title: "Is It Cheaper to Drive or Fly? Costs by Distance & People",
   heading: "Is it cheaper to drive or fly?",
-  description: `BTS’s $${btsFare.roundTrip} average round-trip fare buys the gas for about ${tens(breakEven[0].eachWay)} miles each way in a 30-MPG car; two buy more than I-80 end to end. Lodging and time can flip it.`,
-  intro: `In gas alone, driving costs less than one average airfare on trips up to about ${tens(breakEven[0].eachWay)} miles each way in a 30-MPG car, and less than two fares on any drive as long as I-80 end to end. The Bureau of Transportation Statistics puts the average U.S. domestic round-trip fare at $${btsFare.roundTrip} for the ${btsFare.quarter}. At ${guidePriceText}, one ticket buys the gas for about ${tens(breakEven[0].eachWay)} miles each way, and two buy it for about ${tens(breakEven[1].eachWay)} miles each way (I-80 is 2,891.59 miles). What can make flying cheaper is everything besides gas: nights in hotels, meals, days on the road and a car at the other end. The 30-MPG car is an example; the fare is a national average.`,
+  description:
+    "Alone, flying wins once the drive needs a hotel night. For four people, driving wins almost coast to coast. See gas, upkeep and hotels by distance.",
+  intro: `It depends on how far you’re going and how many of you there are. The average U.S. round-trip fare is $${roundTripFare} a person, while one car costs the same whoever is in it. Counting gas, upkeep and hotels, driving is cheaper for one person up to about ${number(drivesUpTo(1), 0)} miles each way, for two people up to about ${number(drivesUpTo(2), 0)}, and for four up to about ${number(drivesUpTo(4), 0)}.`,
   quickAnswer: [
-    "Fares multiply with each traveler; the gas for one car doesn’t.",
-    `Gas-only break-even for one traveler: about ${tens(breakEven[0].eachWay)} miles each way (30 MPG, ${perGallonText(guideGas.us)} a gallon). For two or more travelers, about ${tens(breakEven[1].eachWay)} miles each way or more, longer than I-80’s 2,891.59 miles.`,
-    "Gas is only part of driving’s cost, and the ticket is only part of flying’s. Add lodging, meals, bags, parking and a car at the other end before you decide.",
-    "Time is the other side of the decision: a 1,200-mile round trip is about 20 hours of driving at an average of 60 mph.",
+    `One car, one bill: a 600-mile drive each way costs about ${dollars(driveCost(600).total)} in gas and upkeep, whether one person goes or five.`,
+    `Hotels are what turn it around. Past about ${milesPerDay} miles a day you need a room, and each night adds about $${hotelNight}.`,
+    `Gas to cross the country once runs from ${dollars(crossing(2457.62, 40))} to ${dollars(crossing(2891.59, 20))}, depending on the route and your car.`,
+    `Slowing down helps too. At 80 mph a car gets about 27% fewer miles from each gallon than at 60.`,
   ],
   cta: "Price the gas for my drive",
-  ctaNote: "Type your route’s miles, your car’s MPG and how many people are going.",
+  ctaNote: "Type your miles, your car’s MPG and how many people are going.",
   published: "2026-10-04",
-  reviewed: "2026-10-04",
+  reviewed: "2026-12-28",
   image: {
     src: "/images/guides/drive-or-fly-cost.webp",
     alt: "A family packing a car on one side and travelers waiting at an airport gate on the other, comparing driving with flying.",
-    caption:
-      "Illustration. Driving costs are shared by everyone in the car; airfares are paid per traveler.",
+    caption: "Illustration. A car’s costs are shared; airfare is paid per person.",
     width: 1672,
     height: 941,
   },
-  exampleId: "trip-drive-fly",
+  exampleId: "trip-cross-country",
   sections: [
     {
-      id: "per-person",
-      heading: "Fares are per person; gas is per car",
+      id: "by-distance",
+      heading: "Drive or fly, by distance and number of people",
       paragraphs: [
-        `The table compares the average round-trip fare with the gas for an example drive of 600 miles each way (1,200 miles) in a 30-MPG car. The gas total stays at ${usd(flyDrive.fuel)} however many people ride; the fares grow with each traveler.`,
+        "This table adds up a round trip by car and sets it against the average round-trip fare for one, two and four people.",
       ],
       table: {
-        caption: `BTS average domestic round-trip fare ($${btsFare.roundTrip}, ${btsFare.quarter}) vs. gas for a 1,200-mile round trip at 30 MPG and ${perGallonText(guideGas.us)} a gallon`,
+        caption: `Round trip by car in a 30-MPG car at ${perGallonText(guideGas.us)} a gallon, against $${roundTripFare} a person to fly`,
         headers: [
-          "Travelers",
-          "Round-trip fares, all travelers",
-          "Gas for the car",
-          "Gas per person",
+          "One way",
+          "Gas",
+          "Upkeep",
+          "Hotels",
+          "Total by car",
+          "Cheaper for 1",
+          "Cheaper for 2",
+          "Cheaper for 4",
         ],
-        rows: flyDrivePeople.map((p) => [
-          String(p.people),
-          dollars(p.fares),
-          usd(flyDrive.fuel),
-          usd(p.gasEach),
+        rows: driveRows.map((r) => [
+          `${number(r.oneWay, 0)} miles`,
+          dollars(r.gas),
+          dollars(r.upkeep),
+          lodgingNote(r.nights),
+          dollars(r.total),
+          cheaperFor(1, r.total),
+          cheaperFor(2, r.total),
+          cheaperFor(4, r.total),
         ]),
         notes: [
-          "Fares are a national average across all domestic routes, not the fare for your route or dates. Gas uses EIA’s U.S. average and the trip gas cost engine.",
-          "Neither column is a full trip cost; the sections below list what each leaves out.",
+          `Gas is ${guidePriceText}. Upkeep is ${aaaUpkeepCents}¢ a mile, AAA’s 2026 average for maintenance, repairs and tires on a new car; an older car can cost more or less.`,
+          `Hotels are one room for each night after ${milesPerDay} miles of driving, about ten hours at 60 mph, at $${hotelNight}. That’s what the federal government allows its own travelers in most of the country.`,
+          `Food isn’t included, because you eat either way. If you want to budget for eating out, the same federal rate is $${mealsPerDay} a day for each person.`,
         ],
       },
-      sourceIndexes: [0, 1],
+      sourceIndexes: [0, 1, 2, 3],
     },
     {
-      id: "break-even",
-      sourceIndexes: [0, 1, 2],
-      heading: "How far could you drive for the price of the tickets?",
+      id: "real-fares",
+      heading: "Your fare won’t be the average",
       paragraphs: [
-        `Divide the fares by the car’s gas cost per mile. At 30 MPG and ${perGallonText(guideGas.us)} a gallon, gas costs ${perMileText(flyDrive.costPerMile, 5)} a mile (${perGallonText(guideGas.us)} ÷ 30).`,
-        `For one traveler, gas matches the average fare at about ${tens(breakEven[0].eachWay)} miles each way. For two, it takes about ${tens(breakEven[1].eachWay)} miles each way, which is longer than driving I-80 from end to end (${number(i80Miles, 2)} miles by FHWA’s count), so for two or more travelers, the gas for a drive as long as I-80 end to end still costs less than their average fares.`,
+        `The $${roundTripFare} comes from the Bureau of Transportation Statistics, for tickets in the second quarter of 2026. It includes taxes and required fees, but not bags, seat choices or upgrades. The average one-way ticket was $${oneWayFare}.`,
+        "Real fares depend on the route, the dates and how early you book. Look up your own first, then add:",
       ],
-      table: {
-        caption: `Round-trip miles of gas the average fares would buy (30 MPG, ${perGallonText(guideGas.us)} a gallon)`,
-        headers: ["Travelers", "Round-trip fares", "Miles of gas, round trip", "Each way"],
-        rows: breakEven.map((b) => [
-          String(b.people),
-          dollars(b.fares),
-          number(b.miles, 0),
-          number(b.eachWay, 0),
-        ]),
-        notes: [
-          "A derived comparison: fares ÷ gas cost per mile, from unrounded values. It counts gas only, so it overstates how far driving stays cheaper once lodging, meals and wear are added.",
-          "A car that gets fewer miles per gallon, or higher gas prices, shortens these distances in proportion.",
-        ],
-      },
-    },
-    {
-      id: "fare-leaves-out",
-      heading: "What the average fare leaves out",
-      paragraphs: [
-        `BTS counts the ticket price including taxes and required fees. It does not include fees for optional services, such as baggage fees, seat upgrades and choosing an assigned seat. For one-way tickets, the ${btsFare.quarter} average was $${btsFare.oneWay}.`,
-        "Flying also brings costs that aren’t on the ticket: getting to and from the airport, parking there, and a rental car or rides at your destination if you need them.",
+      checklist: [
+        "Bags and seats, for every person and in both directions.",
+        "Getting to the airport, or parking there.",
+        "A rental car or rides at the other end. If you’d need a car there, that alone can settle it.",
       ],
       sourceIndexes: [0],
     },
     {
-      id: "drive-leaves-out",
-      heading: "What the gas figure leaves out",
+      id: "across-the-country",
+      heading: "What gas costs to drive across the country",
       paragraphs: [
-        "Driving adds tolls, parking at the destination, and lodging and meals on a trip long enough to need them. The miles also add wear and depreciation to the car, which you don’t pay at the pump.",
-        `Then there’s time. At an average of 60 mph, used here only as an example, the 1,200-mile round trip is ${number(drivingHours, 0)} hours behind the wheel, before stops. Whether that time is a cost or part of the trip is your call.`,
+        "There’s no single cross-country distance, so here are three Interstates from end to end. Your own route will be a little longer.",
       ],
+      table: {
+        caption: `Gas for one crossing, one way, at ${perGallonText(guideGas.us)} a gallon`,
+        headers: ["Route and miles", "20 MPG", "25 MPG", "30 MPG", "40 MPG"],
+        rows: routes.map((r) => [
+          `${r.name} (${routeMiles(r.miles)})`,
+          ...[20, 25, 30, 40].map((mpg) => usd(crossing(r.miles, mpg))),
+        ]),
+        notes: [
+          `Your car’s MPG matters more than the route. Driving back doubles it.`,
+          `Priced state by state instead of at the national average, I-80 at 25 MPG comes to ${usd(i80ByArea)}, not ${usd(i80.fuel)}.`,
+        ],
+      },
+      sourceIndexes: [1, 4],
     },
     {
-      id: "decide",
-      heading: "A quick way to decide",
-      paragraphs: ["Compare the two trips on the same basis:"],
-      checklist: [
-        "Price the actual fares for your dates and add bag and seat fees for everyone flying.",
-        "Enter your route’s miles and your car’s MPG in the trip calculator, with the gas price for your region.",
-        "Add tolls and parking to the drive, and airport parking or rides to the flight.",
-        "Add lodging and meals for any overnight stops on the drive.",
-        "Look at the difference per person, then weigh the hours each option takes.",
+      id: "where-you-fill-up",
+      heading: "Where you fill up",
+      paragraphs: [
+        `Gas prices vary a lot by region. Twenty gallons cost about ${usd(20 * (guideGas.california - guideGas.westCoastLessCalifornia))} more at California’s average price than in the rest of the West Coast region, so fill up before you cross the state line.`,
       ],
-      links: [{ href: "/tools/trip-gas-cost#calculator", label: "Price the gas for your drive" }],
+      table: {
+        caption: `Average regular gas price, week of ${guideGas.week} (EIA)`,
+        headers: ["Area", "Per gallon", "500 miles at 25 MPG"],
+        rows: guideGas.areas.map(([area, price]) => [
+          area,
+          perGallonText(price),
+          usd(guideTrip({ distance: 500, mpg: 25, gas: price }).fuel),
+        ]),
+        notes: [
+          "Averages for a whole area, all taxes included. The station in front of you will differ.",
+        ],
+      },
+      sourceIndexes: [1],
     },
     {
-      id: "your-numbers",
-      heading: "Use the calculator with your numbers",
+      id: "driving-slower",
+      heading: "Does driving slower save gas?",
       paragraphs: [
-        "The worked example below is the 1,200-mile round trip for four people, from the trip gas cost calculator’s engine.",
+        "Yes, at highway speeds. Oak Ridge National Laboratory tested 74 cars and light trucks and found most get their best mileage between 40 and 50 mph. The Department of Energy says a typical vehicle gets about 27% fewer miles per gallon at 80 mph than at 60.",
+        `Take 500 miles in a car that gets 30 MPG at 60 mph. The gas costs ${usd(at60.fuel)} at 60 and ${usd(at80.fuel)} at 80. You arrive two hours and five minutes sooner and pay ${usd(at80.fuel - at60.fuel)} more, or about ${usd(gasPerHourSaved)} for each hour saved.`,
+        "A roof box and hard acceleration cost you gas as well. FuelEconomy.gov puts a large roof box at 10% to 25% fewer miles per gallon at Interstate speeds, so pack inside the car if you can.",
+      ],
+      sourceIndexes: [5, 6],
+    },
+    {
+      id: "your-trip",
+      heading: "Work out your own trip",
+      paragraphs: [
+        "Put your real miles and MPG into the calculator, then compare the total with real fares for your dates. Here’s a coast-to-coast example for two people.",
       ],
       example: true,
-    },
-    {
-      id: "about-this-guide",
-      heading: "About this guide",
-      paragraphs: [
-        `Prepared by RealCostTools with AI-assisted research and drafting. Sources and calculations were checked October 4, 2026. Fares are BTS national averages for the ${btsFare.quarter}; gas uses EIA’s U.S. average for the week of ${guideGas.week}. The drive is an example, not a typical trip.`,
+      links: [
+        {
+          href: "/guides/how-much-gas-money-to-give",
+          label: "Split the gas fairly between everyone in the car",
+        },
       ],
     },
   ],
   sources: [
     {
-      title: "BTS: Second Quarter 2026 Average Air Fare Increased 2.0% from First Quarter 2026",
+      title: "BTS: average air fare, second quarter 2026",
       url: "https://www.bts.gov/newsroom/second-quarter-2026-average-air-fare-increased-20-first-quarter-2026",
-      context: `BTS 26-73, dated September 29, 2026, which revised the September 25 release after carriers re-submitted data; checked October 4, 2026. Average domestic itinerary fare $${btsFare.average} in the ${btsFare.quarter}; round trips $${btsFare.roundTrip}, one-way trips $${btsFare.oneWay}. Includes taxes and fees required to board; excludes optional fees such as bags and seats. Next release on or around January 8, 2027.`,
+      context:
+        "Average domestic fares: $549 round trip, $312 one way. Dated September 29, 2026; the next release is due around January 8, 2027. Checked December 28, 2026.",
     },
     {
       title: "EIA: Gasoline and Diesel Fuel Update",
       url: "https://www.eia.gov/petroleum/gasdiesel/",
-      context: `U.S. regular gasoline, $${guideGas.us.toFixed(3)} a gallon for the week of ${guideGas.week}, released ${guideGas.released}; all taxes included. Checked October 4, 2026; the trip calculator opens on EIA’s newest week.`,
+      context: `Regular gasoline for the week of ${guideGas.week}, released ${guideGas.released}. All taxes included.`,
     },
     {
-      title: "FHWA: Route Log and Finder List, Table 1 (Main Routes)",
+      title: "AAA: Your Driving Costs 2026 fact sheet",
+      url: "https://newsroom.aaa.com/asset/2026_factsheet_your_driving_cost/",
+      context:
+        "Maintenance, repairs and tires: 11.7¢ a mile, averaged over five years and 75,000 miles for new vehicles. Checked December 28, 2026.",
+    },
+    {
+      title: "GSA: federal travel rates for fiscal year 2027",
+      url: "https://www.federalregister.gov/documents/2026/09/10/2026-18439/maximum-per-diem-reimbursement-rates-for-the-continental-united-states-conus",
+      context:
+        "Standard rate for most of the lower 48 states: $113 a night for lodging and $68 a day for meals and incidentals, from October 1, 2026. Checked December 28, 2026.",
+    },
+    {
+      title: "FHWA: Interstate route lengths",
       url: "https://www.fhwa.dot.gov/planning/national_highway_system/interstate_highway_system/routefinder/table01.cfm",
       context:
-        "I-80 is 2,891.59 miles end to end (routes as of December 31, 2025; page updated March 10, 2026). Checked October 4, 2026. Used only to put the break-even distance in context.",
+        "I-80 2,891.59 miles, I-40 2,552.90 and I-10 2,457.62, as of December 31, 2025. Checked October 4, 2026.",
     },
     {
-      title: "RealCostTools: trip gas cost methodology",
-      url: "https://realcosttools.online/methodology/trip-gas-cost",
-      context: "The formulas behind the gas amounts in this guide.",
+      title: "U.S. Department of Energy: Fact of the Week #1240",
+      url: "https://www.energy.gov/cmei/vehicles/articles/fotw-1240-may-30-2022-slow-down-save-fuel-fuel-economy-decreases-about-27",
+      context:
+        "Fuel economy at 80 mph is about 27% lower than at 60 mph, from Oak Ridge National Laboratory’s study of 74 vehicles. Published May 30, 2022; checked December 28, 2026.",
+    },
+    {
+      title: "FuelEconomy.gov: driving more efficiently",
+      url: "https://www.fueleconomy.gov/feg/driveHabits.jsp",
+      context: "Effect of roof boxes on fuel economy. Checked September 27, 2026.",
     },
   ],
 };

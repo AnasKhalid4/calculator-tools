@@ -1,18 +1,24 @@
-import data from "../data/electricity-rate-comparison-june-2026.json";
+import energy from "../data/state-energy-prices.json";
 import { calculateElectricity } from "./calculations/electricity";
 import { electricityDefault } from "./defaults";
 import { D } from "./calculations/shared";
 
-export const rateComparison = data;
-export const priceChange = (previous: number, current: number) =>
-  new D(current).minus(previous).div(previous).mul(100).toNumber();
-export const rankedStates = data.rows
-  .filter((r) => r.state !== "District of Columbia" && r.state !== "U.S. benchmark")
-  .map((r) => ({ ...r, percent: priceChange(r.previous, r.current) }))
-  .sort((a, b) => b.percent - a.percent || a.state.localeCompare(b.state));
+const month = (period: string) =>
+  new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(
+    new Date(period + "-15T12:00:00Z"),
+  );
+/** The same month a year apart, for every state, D.C. and the U.S. average. */
+export const rateComparison = {
+  earlier: month(energy.electricity.previousPeriod),
+  later: month(energy.electricity.currentPeriod),
+  rows: [
+    { state: "U.S. average", previous: energy.us.previous, current: energy.us.current },
+    ...energy.states.map(({ state, previous, current }) => ({ state, previous, current })),
+  ],
+};
 
-// Adapt one month's constant consumption to the existing annual-kWh model.
-// Annual output is a 12-identical-month sensitivity scenario, never a forecast.
+// One month's kWh priced at two rates with the calculator's engine. The yearly figure repeats that
+// month twelve times.
 export function compareElectricityRates(monthlyKwh: number, previous: number, current: number) {
   if (!Number.isFinite(monthlyKwh) || monthlyKwh < 0 || monthlyKwh > 1_000_000)
     throw new Error("Enter monthly usage between 0 and 1,000,000 kWh.");

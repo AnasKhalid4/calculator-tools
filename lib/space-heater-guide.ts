@@ -1,38 +1,75 @@
 import type { Guide } from "./guides";
-import { electricityDefault } from "./defaults";
+import { D } from "./calculations/shared";
 import { calculateElectricity } from "./calculations/electricity";
+import { electricityDefault } from "./defaults";
+import {
+  btuPerKwh,
+  byRate,
+  cents,
+  energyPeriod,
+  number,
+  perTherm,
+  us,
+  usRate,
+  usd,
+} from "./energy-guide-data";
 
-// A constant-power illustration, not a measured heater or a household average.
-export const spaceHeaterInput = {
-  ...electricityDefault,
-  rate: 20,
-  appliances: [
-    { ...electricityDefault.appliances[0], watts: 1500, hours: 8, days: 30, quantity: 1 },
-  ],
-};
-const money = (n: number) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
+/** Monthly result for one heater at full power, from the calculator's engine. */
+export const heater = (watts: number, hoursPerDay: number, rate = usRate) =>
+  calculateElectricity({
+    ...electricityDefault,
+    rate,
+    appliances: [
+      {
+        ...electricityDefault.appliances[0],
+        name: "Space heater",
+        mode: "watts",
+        watts,
+        hours: hoursPerDay,
+        days: 30,
+        schedule: "monthly",
+        quantity: 1,
+      },
+    ],
+  });
+export const perHour = (watts: number, rate = usRate) =>
+  new D(watts).div(1000).mul(rate).div(100).toNumber();
+
+// Heat in the same unit: dollars per million Btu. EIA conversions; furnace efficiency is an example.
+export const electricHeat = new D(1_000_000).div(btuPerKwh).mul(usRate).div(100).toNumber();
+export const gasHeat = new D(perTherm(us.gas)).mul(10).toNumber();
+export const furnaceEfficiency = 0.8;
+export const gasHeatDelivered = gasHeat / furnaceEfficiency;
+export const heatRatio = electricHeat / gasHeatDelivered;
+
+const watts = [750, 1000, 1500];
+const cheap = byRate.slice(0, 3);
+const dear = byRate.slice(-3).reverse();
+const eight = heater(1500, 8);
 
 export const spaceHeaterGuide: Guide = {
   slug: "space-heater-electricity-cost",
   tool: "electricity",
-  title: "Space Heater Electricity Cost: Per Hour & Month",
+  title: "How Much Does a Space Heater Cost to Run? Hour & Month",
   heading: "How much does it cost to run a space heater?",
   description:
-    "Estimate space heater cost per hour and month using your wattage, runtime and electricity rate. See a worked example and understand thermostat cycling.",
-  intro:
-    "An illustrative 1,500 W heater costs $0.30 per hour while drawing its full rated power at 20¢/kWh. Eight hours at that draw costs $2.40; repeating it for 30 days costs $72. These are calculated examples, not an average household bill.",
-  cta: "Calculate my heater cost",
+    "What a 750, 1,000 or 1,500-watt space heater costs per hour, day and month, in cheap and expensive states, and when it’s cheaper than your furnace.",
+  intro: `A 1,500-watt space heater costs about ${Math.round(perHour(1500) * 100)} cents an hour at the average U.S. electricity price. Run it 8 hours a day for a month and it adds about ${usd(eight.monthlyCost)} to your bill. A 750-watt low setting costs half as much per hour.`,
+  quickAnswer: [
+    `1,500 watts: about ${usd(perHour(1500))} an hour, or ${usd(eight.monthlyCost / 30)} for 8 hours.`,
+    `In ${dear[0].state} the same heater costs ${usd(perHour(1500, dear[0].current))} an hour; in ${cheap[0].state}, ${usd(perHour(1500, cheap[0].current))}.`,
+    `Heat from electricity costs about ${number(heatRatio, 0)} times as much as heat from a gas furnace, so a space heater saves money only if it lets you turn the furnace down.`,
+    "Ceramic, infrared or oil-filled: at the same watts and hours, they cost the same to run.",
+  ],
+  cta: "Price my heater at my rate",
   ctaNote:
-    "Use your own wattage, hours and electricity rate. Thermostat controls can change actual consumption.",
+    "You need the watts from the label, your hours a day and the price per kWh from your bill.",
   published: "2026-09-18",
-  reviewed: "2026-09-15",
-  exampleId: "space-heater",
+  reviewed: "2026-12-28",
   image: {
     src: "/images/guides/space-heater-electricity-cost.webp",
     alt: "A portable electric space heater running in a living room beside a coffee table holding a calculator and an electricity bill, with snow outside the window.",
-    caption:
-      "Runtime and your electricity rate drive the cost. The bill shown in the illustration is decorative and differs from the worked example below.",
+    caption: "Illustration. The bill in the picture is decoration.",
     width: 1672,
     height: 941,
   },
@@ -41,156 +78,130 @@ export const spaceHeaterGuide: Guide = {
       id: "hour-day-month",
       heading: "Cost per hour, day and month",
       paragraphs: [
-        "The table holds power and price constant so you can see the effect of runtime. The hours are scenarios, not recommended use or measured household habits.",
+        "Find the watts on the heater’s label. Many heaters have two settings, such as 1,500 watts on high and 750 on low.",
       ],
       table: {
-        caption:
-          "One heater drawing 1,500 W throughout the stated hours, at an illustrative 20¢/kWh, for 30 days",
+        caption: `Cost at full power, at the U.S. average of ${cents(usRate)} per kWh`,
         headers: [
-          "Hours per day",
-          "kWh per day",
-          "Cost per day",
-          "kWh per month",
-          "Cost per month",
+          "Watts",
+          "Per hour",
+          "8 hours",
+          "A month at 4 hours a day",
+          "A month at 8 hours a day",
         ],
-        rows: [1, 4, 8].map((hours) => {
-          const r = calculateElectricity({
-            ...spaceHeaterInput,
-            appliances: [{ ...spaceHeaterInput.appliances[0], hours }],
-          });
-          return [
-            String(hours),
-            String(r.monthlyKwh / 30),
-            money(r.monthlyCost / 30),
-            String(r.monthlyKwh),
-            money(r.monthlyCost),
-          ];
-        }),
+        rows: watts.map((w) => [
+          `${number(w, 0)} watts`,
+          usd(perHour(w)),
+          usd(perHour(w) * 8),
+          usd(heater(w, 4).monthlyCost),
+          usd(heater(w, 8).monthlyCost),
+        ]),
         notes: [
-          "The eight-hour row is a cost calculation, not advice to leave a heater running while you sleep. CPSC says to turn portable electric heaters off when sleeping or leaving them unattended. Follow your heater's instructions.",
+          `Average U.S. home price for ${energyPeriod.current}. A month is 30 days.`,
+          "These are costs, not advice on hours. The Consumer Product Safety Commission says to turn a portable heater off when you go to sleep or leave the room.",
         ],
       },
-      sourceIndexes: [0, 1],
+      sourceIndexes: [0, 1, 2, 5],
     },
     {
-      id: "formula",
-      heading: "Calculate your own electricity cost",
+      id: "by-state",
+      heading: "What it costs where you live",
       paragraphs: [
-        "Watts describe electrical power. Kilowatt-hours describe energy consumed over time: 1,000 watts equals one kilowatt, and one kilowatt used for one hour equals one kilowatt-hour.",
-        "For constant power: kWh = watts ÷ 1,000 × operating hours. Energy cost = kWh × electricity rate in dollars per kWh.",
-        "For the eight-hour example: 1,500 ÷ 1,000 = 1.5 kW; 1.5 × 8 = 12 kWh; 12 × $0.20 = $2.40. Repeating that use for 30 days gives $72. Keep unrounded values through the calculation and round the final cost to cents.",
+        "The price of electricity is the only thing that changes from state to state. Here are the three cheapest and three most expensive.",
       ],
-      sourceIndexes: [0, 2],
-    },
-    {
-      id: "wattage",
-      heading: "Find the wattage for your model and setting",
-      paragraphs: [
-        "Check the heater's rating label and manufacturer documentation. Use electrical input power, rather than a room-size claim or a heat-output figure in BTU.",
-        "The 1,500 W example is not a market average. Vornado documents 1,500 W high and 750 W low settings for its VH10, while some smaller models have lower ratings. Settings vary by model.",
-        "At the illustrative 20¢ rate, a constant 750 W draw costs $0.15 per hour. That is half the cost of a constant 1,500 W draw over the same hour; it does not establish that the lower setting will achieve the same comfort in the same time.",
-      ],
-      sourceIndexes: [3],
-    },
-    {
-      id: "electricity-rate",
-      heading: "Use the rate that applies to the extra electricity",
-      paragraphs: [
-        "For a flat-rate plan, identify the charges on your bill that vary with kWh, including applicable supply and delivery charges. Keep fixed monthly charges separate. Dividing the entire bill by total kWh can spread fixed charges across usage and misprice an additional appliance.",
-        "If your plan has time-of-use prices or usage tiers, calculate each portion of the heater's consumption at the rate that applies to it, then add the costs. The calculator applies one entered rate to the modeled load.",
-        "If you do not have your bill, the calculator offers dated EIA state benchmarks as a starting point. A state average is not your utility tariff. The 20¢ rate in this guide is illustrative; it is not presented as a national or state average.",
-      ],
+      table: {
+        caption: `A 1,500-watt heater by state, ${energyPeriod.current} prices`,
+        headers: ["State", "Price per kWh", "Per hour", "A month at 8 hours a day"],
+        rows: [...cheap, ...dear].map((s) => [
+          s.state,
+          cents(s.current),
+          usd(perHour(1500, s.current)),
+          usd(heater(1500, 8, s.current).monthlyCost),
+        ]),
+        notes: [],
+      },
+      sourceIndexes: [0],
       links: [
         {
           href: "/guides/electricity-rates-by-state-2026",
-          label: "Find and interpret the electricity rate on your bill",
+          label: "See all 50 states and D.C.",
         },
       ],
-      sourceIndexes: [2, 4],
     },
     {
-      id: "thermostat-runtime",
-      heading: "Switched-on time can differ from time at full power",
+      id: "heater-or-furnace",
+      heading: "Is a space heater cheaper than the furnace?",
       paragraphs: [
-        "Heater controls work differently. Vornado describes its VH10 switching heat and fan off at the selected temperature, then restarting as the room cools. Its AVH10 can reduce wattage and fan speed instead.",
-        "For a heater that cycles, estimate time drawing the selected power rather than automatically counting the entire period it is enabled. For a model that varies its draw, an observed average power over the period or measured energy is more informative than assuming maximum wattage throughout.",
-        "Do not apply a universal percentage discount for thermostat cycling. If you lack measurements, label the result as a constant-power scenario and compare a shorter runtime to see how sensitive the estimate is. That comparison does not predict your heater's cycling.",
-        "If you want to measure consumption, ask the manufacturer or your utility for a method compatible with your heater and follow its instructions. Do not assume an inline smart plug or timer is suitable.",
+        `Not for the same amount of heat. A million Btu of heat costs about ${usd(electricHeat)} from electricity. From natural gas it costs about ${usd(gasHeat)}, or ${usd(gasHeatDelivered)} once you allow for a furnace that turns 80% of the gas into useful heat.`,
+        `So a space heater wins only when it heats much less space. If it keeps you warm in one room and you turn the thermostat down for the rest of the house, you can come out ahead. If the furnace runs as before, the heater is simply an extra ${usd(eight.monthlyCost)} a month.`,
       ],
-      sourceIndexes: [3],
+      sourceIndexes: [0, 3, 4],
     },
     {
-      id: "heater-types",
-      heading: "Do ceramic, oil-filled and infrared heaters cost different amounts?",
+      id: "your-own-number",
+      heading: "Work out your own number",
       paragraphs: [
-        "At the same actual electrical power, runtime and electricity rate, the calculated electricity cost is the same. A heater drawing 1.5 kW for one hour uses 1.5 kWh regardless of its marketing category.",
-        "That does not mean different models provide identical comfort or consume identical energy over an evening. Controls and heat delivery differ. Compare the electrical energy used over the period you care about, rather than assuming one heater category is automatically cheaper.",
-      ],
-      sourceIndexes: [0, 3, 5],
-    },
-    {
-      id: "calculator-example",
-      heading: "Use the calculator with your numbers",
-      paragraphs: [
-        "Choose wattage and hours, enter your model's wattage, set hours and operating days, and use quantity one for one heater. The electricity-rate field uses cents/kWh: enter 20 for $0.20/kWh. Leave the optional alternative annual kWh blank for this example.",
-      ],
-      example: true,
-      sourceIndexes: [2],
-    },
-    {
-      id: "heating-season",
-      heading: "Keep a heating-season budget separate from the annual result",
-      paragraphs: [
-        "For a seasonal budget, calculate only the days you expect to use the heater. If runtime or rates change between months, calculate those months separately and add them. For illustration, four identical $72 months total $288; four months is an assumption, not a typical heating season.",
-        "The calculator repeats a monthly schedule twelve times for annual results: 30 days per month becomes 360 operating days. Its weekly schedule uses a different convention, 365.2425 ÷ 7 weeks per year. Neither option predicts your local heating season.",
-        "This estimates the heater's electricity charge. It does not establish savings against central heating: that requires a separate comparison of the heat displaced, heating system, fuel prices, efficiency and conditions. The present calculator does not model that comparison.",
-        "Prepared by RealCostTools with AI-assisted research and drafting. Sources and the stated calculator example were checked September 15, 2026. These examples are calculations, not laboratory measurements of a heater.",
+        "Watts ÷ 1,000 × hours = kWh. Then multiply by the price per kWh on your bill.",
+        `For 1,500 watts over 8 hours: 1.5 × 8 = 12 kWh. At ${cents(usRate)}, that’s ${usd(perHour(1500) * 8)}.`,
+        "A thermostat makes the heater switch off and on. Count only the time it’s really drawing power, or treat the full-power figure as the most it can cost.",
       ],
       links: [
         {
-          href: "/methodology/appliance-electricity",
-          label: "Read the calculation assumptions and exclusions",
+          href: "/tools/appliance-electricity-cost#calculator",
+          label: "Price my heater at my rate",
         },
       ],
-      sourceIndexes: [2],
+      sourceIndexes: [1, 5],
+    },
+    {
+      id: "heater-types",
+      heading: "Which type of heater is cheapest to run?",
+      paragraphs: [
+        "None of them, watt for watt. A 1,500-watt infrared heater and a 1,500-watt oil-filled one use the same electricity in an hour and turn it into the same heat.",
+        "What differs is comfort. An infrared heater warms you directly, which suits a short stay in a cold room. An oil-filled one keeps giving off heat after it switches off. Buy the one that lets you use fewer hours or a lower setting.",
+      ],
+      sourceIndexes: [1, 6],
     },
   ],
   sources: [
     {
-      title: "EIA: Measuring electricity",
-      url: "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php",
-      context:
-        "Undated reference, checked September 15, 2026. Power and energy units; no household usage average taken from this source.",
+      title: "EIA: residential electricity prices, Table 5.6.A",
+      url: "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+      context: `${energyPeriod.current} averages by state, released ${energyPeriod.released}. Preliminary. Checked ${energyPeriod.checked}.`,
     },
     {
-      title: "CPSC: Portable electric heater safety alert",
+      title: "EIA: measuring electricity",
+      url: "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php",
+      context: "Watts, kilowatts and kilowatt-hours. Checked September 15, 2026.",
+    },
+    {
+      title: "CPSC: portable electric heater safety",
       url: "https://www.cpsc.gov/s3fs-public/heaters.pdf",
       context:
-        "Publication 098, checked September 15, 2026. Sleeping and unattended-use guidance. Historical fire statistics are not used here.",
+        "Turn portable heaters off when sleeping or leaving the area. Checked September 15, 2026.",
     },
     {
-      title: "RealCostTools: Appliance electricity methodology",
-      url: "https://realcosttools.online/methodology/appliance-electricity",
+      title: "EIA: residential natural gas prices",
+      url: "https://www.eia.gov/dnav/ng/ng_pri_sum_a_EPG0_PRS_DMcf_a.htm",
+      context: `U.S. average for ${energyPeriod.gasYear}, released November 30, 2026. Checked ${energyPeriod.checked}.`,
+    },
+    {
+      title: "EIA: energy conversion calculators",
+      url: "https://www.eia.gov/energyexplained/units-and-calculators/energy-conversion-calculators.php",
       context:
-        "Live model and implementation checked September 15, 2026. Monthly and annual conventions; example costs use the calculator engine.",
+        "One kWh is 3,412 Btu; one cubic foot of gas is 1,036 Btu. The 80% furnace is our example. Checked December 28, 2026.",
     },
     {
-      title: "Vornado: Heater FAQs",
+      title: "Vornado: heater questions and answers",
       url: "https://vornado.com/pages/faqs",
       context:
-        "Undated manufacturer documentation checked September 15, 2026. VH10 settings and cycling; AVH10 variable-power controls. Model examples, not market averages or product endorsements.",
+        "High and low settings, and how a thermostat cycles the heat. One maker’s models. Checked September 15, 2026.",
     },
     {
-      title: "RealCostTools: Electricity rates and bill guidance",
-      url: "https://realcosttools.online/guides/electricity-rates-by-state-2026",
-      context:
-        "Checked September 15, 2026. Consumption-dependent charges, fixed charges, benchmark limits and single-rate model exclusions.",
-    },
-    {
-      title: "Mason County PUD 3: Space heater explanation",
+      title: "Mason County PUD 3: space heaters",
       url: "https://www.pud3.org/ways-to-save/tools-tips/sneaky-little-space-heaters/",
       context:
-        "Undated utility explanation checked September 15, 2026. Equal-power comparison and heat delivery; its broad wattage assumptions are not adopted.",
+        "A public utility’s explanation that heaters of equal wattage use equal electricity. Checked September 15, 2026.",
     },
   ],
 };

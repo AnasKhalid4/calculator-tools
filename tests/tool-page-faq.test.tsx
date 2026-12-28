@@ -8,6 +8,19 @@ import { calculateRent } from "../lib/calculations/rent";
 import { rentDefault } from "../lib/defaults";
 import { resultFor } from "../lib/results";
 import { Calculator } from "../components/calculator/calculator";
+import { TripCalculator } from "../components/calculator/trip-calculator";
+import { SalaryCalculator } from "../components/calculator/salary-calculator";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { eiaPeriodLabel } from "../lib/eia-period";
+import { formFields, forms } from "../lib/form-specs";
+import { payForm, payToolDefault } from "../lib/salary-tool";
+import { tripFields, tripToolDefault } from "../lib/trip-tool";
+import { tools } from "../lib/catalog";
+import { toolContent } from "../lib/content";
+import { toolSources } from "../lib/sources";
+import { carDefault, commuteDefault } from "../lib/defaults";
+import snapshot from "../data/eia-residential-electricity-rates.json";
+import policy from "../data/seo-automation-policy.json";
 afterEach(cleanup);
 
 const answer = (id: keyof typeof searchContent, q: string) =>
@@ -64,17 +77,76 @@ describe("tool page answers to People-also-ask questions", () => {
   });
 });
 
-describe("answer-first form order", () => {
-  it("puts the Calculate button before the optional input-quality and preference sections", () => {
-    const { container } = render(<Calculator id="commute" />);
-    const button = screen.getByRole("button", { name: /Calculate my estimate/ });
-    const quality = screen.getByText("How well do you know these inputs?");
-    const preferences = screen.getByText("Remember useful preferences (optional)");
-    const follows = (a: Node, b: Node) =>
-      Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-    expect(follows(button, quality)).toBe(true);
-    expect(follows(button, preferences)).toBe(true);
-    expect(container.querySelector("#result")).toHaveAttribute("aria-labelledby", "result-heading");
+describe("calculator layout", () => {
+  const forms_ = {
+    car: <Calculator id="car" />,
+    rent: <Calculator id="rent" />,
+    electricity: (
+      <QueryClientProvider client={new QueryClient()}>
+        <Calculator id="electricity" />
+      </QueryClientProvider>
+    ),
+    commute: <Calculator id="commute" />,
+    trip: <TripCalculator />,
+    salary: <SalaryCalculator />,
+  };
+  const follows = (a: Node, b: Node) =>
+    Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+  it.each(tools.map((t) => t.id))(
+    "%s: a few main inputs, then the result, then everything else",
+    (id) => {
+      const { container } = render(forms_[id]);
+      const main = container.querySelector(".calculator-form")!;
+      const more = container.querySelector(".calculator-more")!;
+      const result = container.querySelector("#result")!;
+      const inputs = main.querySelectorAll("input, select").length;
+      expect(inputs).toBeGreaterThanOrEqual(5);
+      expect(inputs).toBeLessThanOrEqual(9);
+      const button = screen.getByRole("button", { name: /Calculate my estimate/ });
+      expect(main.contains(button)).toBe(true);
+      expect(follows(button, result)).toBe(true);
+      expect(follows(result, more)).toBe(true);
+      expect(more).toHaveTextContent("How well do you know these inputs?");
+      expect(more).toHaveTextContent("Remember useful preferences (optional)");
+      expect(result).toHaveAttribute("aria-labelledby", "result-heading");
+      // One form holds both parts, so either button calculates with every input.
+      expect(container.querySelectorAll("form")).toHaveLength(1);
+      expect(main.closest("form")).toBe(more.closest("form"));
+    },
+  );
+  it("offers an input for every value the calculators use", () => {
+    const keys = (fields: { key: string }[]) => fields.map((f) => f.key).sort();
+    expect(keys(formFields(forms.car))).toEqual(Object.keys(carDefault).sort());
+    expect(keys(formFields(forms.rent))).toEqual(Object.keys(rentDefault).sort());
+    expect(keys(formFields(forms.commute))).toEqual(Object.keys(commuteDefault).sort());
+    expect(keys(formFields(payForm))).toEqual(Object.keys(payToolDefault).sort());
+    expect(
+      [...keys([...tripFields.drive, ...tripFields.payers]), "gas", "priceArea"].sort(),
+    ).toEqual(Object.keys(tripToolDefault).sort());
+  });
+});
+
+describe("tool pages", () => {
+  it("cite sources that exist, each checked on a real date", () => {
+    for (const tool of tools) {
+      expect(toolContent[tool.id].sources.length).toBeGreaterThan(0);
+      for (const key of toolContent[tool.id].sources) {
+        expect(toolSources[key].url).toMatch(/^https:\/\//);
+        expect(toolSources[key].checked).toMatch(/^2026-(09|1[0-2])-\d\d$/);
+      }
+    }
+    // Nothing is listed that no calculator uses.
+    const used = new Set(tools.flatMap((t) => toolContent[t.id].sources));
+    expect(Object.keys(toolSources).sort()).toEqual([...used].sort());
+  });
+  it("match the titles and descriptions the search automation compares with", () => {
+    for (const tool of tools) {
+      const page = policy.pages.find((p) => p.path === "/tools/" + tool.slug)!;
+      expect(page.before).toEqual({
+        title: searchContent[tool.id].title,
+        description: searchContent[tool.id].description,
+      });
+    }
   });
 });
 
@@ -85,8 +157,7 @@ describe("tool opening values", () => {
     const us = snapshot.rates.find((r) => r.code === "US")!.value;
     expect(defaults.electricity).toMatchObject({ rate: us, rateSource: "state", state: "US" });
     expect(defaults.commute.timeValue).toBe(0);
-    // Eight guides spread these fixtures; their published figures depend on them.
-    expect(electricityDefault.rate).toBe(18.44);
+    // Some guides start from these fixtures.
     expect(electricityDefault.rateSource).toBe("bill");
     expect(commuteDefault.timeValue).toBe(30);
     expect(resultFor("commute", defaults.commute).metrics[3].value).toBe(
@@ -96,10 +167,11 @@ describe("tool opening values", () => {
 
   it("prices the space-heater answer at the opening rate", () => {
     const text = answer("electricity", "How much does a 1,500-watt space heater cost to run?");
-    // 1.5 kWh × $0.1831 = $0.27465 an hour; 1.5 × 5 × 30 = 225 kWh × $0.1831 = $41.1975.
-    expect(text).toContain("18.31 cents per kWh for July 2026");
-    expect(text).toContain("$0.2747 per operating hour");
-    expect(text).toContain("uses 225 kWh and costs $41.20 a month");
+    // 1.5 kWh an hour; 1.5 × 5 × 30 = 225 kWh a month, at EIA's U.S. average.
+    const cents = snapshot.rates.find((r) => r.code === "US")!.value;
+    expect(text).toContain(`${cents} cents per kWh for ${eiaPeriodLabel}`);
+    expect(text).toContain(`$${((1.5 * cents) / 100).toFixed(4)} per operating hour`);
+    expect(text).toContain(`uses 225 kWh and costs $${((225 * cents) / 100).toFixed(2)} a month`);
     expect(answer("electricity", "How do you calculate electricity cost?")).not.toMatch(/^Yes/);
   });
 });

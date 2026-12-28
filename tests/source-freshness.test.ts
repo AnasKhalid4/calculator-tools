@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFile } from "node:fs/promises";
 import { evaluateSource, evaluateSchedule, todayIn } from "../scripts/lib/source-freshness.mjs";
+import snapshot from "../data/eia-residential-electricity-rates.json";
 
 const entry = {
   id: "eia-electricity-monthly",
@@ -52,10 +53,12 @@ describe("release-aware source freshness", () => {
   });
   it("covers the bundled EIA snapshot with a recorded next release", async () => {
     const readText = (p: string) => readFile(new URL("../" + p, import.meta.url), "utf8");
-    const { results } = await evaluateSchedule({ readText, today: "2026-09-27" });
+    const today = snapshot.lastUpdated;
+    const { results } = await evaluateSchedule({ readText, today });
     const eia = results.find((r: { id: string }) => r.id === "eia-electricity-monthly");
-    expect(eia).toMatchObject({ ok: true, period: "2026-07", nextRelease: "2026-10-23" });
-    const missing = await evaluateSchedule({ readText, today: "2026-09-27", ids: ["nope"] });
+    expect(eia).toMatchObject({ ok: true, period: snapshot.sourcePeriod });
+    expect(String(eia?.nextRelease) > snapshot.lastUpdated).toBe(true);
+    const missing = await evaluateSchedule({ readText, today, ids: ["nope"] });
     expect(missing.ok).toBe(false);
   });
 });

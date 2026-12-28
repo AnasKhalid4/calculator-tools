@@ -11,15 +11,6 @@ export function GuideImage({
   eager?: boolean;
   priority?: boolean;
 }) {
-  if (!image) {
-    return (
-      <figure className={`guide-figure guide-figure-${variant}`}>
-        <div className="guide-image guide-image-placeholder">
-          <span>Guide illustration coming soon</span>
-        </div>
-      </figure>
-    );
-  }
   const base = image.src.replace(/\.webp$/, "");
   const sizes =
     variant === "card"

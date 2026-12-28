@@ -2,41 +2,18 @@ import { operatorName as operator, contactEmail as email } from "./public-contac
 import { analyticsConfigured } from "./analytics-config";
 export const editorialPages: Record<
   string,
-  { title: string; description: string; sections: { heading: string; paragraphs: string[] }[] }
+  {
+    title: string;
+    description: string;
+    /** U.S. date the text was last read through. Move it only after a real review. */
+    reviewed: string;
+    sections: { heading: string; paragraphs: string[] }[];
+  }
 > = {
-  about: {
-    title: "A clearer view of everyday costs.",
-    description: "Why RealCostTools exists and how the calculators are developed.",
-    sections: [
-      {
-        heading: "A practical, independent project",
-        paragraphs: [
-          "RealCostTools brings connected cost decisions in four parts of life into one place: driving, housing, home energy and work. The purpose is to make assumptions and tradeoffs visible before you commit money.",
-          "The site does not sell financial products or rank providers. There is no hidden recommendation engine, paid placement in calculator results, or registration requirement.",
-        ],
-      },
-      {
-        heading: "How the tools are developed",
-        paragraphs: [
-          "Each calculator has a documented mathematical model, validated inputs, and independent benchmark examples. The same engines produce interactive results and the worked examples on each page. Official agencies and original source documents are preferred for reference data.",
-          "A calculation can be mathematically consistent while relying on uncertain assumptions. That is why input quality is explained separately from the formula.",
-        ],
-      },
-      {
-        heading: "Who is responsible",
-        paragraphs: [
-          "This project is operated by " +
-            operator +
-            ". Questions and correction reports can be sent to " +
-            email +
-            ". No expert credentials, partnerships, or professional endorsements are claimed.",
-        ],
-      },
-    ],
-  },
   "editorial-policy": {
     title: "Editorial policy",
     description: "How we select sources, distinguish assumptions, and review calculations.",
+    reviewed: "2026-12-28",
     sections: [
       {
         heading: "Original sources first",
@@ -49,6 +26,14 @@ export const editorialPages: Record<
         heading: "Examples are not averages",
         paragraphs: [
           "Prefilled calculator amounts are illustrative examples unless a field explicitly names a source. Fees and optional expenses may be zero. We do not present personal estimates as national facts or imply that a benchmark is the right answer for every household.",
+        ],
+      },
+      {
+        heading: "Who writes it, and how AI is used",
+        paragraphs: [
+          operator +
+            " publishes every guide and is named on it. AI tools help with research, drafting, code and illustrations. Dollar amounts come from the calculators’ own formulas, and automated tests check them. Laws, limits and prices are compared with the source linked on the page, and the date shown is the day that was done.",
+          "The illustrations are not photographs of real homes, cars or people, and are captioned as illustrations.",
         ],
       },
       {
@@ -70,6 +55,7 @@ export const editorialPages: Record<
     title: "Help keep the numbers honest.",
     description:
       "Report a formula issue, stale source, incorrect default, or accessibility problem.",
+    reviewed: "2026-12-28",
     sections: [
       {
         heading: "What to include in a report",
@@ -89,6 +75,7 @@ export const editorialPages: Record<
       {
         heading: "Correction log",
         paragraphs: [
+          "December 28, 2026 — The clothes dryer guide said gas dryers pull down the Energy Information Administration’s average of 680 kWh a year. That was wrong: the average covers homes with an electric dryer. The guide has been corrected.",
           "September 8, 2026 — Car comparisons now withhold a cheaper-option recommendation, monthly advantage and sensitivity results when expected usable life is shorter than the comparison period. The same incomplete status appears in copied summaries and saved comparisons. The resale sensitivity label shows the actual decrease, capped at the entered ending value.",
           "September 5, 2026 — Initial implementation review: financing interest is limited to the comparison horizon; EnergyGuide quantities are multiplied; employer reimbursements cannot produce a negative commute cash cost. These model clarifications are documented in the methodologies.",
         ],
@@ -99,6 +86,7 @@ export const editorialPages: Record<
     title: "Your numbers stay with you.",
     description:
       "How calculator inputs, local scenarios, preferences, and reference requests are handled.",
+    reviewed: "2026-09-08",
     sections: [
       {
         heading: "Local calculations",
@@ -138,6 +126,7 @@ export const editorialPages: Record<
   terms: {
     title: "Terms of use",
     description: "The scope and limits of these free planning tools.",
+    reviewed: "2026-12-28",
     sections: [
       {
         heading: "A planning aid",
@@ -160,7 +149,11 @@ export const editorialPages: Record<
       {
         heading: "Operator details",
         paragraphs: [
-          "RealCostTools is the website brand. Public operator details and any jurisdiction-specific terms have not been provided. No operator identity, governing jurisdiction, or professional credentials are implied.",
+          "RealCostTools is the name of this website. " +
+            operator +
+            " runs it and can be reached at " +
+            email +
+            ". No governing jurisdiction is stated and no professional credentials are claimed.",
         ],
       },
     ],
@@ -168,6 +161,7 @@ export const editorialPages: Record<
   disclaimer: {
     title: "What an estimate can tell you.",
     description: "Financial, housing, vehicle, and electricity limitations for the calculators.",
+    reviewed: "2026-09-05",
     sections: [
       {
         heading: "Financial comparison, not personal advice",
@@ -192,6 +186,7 @@ export const editorialPages: Record<
   accessibility: {
     title: "Tools you can use your way.",
     description: "Accessibility approach, keyboard controls, and issue reporting.",
+    reviewed: "2026-09-08",
     sections: [
       {
         heading: "Designing for access",
@@ -223,6 +218,7 @@ export const editorialPages: Record<
       "Contact " +
       operator +
       ", the operator of RealCostTools, with questions, feedback, accessibility issues or calculation corrections.",
+    reviewed: "2026-09-08",
     sections: [
       {
         heading: "Help us reproduce the issue",

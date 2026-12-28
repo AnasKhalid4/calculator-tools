@@ -17,11 +17,11 @@ import {
 import { tools, type ToolId, type CoreToolId } from "@/lib/catalog";
 import { defaults } from "@/lib/defaults";
 import { schemas } from "@/lib/validation/schemas";
-import { formGroups, type GroupSpec } from "@/lib/form-specs";
+import { forms, type FieldSpec, type GroupSpec } from "@/lib/form-specs";
 import { resultFor, comparisonText, resultSummary, type ResultView } from "@/lib/results";
 import { writeSaved, recordRecent, type SavedScenario } from "@/lib/storage";
 import { Field, Choice } from "./field";
-import { EnergyFields } from "./energy-fields";
+import { EnergyFields, EnergyMoreFields } from "./energy-fields";
 import type { CalculatorModule, FieldsProps, RawInput } from "@/lib/calculator-module";
 import { ResultPanel } from "./result-panel";
 import { useSavedScenarios } from "../local-state";
@@ -50,33 +50,44 @@ function errorsFor(tool: CalculatorModule, raw: RawInput) {
   const p = tool.schema.safeParse(tool.normalize(raw));
   return p.success ? {} : fieldErrors(p.error.issues);
 }
-/** Form groups built from GroupSpec lists. `hidden` leaves out inputs that don't apply. */
-export function FormGroups({
-  groups,
+const showAll = () => false;
+type Hidden = (key: string) => boolean;
+/** A grid of inputs built from a spec. `hidden` leaves out inputs that don't apply. */
+export function FieldGrid({
+  fields,
   raw,
   update,
   errors,
   blur,
-  hidden = () => false,
-}: FieldsProps & { groups: GroupSpec[]; hidden?: (key: string) => boolean }) {
+  hidden = showAll,
+}: FieldsProps & { fields: FieldSpec[]; hidden?: Hidden }) {
+  return (
+    <div className="field-grid">
+      {fields
+        .filter((s) => !hidden(s.key))
+        .map((s) => (
+          <Field
+            spec={s}
+            value={raw[s.key]}
+            error={errors[s.key]}
+            key={s.key}
+            onChange={(v) => update(s.key, v)}
+            onBlur={() => blur(s.key)}
+          />
+        ))}
+    </div>
+  );
+}
+/** Titled groups of inputs. Advanced groups start closed. */
+export function FormGroups({
+  groups,
+  ...props
+}: FieldsProps & { groups: GroupSpec[]; hidden?: Hidden }) {
   return groups.map((g) => {
     const fields = (
       <>
-        <p className="group-description">{g.description}</p>
-        <div className="field-grid">
-          {g.fields
-            .filter((s) => !hidden(s.key))
-            .map((s) => (
-              <Field
-                spec={s}
-                value={raw[s.key]}
-                error={errors[s.key]}
-                key={s.key}
-                onChange={(v) => update(s.key, v)}
-                onBlur={() => blur(s.key)}
-              />
-            ))}
-        </div>
+        {g.description && <p className="group-description">{g.description}</p>}
+        <FieldGrid {...props} fields={g.fields} />
       </>
     );
     return g.advanced ? (
@@ -114,7 +125,13 @@ function coreModule(id: CoreToolId): CalculatorModule {
       id === "electricity"
         ? EnergyFields
         : (props) => (
-            <FormGroups {...props} groups={formGroups[id]} hidden={coreHidden(id, props.raw)} />
+            <FieldGrid {...props} fields={forms[id].main} hidden={coreHidden(id, props.raw)} />
+          ),
+    MoreFields:
+      id === "electricity"
+        ? EnergyMoreFields
+        : (props) => (
+            <FormGroups {...props} groups={forms[id].more} hidden={coreHidden(id, props.raw)} />
           ),
     preferenceKeys: ["gas", "weeks", "rate", "utilities"],
     headlineDigits: id === "electricity" ? 2 : 0,
@@ -138,7 +155,10 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
   const [result, setResult] = useState<ResultView>(() => tool.result(tool.defaults));
   const [isExample, setExample] = useState(true),
     [dirty, setDirty] = useState(false),
-    [errors, setErrors] = useState<Record<string, string>>({});
+    [errors, setErrors] = useState<Record<string, string>>({}),
+    // The list of problems waits for a Calculate tap. Showing it when a field loses focus would
+    // push the button away from under that same tap.
+    [submitFailed, setSubmitFailed] = useState(false);
   const [quality, setQuality] = useState<Record<string, string>>({}),
     [committedQuality, setCommittedQuality] = useState<Record<string, string>>({});
   const { items: saved, available } = useSavedScenarios();
@@ -188,6 +208,7 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
     setExample(false);
     setDirty(false);
     setErrors({});
+    setSubmitFailed(false);
     recordRecent(id);
     return next;
   }
@@ -200,6 +221,7 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
       // can run before React has attached the summary ref in a concurrent render.
       flushSync(() => {
         setErrors(errorsFor(tool, raw));
+        setSubmitFailed(true);
         setMessage("Check the highlighted fields. Your entries have been kept.");
       });
       event.currentTarget.querySelectorAll("details").forEach((details) => {
@@ -375,10 +397,10 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
   const selected = mine.filter((s) => compare.includes(s.id)).slice(0, 2);
   return (
     <div className="calculator-area">
-      <div className="calculator-grid">
-        <form className="calculator-form" noValidate onSubmit={calculate}>
+      <form className="calculator-grid" noValidate onSubmit={calculate}>
+        <div className="calculator-form">
           <div className="form-topline">
-            <span className="eyebrow">YOUR NUMBERS</span>
+            <h2>{isExample && !dirty ? "Example numbers. Type your own." : "Your numbers"}</h2>
             <button
               className="plain-button"
               type="button"
@@ -393,13 +415,14 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
                 setExample(true);
                 setDirty(false);
                 setErrors({});
+                setSubmitFailed(false);
                 setMessage("Example inputs restored.");
               }}
             >
-              <RotateCcw size={14} /> Reset example
+              <RotateCcw size={14} /> Reset
             </button>
           </div>
-          {Object.keys(errors).length > 0 && (
+          {submitFailed && Object.keys(errors).length > 0 && (
             <div className="error-summary" role="alert" tabIndex={-1} ref={errorRef}>
               <strong>
                 Check {Object.keys(errors).length}{" "}
@@ -426,14 +449,36 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
             <button className="button primary calculate-button" type="submit">
               Calculate my estimate <ArrowUpRight size={20} />
             </button>
-            <span>Local calculations. No sign-up.</span>
+            <span>Free. No sign-up. Your numbers stay in your browser.</span>
           </div>
-          {/* Optional refinements sit below the button so the result is one step closer. */}
+        </div>
+        {/* On a phone this comes straight after the main inputs; on a wide screen it sits beside
+            the whole form. */}
+        <ResultPanel
+          ref={resultRef}
+          result={result}
+          id={id}
+          example={isExample}
+          dirty={dirty}
+          quality={tool.qualityGroups.map((label) => committedQuality[label] ?? "example")}
+          headlineDigits={tool.headlineDigits ?? 0}
+        />
+        <div className="calculator-more">
+          {tool.MoreFields && (
+            <>
+              <tool.MoreFields raw={raw} update={update} errors={errors} blur={blur} />
+              <div className="calculate-row">
+                <button className="button secondary calculate-button" type="submit">
+                  Update my estimate <ArrowUpRight size={20} />
+                </button>
+              </div>
+            </>
+          )}
           <details className="form-details">
             <summary>How well do you know these inputs?</summary>
             <p className="group-description">
-              Identify where your numbers came from. This measures input quality, not the chance of
-              a correct prediction.
+              Say where your numbers came from. This rates the inputs, not the chance that the
+              estimate is right.
             </p>
             <div className="field-grid single">
               {tool.qualityGroups.map((label) => (
@@ -469,17 +514,8 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
               Use remembered preferences
             </button>
           </details>
-        </form>
-        <ResultPanel
-          ref={resultRef}
-          result={result}
-          id={id}
-          example={isExample}
-          dirty={dirty}
-          quality={tool.qualityGroups.map((label) => committedQuality[label] ?? "example")}
-          headlineDigits={tool.headlineDigits ?? 0}
-        />
-      </div>
+        </div>
+      </form>
       <section className="result-actions" aria-labelledby="save-heading">
         <div className="action-intro">
           <p className="eyebrow">KEEP THE COMPARISON GOING</p>

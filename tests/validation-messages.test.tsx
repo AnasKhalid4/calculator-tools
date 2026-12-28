@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import React from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { commuteDefault, carDefault, electricityDefault } from "../lib/defaults";
 import { schemas } from "../lib/validation/schemas";
 import { fieldErrors, fieldLabel } from "../lib/validation/messages";
-import { formGroups } from "../lib/form-specs";
+import { formFields, forms } from "../lib/form-specs";
 import { Calculator } from "../components/calculator/calculator";
 afterEach(cleanup);
 
@@ -19,8 +19,8 @@ const issues = (id: keyof typeof schemas, input: unknown) => {
 describe("validation messages", () => {
   it("names every schema field of the form-spec tools by its visible label", () => {
     for (const id of ["car", "rent", "commute"] as const)
-      for (const group of formGroups[id])
-        for (const field of group.fields) expect(fieldLabel(id, [field.key])).toBe(field.label);
+      for (const field of formFields(forms[id]))
+        expect(fieldLabel(id, [field.key])).toBe(field.label);
   });
 
   it("states the actual limit and keeps the strictest minimum", () => {
@@ -73,15 +73,33 @@ describe("validation messages", () => {
     expect(screen.getByLabelText("Vehicle fuel economy")).toHaveFocus();
   });
 
+  it("waits for Calculate before listing problems, so the button never moves under a tap", () => {
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      value: vi.fn(() => ({ matches: false })),
+    });
+    render(<Calculator id="commute" />);
+    const mpg = screen.getByLabelText("Vehicle fuel economy");
+    fireEvent.change(mpg, { target: { value: "0" } });
+    fireEvent.blur(mpg);
+    expect(mpg).toHaveAccessibleDescription("Enter 0.1 or more.");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Calculate my estimate/ }));
+    expect(screen.getByRole("alert")).toHaveFocus();
+    fireEvent.change(mpg, { target: { value: "30" } });
+    fireEvent.click(screen.getByRole("button", { name: /Calculate my estimate/ }));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
   it("opens a collapsed section before focusing a field inside it", () => {
     const { container } = render(<Calculator id="car" />);
-    const miles = screen.getByLabelText("Miles driven each year");
-    const details = miles.closest("details")!;
+    const gas = screen.getByLabelText("Gas price per gallon");
+    const details = gas.closest("details")!;
     expect(details.open).toBe(false);
-    fireEvent.change(miles, { target: { value: "" } });
+    fireEvent.change(gas, { target: { value: "" } });
     fireEvent.submit(container.querySelector("form")!);
-    fireEvent.click(screen.getByRole("button", { name: "Miles driven each year" }));
+    fireEvent.click(screen.getByRole("button", { name: "Gas price per gallon" }));
     expect(details.open).toBe(true);
-    expect(miles).toHaveFocus();
+    expect(gas).toHaveFocus();
   });
 });

@@ -2,7 +2,6 @@ import { describe, it, expect } from "vitest";
 import { annualFromHourly } from "../lib/calculations/pay";
 import { calculateRent } from "../lib/calculations/rent";
 import { rentDefault } from "../lib/defaults";
-import { hourlyRentInput } from "../lib/hourly-rent-guide";
 import {
   calculatePay,
   annualPay,
@@ -32,11 +31,19 @@ describe("shared hourly → yearly pay formula", () => {
     expect(annualFromHourly(7.25, 40, 52).toNumber()).toBe(15080);
   });
   it("gives the rent tool the monthly income it always reported", () => {
-    // Golden values from tests/calculations.test.ts and the live hourly-rent guide (27 Sep 2026).
+    // Golden values from tests/calculations.test.ts.
     expect(calculateRent({ ...rentDefault, income: 37.5, incomePeriod: "hourly" }).gross).toBe(
       6000,
     );
-    expect(calculateRent(hourlyRentInput).gross).toBe(3120);
+    expect(
+      calculateRent({
+        ...rentDefault,
+        income: 18,
+        incomePeriod: "hourly",
+        hours: 40,
+        weeks: 52,
+      }).gross,
+    ).toBe(3120);
   });
   it("gives the same monthly pay as the rent tool for the same wage, hours and weeks", () => {
     for (const [amount, hours, weeks] of [

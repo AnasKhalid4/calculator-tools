@@ -18,7 +18,10 @@ export type CalculatorModule = {
   normalize: (raw: RawInput) => Record<string, unknown>;
   fieldLabel: (path: PropertyKey[]) => string;
   qualityGroups: string[];
+  /** The few inputs that matter most, shown first. On a phone the result follows them. */
   Fields: (props: FieldsProps) => ReactNode;
+  /** Every other input, shown after the result on a phone. */
+  MoreFields?: (props: FieldsProps) => ReactNode;
   /** Inputs "Remember useful preferences" may store on this device. */
   preferenceKeys?: string[];
   /** Decimals for the headline amount (default 0). */

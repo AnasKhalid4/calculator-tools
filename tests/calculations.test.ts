@@ -230,10 +230,10 @@ describe("electricity", () => {
   it("contains complete dated EIA snapshot", () => {
     expect(rates.rates).toHaveLength(52);
     expect(new Set(rates.rates.map((r) => r.code)).size).toBe(52);
-    // EIA Electric Power Monthly Table 5.6.A, July 2026, released 2026-09-24, retrieved 2026-09-26.
-    expect(rates.rates.find((r) => r.code === "US")?.value).toBe(18.31);
-    expect(rates.sourcePeriod).toBe("2026-07");
-    expect(rates.lastUpdated).toBe("2026-09-24");
+    // EIA Electric Power Monthly Table 5.6.A, October 2026, released and read in December 2026.
+    expect(rates.rates.find((r) => r.code === "US")?.value).toBe(18.64);
+    expect(rates.sourcePeriod).toBe("2026-10");
+    expect(rates.lastUpdated).toBe("2026-12-22");
     expect(rates.rates.every((r) => Number.isFinite(r.value) && r.value > 0)).toBe(true);
   });
 });

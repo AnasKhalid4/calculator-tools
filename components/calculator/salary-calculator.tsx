@@ -1,13 +1,13 @@
 "use client";
 // The salary ↔ hourly calculator. Its engine and defaults load only on its own page: the shared
 // Calculator receives them here instead of importing them.
-import { Calculator, FormGroups } from "./calculator";
+import { Calculator, FieldGrid, FormGroups } from "./calculator";
 import type { CalculatorModule, FieldsProps } from "@/lib/calculator-module";
 import { paySchema } from "@/lib/validation/pay-schema";
 import {
   normalizePay,
   payFieldLabel,
-  payGroups,
+  payForm,
   payQualityGroups,
   payResult,
   payToolDefault,
@@ -19,16 +19,12 @@ function PayFields(props: FieldsProps) {
   const hidden = (key: string) => key === "overtime" && props.raw.period !== "hour";
   // A salary or a fixed paycheck pays the same whatever the paid weeks, so its hint says so.
   const fixed = !["hour", "week"].includes(String(props.raw.period));
-  const hours = fixed
-    ? {
-        ...payGroups.hours,
-        fields: payGroups.hours.fields.map((f) =>
-          f.key === "weeks" ? { ...f, hint: fixedPayWeeksHint } : f,
-        ),
-      }
-    : payGroups.hours;
-  return <FormGroups {...props} groups={[payGroups.pay, hours, payGroups.real]} hidden={hidden} />;
+  const fields = payForm.main.map((f) =>
+    fixed && f.key === "weeks" ? { ...f, hint: fixedPayWeeksHint } : f,
+  );
+  return <FieldGrid {...props} fields={fields} hidden={hidden} />;
 }
+const PayMoreFields = (props: FieldsProps) => <FormGroups {...props} groups={payForm.more} />;
 
 const payModule: CalculatorModule = {
   defaults: payToolDefault,
@@ -38,6 +34,7 @@ const payModule: CalculatorModule = {
   fieldLabel: payFieldLabel,
   qualityGroups: payQualityGroups,
   Fields: PayFields,
+  MoreFields: PayMoreFields,
   preferenceKeys: ["hours", "weeks"],
   preferenceLabel: "Save my usual weekly hours and paid weeks on this device when I calculate.",
   preferenceHint: "Your pay and full results are saved only when you explicitly save a scenario.",

@@ -75,7 +75,7 @@ export const searchContent: Record<
     description:
       "Turn a repair quote into the total cost of keeping your car, then compare it with buying another over the same years, including fuel, insurance and resale.",
     intro:
-      "Start with the repair quote from your mechanic. See what keeping the car costs over the years you plan to drive it, then compare that with buying another.",
+      "Enter your repair quote to compare the full cost of keeping your car with buying another.",
     steps: [
       "Enter your repair quote, current car’s sale value, expected remaining life, and replacement budget.",
       "Choose the same comparison period for both cars. Open the additional inputs to adjust miles, MPG, gas, insurance, resale values, and financing.",
@@ -117,8 +117,7 @@ export const searchContent: Record<
     heading: "Apartment move-in cost & rent affordability calculator",
     description:
       "Add rent, deposits, fees and moving costs to estimate your apartment move-in cash. Check monthly affordability with utilities, debt and take-home pay.",
-    intro:
-      "Know how much cash you need before you get the keys. Add rent, deposits, fees and moving costs, then check whether the ongoing housing payment fits your budget.",
+    intro: "See the cash you need before you get the keys, and how much rent fits your income.",
     steps: [
       "Enter annual, monthly, or hourly gross income and the apartment’s monthly rent. Adjust utilities, renters insurance, and other housing expenses.",
       "Add monthly take-home pay, debts, essentials, and savings to see the cash left for rent after your own commitments.",
@@ -161,7 +160,7 @@ export const searchContent: Record<
     description:
       "Calculate appliance running costs from watts and hours or annual EnergyGuide kWh. Use your bill rate or dated U.S. state averages to compare monthly costs.",
     intro:
-      "Calculate the cost to run an appliance per month and year. Use watts and hours or annual EnergyGuide kWh, with your bill rate or a dated U.S. state average.",
+      "See what an appliance costs to run each month and year, at your own rate or your state’s average.",
     steps: [
       "Enter your electricity price in cents per kWh, or select a state benchmark and check its reference period.",
       "For constant power draw, enter watts and operating time. For a cycling appliance such as a refrigerator, use annual EnergyGuide kWh when available.",
@@ -174,7 +173,7 @@ export const searchContent: Record<
       },
       {
         q: "Does this work as a space heater cost calculator or a dryer energy cost calculator?",
-        a: "Yes, for both, with different inputs. A space heater draws close to its nameplate wattage while the element is on, so enter its watts and the hours it actually runs rather than the hours it is switched on. A clothes dryer cycles and varies by load, so and dryers carry no EnergyGuide label, so use the ENERGY STAR estimated annual kWh for a certified model, or your own measured figures, instead of a constant draw. A gas dryer still uses electricity for the motor and controls; this tool prices only the electricity you enter, never the gas.",
+        a: "Yes, for both, with different inputs. A space heater draws close to its nameplate wattage while the element is on, so enter its watts and the hours it actually runs rather than the hours it is switched on. A clothes dryer’s use changes with every load, and dryers carry no EnergyGuide label. Use the yearly kWh ENERGY STAR lists for a certified model, or your own measurements. A gas dryer still uses electricity for the motor and controls; this tool prices only the electricity you enter, never the gas.",
       },
       {
         q: "How do you calculate electricity cost?",
@@ -192,7 +191,7 @@ export const searchContent: Record<
     description:
       "Calculate gas, parking, tolls, vehicle wear and commute time. Compare office-day schedules and see how much of a take-home raise remains on the same route.",
     intro:
-      "Compare the cost of commuting for remote, hybrid, and return-to-office (RTO) schedules. See gas, parking, tolls, and vehicle wear in dollars, with travel time shown separately.",
+      "Add up gas, parking, tolls and wear for the days you go to the office. Travel time is shown separately.",
     steps: [
       "Enter one-way miles and minutes, office days per week, working weeks, MPG, and your gas price per gallon.",
       "Add daily parking and round-trip tolls, a wear allowance per mile, and any annual employer reimbursement. Assign a time value only if useful to you.",
@@ -223,7 +222,7 @@ export const searchContent: Record<
     description:
       "Type the miles, your MPG and who’s riding. A 500-mile drive at 30 MPG burns 16.7 gallons; price it at EIA’s weekly gas average and split it per person.",
     intro:
-      "Work out what a drive will cost in gas and what each person owes. You type the miles from your map app; the calculator uses your car’s MPG and a dated EIA gas price: the U.S. average, a regional average, or one of the states and cities EIA reports.",
+      "Find out what the gas will cost, at EIA’s latest average price or your own, and what each person owes.",
     steps: [
       "Enter the one-way miles from your map app, choose round trip or one way, and enter your car’s MPG.",
       "Keep EIA’s weekly U.S. average, pick your region (or your state or city if EIA reports it), or type the price you expect to pay.",
@@ -257,7 +256,7 @@ export const searchContent: Record<
     heading: "Salary to hourly calculator: convert your pay both ways",
     description: `Convert a salary to an hourly wage or an hourly wage to a salary. $60,000 a year is ${money(payFaq.s60.perPaidHour, 2)} an hour at 40 hours a week, ${money(payFaq.s60at45.perPaidHour, 2)} at 45. Add overtime and paid time off.`,
     intro:
-      "Turn an hourly wage, a paycheck or a yearly salary into every other pay unit, before tax. Enter the hours you really work and the weeks you’re paid; add federal overtime, paid time off or unpaid hours to see what each hour you work actually pays.",
+      "Turn an hourly wage, a paycheck or a yearly salary into every other pay unit, before tax.",
     steps: [
       "Enter your pay before tax and how it’s quoted: per hour, per week, every two weeks, twice a month, per month or per year.",
       "Enter the hours you work in a typical week and the weeks a year you’re paid. For hourly pay, choose whether you’re paid time and a half over 40 hours.",

@@ -78,7 +78,9 @@ describe("car comparison validity", () => {
       "calculator_start",
       "calculation_complete",
     ]);
-    fireEvent.change(screen.getByLabelText("Usable time after repair"), { target: { value: "1" } });
+    fireEvent.change(screen.getByLabelText("Years it will last once repaired"), {
+      target: { value: "1" },
+    });
     fireEvent.submit(form);
     expect(sink.mock.lastCall?.[0]).toEqual({ event: "calculation_incomplete", tool: "car" });
     expect(screen.getByRole("heading", { name: "Comparison incomplete" })).toBeVisible();

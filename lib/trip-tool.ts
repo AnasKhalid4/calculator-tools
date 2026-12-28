@@ -4,7 +4,7 @@ import { tripSchema, type TripInput } from "./validation/trip-schema";
 import { longDate } from "./catalog";
 import { money, number } from "./format";
 import type { ResultView, Metric } from "./results";
-import type { GroupSpec } from "./form-specs";
+import type { FieldSpec } from "./form-specs";
 
 // Everything the trip calculator needs apart from React. The page, tests and guides import it on
 // the server; components/calculator/trip-calculator.tsx is the only client code that loads it.
@@ -13,7 +13,6 @@ export type GasArea = (typeof snapshot.prices)[number];
 export const gasArea = (id: unknown) => snapshot.prices.find((p) => p.id === id);
 export const usGas = gasArea("nus")!;
 export const gasWeek = longDate(snapshot.sourcePeriod);
-export const gasReleased = longDate(snapshot.lastUpdated);
 export const gasRetrieved = longDate(snapshot.retrievedAt);
 /** EIA prints three decimals: $4.478. */
 export const perGallon = (n: number) => "$" + n.toFixed(3);
@@ -58,65 +57,36 @@ export const tripToolDefault: TripInput = {
   tolls: 0,
 };
 
-export const tripGroups: { drive: GroupSpec; payers: GroupSpec } = {
-  drive: {
-    title: "Your drive",
-    description:
-      "Type the miles from your map app or odometer. This calculator doesn’t plan routes. The starting amounts are an example.",
-    fields: [
-      {
-        key: "distance",
-        label: "Miles, one way",
-        unit: "miles",
-        max: 10000,
-        hint: "For a trip with several stops, add up the legs and choose One way.",
-      },
-      {
-        key: "tripType",
-        label: "Trip",
-        options: [
-          { value: "round", label: "Round trip (there and back)" },
-          { value: "oneWay", label: "One way" },
-        ],
-      },
-      {
-        key: "mpg",
-        label: "Your car’s fuel economy",
-        unit: "MPG",
-        min: 0.1,
-        max: 300,
-        hint: "Find your car’s EPA highway or combined MPG on fueleconomy.gov, or read the trip computer.",
-      },
-    ],
-  },
-  payers: {
-    title: "Who’s paying",
-    description: "Count everyone in the car, including the driver.",
-    fields: [
-      { key: "people", label: "People in the car", unit: "people", min: 1, max: 15, step: "1" },
-      {
-        key: "split",
-        label: "Who splits the cost?",
-        options: [
-          { value: "everyone", label: "Everyone, including the driver" },
-          { value: "passengers", label: "Passengers only (the driver doesn’t pay)" },
-        ],
-      },
-      {
-        key: "tolls",
-        label: "Tolls and parking for the whole trip",
-        unit: "$",
-        max: 100000,
-        hint: "Optional. Split the same way as the gas.",
-      },
-    ],
-  },
+/** In the order shown. The price source and price sit between them (components/calculator/trip-calculator.tsx). */
+export const tripFields: { drive: FieldSpec[]; payers: FieldSpec[] } = {
+  drive: [
+    { key: "distance", label: "Miles, one way", unit: "miles", max: 10000 },
+    {
+      key: "tripType",
+      label: "Trip",
+      options: [
+        { value: "round", label: "Round trip" },
+        { value: "oneWay", label: "One way" },
+      ],
+    },
+    { key: "mpg", label: "Your car’s fuel economy", unit: "MPG", min: 0.1, max: 300 },
+    { key: "people", label: "People in the car", unit: "people", min: 1, max: 15, step: "1" },
+  ],
+  payers: [
+    {
+      key: "split",
+      label: "Who splits the cost?",
+      options: [
+        { value: "everyone", label: "Everyone" },
+        { value: "passengers", label: "All but the driver" },
+      ],
+    },
+    { key: "tolls", label: "Tolls and parking", unit: "$", max: 100000 },
+  ],
 };
 export const tripQualityGroups = ["Miles for this route", "Your car’s MPG", "Gas price"];
 const labels: Record<string, string> = {
-  ...Object.fromEntries(
-    [...tripGroups.drive.fields, ...tripGroups.payers.fields].map((f) => [f.key, f.label]),
-  ),
+  ...Object.fromEntries([...tripFields.drive, ...tripFields.payers].map((f) => [f.key, f.label])),
   gas: "Gas price per gallon",
   priceArea: "Price source",
 };

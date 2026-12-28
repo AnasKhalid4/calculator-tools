@@ -1,0 +1,154 @@
+import { eiaPeriodLabel, eiaReleaseLabel } from "./eia-period";
+import electricity from "../data/eia-residential-electricity-rates.json";
+import gasSnapshot from "../data/eia-gasoline-weekly.json";
+import { longDate } from "./catalog";
+
+export type Source = {
+  org: string;
+  title: string;
+  url: string;
+  /** What the calculators use it for. */
+  used: string;
+  period: string;
+  why: string;
+  /** U.S. date the page was last opened and compared. Never move it without a real check. */
+  checked: string;
+};
+
+const eia = "U.S. Energy Information Administration";
+const fuelEconomy = "FuelEconomy.gov (U.S. Department of Energy and EPA)";
+const wageAndHour = "U.S. Department of Labor, Wage and Hour Division";
+
+/**
+ * Sources behind the calculators. Each guide lists its own sources in its own module; the Sources
+ * page shows both, so nothing has to be typed twice.
+ */
+export const toolSources = {
+  eiaElectricity: {
+    org: eia,
+    title: "Electric Power Monthly, Table 5.6.A",
+    url: "https://www.eia.gov/electricity/monthly/",
+    used: "State electricity prices",
+    period: `${eiaPeriodLabel} · released ${eiaReleaseLabel}`,
+    why: "Average price homes paid per kWh in every state, D.C. and the U.S. Preliminary monthly data, not a utility’s own rate.",
+    checked: electricity.retrievedAt,
+  },
+  eiaMeasuring: {
+    org: eia,
+    title: "Measuring electricity",
+    url: "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php",
+    used: "Turning watts and hours into kWh",
+    period: "Undated reference",
+    why: "Explains watts, kilowatts and kilowatt-hours.",
+    checked: "2026-09-05",
+  },
+  energyGuide: {
+    org: "Federal Trade Commission",
+    title: "How to use the EnergyGuide label",
+    url: "https://consumer.ftc.gov/articles/how-use-energyguide-label-shop-home-appliances",
+    used: "Appliances entered by yearly kWh",
+    period: "August 2022",
+    why: "The label shows the kWh a product is expected to use in a year. The calculator prices that kWh at your rate.",
+    checked: "2026-12-28",
+  },
+  hudBurden: {
+    org: "HUD USER",
+    title: "Worst Case Housing Needs: definitions",
+    url: "https://www.huduser.gov/portal/worstcase.html",
+    used: "The 30% comparison in the rent calculator",
+    period: "Undated definitions",
+    why: "HUD calls housing costs of 30 to 50 percent of income a moderate burden and more than 50 percent a severe one. A comparison, not a legal limit or an approval rule.",
+    checked: "2026-09-23",
+  },
+  aaaCosts: {
+    org: "AAA",
+    title: "Your Driving Costs 2026 fact sheet",
+    url: "https://newsroom.aaa.com/asset/2026_factsheet_your_driving_cost/",
+    used: "The reference for upkeep per mile, and which costs count as owning a car",
+    period: "2026 edition",
+    why: "Maintenance, repairs and tires average 11.7 cents a mile for new vehicles over five years and 75,000 miles. Fuel, insurance, depreciation and financing are separate.",
+    checked: "2026-12-28",
+  },
+  irsMileage: {
+    org: "Internal Revenue Service",
+    title: "Standard mileage rates",
+    url: "https://www.irs.gov/tax-professionals/standard-mileage-rates",
+    used: "Why the calculators don’t use the IRS rate",
+    period: "Rates for July 1 to December 31, 2026: 76 cents a mile for business",
+    why: "These rates are for tax deductions and reimbursements. They aren’t what a commute or a trip’s gas costs you.",
+    checked: "2026-12-28",
+  },
+  eiaGasoline: {
+    org: eia,
+    title: "Gasoline and Diesel Fuel Update: regular gasoline, weekly",
+    url: "https://www.eia.gov/petroleum/gasdiesel/",
+    used: "The gas price the trip calculator opens on",
+    period: `Week of ${longDate(gasSnapshot.sourcePeriod)} · released ${longDate(gasSnapshot.lastUpdated)} · next release ${longDate(gasSnapshot.nextRelease)}`,
+    why: "Weekly average price of regular gas, all taxes included, for the U.S., nine regions, nine states and ten cities. An average for an area, not a price at one station or a forecast.",
+    checked: gasSnapshot.retrievedAt,
+  },
+  epaRatings: {
+    org: fuelEconomy,
+    title: "Find and compare cars",
+    url: "https://www.fueleconomy.gov/feg/findacar.shtml",
+    used: "Where to find your car’s MPG",
+    period: "Live lookup of EPA fuel economy ratings",
+    why: "City, highway and combined MPG by year, make and model. Your own MPG on a trip can differ.",
+    checked: "2026-09-27",
+  },
+  efficientDriving: {
+    org: fuelEconomy,
+    title: "Driving more efficiently",
+    url: "https://www.fueleconomy.gov/feg/driveHabits.jsp",
+    used: "Why real MPG differs from the rating",
+    period: "Undated",
+    why: "How speed, hard acceleration and roof boxes change fuel economy. Estimates for typical vehicles.",
+    checked: "2026-09-27",
+  },
+  dolOvertime: {
+    org: wageAndHour,
+    title: "Overtime Pay",
+    url: "https://www.dol.gov/agencies/whd/overtime",
+    used: "The overtime option in the pay calculator",
+    period: "Undated; Fair Labor Standards Act",
+    why: "Covered employees who aren’t exempt get at least time and a half for hours over 40 in a workweek. Federal rule only; it doesn’t say who is exempt in a given job.",
+    checked: "2026-10-04",
+  },
+  dolSalaryLevel: {
+    org: wageAndHour,
+    title: "Earnings thresholds for the Executive, Administrative, and Professional exemption",
+    url: "https://www.dol.gov/agencies/whd/overtime/salary-levels",
+    used: "The $684 a week mentioned beside the overtime option",
+    period: "Undated",
+    why: "The standard salary level is $684 a week, or $35,568 a year. It’s one requirement for exemption, not the whole test.",
+    checked: "2026-12-28",
+  },
+  dolExemption: {
+    org: wageAndHour,
+    title: "Fact Sheet #17A: exemption for executive, administrative and professional employees",
+    url: "https://www.dol.gov/agencies/whd/fact-sheets/17a-overtime",
+    used: "Why a salary alone doesn’t make a job exempt",
+    period: "Revised September 2019",
+    why: "Exemption depends on job duties as well as pay, and job titles don’t decide it.",
+    checked: "2026-10-04",
+  },
+  opmDivisor: {
+    org: "U.S. Office of Personnel Management",
+    title: "Computing Hourly Rates of Pay Using the 2,087-Hour Divisor",
+    url: "https://www.opm.gov/policy-data-oversight/pay-leave/pay-administration/fact-sheets/computing-hourly-rates-of-pay-using-the-2087-hour-divisor/",
+    used: "The note on 2,080 and 2,087-hour years",
+    period: "Undated; 5 U.S.C. 5504(b)",
+    why: "Federal pay divides a yearly salary by 2,087 hours. That’s a rule for federal jobs, not private employers.",
+    checked: "2026-10-04",
+  },
+  irsWithholding: {
+    org: "Internal Revenue Service",
+    title: "Tax Withholding Estimator",
+    url: "https://www.irs.gov/individuals/tax-withholding-estimator",
+    used: "Where to estimate your tax",
+    period: "Page updated June 27, 2026",
+    why: "Estimates the federal income tax taken from your pay. Our calculator works before tax.",
+    checked: "2026-10-04",
+  },
+} as const satisfies Record<string, Source>;
+export type SourceKey = keyof typeof toolSources;

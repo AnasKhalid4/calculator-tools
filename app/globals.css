@@ -817,23 +817,34 @@ h3 {
 .tool-intro .trust-row {
   margin-top: 18px;
 }
+/* The result sits between the main inputs and the rest. A wide screen puts it in its own column,
+   beside both; a phone keeps the order: main inputs, result, everything else. */
 .calculator-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 52px;
+  grid-template-rows: auto 1fr;
+  column-gap: 52px;
   align-items: start;
-  padding: 36px 0 0;
+  padding: 30px 0 0;
 }
-.calculator-form {
+.calculator-form,
+.calculator-more {
+  grid-column: 1;
   min-width: 0;
+}
+.calculator-more {
+  margin-top: 14px;
 }
 .form-topline {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 17px;
   gap: 15px;
+  margin-bottom: 12px;
+}
+.form-topline h2 {
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
 }
 .plain-button {
   display: inline-flex;
@@ -858,6 +869,7 @@ h3 {
 .form-group h2 {
   font-size: 1.4rem;
   letter-spacing: -0.03em;
+  margin-bottom: 14px;
 }
 .group-description {
   font-size: 14px;
@@ -871,7 +883,23 @@ h3 {
 .field-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 20px;
+  column-gap: 20px;
+}
+.field-grid > .field {
+  margin-bottom: 18px;
+}
+/* Label, input and hint share rows across the two columns, so a long label never pushes its
+   neighbor's input out of line and a short one leaves no gap. The grid has no row gap because a
+   subgrid would add it between the label and its input. */
+@supports (grid-template-rows: subgrid) {
+  .field-grid > .field {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+  }
+  .field-grid > .field > label {
+    align-self: end;
+  }
 }
 .field-grid.single {
   grid-template-columns: 1fr;
@@ -1015,7 +1043,10 @@ h3 {
   height: 18px;
 }
 .calculate-row {
-  margin-top: 28px;
+  margin-top: 8px;
+}
+.calculator-more .calculate-row {
+  margin: 24px 0 10px;
 }
 .button {
   border: 1px solid var(--primary);
@@ -1056,6 +1087,8 @@ h3 {
   margin-top: 9px;
 }
 .result-panel {
+  grid-column: 2;
+  grid-row: 1 / span 2;
   position: sticky;
   top: 24px;
   border-top: 4px solid var(--primary);
@@ -1351,35 +1384,28 @@ h3 {
 }
 .source-note {
   font-size: 12px;
-  color: #647261;
-  margin-top: 17px;
+  line-height: 1.5;
+  color: #566651;
+  margin: -6px 0 16px;
 }
 .source-note a {
   text-decoration: underline;
 }
 .appliance-entry {
-  border: 1px solid var(--border);
-  padding: 18px;
-  margin: 21px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  padding: 0;
+  margin: 20px 0;
+  min-width: 0;
 }
-.appliance-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 18px;
-}
-.appliance-heading h3 {
+.appliance-entry > legend {
   font-size: 15px;
+  font-weight: 500;
+  padding: 0 12px 0 0;
+  margin-bottom: 12px;
 }
-.appliance-heading .plain-button {
-  font-size: 11px;
-}
-.appliance-entry .field-grid {
-  column-gap: 16px;
-}
-.appliance-entry .field > label {
-  font-size: 13px;
+.add-appliance {
+  margin-bottom: 14px;
 }
 .tool-reading {
   display: grid;
@@ -1522,8 +1548,42 @@ h3 {
   padding-bottom: 80px;
 }
 .guide-checklist {
+  list-style: disc;
   padding-left: 1.4rem;
   line-height: 1.8;
+}
+.guide-byline {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.guide-byline a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.decision-guide .page-heading .button + .small {
+  margin-top: 10px;
+}
+/* On a phone, wide tables scroll sideways while the first column and the caption stay put. */
+@media (max-width: 800px) {
+  .guide-example-table.guide-explanation-table {
+    font-size: 14px;
+  }
+  .guide-example-table.guide-explanation-table th,
+  .guide-example-table.guide-explanation-table td {
+    padding: 11px 9px;
+    line-height: 1.45;
+  }
+  .guide-explanation-table th:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--background);
+  }
+  .guide-example-table.guide-explanation-table caption {
+    position: sticky;
+    left: 0;
+    max-width: calc(100vw - 40px);
+  }
 }
 .guide-checklist li {
   margin-bottom: 12px;
@@ -1600,6 +1660,7 @@ h3 {
   margin: 0 0 8px;
 }
 .quick-answer ul {
+  list-style: disc;
   margin: 0;
   padding-left: 1.2rem;
   line-height: 1.7;
@@ -1660,56 +1721,6 @@ h3 {
   font-weight: 700;
   color: #174f38;
 }
-.rate-state-table {
-  min-width: 650px;
-}
-.rate-all-states {
-  margin-block: 20px;
-}
-.rate-all-states summary {
-  cursor: pointer;
-  min-height: 48px;
-  padding: 14px;
-  background: #edf3ee;
-  font-weight: 650;
-  border-radius: 6px;
-}
-.rate-cover {
-  margin: 0 0 24px;
-  padding: 24px;
-  background: #eaf2eb;
-  border-radius: 12px;
-  color: #173c2d;
-}
-.rate-cover figcaption {
-  font-size: 1.25rem;
-  font-weight: 650;
-  line-height: 1.5;
-}
-.rate-cover figcaption span {
-  font-size: 0.9rem;
-  font-weight: 400;
-}
-.rate-cover ol {
-  list-style: none;
-  margin: 20px 0;
-  padding: 0;
-}
-.rate-cover li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-  padding: 9px 0;
-  font-size: 0.9rem;
-}
-.rate-cover-bar {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 3px;
-  background: #327657;
-}
 @media (max-width: 650px) {
   .rate-input-grid {
     grid-template-columns: 1fr;
@@ -1721,12 +1732,17 @@ h3 {
 .decision-guide .editorial-copy {
   min-width: 0;
 }
+/* Columns never get narrower than their longest word, so an amount can't break in two. */
 .guide-example-table.guide-explanation-table td {
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
-.guide-explanation-table:has(thead th:nth-child(3)) {
-  min-width: 540px;
+.guide-example-table.guide-explanation-table td.amount {
+  white-space: nowrap;
+}
+/* Four or more columns with sentences in them need room to read; the table scrolls instead. */
+.guide-explanation-table.wordy {
+  min-width: 620px;
 }
 .guide-example-table {
   width: 100%;
@@ -1803,8 +1819,8 @@ h3 {
   padding: 0 0 25px;
   margin-bottom: 25px;
 }
-.source-entry h2 {
-  font-size: 1.3rem;
+.source-entry h3 {
+  font-size: 1.15rem;
   line-height: 1.4;
 }
 .source-entry .eyebrow {
@@ -1853,7 +1869,7 @@ h3 {
 }
 @media (max-width: 1100px) {
   .calculator-grid {
-    gap: 30px;
+    column-gap: 30px;
   }
   .result-panel {
     padding: 20px 22px 0;
@@ -1867,7 +1883,7 @@ h3 {
     gap: 35px;
   }
   .field-grid {
-    gap: 21px 15px;
+    column-gap: 15px;
   }
   .tool-intro h1 span {
     display: block;
@@ -1882,12 +1898,23 @@ h3 {
 @media (max-width: 800px) {
   .calculator-grid {
     grid-template-columns: 1fr;
-    gap: 35px;
-    padding-top: 25px;
+    grid-template-rows: none;
+    padding-top: 14px;
   }
   .result-panel {
+    grid-column: 1;
+    grid-row: auto;
     position: relative;
     top: auto;
+    margin-top: 26px;
+  }
+  .calculator-more {
+    margin-top: 26px;
+  }
+  /* Already said beside the Calculate button. */
+  .tool-intro .trust-row,
+  .tool-intro .eyebrow {
+    display: none;
   }
   .tool-intro h1 span {
     display: inline;
@@ -1922,30 +1949,38 @@ h3 {
     gap: 20px;
   }
   .tool-intro {
-    padding-bottom: 28px;
+    padding: 12px 0 14px;
   }
   .tool-intro h1 {
-    font-size: 2.5rem;
+    font-size: 2.1rem;
+    margin: 0 0 8px;
   }
 }
 @media (max-width: 500px) {
+  .tool-page .breadcrumbs {
+    padding-top: 14px;
+  }
   .tool-intro h1 {
-    font-size: 2.15rem;
-    line-height: 1.13;
+    font-size: 1.7rem;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
   }
   .tool-intro > div > p:not(.eyebrow) {
     font-size: 14px;
+    line-height: 1.5;
   }
   .breadcrumbs {
     font-size: 11px;
   }
   .field-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 22px 14px;
+    column-gap: 14px;
+  }
+  .field-grid > .field {
+    margin-bottom: 13px;
   }
   .field > label {
     font-size: 13px;
-    min-height: 36px;
+    margin-bottom: 6px;
   }
   .field-unit {
     font-size: 10px;
@@ -1960,11 +1995,11 @@ h3 {
   .form-group h2 {
     font-size: 1.3rem;
   }
-  .form-topline > .eyebrow {
-    font-size: 10px;
+  .form-topline {
+    margin-bottom: 4px;
   }
-  .form-topline .plain-button {
-    font-size: 11px;
+  .form-topline h2 {
+    font-size: 1rem;
   }
   .form-details > summary {
     font-size: 13px;
@@ -1995,23 +2030,11 @@ h3 {
   .save-row .button {
     margin-top: 18px;
   }
-  .save-row .field > label {
-    min-height: 0;
-  }
   .action-intro h2 {
     font-size: 1.5rem;
   }
   .result-actions > .actions .button {
     font-size: 12px;
-  }
-  .appliance-entry {
-    padding: 14px;
-  }
-  .appliance-entry .field-grid {
-    grid-template-columns: 1fr;
-  }
-  .appliance-entry .field > label {
-    min-height: 0;
   }
   .confidence > div:first-child {
     flex-wrap: wrap;
@@ -2047,11 +2070,8 @@ h3 {
   .field-grid {
     grid-template-columns: 1fr;
   }
-  .field > label {
-    min-height: 0;
-  }
   .tool-intro h1 {
-    font-size: 2rem;
+    font-size: 1.6rem;
   }
   .result-metrics {
     grid-template-columns: 1fr;
@@ -2087,6 +2107,7 @@ h3 {
   .site-header,
   .site-footer,
   .calculator-form,
+  .calculator-more,
   .result-actions,
   .tool-reading,
   .breadcrumbs,
@@ -2169,9 +2190,33 @@ h3 {
 .analytics-consent .actions {
   flex-wrap: wrap;
 }
-/* On phones the first-visit notice sat over the calculator's first fields (213px of an 844px
-   viewport at 390px wide). Same content and controls, smaller type and spacing; the button keeps
-   a 44px touch target. */
+.analytics-consent a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* One line and an OK button, so the first visit doesn't cover the calculator. */
+.analytics-consent.storage-notice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 12px 10px 18px;
+}
+.storage-notice h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.storage-notice p {
+  flex: 1;
+  margin: 0;
+}
+.storage-notice .button {
+  min-height: 44px;
+  padding: 8px 18px;
+}
 @media (max-width: 600px) {
   .analytics-consent {
     bottom: 8px;
@@ -2191,6 +2236,13 @@ h3 {
   .analytics-consent .button {
     min-height: 44px;
     padding: 8px 14px;
+  }
+  .analytics-consent.storage-notice {
+    padding: 6px 6px 6px 14px;
+    gap: 10px;
+  }
+  .storage-notice p {
+    margin: 0;
   }
 }
 .methodology-links {
@@ -2238,7 +2290,9 @@ h3 {
 .result-insight .field-hint {
   color: #506048;
 }
-.review-date,
+.review-date {
+  color: #566651;
+}
 .ad-slot {
   min-height: 120px;
   border-block: 1px solid var(--border);
@@ -2354,6 +2408,12 @@ select.choice-trigger {
 }
 .cost-example-table td {
   font-variant-numeric: tabular-nums;
+}
+@media (max-width: 350px) {
+  .cost-example-table.cost-example-table th,
+  .cost-example-table.cost-example-table td {
+    padding: 10px 2px;
+  }
 }
 @media (max-width: 480px) {
   .cost-example-table {

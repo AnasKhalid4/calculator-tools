@@ -6,12 +6,35 @@ export const { siteOrigin, productionIndexing } = resolveSiteConfig(
   process.env.NEXT_PUBLIC_ALLOW_INDEXING,
   process.env.VERCEL_ENV,
 );
-export function pageMetadata(title: string, description: string, path: string): Metadata {
+/** Stable ids that tie the person and the site together across every page's structured data. */
+export const personId = `${siteOrigin}/about#person`;
+export const organizationId = `${siteOrigin}/#organization`;
+
+type ShareImage = { src: string; width: number; height: number; alt: string };
+// Shown when a page is shared and it has no picture of its own.
+const defaultImage: ShareImage = {
+  src: "/images/home-hero-section-1200.webp",
+  width: 1200,
+  height: 675,
+  alt: "Apartment moving boxes and keys, a car and commute route, and home electricity costs.",
+};
+export function pageMetadata(
+  title: string,
+  description: string,
+  path: string,
+  {
+    type = "website",
+    image = defaultImage,
+  }: { type?: "website" | "article"; image?: ShareImage } = {},
+): Metadata {
   const override = (metadataOverrides as Record<string, { title: string; description: string }>)[
     path
   ];
   title = override?.title ?? title;
   description = override?.description ?? description;
+  const images = [
+    { url: siteOrigin + image.src, width: image.width, height: image.height, alt: image.alt },
+  ];
   return {
     title,
     description,
@@ -21,11 +44,12 @@ export function pageMetadata(title: string, description: string, path: string): 
       title,
       description,
       url: canonicalUrl(siteOrigin, path),
-      type: "website",
+      type,
       locale: "en_US",
       siteName: "RealCostTools",
+      images,
     },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 export function JsonLd({ value }: { value: unknown }) {

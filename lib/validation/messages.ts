@@ -1,9 +1,9 @@
 import type { z } from "zod";
 import type { CoreToolId } from "../catalog";
-import { formGroups } from "../form-specs";
+import { formFields, forms } from "../form-specs";
 
 // Labels for the electricity form, which is built in components/calculator/energy-fields.tsx
-// rather than from formGroups. Keep these identical to the visible field labels there.
+// rather than from lib/form-specs.ts. Keep these identical to the visible field labels there.
 const electricityLabels: Record<string, string> = {
   rate: "Electricity rate",
   alternativeAnnualKwh: "Alternative appliance annual electricity",
@@ -16,7 +16,7 @@ const applianceLabels: Record<string, string> = {
   days: "days used per month",
   daysWeek: "days used per week",
   annualKwh: "annual electricity from label",
-  quantity: "quantity",
+  quantity: "how many you have",
 };
 
 /** The visible label of the field a validation path points at. */
@@ -27,9 +27,7 @@ export function fieldLabel(id: CoreToolId, path: PropertyKey[]): string {
       return `Appliance ${Number(index) + 1} ${applianceLabels[key] ?? key}`;
     return electricityLabels[first] ?? first;
   }
-  for (const group of formGroups[id])
-    for (const field of group.fields) if (field.key === first) return field.label;
-  return first;
+  return formFields(forms[id]).find((field) => field.key === first)?.label ?? first;
 }
 
 const limit = (n: unknown) => new Intl.NumberFormat("en-US").format(Number(n));

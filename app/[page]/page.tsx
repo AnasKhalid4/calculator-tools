@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { editorialPages } from "@/lib/editorial";
-import { sourceRegistry } from "@/lib/content";
+import { toolSources } from "@/lib/sources";
+import { guides } from "@/lib/guides";
+import { longDate } from "@/lib/catalog";
+import { TrustNav } from "@/components/trust-nav";
 import { pageMetadata } from "@/lib/seo";
 import { ClearStorage } from "@/components/local-data";
 import { ContactDetails } from "@/components/contact-details";
@@ -13,8 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ page: str
   const item = editorialPages[page];
   return page === "sources"
     ? pageMetadata(
-        "Source registry",
-        "Primary sources, periods, and limitations behind the calculator reference data.",
+        "Sources Behind the Calculators and Guides",
+        "Every official source used on RealCostTools: what each one is used for, the period it covers and the date it was last checked.",
         "/sources",
       )
     : item
@@ -37,7 +40,7 @@ export default async function EditorialPage({ params }: { params: Promise<{ page
         <h1>{page === "sources" ? "The sources behind the numbers." : item.title}</h1>
         <p>
           {page === "sources"
-            ? "Official references, useful context, and the limits of each benchmark."
+            ? "What each calculator and guide relies on, and when it was last checked."
             : item.description}
         </p>
       </header>
@@ -45,42 +48,45 @@ export default async function EditorialPage({ params }: { params: Promise<{ page
         <article className="editorial-copy">
           {page === "sources" ? (
             <>
-              {sourceRegistry.map((s) => (
+              <h2>Calculators</h2>
+              {Object.values(toolSources).map((s) => (
                 <section className="source-entry" key={s.url}>
                   <p className="eyebrow">{s.org}</p>
-                  <h2>
-                    <a href={s.url} target="_blank" rel="noreferrer">
-                      {s.title} ↗
-                    </a>
-                  </h2>
+                  <h3>
+                    <a href={s.url}>{s.title} ↗</a>
+                  </h3>
                   <p>{s.why}</p>
                   <p className="small">
                     Used for: {s.used}
                     <br />
-                    Source period: {s.period}
+                    Period: {s.period}
                     <br />
-                    Last checked:{" "}
-                    <time dateTime={s.checked}>
-                      {new Intl.DateTimeFormat("en-US", {
-                        dateStyle: "long",
-                        timeZone: "UTC",
-                      }).format(new Date(s.checked + "T12:00:00Z"))}
-                    </time>
+                    Last checked: <time dateTime={s.checked}>{longDate(s.checked)}</time>
                   </p>
                 </section>
               ))}
-              <h2>Reference data and example inputs</h2>
               <p>
-                EIA rates are bundled with the site so a network problem does not prevent a
-                calculation. The monthly snapshot records the source period, publication date,
-                retrieval date, and units. All other prefilled amounts are illustrative unless
-                explicitly sourced.
+                Prices are saved with the site, so a calculator still works if the source is down.
+                The electricity calculator opens on the U.S. average price for the month shown, and
+                the trip calculator on the U.S. gas price for the week shown. Every other amount a
+                calculator opens with is an example unless the page names a source.
               </p>
-              <p>
-                The electricity calculator opens with the U.S. EIA residential average from that
-                snapshot, labelled with its data month. Guides that use a different rate in a worked
-                example state that rate beside the example.
-              </p>
+              <h2>Guides</h2>
+              {guides.map((guide) => (
+                <section className="source-entry" key={guide.slug}>
+                  <h3>
+                    <Link href={`/guides/${guide.slug}`}>{guide.heading}</Link>
+                  </h3>
+                  <ul className="guide-checklist">
+                    {guide.sources.map((source) => (
+                      <li key={source.url}>
+                        <a href={source.url}>{source.title}</a>
+                        <p>{source.context}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
             </>
           ) : (
             item.sections.map((s) => (
@@ -108,31 +114,13 @@ export default async function EditorialPage({ params }: { params: Promise<{ page
               Prepare a correction report ↗
             </Link>
           )}
-          <p className="review-date">
-            Reviewed September{" "}
-            {[
-              "about",
-              "contact",
-              "corrections-policy",
-              "privacy",
-              "accessibility",
-              "editorial-policy",
-            ].includes(page)
-              ? "8"
-              : "5"}
-            , 2026.
-          </p>
+          {item && (
+            <p className="review-date">
+              Reviewed <time dateTime={item.reviewed}>{longDate(item.reviewed)}</time>.
+            </p>
+          )}
         </article>
-        <nav className="editorial-nav" aria-label="Trust and policies">
-          <Link href="/about">About the project</Link>
-          <Link href="/methodology">Calculation methodology</Link>
-          <Link href="/sources">Source registry</Link>
-          <Link href="/editorial-policy">Editorial policy</Link>
-          <Link href="/corrections-policy">Corrections policy</Link>
-          <Link href="/privacy">Privacy & local data</Link>
-          <Link href="/accessibility">Accessibility</Link>
-          <Link href="/contact">Contact</Link>
-        </nav>
+        <TrustNav />
       </div>
     </main>
   );

@@ -1,5 +1,6 @@
 import type { Guide } from "./guides";
 import {
+  aaaUpkeepCents,
   guideGas,
   guidePriceText,
   guideTrip,
@@ -9,131 +10,132 @@ import {
   usd,
 } from "./trip-guide-data";
 
-// Authored example inputs, not typical rides: a 120-mile drive in a 30-MPG car.
-export const gasMoneyRide = guideTrip({ distance: 120, people: 2 });
-export const gasMoneyRideAlone = guideTrip({ distance: 120, people: 2, split: "passengers" });
-// A weekend round trip, 120 miles each way, for the split table.
-export const gasMoneyWeekend = guideTrip({ distance: 120, tripType: "round", people: 5 });
-export const gasMoneyTolls = guideTrip({ distance: 120, tripType: "round", people: 3, tolls: 12 });
-// Hours of driving converted to miles at an example average of 60 mph.
+// Example rides in a 30-MPG car, priced at EIA's current U.S. average.
+export const ride = guideTrip({ distance: 120, people: 2 });
 export const exampleMph = 60;
-export const gasMoneyHours = [1, 2, 3, 4, 6, 8].map((hours) => ({
+export const byHours = [1, 2, 3, 4, 6, 8].map((hours) => ({
   hours,
-  r: guideTrip({ distance: hours * exampleMph, people: 3 }),
+  r: guideTrip({ distance: hours * exampleMph, people: 4 }),
 }));
-const perMile = gasMoneyRide.costPerMile;
+// A weekend round trip, 120 miles each way, for the split table.
+export const weekend = guideTrip({ distance: 120, tripType: "round", people: 5 });
+export const weekendTolls = guideTrip({
+  distance: 120,
+  tripType: "round",
+  people: 3,
+  tolls: 12,
+});
+export const byMpg = [20, 25, 30, 40, 50].map((mpg) => ({ mpg, r: guideTrip({ mpg }) }));
+const perMile = ride.costPerMile;
 
 export const gasMoneyGuide: Guide = {
   slug: "how-much-gas-money-to-give",
   tool: "trip",
-  title: "How Much Gas Money Should I Give? Work Out a Fair Share",
+  title: "How Much Gas Money Should I Give? Fair Share by Miles",
   heading: "How much gas money should I give?",
-  description: `For a 120-mile ride at 30 MPG and $${guideGas.us.toFixed(3)} a gallon, the gas is ${usd(gasMoneyRide.fuel)}: ${usd(gasMoneyRide.perPerson)} each if you and the driver split it. Work out yours from the miles.`,
-  intro: `Give your share of the gas the drive actually burns: the miles, divided by the car’s MPG, times the price per gallon, divided by the people paying. A 120-mile ride in a car that gets 30 MPG uses ${number(gasMoneyRide.gallons, 1)} gallons. At ${guidePriceText}, that’s ${usd(gasMoneyRide.fuel)}: ${usd(gasMoneyRide.perPerson)} each if you and the driver split it, or the full ${usd(gasMoneyRideAlone.perPerson)} if the passenger covers the gas. The miles and MPG are an example, not a typical ride.`,
+  description:
+    "Give your share of the gas the drive really burns: miles ÷ MPG × price, split between the people paying. See it by hours, miles and MPG.",
+  intro: `For a 2-hour, 120-mile ride with one driver and one passenger, about ${usd(ride.perPerson)} is fair if you split the gas evenly, or ${usd(ride.fuel)} if you cover all of it. That’s for a car that gets 30 MPG at ${guidePriceText}. For any other ride, use the table or the formula: miles ÷ MPG × price per gallon ÷ people paying.`,
   quickAnswer: [
-    "Gas money = miles ÷ MPG × price per gallon, then divided by the number of people paying.",
-    "Agree first on whether the driver pays a share. There’s no rule; the calculator shows both.",
-    `With the example 30-MPG car, gas costs about ${perMileText(perMile)} a mile at ${perGallonText(guideGas.us)} a gallon, which is ${usd(gasMoneyHours[0].r.fuel)} for each hour of driving at an average of ${exampleMph} mph.`,
-    "The IRS mileage rates are tax figures for business, medical, military moving and charity deductions, not the cost of a trip’s gas.",
+    `A 30-MPG car burns about ${usd(byHours[0].r.fuel)} of gas for each hour at 60 mph.`,
+    `Per mile, that’s about ${(perMile * 100).toFixed(0)} cents. A 20-MPG car costs about ${(byMpg[0].r.costPerMile * 100).toFixed(0)} cents.`,
+    "Agree first on whether the driver pays a share. Letting them ride free is a fair thank-you for the car and the driving.",
+    "Add tolls and parking to the gas before you split it.",
   ],
   cta: "Split the gas for my drive",
-  ctaNote:
-    "Type the miles from your map app, the car’s MPG and who’s paying. The calculator opens on EIA’s latest weekly price.",
+  ctaNote: "Type the miles from your map app, the car’s MPG and how many people are paying.",
   published: "2026-10-04",
-  reviewed: "2026-09-27",
+  reviewed: "2026-12-28",
   image: {
     src: "/images/guides/how-much-gas-money-to-give.webp",
     alt: "Two friends at a gas pump settling how to split the cost of fuel for a shared drive.",
-    caption:
-      "Illustration. Gas money is easiest to agree on when it starts from the miles, the car’s MPG and a dated gas price.",
+    caption: "Illustration. It’s easier to agree on a number before the drive than after it.",
     width: 1672,
     height: 941,
   },
   exampleId: "trip-gas-money",
   sections: [
     {
-      id: "from-the-miles",
-      heading: "Work it out from the miles, not the clock",
+      id: "by-hours",
+      heading: "Gas money by length of the drive",
       paragraphs: [
-        "If you know the drive in hours, turn it into miles first: gas depends on miles, and your map app shows both for the route.",
-        "Then divide the miles by the car’s fuel economy to get gallons, and multiply by the price per gallon. If you don’t know the car’s MPG, the EPA rating on FuelEconomy.gov is a fair starting point; the car’s trip computer is better if it has one.",
-        `The table below turns hours into miles at an average of ${exampleMph} mph. That speed is an example to make the arithmetic visible, not an average for U.S. highways; city traffic and stops lower it.`,
+        "Gas depends on miles, not time. If you only know the hours, this table assumes an average of 60 mph, which fits a highway trip better than a city one.",
       ],
       table: {
-        caption: `Gas for a drive by hours, at an example ${exampleMph} mph average, 30 MPG and ${perGallonText(guideGas.us)} a gallon (EIA U.S. average, week of ${guideGas.week})`,
-        headers: ["Driving time", "Miles", "Gallons", "Gas for the car", "Each of 2", "Each of 3"],
-        rows: gasMoneyHours.map(({ hours, r }) => [
+        caption: `Gas for a one-way drive in a 30-MPG car at ${perGallonText(guideGas.us)} a gallon`,
+        headers: ["Drive", "Miles", "Gas for the car", "Each of 2", "Each of 3", "Each of 4"],
+        rows: byHours.map(({ hours, r }) => [
           `${hours} ${hours === 1 ? "hour" : "hours"}`,
           number(r.miles, 0),
-          number(r.gallons, 1),
           usd(r.fuel),
           usd(r.shares[1].everyone!),
           usd(r.shares[2].everyone!),
+          usd(r.shares[3].everyone!),
         ]),
         notes: [
-          "“Each of 2” and “Each of 3” split the gas among everyone in the car, driver included. One-way drives; a round trip doubles every amount.",
-          "Calculated with the same engine as the trip gas cost calculator. Replace the speed, MPG and price with your own.",
+          "The last three columns split the gas between everyone in the car, driver included. Double everything for a round trip.",
         ],
+      },
+      sourceIndexes: [0],
+    },
+    {
+      id: "by-mpg",
+      heading: "Adjust it for the car",
+      paragraphs: [
+        "A 20-MPG SUV burns twice as much gas as a 40-MPG hybrid. Ask the driver what the car gets, or look it up on FuelEconomy.gov.",
+      ],
+      table: {
+        caption: `Gas per 100 miles at ${perGallonText(guideGas.us)} a gallon`,
+        headers: ["Car’s MPG", "Gas for 100 miles", "Per mile"],
+        rows: byMpg.map(({ mpg, r }) => [`${mpg} MPG`, usd(r.fuel), perMileText(r.costPerMile, 3)]),
+        notes: [],
       },
       sourceIndexes: [0, 2],
     },
     {
       id: "driver-share",
-      heading: "Does the driver pay a share?",
+      heading: "Should the driver pay too?",
       paragraphs: [
-        "Settle this before the drive; there is no rule. Splitting among everyone treats the drive as shared travel. Letting only the passengers pay recognizes that the driver brings the car, and its wear, and does the driving.",
-        `Here is the difference for a weekend round trip of 120 miles each way in the same 30-MPG car: 240 miles, ${number(gasMoneyWeekend.gallons, 0)} gallons and ${usd(gasMoneyWeekend.fuel)} in gas.`,
+        "There’s no rule, so settle it before you leave. Splitting between everyone treats it as a shared trip. Letting the passengers pay thanks the driver for the car, the wear on it and the driving.",
       ],
       table: {
-        caption: `Each person’s share of ${usd(gasMoneyWeekend.fuel)} in gas (240 miles, 30 MPG, ${perGallonText(guideGas.us)} a gallon)`,
-        headers: ["People in the car", "Everyone pays, driver included", "Passengers only"],
-        rows: gasMoneyWeekend.shares
+        caption: `Each person’s share of ${usd(weekend.fuel)}: a weekend trip of 120 miles each way`,
+        headers: ["People in the car", "Everyone pays", "Only passengers pay"],
+        rows: weekend.shares
           .slice(1, 5)
           .map((s) => [String(s.people), usd(s.everyone!), usd(s.passengers!)]),
         notes: [
-          "Shares are rounded to the cent. With two people, “passengers only” means the passenger pays for all of the gas.",
+          `With three people and $12 of tolls, the total is ${usd(weekendTolls.total)}, or ${usd(weekendTolls.perPerson)} each.`,
         ],
       },
-      links: [{ href: "/tools/trip-gas-cost#calculator", label: "See both splits for your trip" }],
+      sourceIndexes: [0],
     },
     {
-      id: "tolls-parking",
-      heading: "Add tolls and parking before you split",
+      id: "beyond-gas",
+      heading: "Gas isn’t all the driver pays for",
       paragraphs: [
-        `Tolls and parking are part of the trip too. If your group shares them, add them to the total before you split. For the weekend trip above with three people and $12 in tolls, the total becomes ${usd(gasMoneyTolls.total)}, or ${usd(gasMoneyTolls.perPerson)} each instead of ${usd(gasMoneyTolls.fuelPerPerson)} for gas alone.`,
-        "Keep food, lodging and tickets separate from gas money. Folding them in makes the number hard to check.",
+        `Every mile also wears the car. AAA’s 2026 average for maintenance, repairs and tires on a new car is ${aaaUpkeepCents} cents a mile, on top of about ${(perMile * 100).toFixed(0)} cents for gas in our example car. You don’t have to pay it, but it’s a good reason to round up.`,
+        "The IRS mileage rate isn’t the right number for this. It’s a tax figure for business driving: 76 cents a mile from July 1 through December 31, 2026. The IRS hadn’t announced the 2027 rate when we checked on December 28.",
       ],
-    },
-    {
-      id: "irs-rate",
-      heading: "Should you pay the IRS mileage rate instead?",
-      paragraphs: [
-        "A per-mile rate such as the IRS standard mileage rate is a different measure. For July 1 to December 31, 2026, the IRS rates are 76 cents a mile for business use, 23.5 cents for medical or military moving purposes and 14 cents for charity.",
-        `Those are tax figures for those deductions, not what the gas for a trip costs. In the example car, gas alone comes to ${perMileText(perMile)} a mile (${perGallonText(guideGas.us)} ÷ 30 MPG). If your group wants to share the wear on the car as well, agree on it openly; the trip calculator counts gas, tolls and parking only.`,
-      ],
-      sourceIndexes: [1],
+      sourceIndexes: [3, 1],
     },
     {
       id: "receipts",
-      heading: "Receipts or the math?",
+      heading: "Or split the receipts",
       paragraphs: [
-        "On a long trip with several fill-ups, you can also fill the tank at the start and again at the end, add up the receipts from the trip, and split that. It measures the gas you actually bought, including detours and time spent idling.",
-        "The math is better before the drive, when you want to agree on a number, and for short rides with no fill-up at all. The two methods should land close if the MPG and price you enter are realistic.",
+        "On a long trip, fill the tank before you leave and again at the end. Add up what you paid from the second fill-up on, and split that. It covers detours, traffic and idling without any math about MPG.",
       ],
     },
     {
-      id: "your-numbers",
-      heading: "Use the calculator with your numbers",
-      paragraphs: [
-        "The worked example below comes from the trip gas cost calculator’s engine. Change the miles, MPG, price and people to match your ride.",
-      ],
+      id: "your-ride",
+      heading: "Work out your ride",
+      paragraphs: ["Here’s the weekend trip above, as the calculator shows it."],
       example: true,
-    },
-    {
-      id: "about-this-guide",
-      heading: "About this guide",
-      paragraphs: [
-        `Prepared by RealCostTools with AI-assisted research and drafting. Sources and calculations were checked September 27, 2026. Gas amounts use EIA’s U.S. regular gasoline average for the week of ${guideGas.week}, released ${guideGas.released}; every trip in this guide is an example, not a measurement of typical rides.`,
+      links: [
+        {
+          href: "/guides/drive-or-fly-cost",
+          label: "Going far? See when flying is cheaper",
+        },
       ],
     },
   ],
@@ -141,25 +143,24 @@ export const gasMoneyGuide: Guide = {
     {
       title: "EIA: Gasoline and Diesel Fuel Update",
       url: "https://www.eia.gov/petroleum/gasdiesel/",
-      context: `U.S. regular gasoline retail price, $${guideGas.us.toFixed(3)} a gallon for the week of ${guideGas.week}, released ${guideGas.released}; prices include all taxes. Checked September 27, 2026. A national weekly average, not the price at a station.`,
+      context: `U.S. regular gasoline for the week of ${guideGas.week}, released ${guideGas.released}. All taxes included.`,
     },
     {
-      title: "IRS: Standard mileage rates",
+      title: "IRS: standard mileage rates",
       url: "https://www.irs.gov/tax-professionals/standard-mileage-rates",
       context:
-        "2026 rates for July 1 to December 31: 76 cents a mile for business, 23.5 cents for medical or military moving, 14 cents for charity (IR-2026-29); page updated July 28, 2026, checked September 27, 2026. Tax figures; not used as a gas cost.",
+        "76 cents a mile for business use, July 1 to December 31, 2026. No 2027 rate was listed on December 28, 2026.",
     },
     {
-      title: "FuelEconomy.gov: Find and compare cars",
+      title: "FuelEconomy.gov: find a car’s MPG",
       url: "https://www.fueleconomy.gov/feg/findacar.shtml",
-      context:
-        "EPA fuel economy ratings by year, make and model, checked September 27, 2026. A comparison rating; real MPG on a given drive differs.",
+      context: "EPA ratings by year, make and model. Checked September 27, 2026.",
     },
     {
-      title: "RealCostTools: trip gas cost methodology",
-      url: "https://realcosttools.online/methodology/trip-gas-cost",
+      title: "AAA: Your Driving Costs 2026 fact sheet",
+      url: "https://newsroom.aaa.com/asset/2026_factsheet_your_driving_cost/",
       context:
-        "The formulas behind every amount in this guide: miles ÷ MPG × price, plus tolls and parking, divided by the people paying.",
+        "Maintenance, repairs and tires: 11.7¢ a mile, averaged over five years and 75,000 miles for new vehicles. Checked December 28, 2026.",
     },
   ],
 };

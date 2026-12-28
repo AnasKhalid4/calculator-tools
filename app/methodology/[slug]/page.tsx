@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { tools, longDate } from "@/lib/catalog";
-import { toolContent, sourceRegistry } from "@/lib/content";
+import { toolContent } from "@/lib/content";
+import { toolSources } from "@/lib/sources";
 import { pageMetadata } from "@/lib/seo";
 export function generateStaticParams() {
   return tools.map((t) => ({ slug: t.methodology }));
@@ -72,17 +73,20 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
           </section>
           <section>
             <h2>Primary sources</h2>
-            {c.sourceIndexes.map((i) => (
-              <p key={i}>
-                <a href={sourceRegistry[i].url} target="_blank" rel="noreferrer">
-                  {sourceRegistry[i].org}: {sourceRegistry[i].title} ↗
-                </a>
-                <br />
-                <span className="small">
-                  {sourceRegistry[i].period} · Checked {longDate(sourceRegistry[i].checked)}
-                </span>
-              </p>
-            ))}
+            {c.sources.map((key) => {
+              const source = toolSources[key];
+              return (
+                <p key={key}>
+                  <a href={source.url} target="_blank" rel="noreferrer">
+                    {source.org}: {source.title} ↗
+                  </a>
+                  <br />
+                  <span className="small">
+                    {source.period} · Checked {longDate(source.checked)}
+                  </span>
+                </p>
+              );
+            })}
           </section>
           <p className="review-date">
             Methodology version {t.methodologyVersion} · Reviewed {longDate(t.methodologyReviewed)}.
