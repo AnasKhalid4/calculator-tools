@@ -6,6 +6,7 @@ import { QaObserver } from "@/components/qa-observer";
 import { AnalyticsConsent } from "@/components/analytics-consent";
 import { BrandLogo } from "@/components/brand";
 import { pageMetadata } from "@/lib/seo";
+import { pageGuardScript } from "@/lib/page-guard";
 export const metadata: Metadata = {
   ...pageMetadata(
     "RealCostTools — Free U.S. Cost Calculators",
@@ -76,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
             </div>
             <div className="footer-bottom">
-              <span>© 2026 RealCostTools</span>
+              <span>© {new Date().getUTCFullYear()} RealCostTools</span>
               <div>
                 <Link href="/privacy">Privacy</Link>
                 <Link href="/terms">Terms</Link>
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
         </footer>
+        <script dangerouslySetInnerHTML={{ __html: pageGuardScript }} />
       </body>
     </html>
   );

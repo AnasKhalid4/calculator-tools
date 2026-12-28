@@ -6,7 +6,7 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   return (
-    <main className="shell not-found" id="main" tabIndex={-1}>
+    <main className="shell not-found" id="main" tabIndex={-1} data-page-error="">
       <p className="eyebrow">PAGE UNAVAILABLE</p>
       <h1>The page couldn’t finish loading.</h1>
       <p>Your previously saved scenarios remain in this browser. Try loading the page again.</p>
