@@ -24,6 +24,10 @@
         "2026-10": {
           "nextRelease": "2027-01-25",
           "checked": "2026-12-28"
+        },
+        "2026-09": {
+          "nextRelease": "2026-12-22",
+          "checked": "2026-11-25"
         }
       },
       "pages": [
@@ -64,7 +68,10 @@
       "maxAgeDays": 370,
       "scheduleSource": "https://www.irs.gov/tax-professionals/standard-mileage-rates (the current rate's last day)",
       "nextReleaseField": "newRateFrom",
-      "pages": ["/tools/mileage-reimbursement", "/guides/how-much-gas-money-to-give"]
+      "pages": [
+        "/tools/mileage-reimbursement",
+        "/guides/how-much-gas-money-to-give"
+      ]
     }
   ]
 }
