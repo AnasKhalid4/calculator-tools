@@ -10,6 +10,8 @@ import { calculateTrip } from "./calculations/trip";
 import { tripToolDefault, usGas, gasWeek, perGallon } from "./trip-tool";
 import { calculatePay } from "./calculations/salary";
 import { payToolDefault } from "./salary-tool";
+import { calculateMileage } from "./calculations/mileage";
+import { irsLatest, irsPeriods, mileageToolDefault, perMile, periodName } from "./mileage-tool";
 
 // Answers to the questions Google showed under "People also ask" on 23 Sep 2026. Every amount
 // is computed from the calculators and this page's own example inputs, never typed.
@@ -68,6 +70,16 @@ export const payFaq = {
   h20at32: hourlyAt({ hours: 32 }),
   h20ot45: hourlyAt({ hours: 45, overtime: "federal" }),
 };
+
+// Mileage answers, all from the mileage engine and data/irs-mileage-rates.json.
+const workMiles = calculateMileage(mileageToolDefault);
+const irsYear = irsLatest.from.slice(0, 4);
+/** The IRS changed its rate in the middle of some years, so a year can have two. */
+const irsThisYear = irsPeriods.filter((p) => p.from.startsWith(irsYear));
+const perDates = (pick: (p: (typeof irsPeriods)[number]) => number) =>
+  irsThisYear.length === 1
+    ? perMile(pick(irsLatest))
+    : irsThisYear.map((p) => `${perMile(pick(p))} from ${periodName(p.id)}`).join(" and ");
 
 // These phrases describe supported tasks; search volume and ranking difficulty are unverified.
 export const searchContent: Record<
@@ -295,6 +307,44 @@ export const searchContent: Record<
       {
         q: "How much is time and a half for $20 an hour?",
         a: `$30 an hour for each overtime hour. A 45-hour week at $20 an hour with federal overtime pays ${money(payFaq.h20ot45.straightWeek!, 2)} for the 45 hours at the regular rate, plus half the rate again for the 5 hours over 40 (${money(payFaq.h20ot45.perPaidWeek - payFaq.h20ot45.straightWeek!, 2)}), or ${money(payFaq.h20ot45.perPaidWeek, 2)} for the week: ${money(payFaq.h20ot45.annual, 2)} a year over 52 paid weeks.`,
+      },
+    ],
+  },
+  mileage: {
+    title: `Mileage Reimbursement Calculator | ${irsYear} IRS Rates`,
+    heading: "Mileage reimbursement calculator: does your rate cover the drive?",
+    description: `Multiply your work miles by the IRS rate or your employer’s own. ${number(mileageToolDefault.miles)} miles at ${perMile(irsLatest.business)} is ${money(workMiles.paid, 2)}. Then see what gas and upkeep take out of it.`,
+    intro:
+      "Work out what you’re owed for work miles at the IRS rate or your employer’s, and whether it covers what the drive costs you.",
+    steps: [
+      "Enter the work miles from your log and when you drove them. The IRS rate for those dates fills in by itself.",
+      "If your employer pays its own rate, type it in cents per mile. Then check your car’s MPG, the gas price and the upkeep.",
+      "Did you pay for parking or tolls, or drive while another IRS rate applied? Add those in the section below the result.",
+    ],
+    faq: [
+      {
+        q: "How do I calculate mileage reimbursement?",
+        a: `Multiply your work miles by the rate per mile. ${number(mileageToolDefault.miles)} miles at the IRS rate of ${perMile(irsLatest.business)} is ${money(workMiles.paid, 2)}. Add business parking and tolls if your employer pays those back. Leave out the drive between home and your regular workplace.`,
+      },
+      {
+        q: `What is the IRS mileage rate for ${irsYear}?`,
+        a: `For business driving it’s ${perDates((p) => p.business)}. For medical and military moving miles it’s ${perDates((p) => p.medical)}. For charity it’s ${perMile(irsLatest.charity)} all year. The day you drove decides which rate applies.`,
+      },
+      {
+        q: "Does the IRS mileage rate include gas?",
+        a: "Yes. It covers gas, oil, maintenance, repairs, insurance, registration, and depreciation or lease payments. So you can’t claim the rate and your gas receipts for the same miles. Business parking and tolls are separate.",
+      },
+      {
+        q: "Is mileage reimbursement taxable?",
+        a: "Not up to the IRS rate, as long as you report the miles, dates and business reason to your employer and return anything extra. The part above the IRS rate counts as wages and goes in box 1 of your W-2. Without those records, the IRS treats the whole payment as pay.",
+      },
+      {
+        q: "Does my employer have to pay the IRS mileage rate?",
+        a: "No. The IRS rate is a tax figure, so an employer can pay less or more. A state can still make employers cover work costs. California does: they must pay back necessary expenses. Check your own state’s rule and your employer’s policy.",
+      },
+      {
+        q: "Can I deduct the difference if my employer pays less than the IRS rate?",
+        a: "No, most employees can’t on a federal return. The deduction for unreimbursed job expenses has been suspended since 2018. The exceptions are Armed Forces reservists, qualified performing artists, state or local officials paid by fees, and employees with work expenses related to an impairment.",
       },
     ],
   },

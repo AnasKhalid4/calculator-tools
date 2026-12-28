@@ -105,6 +105,7 @@ describe("12-tool layout", () => {
       "04 commute",
       "05 trip",
       "06 salary",
+      "07 mileage",
     ]);
     expect(toolGroups.map((g) => g.title)).toEqual([
       "Car & driving",
@@ -112,7 +113,7 @@ describe("12-tool layout", () => {
       "Home energy",
       "Work & pay",
     ]);
-    expect(toolsInGroup("car-driving").map((t) => t.id)).toEqual(["car", "trip"]);
+    expect(toolsInGroup("car-driving").map((t) => t.id)).toEqual(["car", "trip", "mileage"]);
     expect(toolsInGroup("work-pay").map((t) => t.id)).toEqual(["commute", "salary"]);
     expect(toolGroups.flatMap((g) => toolsInGroup(g.id)).length).toBe(tools.length);
   });

@@ -1,6 +1,9 @@
 import type { ToolId } from "./catalog";
 import { eiaPeriodLabel, eiaReleaseLabel } from "./eia-period";
 import type { SourceKey } from "./sources";
+import { calculateMileage } from "./calculations/mileage";
+import { irsLatest, mileageToolDefault, perMile } from "./mileage-tool";
+import { usGas, perGallon } from "./trip-tool";
 export const toolContent: Record<
   ToolId,
   {
@@ -246,5 +249,42 @@ export const toolContent: Record<
     sources: ["dolOvertime", "dolSalaryLevel", "dolExemption", "opmDivisor", "irsWithholding"],
     related: "commute",
     relatedCopy: "Does the job come with a commute? See what it costs in money and time",
+  },
+  mileage: {
+    intro:
+      "Multiply work miles by the IRS rate or an employer’s own rate, then compare the payment with the gas and upkeep for those miles.",
+    guideTitle: "What a mileage rate has to cover",
+    guide: [
+      `The IRS business rate stands in for the whole cost of running a car: gas, oil, maintenance, insurance, registration and depreciation. That’s why it’s much higher than the gas alone. At ${mileageToolDefault.mpg} MPG and ${perGallon(usGas.value)} a gallon, gas takes ${perMile(calculateMileage(mileageToolDefault).gasCents, 1)} of the ${perMile(irsLatest.business)}.`,
+      "An employer can pay a different rate. What matters is whether it covers what the miles cost you. You pay for gas right away. Insurance and the value the car loses come later and are easy to forget.",
+      "Keep a log with the date, the miles, where you went and why. Your employer needs those details for the payment to stay tax-free, and they help you check that it’s right.",
+    ],
+    formula: [
+      "Mileage pay = work miles × rate per mile. With two sets of dates, each uses its own IRS rate.",
+      "Gas = work miles ÷ MPG × price per gallon (the same fuel formula the trip and commute calculators use). Upkeep = work miles × upkeep per mile.",
+      "Left over = mileage pay + parking and tolls paid back − gas − upkeep − parking and tolls you paid.",
+      "Rate that covers gas and upkeep = price per gallon ÷ MPG + upkeep per mile.",
+      "Taxed as wages = work miles × (rate paid − IRS rate), when the rate paid is higher.",
+    ],
+    assumptions: [
+      "The rates are the IRS’s for business miles in the dates shown. The calculator doesn’t decide whether a trip counts as business.",
+      "What’s left isn’t profit. It still has to pay for insurance, registration and the value the car loses, which depend on your car.",
+      `One MPG and one gas price apply to all the miles. The upkeep it opens with, ${perMile(mileageToolDefault.upkeep)} a mile, is AAA’s 2026 average for new vehicles over five years and 75,000 miles. Yours can be higher or lower.`,
+      "The tax notes follow IRS Publication 463 for employees. State rules, plans that pay a fixed amount plus a rate per mile, and deductions for actual car costs aren’t modeled.",
+      "Amounts keep full precision until display and are rounded to the cent.",
+    ],
+    faq: [
+      {
+        q: "Which miles count as work miles?",
+        a: "Trips between workplaces, to a client, or to a business meeting away from your regular workplace. The IRS counts the drive between home and your regular workplace as commuting, even if you take work calls on the way.",
+      },
+      {
+        q: "Can I use this calculator if I’m self-employed?",
+        a: "Yes, for miles × rate. For you the result is a tax deduction, not money someone pays you: it lowers the profit you’re taxed on. IRS Publication 463 explains when you can use the rate and when to use your actual costs.",
+      },
+    ],
+    sources: ["irsMileage", "irsPub463", "aaaCosts", "eiaGasoline", "caWorkCosts"],
+    related: "commute",
+    relatedCopy: "Driving to your own workplace? See what the commute costs in a year",
   },
 };

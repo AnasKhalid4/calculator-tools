@@ -11,7 +11,7 @@ export type SavedScenario = {
 };
 const scenarioSchema = z.object({
   id: z.string().min(1).max(100),
-  tool: z.enum(["car", "rent", "electricity", "commute", "trip", "salary"]),
+  tool: z.enum(tools.map((t) => t.id)),
   name: z.string().trim().min(1).max(80),
   createdAt: z.iso.datetime(),
   input: z.unknown(),

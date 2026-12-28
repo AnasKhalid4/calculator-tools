@@ -96,13 +96,11 @@ describe("every guide", () => {
   });
   it("is linked from its calculator", () => {
     for (const tool of tools) {
-      const listed = [guideForTool(tool.id), ...moreGuidesForTool(tool.id)];
-      expect(listed.map((g) => g.slug).sort()).toEqual(
-        guides
-          .filter((g) => g.tool === tool.id)
-          .map((g) => g.slug)
-          .sort(),
-      );
+      const listed = [guideForTool(tool.id), ...moreGuidesForTool(tool.id)].map((g) => g.slug);
+      const written = guides.filter((g) => g.tool === tool.id).map((g) => g.slug);
+      // A calculator without a guide of its own points to one related guide.
+      if (written.length === 0) expect(listed).toHaveLength(1);
+      else expect(listed.sort()).toEqual(written.sort());
     }
   });
 });

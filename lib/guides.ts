@@ -98,6 +98,7 @@ const primaryGuide: Record<ToolId, string> = {
   commute: "salary-increase-vs-longer-commute",
   trip: "how-much-gas-money-to-give",
   salary: "60000-a-year-is-how-much-an-hour",
+  mileage: "how-much-gas-money-to-give",
 };
 export const guideForTool = (id: ToolId) => guides.find((g) => g.slug === primaryGuide[id])!;
 /** Every other guide for a calculator, for its "read next" list. */

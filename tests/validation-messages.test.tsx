@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { commuteDefault, carDefault, electricityDefault } from "../lib/defaults";
 import { schemas } from "../lib/validation/schemas";
@@ -81,7 +81,15 @@ describe("validation messages", () => {
     render(<Calculator id="commute" />);
     const mpg = screen.getByLabelText("Vehicle fuel economy");
     fireEvent.change(mpg, { target: { value: "0" } });
+    // The press that takes the focus away ends before the message appears and moves the page.
+    vi.useFakeTimers();
+    fireEvent.pointerDown(window);
     fireEvent.blur(mpg);
+    act(() => void vi.advanceTimersByTime(1000));
+    expect(mpg).not.toHaveAccessibleDescription();
+    fireEvent.pointerUp(window);
+    act(() => void vi.advanceTimersByTime(1000));
+    vi.useRealTimers();
     expect(mpg).toHaveAccessibleDescription("Enter 0.1 or more.");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Calculate my estimate/ }));

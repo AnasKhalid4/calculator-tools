@@ -191,14 +191,44 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
       return next;
     });
   }
+  // A message under a field pushes everything below it down. If it appeared while a tap or click on
+  // Calculate was still under way, the button would move out from under it. So it waits.
+  const latestRaw = useRef(raw),
+    pressing = useRef(false),
+    waiting = useRef(new Map<string, number>());
+  useEffect(() => {
+    latestRaw.current = raw;
+  }, [raw]);
+  useEffect(() => {
+    const timers = waiting.current;
+    const down = () => (pressing.current = true),
+      up = () => (pressing.current = false);
+    window.addEventListener("pointerdown", down, true);
+    window.addEventListener("pointerup", up, true);
+    window.addEventListener("pointercancel", up, true);
+    return () => {
+      window.removeEventListener("pointerdown", down, true);
+      window.removeEventListener("pointerup", up, true);
+      window.removeEventListener("pointercancel", up, true);
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, []);
   function blur(key: string) {
-    const next = errorsFor(tool, raw);
-    setErrors((prev) => {
-      const e = { ...prev };
-      if (next[key]) e[key] = next[key];
-      else delete e[key];
-      return e;
-    });
+    const show = () => {
+      if (pressing.current) {
+        waiting.current.set(key, window.setTimeout(show, 100));
+        return;
+      }
+      const next = errorsFor(tool, latestRaw.current);
+      setErrors((prev) => {
+        const e = { ...prev };
+        if (next[key]) e[key] = next[key];
+        else delete e[key];
+        return e;
+      });
+    };
+    window.clearTimeout(waiting.current.get(key));
+    waiting.current.set(key, window.setTimeout(show, 200));
   }
   function commit(input: unknown, sourceQuality = quality) {
     const next = tool.result(input);

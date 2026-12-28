@@ -105,11 +105,27 @@ export const tools = [
     methodologyVersion: "1.0",
     methodologyReviewed: "2026-09-27",
   },
+  {
+    id: "mileage",
+    slug: "mileage-reimbursement",
+    number: "07",
+    category: "YOUR WORK MILES",
+    title: "Mileage reimbursement",
+    question: "How much should I be paid for work miles, and does it cover the drive?",
+    description:
+      "Multiply your work miles by the IRS rate or your employer’s own, then see what gas and upkeep take out of it.",
+    action: "Check my mileage pay",
+    unit: "Mileage pay, gas and upkeep",
+    methodology: "mileage-reimbursement",
+    group: "car-driving",
+    methodologyVersion: "1.0",
+    methodologyReviewed: "2026-12-28",
+  },
 ] as const;
 export type ToolId = (typeof tools)[number]["id"];
 // The four calculators that share lib/results.ts, lib/defaults.ts and lib/validation/schemas.ts.
 // Tools added from week 01 on bring their own engine, defaults and schema, loaded only on their page.
-export type CoreToolId = Exclude<ToolId, "trip" | "salary">;
+export type CoreToolId = Exclude<ToolId, "trip" | "salary" | "mileage">;
 export const toolsInGroup = (group: ToolGroupId) => tools.filter((t) => t.group === group);
 export const longDate = (iso: string) =>
   new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(

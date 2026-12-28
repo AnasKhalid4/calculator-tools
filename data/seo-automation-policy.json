@@ -97,6 +97,19 @@
       }
     },
     {
+      "path": "/tools/mileage-reimbursement",
+      "variantId": "irs-mileage-pay-v1",
+      "queryPattern": "\\b(irs mileage|mileage rate|cents per mile|mileage pay)\\b",
+      "before": {
+        "title": "Mileage Reimbursement Calculator | 2026 IRS Rates",
+        "description": "Multiply your work miles by the IRS rate or your employer’s own. 500 miles at 76¢ is $380.00. Then see what gas and upkeep take out of it."
+      },
+      "after": {
+        "title": "IRS Mileage Calculator 2026 | 76¢ and 72.5¢ a Mile",
+        "description": "Work miles × the IRS rate for the day you drove: 76¢ from July 2026, 72.5¢ before that. Compare your employer’s rate and see what gas and upkeep leave."
+      }
+    },
+    {
       "path": "/methodology"
     },
     {
@@ -116,6 +129,9 @@
     },
     {
       "path": "/methodology/salary-to-hourly"
+    },
+    {
+      "path": "/methodology/mileage-reimbursement"
     },
     {
       "path": "/sources"

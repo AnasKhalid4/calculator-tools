@@ -2,6 +2,15 @@
 
 Public-facing changes, newest first. Dates are U.S. (America/New_York) calendar dates.
 
+## Week 03 — mileage reimbursement (built 28 December 2026; dated when published)
+
+- **New calculator** (`/tools/mileage-reimbursement`, number 07, Car & driving): work miles at the IRS rate
+  for the dates driven, or at an employer's own rate, next to the gas and upkeep for those miles. Handles
+  both 2026 rates, parking and tolls, and shows what counts as wages above the IRS rate.
+- Rates in `data/irs-mileage-rates.json`. `npm run check:sources` fails once the next rate applies.
+- **Fixed:** a long message under a field could push the Calculate button away from under a tap. Messages now
+  wait until the press has ended.
+
 ## Clear answers — 28 December 2026
 
 - **Calculator pages:** cost examples and common questions now come first, and every answer is open on the

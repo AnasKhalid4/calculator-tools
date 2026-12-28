@@ -1,5 +1,5 @@
 /* eslint-disable next/no-img-element -- Pre-optimized responsive WebP assets are served directly by Nitro. */
-import { CarFront, Clock, Fuel, House, PlugZap, Route, ArrowUpRight } from "lucide-react";
+import { CarFront, Clock, Fuel, House, PlugZap, Receipt, Route, ArrowUpRight } from "lucide-react";
 import type { ToolId } from "@/lib/catalog";
 export function BrandLogo({ loading = "eager" }: { loading?: "eager" | "lazy" }) {
   return (
@@ -24,6 +24,7 @@ export function ToolIcon({ id, size = 28 }: { id: ToolId; size?: number }) {
     commute: Route,
     trip: Fuel,
     salary: Clock,
+    mileage: Receipt,
   }[id];
   return <Icon size={size} strokeWidth={1.4} aria-hidden="true" />;
 }
