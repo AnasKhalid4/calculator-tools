@@ -1,6 +1,6 @@
 # Handover
 
-Written 28 December 2026 (U.S. date). The October handover is in `docs/archive/handover-2026-10-04.md`.
+Updated 28 December 2026, evening. The October handover is in `docs/archive/handover-2026-10-04.md`.
 
 ## Do this first: 12 pages to submit to Google (from 29 December 2026)
 
@@ -34,67 +34,53 @@ fly, longer commute, commuter benefits, space heaters, car repair, dryers and ap
 the homepage. Asking twice for the same page doesn't help. The sitemap is healthy (last read 21 December,
 no errors). A Claude reminder for the same job is set for 29 December, 18:45 Pakistan time.
 
+**The same day, give him the prompts for five pictures** (the five guides in `docs/ROADMAP.md`, last column)
+to paste into an image tool, and ask him to send the results by 5 January.
+
+## Decisions of 28 December 2026
+
+- **Bing Webmaster Tools is set up.** Anas did it. Don't list it or ask about it again.
+- **His photo, a story about why he built the site, and links from LinkedIn, GitHub or his portfolio are
+  not part of the plan.** He asked to take them out. Never list them or ask for them again.
+- **His AI plan ends about 17 January 2027.** Everything that needs AI is finished by 16 January. From then
+  on GitHub does the regular work (`docs/PUBLISHING.md`).
+
+## What runs by itself since 28 December
+
+Prices refresh on weekdays, a Monday email asks Anas for one number, and finished pages go live one a week
+once the rule is met. The whole thing is explained in `docs/PUBLISHING.md`, which is written for him too.
+
+**Look at these first runs and fix what doesn't work:**
+
+- [ ] Tue 29 December, 17:17 UTC: the first automatic gas refresh (the week of 28 December).
+- [ ] Mon 4 January, 04:43 UTC: the first Monday email, and what happens after he replies.
+- [ ] Mon 25 January, about 17:17 UTC: the first automatic electricity refresh (November 2026). No AI is
+      there any more, so rehearse it on 14 January.
+
+`gh run list` or the repository's Actions page shows them.
+
 ## Where things stand
 
 Google dropped most pages in late October 2026: its report showed 9 of 53 known addresses indexed on
 28 December, and four of those nine were already out when checked one by one. There was no penalty and
-no technical fault. The pages were read and not kept. This release is the answer to that. It went live
-on 28 December 2026 (`ba02cb6`), and the live site was checked: 40 pages, all redirects, all pictures.
+no technical fault. The pages were read and not kept. Three releases on 28 December are the answer to that:
 
-- **25 guides became 15.** Ten were merged into stronger ones and redirect permanently
-  (`lib/merged-guides.mjs`, used by `next.config.ts`). All 15 were rewritten in plain words, each with a
-  table or calculation of its own.
-- **Current numbers:** electricity for October 2026, gas for the week of 21 December, 2027 commuter
-  limits and Social Security wage base, 2026 AAA costs, 2026 earnings.
-- **A person behind the site:** Anas Khalid's name on every guide, a real About page, and matching
-  structured data. No photo yet; he needs to send one.
-- **Calculators on phones:** 5 to 9 main inputs first, the result right after them, everything else below.
-- **Pages survive a failed script** (`lib/page-guard.ts`): before, one blocked file could blank a page.
+1. **Recovery** (`ba02cb6`): 25 guides became 15, rewritten in plain words, each with a table of its own;
+   ten old addresses redirect (`lib/merged-guides.mjs`). Current prices and 2027 figures. His name on every
+   guide. Calculators that show the result right after a few inputs on a phone. Pages that survive a failed
+   script (`lib/page-guard.ts`).
+2. **Clear answers** (`75d13a4`): examples and answers first, nothing hidden behind a click, plain headings,
+   Bing told about changes (`docs/AI-SEARCH.md`).
+3. **Runs without AI:** sentences and tests follow the prices, finished pages wait hidden in the main code,
+   and GitHub does the regular work.
 
-A second release the same day made the pages easier for people and AI assistants to quote
-(`docs/AI-SEARCH.md`): calculator pages show examples and answers first, every answer is open on the page,
-vague headings and titles are gone, and Bing is told about changed pages automatically.
+40 pages are live. Two calculators are finished and waiting (`npm run waiting` shows the list):
+mileage reimbursement needs the IRS rate for 2027 first, EV charging cost needs nothing.
 
 ## Next
 
-Read `docs/ROADMAP.md`. In short: **no new guide or calculator until indexed pages have risen four weeks
-in a row.** Until then:
-
-1. Every Monday, write the indexed count in the roadmap's table.
-2. Around 8 January, update the airline fares in the drive-or-fly guide.
-3. When the IRS announces the 2027 mileage rate, update the gas money guide and `lib/sources.ts`.
-4. On 25 January, run the monthly price refresh (`docs/PUBLISHING.md`).
-5. On the first Monday of each month, run the AI check in `docs/AI-SEARCH.md` with him.
-6. When the rule in the roadmap is met, publish the two calculators below, one a week.
-7. Week 4 of the recovery plan: his photo and words, links from his own profiles, the outreach list.
-
-## Two calculators are built and waiting (not live)
-
-| Branch | Page | Before it goes live |
-|---|---|---|
-| `content/week-03-mileage-reimbursement` | `/tools/mileage-reimbursement` | Add the IRS rate for 2027 |
-| `content/week-04-ev-charging-cost` | `/tools/ev-charging-cost` (contains week 03) | At least a week after mileage |
-
-To publish one, once indexed pages have risen four weeks in a row and Anas says yes:
-
-1. Switch to the branch and merge `main` into it.
-2. Refresh the prices: `npm run update:gas`, and `npm run update:electricity` if a new month is out.
-3. Mileage only: put the 2027 rate first in `data/irs-mileage-rates.json` and change `sourcePeriod`,
-   `retrievedAt`, `validThrough` and `newRateFrom`. The tests then name the texts that still say 2026
-   (`tests/mileage.test.ts`, `data/seo-automation-policy.json`, `irsMileage` in `lib/sources.ts`).
-   `npm run check:sources` fails from 1 January until this is done, on purpose.
-4. Set the day's date for the pages listed in `docs/releases/week-03.json` or `week-04.json` in
-   `data/public-pages.json`.
-5. Run every check, look at the page on a phone, then merge into `main` and push.
-6. Request indexing for the one new address.
-
-## Waiting for the owner
-
-- A plain, natural photo and two or three sentences about why he built the site. The portrait on his
-  portfolio is heavily stylized, so it wasn't used.
-- Links to the site from his portfolio, GitHub profile and LinkedIn.
-- Bing Webmaster Tools: he signs in and imports the site from Search Console (steps in
-  `docs/AI-SEARCH.md`). It shows which pages Copilot quotes.
+Follow the **build calendar** in `docs/ROADMAP.md`, one line a day. Tick the line, commit and push at the end
+of each session, and tell Anas in two or three plain sentences what is finished.
 
 ## Not re-checked on 28 December (older check dates kept on the pages)
 

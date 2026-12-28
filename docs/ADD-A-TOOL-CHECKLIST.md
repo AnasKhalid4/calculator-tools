@@ -1,10 +1,10 @@
 # Add-a-tool checklist
 
-Traced from the code on 26 Sep 2026 (`tooling/weekly-publish`). Every tool session follows it
-top to bottom and ticks each line in its release notes. If a file below has moved, grep for
-`ToolId`, `Record<ToolId`, `"commute"` and `commute-cost` to find where the four tools are wired.
-Week 01 also builds the 12-tool layout (`docs/PROJECT_MEMORY.md`, "Plan for 12 tools"); later
-weeks only add their tool to it.
+Traced from the code on 26 September 2026, updated 28 December 2026. Follow it from top to bottom. If a file
+below has moved, grep for `ToolId`, `Record<ToolId` and `"ev"` to find where a tool is wired. The newest
+example is the EV charging calculator (`lib/ev-tool.ts`, `lib/calculations/ev.ts`, `tests/ev.test.ts`).
+
+A new page is finished while it is still hidden: it goes on the waiting list, not live (section 6).
 
 ## 1. Engine and data (first, with tests)
 
@@ -25,7 +25,7 @@ weeks only add their tool to it.
 
 ## 2. Catalog, inputs, validation, results
 
-- [ ] `lib/catalog.ts` — `tools` entry: `id`, `slug`, `number` (next free number, never reuse),
+- [ ] `lib/catalog.ts` — `allTools` entry: `id`, `slug`, `number` (next free number, never reuse),
       `category` kicker ("YOUR …"), `title` (the fixed anchor is `{title} calculator`),
       `question`, `description`, `action`, `unit`, `methodology` slug, and the 12-tool group.
 - [ ] `lib/validation/schemas.ts` — schema + exported input type + `schemas` map.
@@ -61,10 +61,10 @@ Order must match the live tools (`docs/PROJECT_MEMORY.md`, standards).
 - [ ] Tool-specific blocks in `app/tools/[slug]/page.tsx` (it branches on `t.id` for car, rent,
       commute asides) and the "Methodology reviewed …" line, which is hardcoded by tool id
       today — move it to data rather than adding another branch.
-- [ ] `lib/guides.ts` `primaryGuide` — the tool's first "Before you decide" guide; its other guides are
-      listed automatically.
-- [ ] Reverse link: set `related` on at least one existing tool, and add "Before you decide"
-      contextual links from related tools.
+- [ ] `lib/guides.ts` `primaryGuides` — the tool's first "Before you decide" guide: the first one in its list
+      that is live. Its other guides are listed automatically.
+- [ ] Links from other calculators: a line in `alsoUseful` in `app/tools/[slug]/page.tsx`. It stays hidden
+      until the new tool is live. Don't set `related` of a live tool to a waiting one (a test checks this).
 
 ## 4. Methodology, sources, registry
 
@@ -89,10 +89,11 @@ Order must match the live tools (`docs/PROJECT_MEMORY.md`, standards).
 
 ## 6. Sitemap, SEO automation, QA
 
-- [ ] `data/public-pages.json` — add the tool, methodology and guide paths **at the top of the
-      array**, never at the end. The publish script re-dates the previous week's entries on
-      production; top insertion keeps those edits from touching adjacent lines, so SHIP DAY
-      merges stay clean (proven in `tests/publish-week.e2e.mjs`).
+- [ ] `data/waiting-pages.json` — the tool with its methodology page, or the guide, in the place where it should
+      go live (`docs/PUBLISHING.md`, "Adding a finished page"). Never add it to `data/public-pages.json`:
+      that puts it live.
+- [ ] `data/source-schedule.json` `pages` — if the page shows a gas or electricity price
+      (`tests/price-pages.test.tsx` checks it).
 - [ ] Image sitemap: `app/sitemap.ts` adds guide images automatically from `lib/guides.ts`.
 - [ ] `scripts/qa-http.mjs` `expectedHeadings` — the new H1 (the crawl also requires cost
       examples, at least five answers shown openly, and no slogan headings).
@@ -104,8 +105,9 @@ Order must match the live tools (`docs/PROJECT_MEMORY.md`, standards).
 
 ## 7. Guides (one at a time; see the five tests in `docs/ROADMAP.md`)
 
-- [ ] `lib/<slug>-guide.ts` + registration in `lib/guides.ts` (`published` = placeholder; the
-      publish script sets it; `reviewed` = real source-check date).
+- [ ] `lib/<slug>-guide.ts` + registration in `allGuides` in `lib/guides.ts`. `published` is
+      `publishedOn("/guides/<slug>") ?? "<the day it was finished>"`; `reviewed` is the real day the
+      sources were checked.
 - [ ] Hero image: exact original + 480/800/1200 WebP (q82), 1672×941, alt text, honest caption
       (pipeline: `reports/optimize-guide-images-2026-09-23.mjs`, local). If not made in-session,
       a precise brief in the release notes; final alt text and caption on the page now.
@@ -114,19 +116,16 @@ Order must match the live tools (`docs/PROJECT_MEMORY.md`, standards).
 - [ ] The byline, AI line, sources and dates come from the page template. Fill in `sources` with the
       date each one was opened.
 - [ ] Links: tool ↔ guides ↔ siblings; 2–4 contextual links from live pages with impressions
-      (`docs/gsc-baseline-*.md`); never link to a later week.
+      (`docs/gsc-baseline-*.md`). A link to a page that isn't live yet is hidden by itself.
 
-## 8. Release
+## 8. Finish
 
-- [ ] `docs/releases/week-NN.json` manifest (format: `docs/releases/README.md`).
-- [ ] `docs/keyword-map.csv` rows; `docs/ROADMAP.md` status; `CHANGELOG.md`; `docs/HANDOVER.md`.
-- [ ] All checks: `npx tsc --noEmit -p .`, `npx oxlint lib app scripts tests data components`,
-      `npx vitest run`, `npm run test:seo-automation`, `npm run check:sources`, build, crawl with
-      `--report=reports/<name>.json`, `npm run test:publish` if the script changed.
-- [ ] **Gate record, last:** after the section 7G quality gate (including the fresh-eyes
-      subagent review with **0** open findings), commit everything else, then write
-      `docs/releases/week-NN-gate.json` with `checkedCommit` = that commit and commit it **alone**
-      (format: `docs/releases/README.md`). Mark a gate `pass` only with evidence; anything
-      failed, skipped or uncertain is `fail` with the reason. Any later change to the branch
-      (SHIP DAY refresh, merging production in) means re-running the gate and rewriting the
-      record — the publish workflow refuses a record older than the branch.
+- [ ] `docs/keyword-map.csv` rows; the line in the build calendar in `docs/ROADMAP.md`; `CHANGELOG.md`.
+- [ ] All checks: `npx tsc --noEmit -p .`, `npx oxlint lib app scripts tests data components`, `npm test`,
+      build, `node scripts/crawl-build.mjs`.
+- [ ] `npm run waiting -- check` passes: the same checks with every waiting page on.
+- [ ] `npm run test:prices` says "Nothing breaks", if the page shows a gas or electricity price.
+- [ ] Looked at on a phone and with the keyboard (`npm run waiting -- on`, then `off`), with real numbers and
+      with wrong ones.
+- [ ] Read once more as a stranger: is every fact on the page either sourced and dated, or worked out here?
+- [ ] Commit, push to `main`, and check that the live site still has the same number of pages.

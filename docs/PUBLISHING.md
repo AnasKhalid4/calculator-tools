@@ -1,184 +1,100 @@
-# Publishing
+# How the site runs by itself
 
-## Once a month: refresh the prices
+Since 28 December 2026 GitHub does the regular work. No AI and no computer has to be on.
 
-EIA publishes electricity prices around the 25th and gas prices every Tuesday. Right after the
-electricity release (next: **25 January 2027**), and before publishing anything else:
+| When | What GitHub does | What Anas does |
+|---|---|---|
+| Every weekday, 10:17 p.m. in Pakistan | Looks whether new gas or electricity prices are due. If they are, it fetches them, checks the whole site with them and puts them live | Nothing |
+| Monday, 9:43 a.m. in Pakistan | Checks every live page and sends one email with one question | Replies with one number (one minute) |
+| Right after his reply | Saves the number. When the rule in `docs/ROADMAP.md` is met, it puts the next finished page live, one a week | Requests indexing for that page (the email has the steps) |
+| On the dates in `data/reminders.json` | Sends an email about something that needs a person, such as renewing the domain | Follows the steps in the email |
+
+GitHub starts these jobs up to an hour late when it is busy. That is normal.
+
+## The Monday email (one minute)
+
+1. Open the email **Monday check: reply with one number**.
+2. Open the Search Console link in it and look for the number beside **Indexed**.
+3. Reply with only that number, for example `12`. An answer comes back within a few minutes, or
+   about 20 when a page goes live.
+
+Wrote the wrong number? Reply again the same day. The new number replaces the old one.
+
+Two other words work as a reply: `pause` stops new pages, `resume` starts them again. Prices keep
+refreshing either way.
+
+If the email doesn't come, open the repository on github.com and look under **Issues**. The question is
+there too, and a comment there works like a reply. Check that emails are on at
+https://github.com/settings/notifications ("Participating, @mentions and custom": Email).
+
+## If an email says something needs attention
+
+Nothing broken is ever left on the site: a page or price that fails a check isn't published, and one that
+turns out wrong after publishing is taken back. So there is no hurry.
+
+1. Read the first lines. Often it says you don't have to do anything.
+2. Otherwise copy the grey box in the message into an AI assistant that can open GitHub.
+
+**A price changed a lot:** the message has a link to compare it with the official page and says which
+button to press if it's right.
+
+**Undo a release by hand:** vercel.com → the project → Deployments → the one before → **Instant Rollback**.
+After that, new versions don't go live until you press **Undo Rollback** there, so do it only in an
+emergency.
+
+**Stop everything:** github.com → the repository → Actions → choose the job on the left → **⋯** →
+**Disable workflow**.
+
+## How it works (for whoever changes it)
+
+| Job | Workflow | Script |
+|---|---|---|
+| Prices | `.github/workflows/refresh-prices.yml` | `scripts/refresh-prices.mjs` |
+| Monday email, reminders, live check | `monday-check.yml` | `scripts/monday-check.mjs` |
+| His reply, publishing a waiting page | `monday-reply.yml` | `scripts/monday-reply.mjs` |
+| Telling Bing about a push made by hand | `indexnow.yml` | `scripts/indexnow.mjs` |
+| Trying all of it without effect | `rehearsal.yml` | the same scripts with `REHEARSAL=1` |
+
+- **One release at a time:** check the live site, change the data files, run every check in
+  `scripts/release.config.mjs`, push, wait until the live sitemap shows it, tell Bing, crawl the live site,
+  and revert the commit if that crawl fails twice more (`scripts/lib/release.mjs`).
+- **Only `data/` and `public/reference/` change** in an automatic release.
+- **A price that jumps** more than 20% (gas) or 15% (electricity) for the U.S. waits for a person.
+- **Only the owner's comments count,** and only the digits in the first line are read.
+- **Tests:** `npm run test:automation` plays every case through in a throwaway copy, also late prices, a
+  failed deploy and a wrong live page. To run the jobs on GitHub's machines without publishing, push a
+  branch named `rehearsal/<anything>` and delete it afterwards.
+
+## Adding a finished page to the waiting list
+
+A calculator or guide is hidden until its address is in `data/public-pages.json`. The code can be on
+`main` long before: the site doesn't serve it, list it or link to it (`lib/public-pages.ts`).
+
+1. Build the page as usual (`docs/ADD-A-TOOL-CHECKLIST.md`). Links to it from other pages can go in now;
+   they show up when it goes live. In a guide, use
+   `published: publishedOn("/guides/<slug>") ?? "<the day it was finished>"`.
+2. Add it to `data/waiting-pages.json` in the place where it should go live:
+   - `paths`: a calculator with its methodology page, or a guide;
+   - `sources`: ids from `data/source-schedule.json` that must be current on the day;
+   - `publishBy`: the last day its other facts hold without a new check. After that day it is skipped;
+   - `needs`: pages that must be live first.
+3. If it shows a gas or electricity price, add it to that source's `pages` in `data/source-schedule.json`
+   and run `npm run test:prices`. It must say "Nothing breaks", because nobody rewrites a sentence later.
+4. Run `npm run waiting -- check`. It builds the site with every waiting page on, runs all checks and puts
+   the files back. `npm run waiting -- on` and `off` let you look at the pages in a browser.
+5. Commit and push. `npm run waiting` shows the list and why a page still waits.
+
+## By hand
 
 ```bash
-git switch main
-git pull --ff-only
 npm run update:gas
 npm run update:electricity
 npm test
 ```
 
-Both read EIA's public pages; no key is needed. If `npm test` passes:
+These refresh the prices on your computer. Set the date of the changed pages in `data/public-pages.json`,
+commit and push; Vercel puts `main` live within a few minutes.
 
-```bash
-git commit -am "Refresh EIA prices"
-git push
-```
-
-Set today's date for the changed pages in `data/public-pages.json` in the same commit: the sitemap shows
-it, and GitHub then tells Bing which pages changed (`.github/workflows/indexnow.yml`). Vercel puts it live
-within a few minutes. Every calculator and guide picks up the new prices. If a test
-named "wording" fails, a sentence is no longer true at the new price: change that sentence first. If a
-script stops with a message, nothing was changed; ask for a session.
-
-From the day a newer release is out, `npm run check:sources` fails and the publish command below stops.
-
-## Publishing a new calculator or guide
-
-Check `docs/ROADMAP.md` first: nothing new goes live until indexed pages have risen four weeks in a row.
-
-### The weekly command (built in September 2026)
-
-Owner decision, 27 Sep 2026: publishing is plain terminal commands. No Claude, no schedule, no
-GitHub Actions needed.
-
-## The command
-
-Open a terminal in the project folder. Switch to the week's branch (it carries the newest copy of
-the script), then publish:
-
-```bash
-git switch content/week-NN-<slug>
-```
-
-```bash
-npm run publish:week -- NN
-```
-
-For example, `npm run publish:week -- 01`. Once week 01 is live, `main` has the script too, so the
-command works from any branch.
-
-It does everything, in this order, and stops at the first problem:
-
-1. **Checks:**
-   - no uncommitted changes to tracked files;
-   - your `main` equals GitHub's;
-   - the week branch exists and isn't published yet;
-   - the previous week is published.
-2. **Data and images:** the week's time-sensitive data (for example the weekly EIA gas price) is
-   still current, and every image exists. Otherwise: *"Run SHIP DAY for week NN first."*
-   Nothing is changed.
-3. **Merge:** the week branch goes into `main`.
-4. **Date:** today's New York date goes on the week's own pages only.
-5. **Verify:** TypeScript, oxlint, the app tests, the SEO tests, source freshness, the
-   production build, and a crawl of the built site. This takes several minutes. **If anything
-   fails, `main` is put back exactly as it was and nothing is pushed.**
-6. **Ask** "Push to production? (y/N)". Type `y` and press Enter. Vercel deploys from GitHub,
-   and the week is tagged `published/week-NN`.
-7. **Live check:** it waits up to 15 minutes for the new pages to appear on
-   realcosttools.online, then checks each one (page loads, canonical, indexable, sitemap,
-   images).
-
-When it prints "Week NN is live and checks out", you're done. Request Indexing in Search Console
-for the printed URLs, by hand.
-
-## Useful extras
-
-```bash
-npm run publish:week -- NN --dry-run
-```
-
-Shows exactly what would happen and changes nothing. Run it first if you're unsure.
-
-```bash
-npm run publish:week -- status
-```
-
-Lists every week: planned, in progress, ready or published (with date).
-
-## If it stops
-
-- **"Run SHIP DAY for week NN first"**: some data is out of date or an image is missing. Nothing
-  was changed. The data has to be refreshed from its official source on the week branch (a
-  Claude session does this), or the image added, before this week can go live. The command
-  won't publish outdated numbers.
-- **"Check failed: …"**: a test or the build failed. `main` is unchanged and nothing was pushed.
-  The week branch needs a fix.
-- **"Merge conflict"**: production changed in a way that clashes with the week branch. The
-  branch needs production merged in first (SHIP DAY).
-- **"Local main and origin/main differ"**: run `git switch main`, then `git pull --ff-only`, and
-  try again.
-- **"Push failed"**: nothing reached GitHub. The script prints the three exact commands to run
-  once your connection or login works.
-- **"Week NN WAS PUBLISHED, but the live check found a problem"**: the site is live but
-  something looks wrong, or Vercel hasn't deployed yet. Look at the listed pages in your browser
-  and check the Vercel dashboard. Don't run the command again for this week; it is already
-  published.
-
-## If the gas price has gone stale (week 01)
-
-EIA publishes a new weekly gasoline price every Tuesday at about 10:00 a.m. Eastern. After that,
-publishing week 01 stops with "Run SHIP DAY for week 01 first". A Claude SHIP DAY session is the
-normal fix. Without one, you can refresh the price yourself; this reads EIA's public page (no API
-key), checks it and rewrites `data/eia-gasoline-weekly.json`:
-
-```bash
-git switch content/week-01-trip-gas-cost
-```
-
-```bash
-npm run update:gas
-```
-
-Then, if it says "Wrote data/eia-gasoline-weekly.json", run the checks and commit the new price:
-
-```bash
-npm test
-```
-
-```bash
-git commit -am "Refresh EIA weekly gasoline price"
-```
-
-If `npm test` fails or `update:gas` stops with a message, don't publish; the week needs a session.
-The calculator, its FAQs and the guides all follow the new price. (The GitHub "request" path would refuse this, because the gate
-record predates the commit; the plain `npm run publish:week -- 01` doesn't need the record.)
-
-## Week 02 and later: bring in production first, then check the gas price
-
-Every week from 02 on is built on top of the previous week, and every build checks week 01's
-weekly gas price. So before publishing week NN (02, 03, …), after the week before it is live:
-
-```bash
-git switch content/week-NN-<slug>
-```
-
-```bash
-git merge --no-edit main
-```
-
-That brings the previous week's publish (and any gas refresh it had) into this week's branch. It
-should finish without a conflict; if it says "CONFLICT", run `git merge --abort` and don't
-publish; the week needs a session. Then:
-
-```bash
-npm run publish:week -- NN --dry-run
-```
-
-If it lists the gas price as STALE, refresh it on this branch exactly as for week 01 above
-(`npm run update:gas`, `npm test`, `git commit -am "Refresh EIA weekly gasoline price"`). Then
-publish:
-
-```bash
-npm run publish:week -- NN
-```
-
-For week 02 the branch is `content/week-02-salary-to-hourly`. Week 02 adds no time-sensitive data
-of its own; only the gas price (weekly) and the electricity data (stale from 23 Oct 2026) can
-block it.
-
-## Optional: publishing through GitHub Actions
-
-`npm run publish:week -- request NN` pushes a `publish-request/week-NN` tag, and the "Publish week"
-workflow (`.github/workflows/publish-week.yml`) does the same steps on GitHub. It needs the gate
-record `docs/releases/week-NN-gate.json` that a Claude build session writes (format:
-`docs/releases/README.md`). It has never run on GitHub. The one command above doesn't need any
-of this.
-
-The script is tested end to end in a throwaway copy (`npm run test:publish`). The tests never
-touch GitHub.
+To put a page live without waiting for the rule, move its addresses from `data/waiting-pages.json` to
+`data/public-pages.json` with today's New York date in `modified` and `published`, run every check, and
+push. Do that only when Anas asks for it.

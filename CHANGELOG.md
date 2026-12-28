@@ -2,21 +2,24 @@
 
 Public-facing changes, newest first. Dates are U.S. (America/New_York) calendar dates.
 
-## Week 04 — EV charging cost (built 28 December 2026; dated when published)
+## Runs without AI — 28 December 2026
 
-- **New calculator** (`/tools/ev-charging-cost`, number 08, Home energy): what home charging costs per month,
-  per full charge and per mile at each state's electricity price, next to the same miles in a gas car.
-  Public charging takes the visitor's own price. Catches MPGe, miles per kWh and dollars typed as cents.
-- `lib/state-gas-area.ts` gives every state its EIA gas price: its own, or its region's.
+- **Gas and electricity prices refresh by themselves** on weekdays. The pages that show them get a new date.
+- Sentences that depend on a price now follow it: how far driving beats flying, the cost of a dryer load, how
+  many states got cheaper electricity.
+- **Calculators:** a message under a field now waits until a tap or click has ended, so it can't push the
+  Calculate button away from under it.
+- Finished pages can wait hidden and go live one a week by themselves, after all checks (`docs/PUBLISHING.md`).
+- Internal: the weekly publish command and its workflow are gone.
 
-## Week 03 — mileage reimbursement (built 28 December 2026; dated when published)
+## Finished, not live yet (dated when published)
 
-- **New calculator** (`/tools/mileage-reimbursement`, number 07, Car & driving): work miles at the IRS rate
-  for the dates driven, or at an employer's own rate, next to the gas and upkeep for those miles. Handles
-  both 2026 rates, parking and tolls, and shows what counts as wages above the IRS rate.
-- Rates in `data/irs-mileage-rates.json`. `npm run check:sources` fails once the next rate applies.
-- **Fixed:** a long message under a field could push the Calculate button away from under a tap. Messages now
-  wait until the press has ended.
+- **EV charging cost calculator** (`/tools/ev-charging-cost`, number 08, Home energy): what home charging costs
+  per month, per full charge and per mile at each state's electricity price, next to the same miles in a gas
+  car. Public charging takes the visitor's own price. Catches MPGe, miles per kWh and dollars typed as cents.
+- **Mileage reimbursement calculator** (`/tools/mileage-reimbursement`, number 07, Car & driving): work miles at
+  the IRS rate for the dates driven, or at an employer's own rate, next to the gas and upkeep for those miles.
+  Handles both 2026 rates, parking and tolls, and shows what counts as wages above the IRS rate.
 
 ## Clear answers — 28 December 2026
 

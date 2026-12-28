@@ -1,6 +1,6 @@
 # RealCostTools
 
-Four U.S. consumer calculators for comparing car ownership, rental budgets and move-in cash, appliance electricity, and commuting. Calculations run locally; no account, database, or calculator submission endpoint is required.
+U.S. consumer calculators and guides for driving, housing, home energy and work. GitHub refreshes the prices and publishes finished pages by itself: see `docs/PUBLISHING.md`. Calculations run locally; no account, database, or calculator submission endpoint is required.
 
 ## Run locally
 
@@ -47,6 +47,9 @@ The supplied product brief proposed Next.js/Vercel. A Vercel release requires a 
 | `npm run qa:http`          | HTTP route and metadata checks; inspect its script options for the preview origin    |
 | `npm run update:gas`       | Refresh the weekly EIA gas prices (no key needed)                                    |
 | `npm run update:electricity` | Refresh the monthly EIA electricity prices everywhere they are used (no key needed) |
+| `npm run waiting`          | Finished pages that aren't live yet; `-- check` builds and tests the site with all of them on |
+| `npm run test:prices`      | Tries twelve price changes on every page                                              |
+| `npm run test:automation`  | Plays the scheduled GitHub jobs through in a throwaway copy                          |
 
 Vitest is limited to one worker to keep resource use modest. Browser QA used one isolated installed Edge session through an already bundled Playwright library when the in-app control tool was unavailable; no browser download was needed. The published automated suite does not require a Playwright installation. `?qa=1` enables the development accessibility observer. Automated accessibility checks complement keyboard and responsive review. Test counts and measured results belong in `docs/final-audit.md`, not an assumed quality score.
 

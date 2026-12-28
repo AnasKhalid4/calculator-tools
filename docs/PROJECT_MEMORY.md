@@ -1,14 +1,26 @@
 # RealCostTools project memory
 
-Last updated: **28 December 2026** (U.S. date), with the recovery release.
+Last updated: **28 December 2026**, evening, with the release that lets GitHub run the site.
 This file holds decisions, conventions and open items. What to do next is in `docs/HANDOVER.md`; the
 plan for tools and guides is in `docs/ROADMAP.md`. The full dated log up to 24 Sep 2026
 is in `docs/archive/project-memory-log-2026-09.md`.
 
 ## Decisions of 28 December 2026 (they win over anything older below)
 
-- **Hold on new pages.** Nothing new goes live until indexed pages rise four weeks in a row; then one
-  page a week at most (`docs/ROADMAP.md`). The "one tool a week" chain and any daily plan are over.
+- **Hold on new pages.** Nothing new goes live until indexed pages rise four weeks in a row, or hold for four
+  weeks with at least half of our pages in; then one page a week at most (`docs/ROADMAP.md`). The "one tool a
+  week" chain and any daily publishing plan are over.
+- **AI ends about 17 January 2027.** Anas's plan has 20 days left on 28 December. Whatever needs AI is finished
+  by 16 January; GitHub's scheduled jobs do the rest (`docs/PUBLISHING.md`).
+- **Finished pages live hidden in `main`.** `allTools` and `allGuides` hold everything; `tools` and `guides`
+  only what is in `data/public-pages.json`. No more week branches, release tags or gate records. The old
+  weekly command and its workflow are gone; their records are in `docs/archive/releases/`.
+- **No sentence may need rewriting when a price changes.** `npm run test:prices` tries twelve price changes on
+  every page, live and waiting. It must say "Nothing breaks".
+- **Closed by Anas, never raise again:** his photo, a story about why he built the site, links from his own
+  profiles, and Bing Webmaster Tools (done).
+- **FAQPage data is back on calculator pages** since the clear-answers release. It repeats the visible answers
+  word for word (the crawl checks it). It is there for assistants that read it; Google shows no FAQ results.
 - **15 guides.** Ten were merged; `lib/merged-guides.mjs` holds the redirects. Never reuse those
   addresses, never remove a redirect, and never point one at another redirect (a test checks this).
 - **Guides compute their numbers.** Gas and electricity figures in guides come from the same snapshot
@@ -39,19 +51,9 @@ is in `docs/archive/project-memory-log-2026-09.md`.
 
 ## Where things were in October 2026
 
-- **Production:** `main` on Vercel (Nitro preset `vercel`; a push to `main` deploys). On 26 Sep
-  2026, at the owner's request, Claude pushed Session 0 to production: `fix/metadata-in-head`,
-  `fix/eia-electricity-2026-07` and `tooling/weekly-publish` (fast-forward of `main`). The exact
-  commit and live verification are in `docs/HANDOVER.md`.
-- **Chain (4 Oct 2026):** week 01 published (tag `published/week-01`, `main` `c649e07`) and week 02
-  published right after it at the owner's request; before that, production was `87dfa51`; `tooling/weekly-publish` holds the Saturday-automation
-  handover, `docs/SESSION-PROMPT.md` and (27 Sep) the owner-triggered publishing workflow, so `content/week-01-trip-gas-cost` is
-  created from `tooling/weekly-publish`; later weeks from the newest unpublished week. Tags
-  `published/week-NN` mark published weeks. **The owner publishes week branches** (via
-  `npm run publish:week -- request NN`, which the GitHub workflow carries out); Claude pushes
-  `main` only when the owner explicitly asks.
-- Site: https://realcosttools.online — live: 4 tools, 17 guides, 4 methodology pages, policies,
-  38 sitemap URLs. Week 01 adds 1 tool, 1 methodology page and 4 guides (44 URLs); week 02 the same again (50 URLs).
+Weeks 01 (trip gas cost) and 02 (salary to hourly) went live on 4 October 2026 through the old weekly command.
+Production is `main` on Vercel (Nitro preset `vercel`); a push to `main` deploys. Earlier steps are in the
+history at the end of this file and in `docs/archive/`.
 
 ## The owner's standing rules
 
@@ -65,10 +67,8 @@ is in `docs/archive/project-memory-log-2026-09.md`.
 - "Checked", "Sources checked", "Reviewed" dates move only after a real check. **Date checks by
   the U.S. calendar date** (America/New_York); the owner works in UTC+5, and the crawl rejects a
   sitemap `lastmod` later than today in UTC.
-- Claude never commits to, merges into or pushes `main`, never deploys, never force-pushes or
-  deletes branches. Branches stay local unless the owner asks. Only the owner starts a publish
-  (`request NN` or the by-hand flow); the GitHub workflow's `--yes` runs only on the owner's
-  request tag.
+- Push to `main` only when every check passes (his words, 28 December: "verify everything before pushing
+  code to live"). Never force-push. No new page goes live outside the rule without his yes.
 - Request Indexing, outreach, form submissions, account/extension setting changes: only with the
   owner's explicit yes for that action in that session.
 - Keep Vercel/Nitro hosting. Keep private analytics exports and credentials out of Git
@@ -97,61 +97,22 @@ is in `docs/archive/project-memory-log-2026-09.md`.
 - Checks before any hand-off: `npx tsc --noEmit -p .`, `npx oxlint lib app scripts tests data
   components`, `npx vitest run`, `npm run test:seo-automation`, `npm run check:sources`, build,
   crawl (`node scripts/crawl-build.mjs` serves `.vercel/output` on port 3011 and crawls it,
-  report in `reports/qa-build-crawl.json`); `npm run test:publish` when the publish script
-  changes.
+  report in `reports/qa-build-crawl.json`); `npm run test:automation` when a job changes.
 - `gh` is not installed; verify deployments by fetching live pages.
 - Tools open on `defaults.*` (`toolElectricityDefault`, `toolCommuteDefault`). Some guides start from
   the plain fixtures and override what they show. A test pins the opening values.
 
-## Publishing (built in Session 0)
+## Publishing
 
-- `npm run publish:week -- NN` / `-- NN --dry-run` / `-- status`. Owner steps:
-  `docs/PUBLISHING.md`. Manifest format: `docs/releases/README.md`. Settings:
-  `scripts/publish-week.config.mjs` (time zone America/New_York).
-- Release-aware freshness: `data/source-schedule.json` records each time-sensitive source's next
-  scheduled release (read from the publisher's page). `npm run check:sources` fails once that
-  date arrives, when no next release is recorded for the snapshot's period, or past the age
-  limit. The publish gate uses the same module.
-- **Primary path (owner, later on 27 Sep 2026): one plain command, no Claude.** The owner's
-  Claude subscription ends about 1 Oct 2026, so publishing must not depend on a session:
-  `npm run publish:week -- NN` checks, merges, dates, verifies (including the build crawl), asks
-  y/N, pushes, tags, then checks the live site itself (`verifyLive`). The owner chose **no EIA
-  API key**, so stale data blocks publishing until a session refreshes it. The electricity
-  snapshot goes stale on **23 Oct 2026**, and from then every publish stops at source
-  freshness. Weeks can't be built without a session; only weeks already "ready" can be
-  published.
-- **Optional path: owner-triggered GitHub workflow (decided earlier on 27 Sep 2026).** The owner declined a schedule: "make it
-  manual run … the workflow validate everything and push the code to prod", "publish when I run
-  commands", and they follow results in GitHub Actions. So there is **no scheduled task, no hold
-  window, no desktop notification**. The loop:
-  1. The owner starts a build session (`claude "Read docs/SESSION-PROMPT.md and follow section 2
-     in this repository."`). It ends with the **gate record** `docs/releases/week-NN-gate.json`
-     as its own last commit (format: `docs/releases/README.md`; required gate ids:
-     `requiredGates` in `scripts/publish-week.config.mjs`).
-  2. The owner runs `npm run publish:week -- request NN`. It checks everything locally against
-     `origin/main`, including a strict gate record, then pushes the tag
-     `publish-request/week-NN` (`-2`, `-3` … on retries; never delete tags).
-  3. `.github/workflows/publish-week.yml` (tag trigger) runs the week commit's own copy of the
-     publish script with `--yes`. It re-checks everything, merges, dates, runs all checks, the
-     build and the local crawl, pushes `main` and tags `published/week-NN`. Its commits are
-     authored as the tagger, so Vercel treats them as the owner's.
-  4. Then `verify-live NN --open-fix` waits up to 15 minutes for the new URLs, checks the images
-     and crawls production. On failure it pushes `fix/week-NN-live` from production and fails
-     the run; GitHub emails the owner. It never pushes production again. If the pages never go
-     live, it opens no fix branch and points to Vercel.
-  5. Request Indexing stays manual (the owner).
-- The gate record refuses:
-  - any gate that isn't "pass" or has no evidence;
-  - open review findings other than 0;
-  - any change after `checkedCommit`.
+`docs/PUBLISHING.md` has all of it: what GitHub does, what Anas does, and how a finished page gets on the
+waiting list. Rules that matter when changing it:
 
-  So SHIP DAY must re-run the gate and rewrite the record after any change. The by-hand
-  `npm run publish:week -- NN` still works and shows, but does not require, the record.
-- The workflow is unproven on GitHub until week 01. Watch the first run for: Actions permission
-  to push `main`, branch protection, and whether Vercel deploys a push made by the Actions token.
-- **Convention:** new `data/public-pages.json` entries go at the **top** of the array. The publish
-  script re-dates the previous week's entries on production; top insertion keeps SHIP DAY merges
-  conflict-free (proven by `tests/publish-week.e2e.mjs`).
+- An automatic release touches only `data/` and `public/reference/`, and one release never holds up another.
+- Release-aware freshness: `data/source-schedule.json` records each time-sensitive source's next scheduled
+  release, read from the publisher's page. `npm run check:sources` fails once that date arrives.
+- Commits by the jobs carry Anas's GitHub identity, so Vercel deploys them even if the repository is private.
+- Scheduled workflows run only from `main`. A push made by a workflow doesn't start other workflows, so the
+  jobs tell Bing themselves.
 
 ## Conventions from week 01 (27 Sep 2026)
 
@@ -307,8 +268,7 @@ Sources read 26 Sep 2026:
    (`scripts/setup-gsc-identity.sh` + GitHub variables) isn't configured; the drafts assume 20
    pages. The day-60 review (mid-November) needs Search Console data — reading it manually in
    Browser B works too. The owner said **"not now"** on 27 Sep 2026; don't set up unless they
-   ask. (`.github/workflows/publish-week.yml` is the only tracked workflow; `ci.yml` and
-   `weekly-seo.yml` stay untracked drafts.)
+   ask.
 4. **Product backlog:** rent tool — cash-first entry, available funds and reserve, savings gap,
    pet rent separate from first-month cash; commute tool — separate A/B routes and schedules,
    0–5 office days, break-even; electricity tool — make clear which appliance is compared; car
@@ -322,11 +282,7 @@ Sources read 26 Sep 2026:
    (fetch failed 23 Sep); the NYC FARE Act local law text (DCWP page verified, law text not
    read); the DOE dryer test procedure (eCFR blocks automation — use Browser A); any guarantor
    income multiple or fee.
-7. **Publishing workflow's first real run:** the by-hand path (`npm run publish:week -- 01`)
-   worked end to end on 4 Oct 2026 (run by Claude at the owner's explicit request): push, tag,
-   Vercel deploy, live crawl. The GitHub "request" workflow path is still unproven. (The Saturday schedule was
-   replaced on 27 Sep 2026 by owner-triggered publishing; see "Publishing".)
-8. `RESEARCH-EXPANSION-PROMPT.md` was never run; its method notes are folded into
+7. `RESEARCH-EXPANSION-PROMPT.md` was never run; its method notes are folded into
    `docs/HANDOVER.md`.
 
 ## Sourcing facts that save time

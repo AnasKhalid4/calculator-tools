@@ -12,7 +12,7 @@ whether they can find us, read us, trust the numbers and quote a clear answer.
 |---|---|---|
 | Google AI Overviews and AI Mode | Google's own index. The page must be indexed, and the site must be set to "Include" in Search Console under Settings → Search generative AI | Set to Include. Most pages aren't indexed yet, so this waits for the recovery |
 | ChatGPT | Its own crawler (OAI-SearchBot) and other search providers. It names relevance, recency and what the person wants to do | Allowed in `robots.txt` |
-| Copilot | Bing | DuckDuckGo, which uses Bing's results, lists at least ten of our pages. Bing Webmaster Tools isn't set up yet |
+| Copilot | Bing | DuckDuckGo, which uses Bing's results, lists at least ten of our pages. Bing Webmaster Tools is set up |
 | Claude | Its own crawlers (Claude-SearchBot, Claude-User) | It opened the space heater guide and answered correctly from it. Two searches for our name didn't find us |
 | Perplexity | Its own crawler (PerplexityBot) | Allowed in `robots.txt`; not tested |
 
@@ -43,13 +43,10 @@ whether they can find us, read us, trust the numbers and quote a clear answer.
 - **Paid or fake mentions and reviews.** Real mentions count: people and sites that link because the table
   is useful.
 
-## One thing for Anas: Bing Webmaster Tools (about 5 minutes, free)
+## Bing Webmaster Tools
 
-1. Open https://www.bing.com/webmasters and sign in with his Google account.
-2. Choose **Import from Google Search Console** and allow it.
-3. Pick `realcosttools.online` and finish the import. Check that the sitemap is listed.
-
-After a few days the **AI Performance** report shows which pages Copilot and Bing's AI answers quote.
+Set up by Anas on 28 December 2026. Its **AI Performance** report shows which pages Copilot and Bing's AI
+answers quote. It needs some days to fill.
 
 ## The monthly check (first Monday)
 
@@ -73,7 +70,9 @@ to us. Write the count below. Ask them the same way every month.
 | 1 Feb 2027 | | | | | | |
 | 1 Mar 2027 | | | | | | |
 
-Also look at Google Analytics → Traffic acquisition for visits from chatgpt.com, claude.ai,
+After 17 January 2027 this check is optional: Anas can ask the questions himself in the free versions.
+
+Also look at Bing Webmaster Tools → AI Performance, and at Google Analytics → Traffic acquisition for visits from chatgpt.com, claude.ai,
 copilot.microsoft.com, perplexity.ai and gemini.google.com.
 
 ## Pages these rules come from (read 28 December 2026)
