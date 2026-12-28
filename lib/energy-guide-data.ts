@@ -17,6 +17,8 @@ export const energyPeriod = {
   gasYear: energy.naturalGas.period,
   checked: longDate(energy.checked),
 };
+/** The same month as energyPeriod.current, in ISO form: "2026-10". */
+export const energyMonth = energy.electricity.currentPeriod;
 export const usRate = energy.us.current;
 export const cents = (n: number) => n.toFixed(2) + "¢";
 export const usd = (n: number) => money(n, 2);

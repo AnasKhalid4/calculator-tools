@@ -16,6 +16,19 @@ import { payToolDefault } from "./salary-tool";
 const rent70k = calculateRent({ ...rentDefault, income: 70000 });
 const rent100k = calculateRent({ ...rentDefault, income: 100000 });
 const exampleHousing = calculateRent(rentDefault).housing;
+// One apartment's full move-in bill, shown in the rent calculator's cost examples.
+export const moveInExample = {
+  ...rentDefault,
+  proration: "custom" as const,
+  customRent: 900,
+  lastMonth: 1800,
+  application: 50,
+  admin: 200,
+  petDeposit: 300,
+  utilitySetup: 150,
+  moving: 500,
+};
+export const moveInCash = calculateRent(moveInExample).moveIn;
 export const salaryFor1500Rent = ((1500 + exampleHousing) * 12 * 100) / rentDefault.benchmark;
 const hourly = (weeks: number) =>
   calculateRent({ ...rentDefault, income: 20, incomePeriod: "hourly", hours: 40, weeks });
@@ -77,38 +90,38 @@ export const searchContent: Record<
     intro:
       "Enter your repair quote to compare the full cost of keeping your car with buying another.",
     steps: [
-      "Enter your repair quote, current car’s sale value, expected remaining life, and replacement budget.",
-      "Choose the same comparison period for both cars. Open the additional inputs to adjust miles, MPG, gas, insurance, resale values, and financing.",
-      "Compare the estimated ownership costs. Try a higher repair bill or lower resale value, then save scenarios to see how the decision changes.",
+      "Enter the repair quote, what your car would sell for today, how long it should last once it’s repaired, and the price of the replacement.",
+      "Choose how many years to compare. Under “Running costs and resale values”, check gas, insurance, maintenance and what each car will be worth at the end.",
+      "Compare the two totals. Then try a higher repair bill or a lower resale value, and save both scenarios to see whether the answer changes.",
     ],
     costOverTime: {
       heading: "What will this repair cost you over the next few years?",
       paragraphs: [
-        "A repair quote is one number on one day. The number that decides anything is what keeping the car totals over the years you still plan to drive it: the quote itself, repairs you already expect, fuel, maintenance and insurance across those years, less whatever the car is still worth at the end.",
-        "The calculator reports that total for the period you choose, then divides it into a yearly and a monthly figure so it can sit beside what a replacement would cost each month.",
+        "The quote is only the first cost. Add the repairs you already expect and the fuel, maintenance and insurance for the years ahead, then subtract what the car will still be worth at the end.",
+        "The calculator shows that total for the years you choose. It also splits it into a yearly and a monthly figure you can hold against a car payment.",
       ],
-      note: "The amounts below are the illustrative inputs this page opens with. They are not national average repair prices, current repair-shop quotes or typical ownership costs. Enter your own quote and running costs to replace every one of them.",
+      note: "These are the example numbers this page opens with, not average repair prices. Type your own quote and running costs above.",
     },
     faq: [
       {
         q: "Is my car worth fixing?",
-        a: "This calculator answers that as a money question: the quote plus the cost of running your current car for the years you choose, against the full cost of replacing it over those same years. It cannot judge safety or mechanical condition. A repair that is cheaper on these numbers can still be the wrong decision if a mechanic says the car is not safe to drive.",
-      },
-      {
-        q: "Is this a car repair cost estimator?",
-        a: "Not in the sense of pricing a repair you have not had quoted. It holds no labor rates or parts prices and will not tell you what a given job should cost. It estimates what a quote you already have will cost you over the years you keep the car, and whether replacing the car costs less over the same period. Get the quote in writing first, then bring that number here.",
+        a: "It’s worth fixing when the repair, plus the cost of running the car for the years it has left, comes to less than replacing it over the same years. Enter your quote above to compare the two. Only a mechanic can say whether the car is safe to keep driving.",
       },
       {
         q: "Is it cheaper to fix or replace a car?",
-        a: `Only over a stated period, and only with both cars' running costs counted. With this page's example inputs, a ${money(carDefault.repair)} repair quote against a ${money(carDefault.purchase)} replacement over ${carDefault.years} years, keeping the car costs ${money(carExample.keep, 2)} and replacing it ${money(carExample.replace, 2)}, so ${carExample.difference > 0 ? "repairing" : "replacing"} costs ${money(Math.abs(carExample.difference), 2)} less. A different period, replacement price or resale value can change which option costs less; enter your own numbers to see by how much.`,
+        a: `In this page’s example, ${carExample.difference > 0 ? "fixing" : "replacing"} is cheaper by ${money(Math.abs(carExample.difference), 2)} over ${carDefault.years} years. Keeping the car with a ${money(carDefault.repair)} repair costs ${money(carExample.keep, 2)}, and replacing it with a ${money(carDefault.purchase)} car costs ${money(carExample.replace, 2)}. A shorter period, a cheaper replacement or a different resale value can reverse that, so enter your own numbers.`,
       },
       {
         q: "Is it worth repairing a car with high mileage?",
-        a: "Mileage alone cannot answer that. Enter your mechanic’s repair estimate, expected usable life, annual driving, and likely future repairs. Compare the cost with a realistic replacement over the same years. If the car may not last that long, the comparison is incomplete; condition and safety need a mechanic’s assessment.",
+        a: "Mileage alone can’t tell you. What matters is how many more years the car will last once it’s repaired, and what else is likely to need work. Ask your mechanic both, enter the answers, and compare with a realistic replacement over the same years.",
       },
       {
         q: "Can I compare repairing my car with buying a used car?",
-        a: "Yes. Enter the used car’s purchase price, acquisition fees, insurance, maintenance, MPG, and expected ending value. Use that specific vehicle’s numbers. The calculator does not assume a replacement must be new.",
+        a: "Yes. Enter the used car’s price, taxes and fees, insurance, maintenance, MPG and what you expect it to be worth at the end. The replacement doesn’t have to be new.",
+      },
+      {
+        q: "Is this a car repair cost estimator?",
+        a: "No. It doesn’t price repairs, because it holds no labor rates or parts prices. It takes a quote you already have and shows what keeping the car would cost over the years, next to replacing it. Get the quote in writing first.",
       },
     ],
   },
@@ -119,38 +132,38 @@ export const searchContent: Record<
       "Add rent, deposits, fees and moving costs to estimate your apartment move-in cash. Check monthly affordability with utilities, debt and take-home pay.",
     intro: "See the cash you need before you get the keys, and how much rent fits your income.",
     steps: [
-      "Enter annual, monthly, or hourly gross income and the apartment’s monthly rent. Adjust utilities, renters insurance, and other housing expenses.",
-      "Add monthly take-home pay, debts, essentials, and savings to see the cash left for rent after your own commitments.",
-      "Itemize move-in deposits, fees, moving costs, and credits. Choose full-month, prorated, or custom rent due, then review recurring costs separately from upfront cash.",
+      "Enter your pay before tax and the monthly rent, plus the utilities, insurance and parking you’d pay yourself.",
+      "Add your take-home pay, debts, other bills and savings to see what’s left each month.",
+      "List what you owe before you get the keys: deposits, fees, moving costs and the first rent, full or prorated. Take off any credits that apply before you move in.",
     ],
     faq: [
       {
         q: "How much rent can you afford making $70,000 a year?",
-        a: `With $70,000 in annual gross income, 30% is ${money(rent70k.benchmark)} a month for total housing. With this page's example ${money(rentDefault.utilities)} of utilities and ${money(rentDefault.insurance)} of renters insurance, ${money(rent70k.rentBenchmark)} is left for rent. On $100,000 the same inputs leave ${money(rent100k.rentBenchmark)}. This does not account for your take-home pay, debts or savings; enter those to check cash flow.`,
+        a: `About ${money(rent70k.rentBenchmark)} a month, if rent, utilities and renters insurance together stay at 30% of your pay before tax. 30% of $70,000 is ${money(rent70k.benchmark)} a month, and this page’s example ${money(rentDefault.utilities)} of utilities and ${money(rentDefault.insurance)} of renters insurance come out of that. On $100,000 a year it’s ${money(rent100k.rentBenchmark)}. Taxes and debts can make that too much for you; enter them to check.`,
       },
       {
         q: "What salary do I need to afford $1,500 rent?",
-        a: `At a 30% total-housing benchmark and this page's example ${money(exampleHousing)} a month of utilities and renters insurance, $1,500 of rent needs ${money(salaryFor1500Rent)} a year in gross income: ($1,500 + ${money(exampleHousing)}) × 12 ÷ 30%. Lower utilities, or a higher percentage, lower that figure. It is a budgeting comparison, not a landlord's income requirement.`,
+        a: `${money(salaryFor1500Rent)} a year before tax, if rent, utilities and renters insurance together stay at 30% of your pay: ($1,500 + ${money(exampleHousing)}) × 12 ÷ 30%. With lower utilities you’d need less. This is a budget comparison, not a landlord’s income rule.`,
       },
       {
         q: "Can I afford $1,000 rent making $20 an hour?",
-        a: `It depends on your hours and paid weeks as much as on the wage. At 40 hours a week and 52 paid weeks, $20 an hour is ${money(hourly52.gross, 2)} a month before tax; 30% of that is ${money(hourly52.benchmark)} for total housing, which leaves ${money(hourly52.rentBenchmark)} for rent after this page's example ${money(exampleHousing)} of utilities and insurance. At 48 paid weeks it leaves ${money(hourly48.rentBenchmark)}. ${hourly52.rentBenchmark < 1000 && hourly48.rentBenchmark < 1000 ? "On both schedules $1,000 is above that benchmark" : "Compare $1,000 with both figures"}; whether it still fits depends on your take-home pay and commitments, which the calculator checks separately.`,
+        a: `${hourly52.rentBenchmark < 1000 && hourly48.rentBenchmark < 1000 ? "Not within 30% of your pay, even at full-time hours." : "It depends on your hours and paid weeks."} At 40 hours a week for 52 paid weeks, you earn ${money(hourly52.gross, 2)} a month before tax. 30% of that is ${money(hourly52.benchmark)}, which leaves ${money(hourly52.rentBenchmark)} for rent after this page’s example ${money(exampleHousing)} of utilities and insurance. With 48 paid weeks it leaves ${money(hourly48.rentBenchmark)}. It can still work if your take-home pay covers your other bills, which the calculator checks separately.`,
       },
       {
         q: "What is the 30% rent rule?",
-        a: "In this calculator, 30% is a benchmark for total housing costs, meaning rent plus utilities, renters insurance and other housing costs, measured against gross income; you can change the percentage. HUD describes housing cost burdens of 30 to 50 percent of income as moderate and above 50 percent as severe (HUD USER, Worst Case Housing Needs, checked September 23, 2026). The benchmark is not a legal limit or a landlord's approval rule.",
+        a: "It says to keep housing costs at or under 30% of your pay before tax. Here that means rent plus utilities, renters insurance and other housing costs, and you can change the percentage. HUD calls housing costs of 30 to 50 percent of income a moderate burden and more than 50 percent a severe one (HUD USER, checked September 23, 2026). It isn’t a law or a landlord’s approval rule.",
       },
       {
         q: "How much money do I need to move into an apartment?",
-        a: "Add the rent actually due before move-in, security and other deposits, application and administration fees, moving and utility setup costs, and any last month’s rent. Subtract only applicable credits. Charges vary; use the lease and written fee schedule rather than assuming every landlord collects the same amounts.",
+        a: `In the example above, a ${money(moveInExample.rent)} apartment takes ${money(moveInCash)} before you get the keys: ${money(moveInExample.customRent)} of prorated rent, two deposits, last month’s rent, fees, utility setup and moving. Add up what your own lease asks for before move-in, then take off any credits. Charges differ by landlord and state, so use the lease and the written fee list.`,
       },
       {
         q: "Does this calculator use the 3-times-rent income rule?",
-        a: "No. Its adjustable percentage compares total housing costs with gross income, and its optional cash-flow result uses your actual take-home pay. A landlord’s income requirement is a separate screening policy. This tool does not predict rental approval.",
+        a: "No. It compares your housing costs with your pay before tax, and separately checks what’s left of your take-home pay. Asking for three times the rent is a landlord’s own screening policy, and this calculator doesn’t predict approval.",
       },
       {
         q: "Can I calculate prorated rent for a mid-month move?",
-        a: "Yes. In the move-in inputs, choose calendar-day or 30-day proration and enter your move-in date. Both include the move-in day. If the lease specifies another amount or method, choose the custom rent-due option.",
+        a: "Yes. Under “Rent due at move-in”, choose calendar-day or 30-day proration and enter your move-in date. Both count the move-in day. If your lease gives its own amount, choose “Enter a custom amount”.",
       },
     ],
   },
@@ -162,26 +175,26 @@ export const searchContent: Record<
     intro:
       "See what an appliance costs to run each month and year, at your own rate or your state’s average.",
     steps: [
-      "Enter your electricity price in cents per kWh, or select a state benchmark and check its reference period.",
-      "For constant power draw, enter watts and operating time. For a cycling appliance such as a refrigerator, use annual EnergyGuide kWh when available.",
-      "Add the appliances you want to compare and adjust quantities. Review monthly and annual costs, then try an alternative annual energy-use figure.",
+      "Choose your state’s average price, or type the price per kWh from your bill.",
+      "For a heater or a light, enter watts and hours. For a refrigerator, or anything else that switches itself on and off, use the yearly kWh on its EnergyGuide label.",
+      "Add more appliances to compare them. To see what a more efficient model would save, enter its yearly kWh as the alternative.",
     ],
     faq: [
       {
         q: "How much does a 1,500-watt space heater cost to run?",
-        a: `At the EIA U.S. residential average of ${openingRate} cents per kWh for ${eiaPeriodLabel}, a heater drawing 1,500 watts continuously costs ${money(heaterHour.monthlyCost, 4)} per operating hour: 1.5 kWh × $${(openingRate / 100).toFixed(4)}. Five hours a day for 30 days uses ${number(heaterMonth.monthlyKwh)} kWh and costs ${money(heaterMonth.monthlyCost, 2)} a month. Your own rate, thermostat cycling and schedule change the answer.`,
-      },
-      {
-        q: "Does this work as a space heater cost calculator or a dryer energy cost calculator?",
-        a: "Yes, for both, with different inputs. A space heater draws close to its nameplate wattage while the element is on, so enter its watts and the hours it actually runs rather than the hours it is switched on. A clothes dryer’s use changes with every load, and dryers carry no EnergyGuide label. Use the yearly kWh ENERGY STAR lists for a certified model, or your own measurements. A gas dryer still uses electricity for the motor and controls; this tool prices only the electricity you enter, never the gas.",
+        a: `About ${number(heaterHour.monthlyCost * 100, 0)} cents an hour at EIA’s U.S. average of ${openingRate}¢ per kWh for ${eiaPeriodLabel}: 1.5 kWh × $${(openingRate / 100).toFixed(4)} = ${money(heaterHour.monthlyCost, 4)}. Five hours a day for 30 days uses ${number(heaterMonth.monthlyKwh)} kWh and costs ${money(heaterMonth.monthlyCost, 2)}. Your own price, the thermostat and your hours change that.`,
       },
       {
         q: "How do you calculate electricity cost?",
-        a: `Multiply the energy in kWh by the price per kWh in dollars. For a device rated in watts: watts ÷ 1,000 × hours used = kWh. A rate of ${openingRate} cents means $${(openingRate / 100).toFixed(4)} per kWh; enter ${openingRate} in the cents field. This tool accepts annual kWh directly or calculates kWh from watts and operating time.`,
+        a: `Multiply the kWh used by your price per kWh. For a device rated in watts, kWh = watts ÷ 1,000 × hours. A 100-watt device left on for 10 hours uses 1 kWh, which costs about ${number(openingRate, 0)} cents at the U.S. average of ${openingRate}¢.`,
+      },
+      {
+        q: "Does this work as a space heater cost calculator or a dryer energy cost calculator?",
+        a: "Yes, for both. For a heater, enter its watts and the hours the element is actually on, which are fewer than the hours it’s switched on if it has a thermostat. For an electric dryer, use the yearly kWh ENERGY STAR lists for a certified model or your own meter reading, because dryers carry no EnergyGuide label. For a gas dryer, this prices only the electricity, not the gas.",
       },
       {
         q: "Are the state electricity rates my exact utility price?",
-        a: "No. They are dated EIA residential averages, not a utility quote. Your service area, plan, time-of-use periods, and charges can differ. Use your own variable bill rate for a more relevant appliance estimate; this model excludes fixed monthly charges.",
+        a: "No. They’re EIA’s average prices for homes in each state, for the month shown, with fixed charges spread over every kWh sold. The price per kWh on your own bill, without the fixed monthly charge, gives a better answer for one appliance.",
       },
     ],
   },
@@ -193,26 +206,26 @@ export const searchContent: Record<
     intro:
       "Add up gas, parking, tolls and wear for the days you go to the office. Travel time is shown separately.",
     steps: [
-      "Enter one-way miles and minutes, office days per week, working weeks, MPG, and your gas price per gallon.",
-      "Add daily parking and round-trip tolls, a wear allowance per mile, and any annual employer reimbursement. Assign a time value only if useful to you.",
-      "Compare office-day schedules. Open the transit or job-offer options for another comparison, or save a second scenario for a different route.",
+      "Enter the miles one way, your office days each week, your car’s MPG and the gas price. Add parking and tolls for each day.",
+      "Under “Weeks, time and wear”, add your travel minutes, wear per mile and anything your employer pays back.",
+      "Compare one to five days a week in the table. Open the last section to compare a transit pass or a job offer.",
     ],
     faq: [
       {
         q: "How do I calculate my monthly commute cost?",
-        a: `Work out a year, then divide by 12. With this page's example of ${commuteDefault.distance} one-way miles, ${commuteDefault.days} office days a week and ${commuteDefault.weeks} working weeks, you drive ${number(commuteExample.miles)} miles a year. At ${commuteDefault.mpg} MPG and ${money(commuteDefault.gas, 2)} a gallon, fuel is ${money(commuteExample.fuel, 2)}. Add ${money(commuteDefault.parking)} parking and ${money(commuteDefault.tolls)} tolls each office day and a ${money(commuteDefault.wear, 2)}-per-mile wear allowance, and the year costs ${money(commuteExample.direct, 2)}, or ${money(commuteExample.monthly, 2)} a month.`,
+        a: `Add up a year of gas, parking, tolls and wear, then divide by 12. In this page’s example that’s ${money(commuteExample.monthly, 2)} a month. Driving ${commuteDefault.distance} miles each way, ${commuteDefault.days} days a week for ${commuteDefault.weeks} weeks is ${number(commuteExample.miles)} miles a year. At ${commuteDefault.mpg} MPG and ${money(commuteDefault.gas, 2)} a gallon, gas is ${money(commuteExample.fuel, 2)}. With ${money(commuteDefault.parking)} of parking and ${money(commuteDefault.tolls)} of tolls a day, and ${money(commuteDefault.wear, 2)} a mile for wear, the year costs ${money(commuteExample.direct, 2)}.`,
       },
       {
         q: "How much does a hybrid work schedule save on commuting?",
-        a: "Savings depend on your route and the office days avoided. Compare the same miles, parking, tolls, working weeks, and reimbursement under each schedule. The example below the calculator shows the annual cost and time difference between three and five office days.",
+        a: `In this page’s example, going in ${commuteDefault.days} days a week instead of five saves ${money(commuteExample.cashSaved)} a year and ${number(commuteExample.hoursSaved, 0)} hours of travel. The saving grows with distance, parking and tolls. Enter your route to see one to five days side by side.`,
       },
       {
         q: "Can I estimate the cost of a return-to-office requirement?",
-        a: "Yes. Enter your current office days and compare the one-to-five-day schedule table. For a job offer, add the annual take-home pay increase and proposed office days. That comparison changes the schedule on the same route; save another scenario if the workplace location also changes.",
+        a: "Yes. Enter your route, and the schedule table shows what one to five office days a week would cost. For a job offer, open the comparison section and add the raise in take-home pay and the new office days. If the workplace moves too, save a second scenario with the new distance.",
       },
       {
         q: "Should commute distance be one way or round trip?",
-        a: "Enter one-way miles and one-way travel minutes. The calculator doubles both for each office day. Parking and toll entries should cover the full day’s commute; those amounts are not doubled.",
+        a: "One way. The calculator doubles the miles and the minutes for each office day. Enter parking and tolls for the whole day; they aren’t doubled.",
       },
     ],
   },
@@ -235,19 +248,19 @@ export const searchContent: Record<
       },
       {
         q: "How much will gas cost for a 1,000-mile trip?",
-        a: `At ${usPrice}: ${trip1000.map(({ mpg, r }) => `${money(r.fuel, 2)} in a car that gets ${mpg} MPG (${number(r.gallons, 1)} gallons)`).join("; ")}. Your MPG and the prices along your route change the answer.`,
+        a: `${money(trip1000[1].r.fuel, 2)} in a car that gets 30 MPG, at ${usPrice}. At 25 MPG it’s ${money(trip1000[0].r.fuel, 2)}, and at 35 MPG it’s ${money(trip1000[2].r.fuel, 2)}. Your MPG and the prices along your route change the answer.`,
       },
       {
         q: "How far will $20 of gas get me?",
-        a: `At ${usPrice}, $20 buys ${number(20 / usGas.value, 2)} gallons. That’s about ${number(tripAt(100, 25).milesPer20, 0)} miles at 25 MPG, ${number(tripAt(100, 30).milesPer20, 0)} miles at 30 MPG and ${number(tripAt(100, 40).milesPer20, 0)} miles at 40 MPG. The calculator shows it for your car and price.`,
+        a: `About ${number(tripAt(100, 30).milesPer20, 0)} miles in a car that gets 30 MPG. At ${usPrice}, $20 buys ${number(20 / usGas.value, 2)} gallons. That’s about ${number(tripAt(100, 25).milesPer20, 0)} miles at 25 MPG and ${number(tripAt(100, 40).milesPer20, 0)} miles at 40 MPG.`,
       },
       {
         q: "How much gas money should I give for a 2-hour drive?",
-        a: `Turn the time into miles first; your map app shows both. For example, if a 2-hour drive covers 120 miles (an average of 60 mph, used here only as an example), a car that gets 30 MPG burns 4 gallons. At ${usPrice}, that’s ${money(twoHours.fuel, 2)}, or ${money(twoHours.perPerson, 2)} each if you and the driver split it. If only you pay, it’s the full ${money(twoHours.fuel, 2)}.`,
+        a: `About ${money(twoHours.perPerson, 2)} if you and the driver split it, or ${money(twoHours.fuel, 2)} if you pay for all the gas. That’s for 120 miles, or two hours at an average of 60 mph, in a car that gets 30 MPG. It burns 4 gallons, priced at ${usPrice}. Your map app shows the real miles.`,
       },
       {
         q: "Should I enter one-way or round-trip miles?",
-        a: "Enter the one-way miles and choose Round trip; the calculator doubles them. For a trip with several stops, add up all the legs and choose One way.",
+        a: "One way. Choose Round trip and the calculator doubles them. For a trip with several stops, add up all the legs and choose One way.",
       },
     ],
   },

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import metadataOverrides from "../data/seo-overrides.json";
 import { resolveSiteConfig, canonicalUrl } from "./site-config.mjs";
+import { author } from "./author";
 export const { siteOrigin, productionIndexing } = resolveSiteConfig(
   process.env.NEXT_PUBLIC_SITE_URL,
   process.env.NEXT_PUBLIC_ALLOW_INDEXING,
@@ -9,6 +10,19 @@ export const { siteOrigin, productionIndexing } = resolveSiteConfig(
 /** Stable ids that tie the person and the site together across every page's structured data. */
 export const personId = `${siteOrigin}/about#person`;
 export const organizationId = `${siteOrigin}/#organization`;
+/** The site and its author, as every page's structured data names them. */
+export const publisherRef = {
+  "@type": "Organization",
+  "@id": organizationId,
+  name: "RealCostTools",
+  url: siteOrigin,
+};
+export const authorRef = {
+  "@type": "Person",
+  "@id": personId,
+  name: author.name,
+  url: siteOrigin + author.path,
+};
 
 type ShareImage = { src: string; width: number; height: number; alt: string };
 // Shown when a page is shared and it has no picture of its own.

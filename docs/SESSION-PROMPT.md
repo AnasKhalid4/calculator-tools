@@ -1,7 +1,8 @@
 > **28 December 2026:** the schedule in this prompt (one tool and up to four guides a week) is over.
 > `docs/ROADMAP.md` replaces it: nothing new goes live until indexed pages have risen four weeks in a
 > row, then one page a week at most. Where this file and `docs/PROJECT_MEMORY.md` disagree, the memory
-> file wins. The rules on truth, sources and testing below still hold.
+> file wins. The rules on truth, sources and testing below still hold. Start with "Do this first" in
+> `docs/HANDOVER.md`.
 
 ## 1. The project and your job
 

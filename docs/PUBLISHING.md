@@ -20,7 +20,9 @@ git commit -am "Refresh EIA prices"
 git push
 ```
 
-Vercel puts it live within a few minutes. Every calculator and guide picks up the new prices. If a test
+Set today's date for the changed pages in `data/public-pages.json` in the same commit: the sitemap shows
+it, and GitHub then tells Bing which pages changed (`.github/workflows/indexnow.yml`). Vercel puts it live
+within a few minutes. Every calculator and guide picks up the new prices. If a test
 named "wording" fails, a sentence is no longer true at the new price: change that sentence first. If a
 script stops with a message, nothing was changed; ask for a session.
 

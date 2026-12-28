@@ -37,7 +37,7 @@ export default async function EditorialPage({ params }: { params: Promise<{ page
       </nav>
       <header className="page-heading">
         <p className="eyebrow">INDEPENDENCE & TRANSPARENCY</p>
-        <h1>{page === "sources" ? "The sources behind the numbers." : item.title}</h1>
+        <h1>{page === "sources" ? "Sources behind the calculators and guides" : item.title}</h1>
         <p>
           {page === "sources"
             ? "What each calculator and guide relies on, and when it was last checked."

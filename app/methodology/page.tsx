@@ -2,7 +2,7 @@ import Link from "next/link";
 import { toolGroups, toolsInGroup } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
-  "Calculation methodology",
+  "How the Calculators Work: Formulas and Assumptions",
   "Inspect the formulas, assumptions, source quality rubric, and limitations of every RealCostTools calculator.",
   "/methodology",
 );
@@ -11,7 +11,7 @@ export default function Methodology() {
     <main id="main" tabIndex={-1} className="shell editorial-page">
       <header className="page-heading">
         <p className="eyebrow">NUMBERS YOU CAN INSPECT</p>
-        <h1>Every result has a reason.</h1>
+        <h1>How the calculators work</h1>
         <p>Understand the model, change the assumptions, and see what happens to your decision.</p>
       </header>
       <div className="editorial-layout">

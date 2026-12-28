@@ -2,6 +2,38 @@
 
 Written 28 December 2026 (U.S. date). The October handover is in `docs/archive/handover-2026-10-04.md`.
 
+## Do this first: 12 pages to submit to Google (from 29 December 2026)
+
+Anas asked for this on 28 December. Search Console accepted 11 pages that day and then hit its daily
+limit. **If any box below is empty, ask him: "Twelve pages still have to be submitted to Google. Shall I
+do it now?" When he says yes, do it.**
+
+1. Open Google Search Console in his Chrome, property `realcosttools.online` (`sc-domain:realcosttools.online`).
+2. Paste one address from the list into the box at the top ("Inspect any URL") and press Enter.
+3. Wait for the result, click **Request indexing**, and wait until it says the request was added.
+4. Go on in this order. Stop when Google says the quota is exceeded, and finish the next day.
+5. Change nothing else in Search Console. Tick the boxes here, commit, and tell him which were accepted.
+
+If you can't use his Chrome, give him these steps and the list; it takes him about 15 minutes.
+
+- [ ] https://realcosttools.online/tools/appliance-electricity-cost
+- [ ] https://realcosttools.online/tools/trip-gas-cost
+- [ ] https://realcosttools.online/tools/salary-to-hourly
+- [ ] https://realcosttools.online/tools/rent-affordability-move-in
+- [ ] https://realcosttools.online/tools/car-repair-vs-replace
+- [ ] https://realcosttools.online/tools/commute-cost
+- [ ] https://realcosttools.online/guides/apartment-move-in-costs
+- [ ] https://realcosttools.online/guides/rent-affordability-hourly-wage
+- [ ] https://realcosttools.online/guides/nyc-rent-affordability-40x
+- [ ] https://realcosttools.online/guides/how-much-gas-money-to-give
+- [ ] https://realcosttools.online/guides/seattle-apartment-move-in-costs
+- [ ] https://realcosttools.online/guides/boston-apartment-move-in-costs
+
+Already accepted on 28 December, so don't send them again: the guides on state electricity, pay, drive or
+fly, longer commute, commuter benefits, space heaters, car repair, dryers and appliances; the About page;
+the homepage. Asking twice for the same page doesn't help. The sitemap is healthy (last read 21 December,
+no errors). A Claude reminder for the same job is set for 29 December, 18:45 Pakistan time.
+
 ## Where things stand
 
 Google dropped most pages in late October 2026: its report showed 9 of 53 known addresses indexed on
@@ -19,15 +51,9 @@ on 28 December 2026 (`ba02cb6`), and the live site was checked: 40 pages, all re
 - **Calculators on phones:** 5 to 9 main inputs first, the result right after them, everything else below.
 - **Pages survive a failed script** (`lib/page-guard.ts`): before, one blocked file could blank a page.
 
-## Indexing requests
-
-Requested on 28 December 2026 (Google allows about 11 a day): the guides on state electricity, pay,
-drive or fly, longer commute, commuter benefits, space heaters, car repair, dryers and appliances; the
-About page; the homepage.
-
-Still to request, in this order: the electricity, trip, salary, rent, car and commute calculators, then
-the guides on move-in costs, hourly-wage rent, New York, gas money, Seattle and Boston. Asking twice for
-the same page doesn't help. The sitemap is healthy (last read 21 December, no errors).
+A second release the same day made the pages easier for people and AI assistants to quote
+(`docs/AI-SEARCH.md`): calculator pages show examples and answers first, every answer is open on the page,
+vague headings and titles are gone, and Bing is told about changed pages automatically.
 
 ## Next
 
@@ -38,14 +64,17 @@ in a row.** Until then:
 2. Around 8 January, update the airline fares in the drive-or-fly guide.
 3. When the IRS announces the 2027 mileage rate, update the gas money guide and `lib/sources.ts`.
 4. On 25 January, run the monthly price refresh (`docs/PUBLISHING.md`).
-5. In the background, build the mileage and EV charging calculators on a branch.
-6. Week 4 of the recovery plan: his photo and words, links from his own profiles, the outreach list.
+5. On the first Monday of each month, run the AI check in `docs/AI-SEARCH.md` with him.
+6. In the background, build the mileage and EV charging calculators on a branch.
+7. Week 4 of the recovery plan: his photo and words, links from his own profiles, the outreach list.
 
 ## Waiting for the owner
 
 - A plain, natural photo and two or three sentences about why he built the site. The portrait on his
   portfolio is heavily stylized, so it wasn't used.
 - Links to the site from his portfolio, GitHub profile and LinkedIn.
+- Bing Webmaster Tools: he signs in and imports the site from Search Console (steps in
+  `docs/AI-SEARCH.md`). It shows which pages Copilot quotes.
 
 ## Not re-checked on 28 December (older check dates kept on the pages)
 

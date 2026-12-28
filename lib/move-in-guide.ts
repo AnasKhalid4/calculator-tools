@@ -18,8 +18,9 @@ export const moveInGuide: Guide = {
   heading: "How much money do you need to move into an apartment?",
   description:
     "What you pay before you get the keys, what you get back, and what the law lets a landlord collect in New York City, Boston and Seattle.",
-  intro: `Start with the rent. In New York City, the law stops most landlords at two months’ rent before you move in: the first month and a one-month deposit. In Boston and Seattle, a landlord can ask for about three. Then add movers, utility setup and anything you’ll pay twice while you still have the old place.`,
+  intro: `It depends on the rent and on the law where you live. On ${usd0(cityRent)} rent, the most a landlord can collect before you move in is ${usd0(nycMost)} for most New York City apartments, ${usd0(seattleMost)} in Seattle, and ${usd0(bostonMost)} plus the cost of a new lock in Boston. Movers, utility setup and any rent you still owe on the old place come on top.`,
   quickAnswer: [
+    "That’s two months’ rent in New York City and three in Seattle and Boston. Look up your own state’s rules before you sign.",
     "Ask for one written list with every charge, its due date and whether you get it back.",
     "A deposit isn’t spent, but it’s cash you can’t use until you move out.",
     "Don’t count on your old deposit to pay for the new place. It may not come back in time.",

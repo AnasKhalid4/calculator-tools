@@ -2,6 +2,18 @@
 
 Public-facing changes, newest first. Dates are U.S. (America/New_York) calendar dates.
 
+## Clear answers — 28 December 2026
+
+- **Calculator pages:** cost examples and common questions now come first, and every answer is open on the
+  page instead of behind a click. Each answer starts with the answer. Instructions, formulas and sources
+  follow.
+- **Plain headings and titles** on the homepage, methodology, contact, corrections, privacy, disclaimer and
+  accessibility pages.
+- **Move-in guide:** opens with the amounts a landlord may collect on $2,500 rent in three cities.
+- **For search engines:** the question lists, calculators and the state electricity table are described in
+  structured data. Bing is told about changed pages after each release.
+- Internal: `tests/clarity.test.ts`, stricter page crawl, `docs/AI-SEARCH.md`.
+
 ## Recovery release — 28 December 2026
 
 - **25 guides are now 15.** Ten short or overlapping guides were merged into stronger ones; their old

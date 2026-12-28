@@ -6,7 +6,7 @@ import { GuideImage } from "@/components/guide-image";
 import { ElectricityRateComparison } from "@/components/electricity-rate-comparison";
 import { tools, longDate } from "@/lib/catalog";
 import { guideExample } from "@/lib/guide-examples";
-import { pageMetadata, JsonLd, siteOrigin, personId, organizationId } from "@/lib/seo";
+import { pageMetadata, JsonLd, siteOrigin, authorRef, publisherRef } from "@/lib/seo";
 
 export function generateStaticParams() {
   return guides.map(({ slug }) => ({ slug }));
@@ -258,13 +258,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           image: [siteOrigin + guide.image.src],
           datePublished: `${guide.published}T00:00:00Z`,
           dateModified: `${modified}T00:00:00Z`,
-          author: {
-            "@type": "Person",
-            "@id": personId,
-            name: author.name,
-            url: siteOrigin + author.path,
-          },
-          publisher: { "@type": "Organization", "@id": organizationId, name: "RealCostTools" },
+          author: authorRef,
+          publisher: publisherRef,
           mainEntityOfPage: url,
           url,
           inLanguage: "en-US",
@@ -272,6 +267,33 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           citation: guide.sources.map((s) => s.url),
         }}
       />
+      {guide.dataset && (
+        <JsonLd
+          value={{
+            "@context": "https://schema.org",
+            "@type": "Dataset",
+            name: guide.dataset.name,
+            description: guide.dataset.description,
+            url,
+            license: `${url}#${guide.dataset.termsId}`,
+            isAccessibleForFree: true,
+            inLanguage: "en-US",
+            temporalCoverage: guide.dataset.period,
+            spatialCoverage: "United States",
+            variableMeasured: guide.dataset.columns,
+            isBasedOn: guide.dataset.basedOn,
+            dateModified: modified,
+            creator: publisherRef,
+            distribution: [
+              {
+                "@type": "DataDownload",
+                encodingFormat: "text/csv",
+                contentUrl: siteOrigin + guide.dataset.csv,
+              },
+            ],
+          }}
+        />
+      )}
       <JsonLd
         value={{
           "@context": "https://schema.org",

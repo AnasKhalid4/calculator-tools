@@ -996,8 +996,7 @@ h3 {
   border-bottom: 1px solid var(--border);
 }
 .form-details > summary,
-.result-details > summary,
-.faq summary {
+.result-details > summary {
   cursor: pointer;
   min-height: 60px;
   font-size: 14px;
@@ -1010,16 +1009,14 @@ h3 {
   padding: 18px 0;
 }
 .form-details > summary:after,
-.result-details > summary:after,
-.faq summary:after {
+.result-details > summary:after {
   content: "+";
   font-family: monospace;
   font-size: 20px;
   font-weight: 400;
 }
 .form-details[open] > summary:after,
-.result-details[open] > summary:after,
-.faq details[open] summary:after {
+.result-details[open] > summary:after {
   content: "−";
 }
 .form-details[open] {
@@ -1435,7 +1432,12 @@ h3 {
   color: #4c5e51;
 }
 .tool-reading article ul {
+  list-style: disc;
   padding-left: 20px;
+}
+.tool-reading article ul.source-links {
+  list-style: none;
+  padding-left: 0;
 }
 .worked-example {
   border-left: 3px solid var(--primary);
@@ -1495,15 +1497,23 @@ h3 {
 .related-tool .text-link {
   font-size: 13px;
 }
-.faq details {
-  border-top: 1px solid var(--border);
-}
-.faq details:last-child {
+.faq {
+  margin-bottom: 44px;
   border-bottom: 1px solid var(--border);
 }
-.faq p {
-  padding: 0 0 22px;
+.faq-item {
+  border-top: 1px solid var(--border);
+  padding: 20px 0 22px;
+}
+.faq-item h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+.faq-item p {
+  margin: 0;
   font-size: 15px;
+  line-height: 1.8;
   color: #4c5e51;
 }
 .review-date {
@@ -2356,11 +2366,15 @@ select.choice-trigger {
 }
 #calculator,
 #examples,
+#repair-cost,
+#questions,
+#how-to,
 #formulas,
-#questions {
+#sources {
   scroll-margin-top: 24px;
 }
 .calculator-steps {
+  list-style: decimal;
   padding-left: 24px;
   margin-bottom: 36px;
 }

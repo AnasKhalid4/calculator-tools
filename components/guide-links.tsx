@@ -11,9 +11,10 @@ export function GuideLinks() {
       <div className="section-head">
         <div>
           <p className="eyebrow">DECISION GUIDES</p>
-          <h2 id="decision-guides-heading">Work through the decision</h2>
+          <h2 id="decision-guides-heading">Guides that answer one question each</h2>
           <p className="section-head-text">
-            Check what belongs in the calculation before you use your own numbers.
+            The answer first, then tables you can look yourself up in and links to the official
+            figures.
           </p>
         </div>
         <Link className="text-link" href="/guides">

@@ -16,6 +16,7 @@
     "update:electricity": "node scripts/update-eia-electricity.mjs",
     "update:gas": "node scripts/update-eia-gasoline.mjs",
     "check:sources": "node scripts/check-source-freshness.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "check:seo": "node --env-file-if-exists=.env.local scripts/check-seo-launch.mjs",
     "test:seo-automation": "node --test tests/seo-automation.test.mjs",
     "test:publish": "node --test tests/publish-week.e2e.mjs",

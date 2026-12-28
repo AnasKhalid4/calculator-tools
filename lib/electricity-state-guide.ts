@@ -3,6 +3,7 @@ import {
   byRate,
   cents,
   costOf,
+  energyMonth,
   energyPeriod,
   number,
   percentChange,
@@ -240,6 +241,22 @@ export const electricityStateGuide: Guide = {
         "Energy, fixed and demand charges, and separate supply and delivery bills. Checked September 13, 2026.",
     },
   ],
+  dataset: {
+    name: `Electricity price and appliance running costs by U.S. state, ${energyPeriod.current}`,
+    description: `Average price homes paid per kWh in every state, D.C. and the United States in ${energyPeriod.current}, the change since ${energyPeriod.previous}, and what a space heater, a clothes dryer and a refrigerator cost to run for a month at that price. Prices are EIA’s (Electric Power Monthly, Table 5.6.A, preliminary); the running costs are worked out from them.`,
+    period: energyMonth,
+    columns: [
+      "Residential electricity price, cents per kWh",
+      "Residential electricity price a year earlier, cents per kWh",
+      "Change in price over a year, percent",
+      `Space heater, dollars a month (${heaterKwhMonth} kWh)`,
+      `Clothes dryer, dollars a month (${recs.dryer} kWh a year)`,
+      `Refrigerator, dollars a month (${recs.mainFridge} kWh a year)`,
+    ],
+    csv: stateCsvPath,
+    basedOn: "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+    termsId: "use-this-data",
+  },
 };
 
 /** The state table as a file people can download, with plain numbers instead of formatted ones. */

@@ -10,6 +10,7 @@ import { calculateTrip } from "@/lib/calculations/trip";
 import { tripToolDefault, usGas, gasWeek, perGallon } from "@/lib/trip-tool";
 import { calculatePay } from "@/lib/calculations/salary";
 import { payToolDefault } from "@/lib/salary-tool";
+import { moveInCash, moveInExample } from "@/lib/search-content";
 
 // Salary ↔ hourly examples: wages and salaries chosen as round examples, not averages.
 export const payExampleWages = [15, 20, 25, 30];
@@ -142,19 +143,20 @@ export function CostExamples({ id }: { id: ToolId }) {
       <section className="cost-examples">
         <h3>Repair or replace a car: what changes with a higher repair bill?</h3>
         <p>
-          These three-year examples change only the repair quote. They assume a $5,000 current-car
-          sale value, a $22,000 cash replacement, $1,800 in acquisition fees, and 12,000 miles per
-          year. All other starting inputs stay the same.
+          Only the repair quote changes here. The car would sell for {money(carDefault.sale)} today,
+          the replacement costs {money(carDefault.purchase)} in cash plus {money(carDefault.fees)}{" "}
+          in taxes and fees, and you drive {number(carDefault.miles)} miles a year for{" "}
+          {carDefault.years} years.
         </p>
         <ExampleTable
-          caption="Estimated net ownership cost over three years"
+          caption={`Cost of keeping or replacing the car over ${carDefault.years} years`}
           headers={["Repair quote", "Keep the car", "Replace the car"]}
           rows={rows}
         />
         <p>
-          Keeping the car costs less in these examples, even at the highest quote. This is a result
-          of these inputs, not a rule for every car. A shorter usable life, larger future repairs,
-          or different resale values can change the comparison.
+          Keeping the car costs less here, even at the highest quote. That comes from these numbers;
+          it isn’t a rule for every car. A shorter life, bigger repairs later or different resale
+          values can turn it around.
         </p>
       </section>
     );
@@ -164,40 +166,32 @@ export function CostExamples({ id }: { id: ToolId }) {
       const result = calculateRent({ ...rentDefault, income });
       return [money(income), money(result.rentBenchmark)];
     });
-    const move = calculateRent({
-      ...rentDefault,
-      proration: "custom",
-      customRent: 900,
-      lastMonth: 1800,
-      application: 50,
-      admin: 200,
-      petDeposit: 300,
-      utilitySetup: 150,
-      moving: 500,
-    });
     return (
       <section className="cost-examples">
         <h3>How much rent can you afford on your salary?</h3>
         <p>
-          These examples allocate 30% of gross income to total housing, then subtract $200 for
-          utilities and $25 for renters insurance each month. They are rent-only benchmarks before a
-          check against actual take-home cash flow.
+          These keep all housing costs at {rentDefault.benchmark}% of pay before tax, then take off{" "}
+          {money(rentDefault.utilities)} for utilities and {money(rentDefault.insurance)} for
+          renters insurance. What’s left is the rent. Check it against your take-home pay too.
         </p>
         <ExampleTable
-          caption="Income-based rent examples with $225 in other monthly housing costs"
-          headers={["Annual gross income", "Monthly rent benchmark"]}
+          caption={`Rent at ${rentDefault.benchmark}% of income, after ${money(rentDefault.utilities + rentDefault.insurance)} a month of other housing costs`}
+          headers={["Yearly pay before tax", "Rent a month"]}
           rows={rows}
         />
-        <h3>Apartment move-in cost example</h3>
+        <h3>What it takes to move into a {money(moveInExample.rent)} apartment</h3>
         <p>
-          For a $1,800 apartment, this example includes $900 of custom prorated rent, a $1,800
-          security deposit, $1,800 last month’s rent, a $50 application fee, a $200 administration
-          fee, a $300 pet deposit, $150 of utility setup, and $500 for moving.
+          Say you pay {money(moveInExample.customRent)} of prorated rent, a{" "}
+          {money(moveInExample.security)} security deposit, {money(moveInExample.lastMonth)} for the
+          last month, a {money(moveInExample.application)} application fee, a{" "}
+          {money(moveInExample.admin)} administration fee, a {money(moveInExample.petDeposit)} pet
+          deposit, {money(moveInExample.utilitySetup)} to set up utilities and{" "}
+          {money(moveInExample.moving)} for moving. That’s <strong>{money(moveInCash)}</strong>{" "}
+          before you get the keys.
         </p>
         <p>
-          The resulting cash needed before move-in is <strong>{money(move.moveIn)}</strong>.
-          Deposits affect upfront cash even when refundable. These illustrative charges are not a
-          statement about what a landlord may legally collect.
+          Deposits count because you need the cash up front, even if it comes back. The charges are
+          examples, not a statement of what a landlord may legally collect.
         </p>
       </section>
     );
@@ -214,22 +208,21 @@ export function CostExamples({ id }: { id: ToolId }) {
     });
     return (
       <section className="cost-examples">
-        <h3>Space heater and annual-kWh running cost examples</h3>
+        <h3>What a space heater and a 550 kWh appliance cost to run</h3>
         <p>
-          All examples use the EIA U.S. residential average of {defaults.electricity.rate}¢/kWh for{" "}
-          {eiaPeriodLabel} and one appliance. Heater examples assume constant draw for the stated
-          hours, 30 days per month, repeated for 12 months. The annual-label example uses 550 kWh
-          over a whole year and divides its annual cost by 12.
+          All three use EIA’s average price for U.S. homes, {defaults.electricity.rate}¢ per kWh in{" "}
+          {eiaPeriodLabel}. The heater runs at full power for the hours shown, 30 days a month, all
+          year. The last row is an appliance whose label says 550 kWh a year.
         </p>
         <ExampleTable
-          caption="Illustrative appliance energy costs; fixed bill charges excluded"
-          headers={["Usage example", "Per month", "Per year"]}
+          caption="Running cost at the U.S. average price"
+          headers={["Appliance", "Per month", "Per year"]}
           rows={rows}
         />
         <p>
-          The label example can represent a cycling appliance such as a refrigerator; 550 kWh is an
-          editable example, not a typical-use claim. Check the device’s own label. For a heater with
-          a thermostat, count the time it actually draws power.
+          The 550 kWh row could be a refrigerator, but it’s an example, not an average. Use the
+          number on your own label. For a heater with a thermostat, count only the hours it draws
+          power.
         </p>
       </section>
     );
@@ -240,23 +233,24 @@ export function CostExamples({ id }: { id: ToolId }) {
     <section className="cost-examples">
       <h3>What does returning from three to five office days cost?</h3>
       <p>
-        Assume 15 one-way miles, 35 one-way minutes, 48 working weeks, 30 MPG, $3.50 per gallon, $10
-        daily parking, $4 daily tolls, and a $0.10-per-mile wear allowance. No employer
-        reimbursement is included.
+        The route is {commuteDefault.distance} miles and {commuteDefault.minutes} minutes each way,{" "}
+        {commuteDefault.weeks} weeks a year. The car gets {commuteDefault.mpg} MPG at{" "}
+        {money(commuteDefault.gas, 2)} a gallon. Parking is {money(commuteDefault.parking)} and
+        tolls are {money(commuteDefault.tolls)} a day, and wear is counted at{" "}
+        {money(commuteDefault.wear, 2)} a mile. The employer pays nothing back.
       </p>
       <ExampleTable
-        caption="Same-route hybrid and return-to-office comparison"
-        headers={["Office days/week", "Annual direct cost", "Annual travel hours"]}
+        caption="The same route, three or five days a week"
+        headers={["Office days a week", "Cost a year", "Travel hours a year"]}
         rows={[
           ["3 days", money(hybrid.direct), number(hybrid.hours, 0)],
           ["5 days", money(full.direct), number(full.hours, 0)],
         ]}
       />
       <p>
-        The two extra office days add <strong>{money(hybrid.cashSaved)} per year</strong> in modeled
-        direct costs, including wear, and <strong>{number(hybrid.hoursSaved, 0)} hours</strong> of
-        travel. Assigned time value is separate from those dollars. The example does not count
-        childcare, meals, or home-office expenses.
+        The two extra office days add <strong>{money(hybrid.cashSaved)} a year</strong>, wear
+        included, and <strong>{number(hybrid.hoursSaved, 0)} hours</strong> of travel. Childcare,
+        meals and home-office costs aren’t counted.
       </p>
     </section>
   );

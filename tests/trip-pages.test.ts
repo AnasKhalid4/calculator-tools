@@ -26,13 +26,13 @@ describe("trip tool page and result", () => {
       `that’s ${cents((500 / 30) * price)}`,
     );
     expect(faq("How much will gas cost for a 1,000-mile trip?")).toContain(
-      `${cents((1000 / 25) * price)} in a car that gets 25 MPG (40 gallons)`,
+      `At 25 MPG it’s ${cents((1000 / 25) * price)}, and at 35 MPG it’s ${cents((1000 / 35) * price)}`,
     );
     expect(faq("How far will $20 of gas get me?")).toContain(
-      `, ${Math.round((20 / price) * 30)} miles at 30 MPG`,
+      `About ${Math.round((20 / price) * 30)} miles in a car that gets 30 MPG`,
     );
     expect(faq("How much gas money should I give for a 2-hour drive?")).toContain(
-      `that’s ${cents(4 * price)}, or ${cents(2 * price)} each`,
+      `About ${cents(2 * price)} if you and the driver split it, or ${cents(4 * price)} if you pay`,
     );
     expect(searchContent.trip.title.length).toBeLessThanOrEqual(60);
   });

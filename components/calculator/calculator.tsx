@@ -350,15 +350,15 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
       }
     ).modelContext;
     if (!context) return;
+    const catalogEntry = tools.find((t) => t.id === id)!;
     const lifecycle = new AbortController();
     try {
       Promise.resolve(
         context.registerTool(
           {
             name: `calculate_${id}`,
-            title: `Calculate ${tools.find((t) => t.id === id)!.title}`,
-            description:
-              "Validate complete calculator inputs and update the visible result. Calculations stay in this browser; no scenario is saved.",
+            title: `${catalogEntry.title} calculator`,
+            description: `${catalogEntry.question} ${catalogEntry.description} U.S. dollars, miles and gallons. Send every input; the result is returned and shown on the page. Nothing is saved or sent to a server.`,
             inputSchema: z.toJSONSchema(tool.schema, { unrepresentable: "any" }),
             annotations: { readOnlyHint: false },
             execute: (input: unknown) => {
@@ -400,7 +400,7 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
       <form className="calculator-grid" noValidate onSubmit={calculate}>
         <div className="calculator-form">
           <div className="form-topline">
-            <h2>{isExample && !dirty ? "Example numbers. Type your own." : "Your numbers"}</h2>
+            <h2>{isExample && !dirty ? "Example numbers: type your own" : "Your numbers"}</h2>
             <button
               className="plain-button"
               type="button"
@@ -518,8 +518,7 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
       </form>
       <section className="result-actions" aria-labelledby="save-heading">
         <div className="action-intro">
-          <p className="eyebrow">KEEP THE COMPARISON GOING</p>
-          <h2 id="save-heading">A second option changes the picture.</h2>
+          <h2 id="save-heading">Save this result, or compare two</h2>
           <p className="muted">
             Save your current estimate, adjust a few numbers, and compare. Scenarios stay on this
             device.

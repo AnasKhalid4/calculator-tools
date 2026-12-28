@@ -2,6 +2,8 @@
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { CostExamples } from "../components/cost-examples";
 import "@testing-library/jest-dom/vitest";
 import { searchContent, salaryFor1500Rent } from "../lib/search-content";
 import { calculateRent } from "../lib/calculations/rent";
@@ -28,46 +30,58 @@ const answer = (id: keyof typeof searchContent, q: string) =>
 
 describe("tool page answers to People-also-ask questions", () => {
   it("prices the rent questions with the rent engine and the page's example inputs", () => {
-    expect(answer("rent", "How much rent can you afford making $70,000 a year?")).toContain(
-      "30% is $1,750 a month for total housing",
-    );
-    expect(answer("rent", "How much rent can you afford making $70,000 a year?")).toContain(
-      "$1,525 is left for rent. On $100,000 the same inputs leave $2,275.",
-    );
+    // 70,000 ÷ 12 × 0.30 = 1,750, less 200 + 25 = 1,525; 100,000 ÷ 12 × 0.30 − 225 = 2,275.
+    const at70k = answer("rent", "How much rent can you afford making $70,000 a year?");
+    expect(at70k).toMatch(/^About \$1,525 a month, if rent, utilities and renters insurance/);
+    expect(at70k).toContain("30% of $70,000 is $1,750 a month");
+    expect(at70k).toContain("On $100,000 a year it’s $2,275.");
     // (1,500 + 200 + 25) × 12 ÷ 0.30, checked independently of the helper.
     expect(salaryFor1500Rent).toBe(69000);
     expect(
       calculateRent({ ...rentDefault, income: salaryFor1500Rent, rent: 1500 }).rentBenchmark,
     ).toBe(1500);
     expect(answer("rent", "What salary do I need to afford $1,500 rent?")).toContain(
-      "$1,500 of rent needs $69,000 a year in gross income",
+      "$69,000 a year before tax",
     );
     const hourly = answer("rent", "Can I afford $1,000 rent making $20 an hour?");
-    expect(hourly).toContain("$20 an hour is $3,466.67 a month before tax");
-    expect(hourly).toContain("$1,040 for total housing, which leaves $815 for rent");
-    expect(hourly).toContain("At 48 paid weeks it leaves $735.");
-    expect(hourly).toContain("On both schedules $1,000 is above that benchmark");
+    // 20 × 40 × 52 ÷ 12 = 3,466.67; × 0.30 = 1,040; − 225 = 815. At 48 weeks: 960 − 225 = 735.
+    expect(hourly).toMatch(/^Not within 30% of your pay, even at full-time hours\./);
+    expect(hourly).toContain("you earn $3,466.67 a month before tax");
+    expect(hourly).toContain("30% of that is $1,040, which leaves $815 for rent");
+    expect(hourly).toContain("With 48 paid weeks it leaves $735.");
+    // 900 + 1,800 + 300 + 1,800 + 50 + 200 + 150 + 500 = 5,700, as in the cost example above it.
+    const move = answer("rent", "How much money do I need to move into an apartment?");
+    expect(move).toContain("a $1,800 apartment takes $5,700 before you get the keys");
+    expect(renderToStaticMarkup(CostExamples({ id: "rent" }))).toContain("<strong>$5,700</strong>");
   });
 
   it("cites HUD's cost-burden bands without calling 30% a rule or a limit", () => {
     const text = answer("rent", "What is the 30% rent rule?");
-    expect(text).toContain("30 to 50 percent of income as moderate and above 50 percent as severe");
+    expect(text).toContain(
+      "30 to 50 percent of income a moderate burden and more than 50 percent a severe one",
+    );
     expect(text).toContain("checked September 23, 2026");
-    expect(text).toContain("not a legal limit or a landlord's approval rule");
+    expect(text).toContain("It isn’t a law or a landlord’s approval rule");
   });
 
   it("prices the monthly commute question with the commute engine", () => {
     const text = answer("commute", "How do I calculate my monthly commute cost?");
     // 15 × 2 × 3 × 48 = 4,320 mi; 4,320 ÷ 30 × 3.50 = 504; + 144 days × (10 + 4) + 432 wear = 2,952.
-    expect(text).toContain("you drive 4,320 miles a year");
-    expect(text).toContain("fuel is $504.00");
-    expect(text).toContain("the year costs $2,952.00, or $246.00 a month");
+    expect(text).toContain("is 4,320 miles a year");
+    expect(text).toContain("gas is $504.00");
+    expect(text).toContain("the year costs $2,952.00");
+    expect(text).toContain("In this page’s example that’s $246.00 a month");
+    // Five days: 2,952 ÷ 3 × 5 = 4,920. Two fewer days save 1,968 and 96 days × 70 min = 112 hours.
+    expect(answer("commute", "How much does a hybrid work schedule save on commuting?")).toContain(
+      "going in 3 days a week instead of five saves $1,968 a year and 112 hours of travel",
+    );
   });
 
   it("prices the fix-or-replace question with the car engine, to the cent", () => {
     const text = answer("car", "Is it cheaper to fix or replace a car?");
-    expect(text).toContain("keeping the car costs $13,640.00 and replacing it $17,237.50");
-    expect(text).toContain("so repairing costs $3,597.50 less");
+    expect(text).toContain("fixing is cheaper by $3,597.50 over 3 years");
+    expect(text).toContain("Keeping the car with a $3,000 repair costs $13,640.00");
+    expect(text).toContain("replacing it with a $22,000 car costs $17,237.50");
   });
 
   it("labels the rent result in plain words", () => {
@@ -169,9 +183,12 @@ describe("tool opening values", () => {
     const text = answer("electricity", "How much does a 1,500-watt space heater cost to run?");
     // 1.5 kWh an hour; 1.5 × 5 × 30 = 225 kWh a month, at EIA's U.S. average.
     const cents = snapshot.rates.find((r) => r.code === "US")!.value;
-    expect(text).toContain(`${cents} cents per kWh for ${eiaPeriodLabel}`);
-    expect(text).toContain(`$${((1.5 * cents) / 100).toFixed(4)} per operating hour`);
-    expect(text).toContain(`uses 225 kWh and costs $${((225 * cents) / 100).toFixed(2)} a month`);
+    expect(text).toContain(`${cents}¢ per kWh for ${eiaPeriodLabel}`);
+    expect(text).toContain(`About ${Math.round(1.5 * cents)} cents an hour`);
+    expect(text).toContain(
+      `1.5 kWh × $${(cents / 100).toFixed(4)} = $${((1.5 * cents) / 100).toFixed(4)}`,
+    );
+    expect(text).toContain(`uses 225 kWh and costs $${((225 * cents) / 100).toFixed(2)}.`);
     expect(answer("electricity", "How do you calculate electricity cost?")).not.toMatch(/^Yes/);
   });
 });

@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { RecentCalculations } from "@/components/local-data";
-import { JsonLd, siteOrigin, pageMetadata, organizationId, personId } from "@/lib/seo";
-import { author } from "@/lib/author";
+import { JsonLd, siteOrigin, pageMetadata, publisherRef, authorRef } from "@/lib/seo";
 import { ToolCards } from "@/components/tool-directory";
 import { TrustRow, Arrow } from "@/components/brand";
 import { GuideLinks } from "@/components/guide-links";
 export const metadata = pageMetadata(
-  "RealCostTools | Transparent Decision Calculators",
-  "Know the real cost before you decide. Compare apartment move-in cash, car repair or replacement, commuting and appliance costs with transparent U.S. calculators.",
+  "RealCostTools: Free U.S. Cost Calculators and Guides",
+  "Free calculators and guides for everyday U.S. costs: car repairs, road trips, rent and move-in cash, electricity, commuting and pay. The math and sources are shown.",
   "/",
 );
 export default function Home() {
@@ -18,14 +17,13 @@ export default function Home() {
           <div>
             <p className="eyebrow">FREE U.S. COST CALCULATORS</p>
             <h1>
-              Know the real cost
-              <br />
-              before you <em>decide.</em>
+              Know the real cost <br />
+              before you <em>decide</em>
             </h1>
             <p className="intro-copy">
-              Plan apartment move-in cash. Compare car, trip, commute and electricity costs. Convert
-              your pay.
-              <br className="desktop-break" /> Your numbers. U.S. dollars. A clearer next step.
+              Free calculators and guides for everyday U.S. costs: car repairs, road trips, rent and
+              move-in cash, electricity, commuting and pay. Each one shows its math and names its
+              sources.
             </p>
             <TrustRow />
           </div>
@@ -65,9 +63,8 @@ export default function Home() {
           <div>
             <p className="eyebrow">NOT A BLACK BOX</p>
             <h2>
-              Numbers you
-              <br />
-              can inspect.
+              Numbers you <br />
+              can inspect
             </h2>
             <Link className="text-link" href="/methodology">
               See how the math works <Arrow />
@@ -108,19 +105,11 @@ export default function Home() {
           name: "RealCostTools",
           url: siteOrigin,
           description:
-            "Free U.S. cost calculators for driving, housing and rent, home energy, and work.",
+            "Free calculators and guides for everyday U.S. costs: driving, housing and rent, home energy, and work.",
           inLanguage: "en-US",
           publisher: {
-            "@type": "Organization",
-            "@id": organizationId,
-            name: "RealCostTools",
-            url: siteOrigin,
-            founder: {
-              "@type": "Person",
-              "@id": personId,
-              name: author.name,
-              url: siteOrigin + author.path,
-            },
+            ...publisherRef,
+            founder: authorRef,
             logo: {
               "@type": "ImageObject",
               url: `${siteOrigin}/images/real-cost-tools-logo.webp`,

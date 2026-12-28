@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { tools, longDate } from "@/lib/catalog";
 import { toolContent } from "@/lib/content";
 import { toolSources } from "@/lib/sources";
-import { pageMetadata, siteOrigin, JsonLd } from "@/lib/seo";
+import { pageMetadata, siteOrigin, JsonLd, authorRef, publisherRef } from "@/lib/seo";
+import { modifiedOn } from "@/lib/page-dates";
 import { defaults } from "@/lib/defaults";
 import { resultFor, money } from "@/lib/results";
 import { calculateCar } from "@/lib/calculations/car";
@@ -41,7 +42,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           ? payResult(payToolDefault)
           : resultFor(t.id, defaults[t.id]),
     related = tools.find((x) => x.id === content.related)!,
-    guide = guideForTool(t.id);
+    guide = guideForTool(t.id),
+    faq = [...search.faq, ...content.faq],
+    path = "/tools/" + t.slug;
   // Repair-cost-over-time figures come from the same engine as the interactive result.
   const carKeep = t.id === "car" ? calculateCar(defaults.car) : null;
   const repairCost = search.costOverTime && carKeep?.comparisonValid ? search.costOverTime : null;
@@ -75,22 +78,34 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         )}
       </div>
       <nav className="page-jumps" aria-label="On this page">
-        <a href="#how-to">How to use it</a>
-        {repairCost && <a href="#repair-cost">Repair cost over time</a>}
         <a href="#examples">Cost examples</a>
-        <a href="#formulas">Formulas</a>
+        {repairCost && <a href="#repair-cost">Repair cost over time</a>}
         <a href="#questions">Common questions</a>
+        <a href="#how-to">How to use it</a>
+        <a href="#formulas">Formulas</a>
+        <a href="#sources">Sources</a>
       </nav>
       <div className="tool-reading">
         <article>
-          <h2 id="how-to" tabIndex={-1}>
-            How to use this calculator
+          <h2 id="examples" tabIndex={-1}>
+            Cost examples
           </h2>
-          <ol className="calculator-steps">
-            {search.steps.map((step) => (
-              <li key={step}>{step}</li>
+          <CostExamples id={t.id} />
+          <section className="worked-example">
+            <h3>The example this page opens with, step by step</h3>
+            <strong>
+              {example.label}
+              {example.primary === null ? "" : `: ${money(example.primary, 2)} ${example.unit}`}
+            </strong>
+            {example.math.map((p) => (
+              <p className="math-example" key={p}>
+                {p}
+              </p>
             ))}
-          </ol>
+            <p className="small muted">
+              Worked out by the calculator above, from its opening numbers.
+            </p>
+          </section>
           {repairCost && carKeep && (
             <>
               <h2 id="repair-cost" tabIndex={-1}>
@@ -118,44 +133,52 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                   {money(carKeep.keepPerMonth, 2)} a month.
                 </p>
                 <p>
-                  That total already subtracts the {money(defaults.car.oldResidual, 2)} the car is
-                  assumed to be worth at the end, and it excludes transportation after your expected
-                  usable life. Whether replacing the car costs less over the same years is the{" "}
-                  <a href="#examples">worked example below</a>.
+                  That already subtracts the {money(defaults.car.oldResidual, 2)} the car should be
+                  worth at the end. It doesn’t cover getting around once the car stops being usable.
+                  The <a href="#examples">example above</a> shows whether replacing it costs less.
                 </p>
                 <p className="small muted">
-                  Generated with the same calculation engine as the interactive result.
+                  Worked out by the calculator above, from its opening numbers.
                 </p>
               </section>
             </>
           )}
-          <p className="eyebrow">THE CONTEXT BEHIND THE COST</p>
+          <h2 id="questions" tabIndex={-1}>
+            Common questions
+          </h2>
+          {/* Always open: some search and AI systems skip text that waits behind a click. */}
+          <div className="faq">
+            {faq.map((f) => (
+              <div className="faq-item" key={f.q}>
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+          <h2 id="how-to" tabIndex={-1}>
+            How to use this calculator
+          </h2>
+          <ol className="calculator-steps">
+            {search.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
           <h2>{content.guideTitle}</h2>
           {content.guide.map((p) => (
             <p key={p}>{p}</p>
           ))}
-          <h2 id="examples" tabIndex={-1}>
-            Cost examples
-          </h2>
-          <CostExamples id={t.id} />
-          <section className="worked-example">
-            <h3>A worked example</h3>
-            <p>With the illustrative inputs used when this tool first opens:</p>
-            <strong>
-              {example.label}
-              {example.primary === null ? "" : `: ${money(example.primary, 2)} ${example.unit}`}
-            </strong>
-            {example.math.map((p) => (
-              <p className="math-example" key={p}>
-                {p}
-              </p>
-            ))}
-            <p className="small muted">
-              Generated with the same calculation engine as the interactive result.
+          {t.id === "commute" && (
+            <p>
+              If your employer pays you back for driving, enter it as a reimbursement. Paying for
+              transit or parking from your pay before tax works differently:{" "}
+              <Link href="/guides/commuter-benefit-pretax-savings">
+                see what commuter benefits save you
+              </Link>
+              .
             </p>
-          </section>
+          )}
           <h2 id="formulas" tabIndex={-1}>
-            Formulas you can inspect
+            Formulas
           </h2>
           {content.formula.map((p) => (
             <p className="formula" key={p}>
@@ -168,17 +191,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               <li key={p}>{p}</li>
             ))}
           </ul>
-          <h3>Sources for this tool</h3>
-          {t.id === "commute" && (
-            <p>
-              Employer driving reimbursement reduces modeled driving costs. A pre-tax salary
-              reduction works differently.{" "}
-              <Link href="/guides/commuter-benefit-pretax-savings">
-                Understand commuter benefits and employee tax savings
-              </Link>
-              .
-            </p>
-          )}
+          <h2 id="sources" tabIndex={-1}>
+            Sources
+          </h2>
           <ul className="source-links">
             {content.sources.map((key) => {
               const source = toolSources[key];
@@ -195,17 +210,6 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               );
             })}
           </ul>
-          <h2 id="questions" tabIndex={-1}>
-            Common questions
-          </h2>
-          <div className="faq">
-            {[...search.faq, ...content.faq].map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-          </div>
           <p className="review-date">
             Methodology reviewed {longDate(t.methodologyReviewed)}.{" "}
             <Link href={"/methodology/" + t.methodology}>{t.title} methodology</Link> ·{" "}
@@ -254,14 +258,31 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       <JsonLd
         value={{
           "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
+          "@type": "WebApplication",
           name: search.heading,
           description: search.description,
           inLanguage: "en-US",
           applicationCategory: "FinanceApplication",
-          operatingSystem: "Web browser",
-          url: siteOrigin + "/tools/" + t.slug,
+          operatingSystem: "Any",
+          browserRequirements: "Requires JavaScript",
+          url: siteOrigin + path,
+          isAccessibleForFree: true,
+          dateModified: modifiedOn(path),
+          author: authorRef,
+          publisher: publisherRef,
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        }}
+      />
+      <JsonLd
+        value={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          url: siteOrigin + path,
+          mainEntity: faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
         }}
       />
       <JsonLd
@@ -271,7 +292,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           itemListElement: [
             { name: "Home", url: siteOrigin },
             { name: "Tools", url: siteOrigin + "/tools" },
-            { name: t.title, url: siteOrigin + "/tools/" + t.slug },
+            { name: t.title, url: siteOrigin + path },
           ].map((v, i) => ({ "@type": "ListItem", position: i + 1, name: v.name, item: v.url })),
         }}
       />

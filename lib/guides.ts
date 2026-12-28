@@ -56,6 +56,18 @@ export type Guide = {
     links?: { href: string; label: string }[];
   }[];
   sources: { title: string; url: string; context: string }[];
+  /** A table on the page that people can also download, described for dataset search. */
+  dataset?: {
+    name: string;
+    description: string;
+    /** ISO 8601 month or range the figures cover. */
+    period: string;
+    columns: string[];
+    csv: string;
+    basedOn: string;
+    /** Section that says how the table may be reused. */
+    termsId: string;
+  };
 };
 
 // Fifteen guides, one per question. Before adding one, check that no guide here already answers

@@ -95,7 +95,8 @@ Order must match the live tools (`docs/PROJECT_MEMORY.md`, standards).
       merges stay clean (proven in `tests/publish-week.e2e.mjs`).
 - [ ] Image sitemap: `app/sitemap.ts` adds guide images automatically from `lib/guides.ts`.
 - [ ] `scripts/qa-http.mjs` `expectedHeadings` — the new H1 (the crawl also requires cost
-      examples and ≥5 FAQ `details` on tool pages).
+      examples, at least five answers shown openly, and no slogan headings).
+- [ ] `docs/AI-SEARCH.md` — the ten writing rules; `tests/clarity.test.ts` checks most of them.
 - [ ] `data/seo-automation-policy.json` — a per-tool entry; `tests/tool-page-faq.test.tsx` pins its
       `before` to the live copy.
 - [ ] `scripts/qa-security.mjs` — only if the new page needs a security-header probe.

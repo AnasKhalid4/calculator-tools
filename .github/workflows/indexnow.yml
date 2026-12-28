@@ -1,0 +1,37 @@
+# After a release reaches main, tells Bing and the other IndexNow search engines which pages were
+# added, re-dated or removed (scripts/indexnow.mjs). It waits until the release is live and sends
+# public page addresses only. Google doesn't take part: use Search Console for Google.
+name: Tell Bing about changed pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/public-pages.json", "public/58ff488d7edaad692291d5474a1d621e.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+      - name: Changed pages
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: node scripts/indexnow.mjs "--since=$BEFORE"
+      - name: Every page
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/indexnow.mjs --all

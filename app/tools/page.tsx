@@ -13,7 +13,7 @@ export default function ToolsPage() {
     <main id="main" tabIndex={-1} className="shell directory-page">
       <div className="page-heading">
         <p className="eyebrow">THE TOOLS</p>
-        <h1>Free calculators for everyday costs.</h1>
+        <h1>Free calculators for everyday costs</h1>
         <p>
           Compare costs in four parts of life: driving, housing and rent, home energy, and work.
           Each tool uses U.S. dollars and shows the math behind your result.

@@ -52,7 +52,7 @@ export const editorialPages: Record<
     ],
   },
   "corrections-policy": {
-    title: "Help keep the numbers honest.",
+    title: "Corrections: report a mistake, and what we’ve fixed",
     description:
       "Report a formula issue, stale source, incorrect default, or accessibility problem.",
     reviewed: "2026-12-28",
@@ -83,7 +83,7 @@ export const editorialPages: Record<
     ],
   },
   privacy: {
-    title: "Your numbers stay with you.",
+    title: "Privacy: your numbers stay in your browser",
     description:
       "How calculator inputs, local scenarios, preferences, and reference requests are handled.",
     reviewed: "2026-09-08",
@@ -159,7 +159,7 @@ export const editorialPages: Record<
     ],
   },
   disclaimer: {
-    title: "What an estimate can tell you.",
+    title: "Disclaimer: what our estimates can’t tell you",
     description: "Financial, housing, vehicle, and electricity limitations for the calculators.",
     reviewed: "2026-09-05",
     sections: [
@@ -184,7 +184,7 @@ export const editorialPages: Record<
     ],
   },
   accessibility: {
-    title: "Tools you can use your way.",
+    title: "Accessibility of the calculators and guides",
     description: "Accessibility approach, keyboard controls, and issue reporting.",
     reviewed: "2026-09-08",
     sections: [
@@ -213,7 +213,7 @@ export const editorialPages: Record<
     ],
   },
   contact: {
-    title: "A question, a correction, a better tool.",
+    title: "Contact RealCostTools",
     description:
       "Contact " +
       operator +

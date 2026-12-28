@@ -29,6 +29,11 @@ is in `docs/archive/project-memory-log-2026-09.md`.
   public pages, claims no expertise and says how AI is used. Don't add facts he hasn't published or sent.
 - **Pictures carry no year, price or highlighted state,** so they can't go out of date.
 - **Voice:** plain U.S. English. Answer first, short sentences, no jargon, no filler.
+- **Written to be quoted** (`docs/AI-SEARCH.md`): answers stay open on the page, never behind a click;
+  headings say what follows; each answer makes sense on its own. No llms.txt and no pages made for AI:
+  Google says neither helps, and extra pages for every wording of a question break its spam rules.
+- **Bing hears about changes by itself:** `.github/workflows/indexnow.yml` sends the addresses whose date
+  changed in `data/public-pages.json`. The key in `public/` only lets someone submit our own addresses.
 - The page address `/guides/electricity-rates-by-state-2026` keeps its year for now because it is the
   address people already link to. Moving it to one without a year needs a redirect and the owner's yes.
 

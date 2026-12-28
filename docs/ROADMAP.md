@@ -88,7 +88,8 @@ and Seattle bring visitors, and more "$X an hour" pages (the pay guide has them 
 1. Read page one of Google for the question and write down what's missing there.
 2. Collect the data and open every source. Save the date.
 3. Build the table or calculation first, with tests that check it by hand arithmetic.
-4. Write the page: the answer in the first two sentences, the table next, then how to use it.
+4. Write the page: the answer in the first two sentences, the table next, then how to use it. Follow the
+   ten rules in `docs/AI-SEARCH.md`.
 5. Make the picture: realistic, 16:9, a U.S. setting, warm light, wood, cream and deep green. No text,
    numbers, logos or readable screens, and nobody recognizable. 1672 × 941 WebP under 160 KB, plus
    480, 800 and 1200 pixel copies. Caption it as an illustration.
@@ -121,10 +122,20 @@ named "wording" fails, a sentence is no longer true at the new price: rewrite th
 | Commuter benefit limit for 2028 | October to November 2027 | commuter benefit guide |
 | Overtime tax deduction ends | after tax year 2028 | pay guide |
 
+## Being recommended by ChatGPT, Claude and other AI assistants
+
+Anas's goal (28 December 2026): when someone asks an AI assistant for this kind of calculation, it should
+recommend us. How each one picks its sources, the writing rules every page follows, and the monthly check
+are in `docs/AI-SEARCH.md`. Three things to remember:
+
+- Google's AI answers use Google's own index, so getting pages indexed again comes first there too.
+- ChatGPT, Claude, Copilot and Perplexity have their own ways in. They can already read the site.
+- Nobody can promise the top place. OpenAI says so itself.
+
 ## Also next (week 4 of the recovery plan)
 
 - A real photo of Anas and two or three sentences in his own words for the About page.
 - Links to the site from his portfolio, GitHub profile and LinkedIn.
 - A list of 20 places that could link to the state electricity table, with a short personal message for
   each. He sends them himself, one at a time. No paid links and no mass email.
-- Bing Webmaster Tools.
+- Bing Webmaster Tools (`docs/AI-SEARCH.md`).

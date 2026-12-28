@@ -75,12 +75,19 @@ for (const path of paths) {
   if (jsonLd.some((x) => x === null)) errors.push("invalid JSON-LD");
   if (expectedHeadings[path]) {
     if (h1 !== expectedHeadings[path]) errors.push("calculator intent H1");
-    if (
-      !doc.querySelector(".cost-example-table") ||
-      doc.querySelectorAll(".faq details").length < 5
-    )
+    const asked = [...doc.querySelectorAll(".faq-item h3")].map((n) => n.textContent);
+    if (!doc.querySelector(".cost-example-table") || asked.length < 5)
       errors.push("missing server-rendered examples/answers");
-    const app = jsonLd.find((j) => j?.["@type"] === "SoftwareApplication");
+    // Answers stay on the page in the open, and the structured data repeats exactly those.
+    if (doc.querySelector(".tool-reading details")) errors.push("text hidden behind a click");
+    const faq = jsonLd.find((j) => j?.["@type"] === "FAQPage")?.mainEntity ?? [];
+    const answers = [...doc.querySelectorAll(".faq-item p")].map((n) => n.textContent);
+    if (
+      faq.map((x) => x.name).join("|") !== asked.join("|") ||
+      faq.map((x) => x.acceptedAnswer.text).join("|") !== answers.join("|")
+    )
+      errors.push("question structured data differs from the page");
+    const app = jsonLd.find((j) => j?.["@type"] === "WebApplication");
     if (
       !app ||
       app.name !== h1 ||
@@ -106,6 +113,9 @@ for (const path of paths) {
     )
       errors.push("missing guide example/source");
   }
+  // Headings say what follows. Slogans end in a full stop.
+  for (const n of doc.querySelectorAll("main h1, main h2, main h3"))
+    if (/[.!]$/.test(n.textContent.trim())) errors.push("slogan heading: " + n.textContent.trim());
   for (const key of [
     "x-content-type-options",
     "referrer-policy",

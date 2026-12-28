@@ -37,8 +37,8 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
       <header className="page-heading">
         <p className="eyebrow">THE MODEL / {t.number}</p>
         <h1>
-          {t.title}:<br />
-          how the math works.
+          {t.title}: <br />
+          how the math works
         </h1>
         <p>{c.intro}</p>
       </header>
@@ -53,7 +53,7 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
             ))}
           </section>
           <section>
-            <h2>Scope, assumptions, and limitations</h2>
+            <h2>Assumptions and limits</h2>
             {c.assumptions.map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -94,7 +94,7 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
         </article>
         <aside className="related-tool">
           <p className="eyebrow">PUT THE MODEL TO WORK</p>
-          <h2>Try it with your numbers.</h2>
+          <h2>Try it with your numbers</h2>
           <Link className="button" href={"/tools/" + t.slug}>
             {/* The catalog title keeps this anchor identical to the guides' calculator links. */}
             Use the {t.title} calculator ↗

@@ -18,11 +18,11 @@ export const toolContent: Record<
   car: {
     intro:
       "Compare the full financial picture of repairing your current car and buying a replacement over the same period.",
-    guideTitle: "A repair quote is only one part of the decision.",
+    guideTitle: "What to compare before you repair or replace a car",
     guide: [
-      "A repair can look expensive next to a car’s current value and still cost less than replacing it. Compare both paths over the same years, including fuel, maintenance, insurance, financing interest, and what each car may be worth at the end.",
-      "Get a written repair quote, a realistic sale or trade-in offer, and an insurance quote for the replacement. Resale estimates are uncertain. Try a less favorable outcome in the sensitivity section before relying on the difference.",
-      "The tool models net comparison costs. Selling your current vehicle is credited only to replacement, while both paths subtract their ending vehicle values. Negative net costs can occur; they are not a prediction of positive cash flow.",
+      "A repair can look expensive next to what the car is worth and still cost less than replacing it. Compare both over the same years, and count fuel, maintenance, insurance, loan interest and what each car will be worth at the end.",
+      "Get the repair quote in writing, a real sale or trade-in offer, and an insurance quote for the replacement. Nobody knows future resale values, so try a lower one before you trust a small difference.",
+      "The money from selling your car counts toward the replacement, so it appears only on that side. Both totals subtract what the car is worth at the end. A total can come out negative when a car keeps more value than it costs to run; it doesn’t mean money in your pocket.",
     ],
     formula: [
       "Keep = repair + known near-term costs + years × (maintenance + insurance + fuel) + other keep-side financing charges − ending value.",
@@ -39,29 +39,29 @@ export const toolContent: Record<
     faq: [
       {
         q: "Should I replace a car when repairs exceed half its value?",
-        a: "That percentage is context, not a decision rule. Replacement also brings purchase costs, insurance changes, financing, and depreciation. Compare both paths over the same time.",
+        a: "Not automatically. That rule looks at the repair and the car’s value, and leaves out what replacing it costs: the purchase, insurance, financing and depreciation. Compare both over the same years.",
       },
       {
         q: "Why is the result different from a monthly payment comparison?",
-        a: "A loan payment mixes principal and interest. This comparison already counts the purchase price and separately adds only interest through the selected years.",
+        a: "Because a loan payment mixes principal and interest. This comparison already counts the purchase price, so it adds only the interest you’d pay during the years you choose.",
       },
       {
-        q: "What if I do not know resale values?",
-        a: "Use a cautious personal estimate, mark it as uncertain, and compare another scenario. The result may be sensitive to these values.",
+        q: "What if I don’t know the resale values?",
+        a: "Use a cautious guess, then save a second scenario with a lower one. If the cheaper option changes, your decision depends on resale value, and it’s worth getting a real trade-in offer.",
       },
     ],
     sources: ["aaaCosts"],
     related: "commute",
-    relatedCopy: "Keeping the car? See what your work commute costs each year.",
+    relatedCopy: "Keeping the car? See what your commute costs in a year",
   },
   rent: {
     intro:
       "Find a realistic monthly rent benchmark and the cash you’ll need before move-in, in one place.",
-    guideTitle: "A rent you can cover is different from a move you can fund.",
+    guideTitle: "Monthly rent and move-in cash are two separate budgets",
     guide: [
-      "Income percentages make a useful starting comparison, but your take-home pay and existing commitments determine the room in your monthly budget. Include tenant-paid utilities, renters insurance, parking, and other recurring housing costs.",
-      "Move-in cash follows a different calendar. A deposit, application fee, last month’s rent, moving truck, and utility setup may all be due before your first regular monthly payment. Enter each amount from your actual lease or estimate.",
-      "Ask which fees are refundable, which credits apply before move-in, and whether rent is prorated. This tool does not assume security-deposit laws or decide which charges a landlord may legally collect.",
+      "A percentage of your income is a quick first check. Your take-home pay and the bills you already have decide what you can really spend. Count the utilities, renters insurance, parking and anything else you pay on top of the rent.",
+      "Move-in cash is due earlier. A deposit, application fee, last month’s rent, truck and utility setup can all come before your first normal month. Take each amount from the lease or a written estimate.",
+      "Ask which fees you get back, which credits apply before you move in, and whether the first rent is prorated. The calculator doesn’t assume any state’s deposit law or decide what a landlord may charge.",
     ],
     formula: [
       "Gross monthly income = annual income ÷ 12, or hourly pay × hours/week × working weeks/year ÷ 12.",
@@ -78,29 +78,29 @@ export const toolContent: Record<
     faq: [
       {
         q: "Does the 30% benchmark include utilities?",
-        a: "Our total-housing comparison includes the non-rent housing expenses you enter, so the rent-only amount is lower than 30% of income when those expenses are present.",
+        a: "Yes. It covers rent plus the utilities, renters insurance, parking and other housing costs you enter, so the amount left for rent is lower than 30% of your pay.",
       },
       {
         q: "Can I leave take-home income blank?",
-        a: "Yes. You will still see income-based benchmarks and move-in cash. Cash-flow results remain unavailable until you enter take-home income.",
+        a: "Yes. You’ll still see the rent that fits your income and the move-in cash. What’s left each month after bills appears once you enter your take-home pay.",
       },
       {
         q: "What does the cash-flow ceiling mean?",
-        a: "It is what remains for rent after the specific commitments you entered. It is not a recommended rent, and omitted expenses can make it too optimistic.",
+        a: "It’s what remains for rent from your take-home pay after the debts, bills, savings and housing costs you entered. It isn’t a recommended rent, and anything you leave out makes it look higher than it is.",
       },
     ],
     sources: ["hudBurden"],
     related: "commute",
-    relatedCopy: "Moving farther away to save on rent? Check the commute cost first.",
+    relatedCopy: "Moving farther out to save on rent? See what the commute would cost",
   },
   electricity: {
     intro:
       "See what your appliances cost to run, compare energy use, and put your own electricity rate to work.",
-    guideTitle: "Choose the right model before trusting the number.",
+    guideTitle: "Watts and hours, or yearly kWh: which one to enter",
     guide: [
-      "Wattage describes power at a point in time. Energy depends on how long that power is drawn. A constant-wattage device fits the watts-times-hours model; a refrigerator that cycles on and off often does not.",
-      "For an EnergyGuide label, enter annual kWh rather than its printed annual dollars. The label’s dollar estimate uses a reference energy price. Applying your own bill rate to its kWh makes the estimate more relevant to you.",
-      "A whole-home list is a sum of the appliances you entered. It is not a complete bill forecast. Unlisted devices, standby use, fixed charges, taxes, tiered rates, and time-of-use pricing can explain the difference.",
+      "Watts tell you how fast a device uses power. The cost depends on how long it runs. Watts × hours works for something that draws steady power, like a heater or a light. It doesn’t work for a refrigerator, which switches itself on and off.",
+      "On an EnergyGuide label, use the yearly kWh, not the printed dollars. The label uses a reference price for energy; your own price per kWh gives a closer answer.",
+      "The list adds up only the appliances you enter, so it won’t match your whole bill. Other devices, standby power, fixed charges, taxes and time-of-use prices make up the difference.",
     ],
     formula: [
       "Monthly kWh = watts ÷ 1,000 × hours/day × days/month × quantity. Explicit monthly schedules are multiplied by 12 for annual results.",
@@ -116,30 +116,30 @@ export const toolContent: Record<
     ],
     faq: [
       {
-        q: "Should I run a refrigerator at its wattage for 24 hours?",
-        a: "Usually that would overstate constant power draw because the compressor cycles. Use annual label kWh or a suitable electricity meter measurement when possible.",
+        q: "Can I enter a refrigerator’s watts for 24 hours a day?",
+        a: "No, that would overstate the cost. The compressor switches on and off, so it doesn’t draw its full watts all day. Use the yearly kWh on the EnergyGuide label, or a reading from a plug-in meter.",
       },
       {
         q: "Where do I find my electricity rate?",
-        a: "Your bill may show a price per kWh or energy charges and kWh used. Use an all-in variable rate that matches the charges you want to model; fixed monthly charges are excluded.",
+        a: "On your bill, either as a price per kWh or as several charges per kWh to add together. Leave out the fixed monthly charge, because you pay it whatever the appliance uses.",
       },
       {
         q: "Why do monthly and weekly schedules differ?",
-        a: "An explicit 30-day monthly schedule repeats 12 times. A weekly schedule averages over a 365.2425-day year. Choose the convention that best describes your usage.",
+        a: "Because they count days differently. A 30-day month repeated 12 times is 360 days, and a weekly schedule covers the whole year, 365.2425 days on average. Choose the one closer to how you use the appliance.",
       },
     ],
     sources: ["eiaElectricity", "eiaMeasuring", "energyGuide"],
     related: "rent",
-    relatedCopy: "Planning a move? Include utilities in your rent and move-in budget.",
+    relatedCopy: "Planning a move? Add utilities to your rent budget",
   },
   commute: {
     intro:
       "Compare office schedules with fuel, parking, tolls, vehicle wear, and the time you spend getting there.",
-    guideTitle: "Your workweek has a travel budget.",
+    guideTitle: "What a commute costs besides gas",
     guide: [
-      "Fuel is only one part of commuting. Parking and tolls can outweigh gas, and a mileage-based maintenance allowance makes wear visible. The annual result reflects your office days and working weeks, not a generic five-day year.",
-      "Time has value even when no bill arrives. Assign an hourly value if that helps you compare schedules, but keep it separate from cash expenses. The combined figure is a decision aid, not additional money leaving your bank account.",
-      "For a job offer, enter the increase in take-home pay and the proposed office days. This isolates the schedule effect on the same route. To compare a different location, save a second scenario with that location’s distance, parking, and travel time.",
+      "Gas is only part of it. Parking and tolls can cost more than the gas, and every mile wears the car. The yearly total counts the days you actually go in, not five days a week all year.",
+      "Your time counts too, even though no bill arrives for it. You can put a value on an hour. It’s shown next to the cash cost, never mixed into it.",
+      "For a job offer on the same route, enter the raise in take-home pay and the new office days. If the workplace is somewhere else, save a second scenario with its distance, parking and travel time.",
     ],
     formula: [
       "Office days/year = office days/week × working weeks/year. Annual miles = one-way distance × 2 × office days/year.",
@@ -156,25 +156,25 @@ export const toolContent: Record<
     faq: [
       {
         q: "Why not just use the IRS mileage rate?",
-        a: "That rate is designed for specified tax purposes. It is not a measurement of your fuel, parking, tolls, or commuting expenses.",
+        a: "Because it’s a tax figure, not your cost. The IRS sets it for business, medical, charity and military moving deductions. It doesn’t measure your own gas, parking or tolls.",
       },
       {
         q: "Are time costs included in the main number?",
-        a: "No. Direct costs are the headline. The value you assign to commuting time is shown separately and then combined in a secondary comparison.",
+        a: "No. The main number is money only. If you put a value on an hour of your time, it’s shown separately, next to the cash cost.",
       },
       {
         q: "Can I compare fully remote work?",
-        a: "Yes. Choose zero office days. The modeled trip costs and commute time become zero; this does not estimate home-office expenses.",
+        a: "Yes. Choose 0 office days, and the trip costs and travel time drop to zero. The calculator doesn’t estimate what working from home adds to your own bills.",
       },
     ],
     sources: ["aaaCosts", "irsMileage"],
     related: "rent",
-    relatedCopy: "Considering a place closer to work? See what rent fits your budget.",
+    relatedCopy: "Thinking of living closer to work? See what rent fits your pay",
   },
   trip: {
     intro:
       "Work out the gas for one trip from the miles, your car’s MPG and a dated EIA gas price, then split it between the people in the car.",
-    guideTitle: "Gas money is easier to agree on before the drive.",
+    guideTitle: "How to work out the gas for a trip and split it",
     guide: [
       "Your map app gives the miles, but not how many gallons the trip will burn. Miles divided by MPG gives the gallons; gallons times the price per gallon gives the gas cost. That is all this calculator does, and it shows each step.",
       "The split is a choice. You can divide the gas among everyone, the driver included, or let the passengers cover it because the driver brings the car. The calculator shows both, so the group can agree on one before anyone fills up.",
@@ -197,21 +197,21 @@ export const toolContent: Record<
     faq: [
       {
         q: "Should the driver pay a share of the gas?",
-        a: "There is no rule; it is the group’s choice. Splitting among everyone treats the drive as shared travel. Letting passengers cover the gas recognizes that the driver supplies the car and its wear. The calculator shows both amounts side by side.",
+        a: "There’s no rule, so agree before you leave. If everyone shares, the driver pays an equal part. If only the passengers pay, that recognizes the driver’s car and the wear on it. The calculator shows both amounts side by side.",
       },
       {
         q: "Why not charge the IRS mileage rate?",
-        a: "The IRS standard mileage rates are tax figures for business, medical, military moving and charity deductions. They are not what the gas for a trip costs. If your group also wants to share the wear on the car, agree on an amount openly; this calculator counts gas, tolls and parking only.",
+        a: "Because it covers much more than gas. The IRS business rate stands in for the whole cost of running a car, including maintenance, insurance and depreciation. If your group wants to share the wear too, agree on an amount openly. This calculator counts gas, tolls and parking only.",
       },
     ],
     sources: ["eiaGasoline", "epaRatings", "efficientDriving", "irsMileage"],
     related: "commute",
-    relatedCopy: "Driving the same route every workday? See what the commute costs in a year.",
+    relatedCopy: "Driving the same route every workday? See what it costs in a year",
   },
   salary: {
     intro:
       "Convert pay between an hourly wage, a paycheck and a yearly salary, before tax, from the hours you work and the weeks you’re paid.",
-    guideTitle: "A pay rate means little until the hours are fixed.",
+    guideTitle: "Why hours and paid weeks change what your pay is worth",
     guide: [
       "$20 an hour is $41,600 a year only at 40 hours for 52 paid weeks. Change either number and the yearly pay changes with it: two unpaid weeks take $1,600 off, and a 32-hour week takes a fifth. The calculator asks for both, and shows the same wage at other weekly hours.",
       "A salary works the other way. It stays the same whether you work 40 hours or 50, so the more you work, the less each hour pays. Paid vacation and holidays do the opposite: you’re paid for weeks you don’t work, so each hour you do work pays more. Unpaid time the job takes, such as unpaid extra hours or a long commute, lowers it again.",
@@ -245,7 +245,6 @@ export const toolContent: Record<
     ],
     sources: ["dolOvertime", "dolSalaryLevel", "dolExemption", "opmDivisor", "irsWithholding"],
     related: "commute",
-    relatedCopy:
-      "Does the job come with a commute? See what it costs in a year, in money and time.",
+    relatedCopy: "Does the job come with a commute? See what it costs in money and time",
   },
 };
