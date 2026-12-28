@@ -1,0 +1,490 @@
+{
+  "about": "Residential electricity and natural gas prices by state, as printed by EIA. Used by the state electricity guide and the dryer guide.",
+  "checked": "2026-12-28",
+  "electricity": {
+    "source": "EIA Electric Power Monthly, Table 5.6.A, residential columns",
+    "sourceUrl": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+    "ytdSource": "EIA Electric Power Monthly, Table 5.6.B, residential columns",
+    "ytdUrl": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+    "currentPeriod": "2026-10",
+    "previousPeriod": "2025-10",
+    "released": "2026-12-22",
+    "unit": "cents/kWh",
+    "preliminary": true
+  },
+  "naturalGas": {
+    "source": "EIA Natural Gas Prices, residential, annual",
+    "sourceUrl": "https://www.eia.gov/dnav/ng/ng_pri_sum_a_EPG0_PRS_DMcf_a.htm",
+    "period": "2025",
+    "released": "2026-11-30",
+    "unit": "dollars per thousand cubic feet"
+  },
+  "us": {
+    "current": 18.64,
+    "previous": 17.95,
+    "ytdCurrent": 18.22,
+    "ytdPrevious": 17.21,
+    "gas": 15.23
+  },
+  "states": [
+    {
+      "state": "Alabama",
+      "code": "AL",
+      "current": 16.8,
+      "previous": 16.7,
+      "ytdCurrent": 16.55,
+      "ytdPrevious": 16.1,
+      "gas": 17.74
+    },
+    {
+      "state": "Alaska",
+      "code": "AK",
+      "current": 28.54,
+      "previous": 26.5,
+      "ytdCurrent": 27.48,
+      "ytdPrevious": 26.21,
+      "gas": 12.95
+    },
+    {
+      "state": "Arizona",
+      "code": "AZ",
+      "current": 15.46,
+      "previous": 15.55,
+      "ytdCurrent": 15.32,
+      "ytdPrevious": 15.22,
+      "gas": 18.78
+    },
+    {
+      "state": "Arkansas",
+      "code": "AR",
+      "current": 13.84,
+      "previous": 13.29,
+      "ytdCurrent": 13.85,
+      "ytdPrevious": 12.89,
+      "gas": 19.16
+    },
+    {
+      "state": "California",
+      "code": "CA",
+      "current": 32.78,
+      "previous": 33.62,
+      "ytdCurrent": 32.4,
+      "ytdPrevious": 31.43,
+      "gas": 21.07
+    },
+    {
+      "state": "Colorado",
+      "code": "CO",
+      "current": 17.04,
+      "previous": 16.08,
+      "ytdCurrent": 16.93,
+      "ytdPrevious": 15.63,
+      "gas": 11.08
+    },
+    {
+      "state": "Connecticut",
+      "code": "CT",
+      "current": 25.26,
+      "previous": 27.66,
+      "ytdCurrent": 27.27,
+      "ytdPrevious": 30.03,
+      "gas": 17.12
+    },
+    {
+      "state": "Delaware",
+      "code": "DE",
+      "current": 19.9,
+      "previous": 18.33,
+      "ytdCurrent": 18.21,
+      "ytdPrevious": 17.02,
+      "gas": 15.97
+    },
+    {
+      "state": "District of Columbia",
+      "code": "DC",
+      "current": 26.66,
+      "previous": 23.92,
+      "ytdCurrent": 25.09,
+      "ytdPrevious": 21.63,
+      "gas": 16.68
+    },
+    {
+      "state": "Florida",
+      "code": "FL",
+      "current": 15.38,
+      "previous": 15.72,
+      "ytdCurrent": 15.26,
+      "ytdPrevious": 15.18,
+      "gas": 25.51
+    },
+    {
+      "state": "Georgia",
+      "code": "GA",
+      "current": 15.11,
+      "previous": 14.51,
+      "ytdCurrent": 15.54,
+      "ytdPrevious": 14.88,
+      "gas": 18.48
+    },
+    {
+      "state": "Hawaii",
+      "code": "HI",
+      "current": 49.68,
+      "previous": 39.74,
+      "ytdCurrent": 46.97,
+      "ytdPrevious": 40.29,
+      "gas": 52.38
+    },
+    {
+      "state": "Idaho",
+      "code": "ID",
+      "current": 13.25,
+      "previous": 12.46,
+      "ytdCurrent": 13.15,
+      "ytdPrevious": 11.79,
+      "gas": 7.69
+    },
+    {
+      "state": "Illinois",
+      "code": "IL",
+      "current": 19.95,
+      "previous": 18.7,
+      "ytdCurrent": 19.28,
+      "ytdPrevious": 17.69,
+      "gas": 11.25
+    },
+    {
+      "state": "Indiana",
+      "code": "IN",
+      "current": 18.14,
+      "previous": 17.02,
+      "ytdCurrent": 17.13,
+      "ytdPrevious": 15.9,
+      "gas": 11.71
+    },
+    {
+      "state": "Iowa",
+      "code": "IA",
+      "current": 14.45,
+      "previous": 13.36,
+      "ytdCurrent": 14.58,
+      "ytdPrevious": 13.77,
+      "gas": 10.6
+    },
+    {
+      "state": "Kansas",
+      "code": "KS",
+      "current": 15.45,
+      "previous": 15.03,
+      "ytdCurrent": 15.34,
+      "ytdPrevious": 14.41,
+      "gas": 14.46
+    },
+    {
+      "state": "Kentucky",
+      "code": "KY",
+      "current": 14.17,
+      "previous": 13.48,
+      "ytdCurrent": 14.12,
+      "ytdPrevious": 13.1,
+      "gas": 14.3
+    },
+    {
+      "state": "Louisiana",
+      "code": "LA",
+      "current": 13.5,
+      "previous": 12.37,
+      "ytdCurrent": 13.3,
+      "ytdPrevious": 12.5,
+      "gas": 17.51
+    },
+    {
+      "state": "Maine",
+      "code": "ME",
+      "current": 30.44,
+      "previous": 26.56,
+      "ytdCurrent": 30.34,
+      "ytdPrevious": 27.43,
+      "gas": 19.31
+    },
+    {
+      "state": "Maryland",
+      "code": "MD",
+      "current": 22.2,
+      "previous": 22.36,
+      "ytdCurrent": 21.4,
+      "ytdPrevious": 19.36,
+      "gas": 17.13
+    },
+    {
+      "state": "Massachusetts",
+      "code": "MA",
+      "current": 30.94,
+      "previous": 31.29,
+      "ytdCurrent": 30.33,
+      "ytdPrevious": 30.31,
+      "gas": 25.22
+    },
+    {
+      "state": "Michigan",
+      "code": "MI",
+      "current": 22.84,
+      "previous": 20.47,
+      "ytdCurrent": 21.95,
+      "ytdPrevious": 20.09,
+      "gas": 10.97
+    },
+    {
+      "state": "Minnesota",
+      "code": "MN",
+      "current": 15.8,
+      "previous": 16.34,
+      "ytdCurrent": 16.48,
+      "ytdPrevious": 15.94,
+      "gas": 10.97
+    },
+    {
+      "state": "Mississippi",
+      "code": "MS",
+      "current": 15.34,
+      "previous": 14.45,
+      "ytdCurrent": 15.01,
+      "ytdPrevious": 13.93,
+      "gas": 15.94
+    },
+    {
+      "state": "Missouri",
+      "code": "MO",
+      "current": 13.46,
+      "previous": 12.79,
+      "ytdCurrent": 14.41,
+      "ytdPrevious": 13.49,
+      "gas": 15.04
+    },
+    {
+      "state": "Montana",
+      "code": "MT",
+      "current": 15.12,
+      "previous": 14.27,
+      "ytdCurrent": 14.35,
+      "ytdPrevious": 13.04,
+      "gas": 9.13
+    },
+    {
+      "state": "Nebraska",
+      "code": "NE",
+      "current": 13.73,
+      "previous": 12.74,
+      "ytdCurrent": 13.08,
+      "ytdPrevious": 12.14,
+      "gas": 11.46
+    },
+    {
+      "state": "Nevada",
+      "code": "NV",
+      "current": 13.77,
+      "previous": 13.78,
+      "ytdCurrent": 13.38,
+      "ytdPrevious": 13.17,
+      "gas": 13.14
+    },
+    {
+      "state": "New Hampshire",
+      "code": "NH",
+      "current": 29.24,
+      "previous": 27.22,
+      "ytdCurrent": 27.28,
+      "ytdPrevious": 24.06,
+      "gas": 18.61
+    },
+    {
+      "state": "New Jersey",
+      "code": "NJ",
+      "current": 23.36,
+      "previous": 22.49,
+      "ytdCurrent": 24.09,
+      "ytdPrevious": 22.42,
+      "gas": 14.18
+    },
+    {
+      "state": "New Mexico",
+      "code": "NM",
+      "current": 16.15,
+      "previous": 14.72,
+      "ytdCurrent": 15.59,
+      "ytdPrevious": 14.84,
+      "gas": 10.3
+    },
+    {
+      "state": "New York",
+      "code": "NY",
+      "current": 28.59,
+      "previous": 27,
+      "ytdCurrent": 29.12,
+      "ytdPrevious": 26.28,
+      "gas": 17.6
+    },
+    {
+      "state": "North Carolina",
+      "code": "NC",
+      "current": 16.77,
+      "previous": 15.01,
+      "ytdCurrent": 15.14,
+      "ytdPrevious": 14.01,
+      "gas": 18.71
+    },
+    {
+      "state": "North Dakota",
+      "code": "ND",
+      "current": 13.42,
+      "previous": 12.81,
+      "ytdCurrent": 12.68,
+      "ytdPrevious": 11.92,
+      "gas": 9.5
+    },
+    {
+      "state": "Ohio",
+      "code": "OH",
+      "current": 19.77,
+      "previous": 17.77,
+      "ytdCurrent": 18.91,
+      "ytdPrevious": 16.8,
+      "gas": 13.93
+    },
+    {
+      "state": "Oklahoma",
+      "code": "OK",
+      "current": 14.66,
+      "previous": 14.52,
+      "ytdCurrent": 14.06,
+      "ytdPrevious": 13.27,
+      "gas": 14.37
+    },
+    {
+      "state": "Oregon",
+      "code": "OR",
+      "current": 16.37,
+      "previous": 16.23,
+      "ytdCurrent": 15.56,
+      "ytdPrevious": 15.5,
+      "gas": 16.71
+    },
+    {
+      "state": "Pennsylvania",
+      "code": "PA",
+      "current": 22.14,
+      "previous": 20.48,
+      "ytdCurrent": 21.31,
+      "ytdPrevious": 19.12,
+      "gas": 15.05
+    },
+    {
+      "state": "Rhode Island",
+      "code": "RI",
+      "current": 34.22,
+      "previous": 31.18,
+      "ytdCurrent": 29.54,
+      "ytdPrevious": 29.19,
+      "gas": 21.43
+    },
+    {
+      "state": "South Carolina",
+      "code": "SC",
+      "current": 16.95,
+      "previous": 15.82,
+      "ytdCurrent": 16.05,
+      "ytdPrevious": 15.09,
+      "gas": 17.38
+    },
+    {
+      "state": "South Dakota",
+      "code": "SD",
+      "current": 15.75,
+      "previous": 14.01,
+      "ytdCurrent": 14.83,
+      "ytdPrevious": 13.39,
+      "gas": 9.81
+    },
+    {
+      "state": "Tennessee",
+      "code": "TN",
+      "current": 13.21,
+      "previous": 13.08,
+      "ytdCurrent": 13.68,
+      "ytdPrevious": 13.23,
+      "gas": 11.71
+    },
+    {
+      "state": "Texas",
+      "code": "TX",
+      "current": 16.17,
+      "previous": 16.03,
+      "ytdCurrent": 16.03,
+      "ytdPrevious": 15.33,
+      "gas": 19.59
+    },
+    {
+      "state": "Utah",
+      "code": "UT",
+      "current": 12.78,
+      "previous": 13.61,
+      "ytdCurrent": 13.18,
+      "ytdPrevious": 13.02,
+      "gas": 10.19
+    },
+    {
+      "state": "Vermont",
+      "code": "VT",
+      "current": 25.77,
+      "previous": 24.65,
+      "ytdCurrent": 24.17,
+      "ytdPrevious": 22.62,
+      "gas": 18
+    },
+    {
+      "state": "Virginia",
+      "code": "VA",
+      "current": 17.89,
+      "previous": 16.35,
+      "ytdCurrent": 17.09,
+      "ytdPrevious": 15.23,
+      "gas": 16.83
+    },
+    {
+      "state": "Washington",
+      "code": "WA",
+      "current": 15.04,
+      "previous": 14.07,
+      "ytdCurrent": 14.52,
+      "ytdPrevious": 13.08,
+      "gas": 16.84
+    },
+    {
+      "state": "West Virginia",
+      "code": "WV",
+      "current": 16.76,
+      "previous": 16.17,
+      "ytdCurrent": 15.72,
+      "ytdPrevious": 15.48,
+      "gas": 13.79
+    },
+    {
+      "state": "Wisconsin",
+      "code": "WI",
+      "current": 18.94,
+      "previous": 18.27,
+      "ytdCurrent": 19.08,
+      "ytdPrevious": 18.1,
+      "gas": 10.74
+    },
+    {
+      "state": "Wyoming",
+      "code": "WY",
+      "current": 15.75,
+      "previous": 15.09,
+      "ytdCurrent": 14.22,
+      "ytdPrevious": 13.38,
+      "gas": 11.74
+    }
+  ]
+}

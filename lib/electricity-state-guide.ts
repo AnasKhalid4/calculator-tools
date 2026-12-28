@@ -37,7 +37,10 @@ export const signed = (n: number) => `${n < 0 ? "−" : "+"}${Math.abs(n).toFixe
 
 // Rankings cover the 50 states; D.C. is in the table but unranked.
 export const fifty = states.filter((s) => s.code !== "DC");
-export const fastest = [...fifty].sort((a, b) => change(b) - change(a)).slice(0, 5);
+export const fastest = [...fifty]
+  .filter((s) => s.current > s.previous)
+  .sort((a, b) => change(b) - change(a))
+  .slice(0, 5);
 export const falling = [...fifty].filter((s) => s.current < s.previous);
 const dearest = byRate[byRate.length - 1];
 const cheapest = byRate[0];
@@ -47,6 +50,12 @@ const list = (names: string[]) =>
 const usRise = change(us);
 /** States that rose fast but still pay less than the U.S. average. */
 export const fastButCheap = fastest.filter((s) => s.current < usRate).map((s) => s.state);
+/** Names every state where prices fell while the list is short enough to read. */
+const fell = (names: string[]) => {
+  if (names.length === 0) return "No state’s average price fell over the year.";
+  if (names.length > 12) return `Prices fell in ${names.length} states. The table shows which.`;
+  return `Prices fell in ${names.length} ${names.length === 1 ? "state" : "states"}: ${list(names)}.`;
+};
 /** The months in EIA's year-to-date figure, e.g. "January to October". */
 const lastMonth = energyPeriod.current.split(" ")[0];
 export const yearToDate = lastMonth === "January" ? lastMonth : `January to ${lastMonth}`;
@@ -62,12 +71,14 @@ export const electricityStateGuide: Guide = {
   title: "Electricity Rates by State, and What Appliances Cost There",
   heading: "Electricity rates by state, and what they cost you",
   description:
-    "Every state’s home electricity price, how much it rose in a year, and what a space heater, dryer and refrigerator cost to run there each month.",
+    "Every state’s home electricity price, how much it changed in a year, and what a space heater, dryer and refrigerator cost to run there each month.",
   intro: `U.S. homes paid an average of ${cents(usRate)} per kWh in ${energyPeriod.current}, ${Math.abs(usRise).toFixed(1)}% ${usRise < 0 ? "less" : "more"} than a year earlier. ${dearest.state} pays the most at ${cents(dearest.current)} and ${cheapest.state} the least at ${cents(cheapest.current)}. Find your state below and see what that means for a heater, a dryer and a refrigerator.`,
   quickAnswer: [
     `U.S. average: ${cents(usRate)} per kWh in ${energyPeriod.current}, ${usRise < 0 ? "down" : "up"} from ${cents(us.previous)} a year before.`,
-    `Fastest increases: ${list(fastest.map((s) => `${s.state} (${signed(change(s))})`))}.`,
-    `Prices fell in ${falling.length} states: ${list(falling.map((s) => s.state).sort())}.`,
+    fastest.length === 0
+      ? "No state’s average price rose over the year."
+      : `Fastest increases: ${list(fastest.map((s) => `${s.state} (${signed(change(s))})`))}.`,
+    fell(falling.map((s) => s.state).sort()),
     `At the average price, a 1,500-watt heater running 8 hours a day costs about ${usd0(usLoads.heater)} a month. In ${dearest.state} it’s ${usd0(loads(dearest.current).heater)}.`,
   ],
   cta: "Compare my old and new rate",
@@ -123,7 +134,7 @@ export const electricityStateGuide: Guide = {
         `One month can be unusual, so the table also compares ${yearToDate} with the same months a year earlier. Look at both before you call it a trend.`,
       ],
       table: {
-        caption: "The five fastest increases among the 50 states",
+        caption: "The fastest increases among the 50 states",
         headers: [
           "State",
           energyPeriod.previous,
@@ -186,9 +197,12 @@ export const electricityStateGuide: Guide = {
     },
     {
       id: "why-prices-rise",
-      heading: "Why electricity prices are rising",
+      heading: "What pushes electricity prices up",
       paragraphs: [
-        "EIA names the cost of fuel, power plants and the grid as the main drivers, along with weather. Hawaii burns imported oil to make much of its electricity, which keeps its prices the highest in the country.",
+        "EIA names the cost of fuel, power plants and the grid as the main drivers, along with weather." +
+          (dearest.state === "Hawaii"
+            ? " Hawaii burns imported oil to make much of its electricity, which keeps its prices the highest in the country."
+            : ""),
         "An average can’t tell you why your own bill went up. Your utility’s rate notice can. Ask them: “Which rate schedule am I on, when did it change, and which charges went up?”",
       ],
       sourceIndexes: [3],

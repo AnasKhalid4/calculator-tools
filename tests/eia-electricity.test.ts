@@ -5,11 +5,12 @@ import {
   releaseInfo,
   residentialPrices,
 } from "../scripts/lib/eia-electricity.mjs";
-import rates from "../data/eia-residential-electricity-rates.json";
-import prices from "../data/state-energy-prices.json";
-import schedule from "../data/source-schedule.json";
+import rates from "./fixtures/eia-electricity-2026-10/rates.json";
+import prices from "./fixtures/eia-electricity-2026-10/prices.json";
+import schedule from "./fixtures/eia-electricity-2026-10/schedule.json";
 
-// The markup EIA's pages used on December 28, 2026, with this site's saved prices in it.
+// The markup EIA's pages used on December 28, 2026, with that day's prices in it. The fixtures are
+// copies of the data files from that day, so the monthly refresh doesn't touch this test.
 const home = (data: string, released: string, next: string) =>
   `<span>Data for ${data}</span> <span class="responsive-container"> <span class="label">Release Date:</span> <span class="date"> ${released} </span> </span> <span class="responsive-container"> <span class="label">Next Release Date:</span> <span class="date"> ${next} </span> </span>`;
 const cell = (v: string) =>

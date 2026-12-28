@@ -90,9 +90,8 @@ export const dryerCostGuide: Guide = {
   tool: "electricity",
   title: "Cost to Run a Dryer: Electric vs. Gas, per Load & by State",
   heading: "How much does it cost to run a dryer, electric or gas?",
-  description:
-    "A standard electric dryer costs about 40 cents a load at the U.S. average rate; the gas for a gas dryer costs about 12. See the cost in your state and per year.",
-  intro: `A standard electric dryer costs about ${Math.round(vented.load * 100)} cents a load at the average U.S. electricity price. The gas for a gas dryer costs about ${Math.round(gas.load * 100)} cents a load. A ventless electric dryer, the kind that includes heat pump models, sits in between at about ${Math.round(ventless.load * 100)} cents. Your state’s prices can change the gap a lot, and all 50 are in the table below.`,
+  description: `A standard electric dryer costs about ${Math.round(vented.load * 100)} cents a load at the U.S. average rate; the gas for a gas dryer costs about ${Math.round(gas.load * 100)}. See the cost in your state and per year.`,
+  intro: `A standard electric dryer costs about ${Math.round(vented.load * 100)} cents a load at the average U.S. electricity price. The gas for a gas dryer costs about ${Math.round(gas.load * 100)} cents a load. A ventless electric dryer, the kind that includes heat pump models, ${ventless.load > gas.load ? "sits in between at" : "costs no more than gas, at"} about ${Math.round(ventless.load * 100)} cents. Your state’s prices can change the gap a lot, and all 50 are in the table below.`,
   quickAnswer: [
     `Standard electric dryer: about ${usd(vented.load)} a load, or ${usd(vented.month)} a month for the ${dryers.loads} loads a year ENERGY STAR counts.`,
     `Per hour of drying it’s about ${usd(vented.hour)}, because a load takes a little over an hour.`,
@@ -151,8 +150,10 @@ export const dryerCostGuide: Guide = {
       id: "by-state",
       heading: "Cost per load in every state",
       paragraphs: [
-        `Electricity costs almost four times as much in ${dearest.state} as in ${cheapest.state}, so the same dryer can cost ${usd(loadCost(ventedKwhPerLoad, cheapest.current))} or ${usd(loadCost(ventedKwhPerLoad, dearest.current))} a load. Gas prices vary too, and not in the same places.`,
-        `In ${ventlessBeatsGas.length} places, a ventless electric dryer costs less per load than the gas for a gas dryer.`,
+        `Electricity costs ${number(dearest.current / cheapest.current, 1)} times as much in ${dearest.state} as in ${cheapest.state}, so the same dryer can cost ${usd(loadCost(ventedKwhPerLoad, cheapest.current))} or ${usd(loadCost(ventedKwhPerLoad, dearest.current))} a load. Gas prices vary too, and not in the same places.`,
+        ventlessBeatsGas.length === 0
+          ? "In no state does a ventless electric dryer cost less per load than the gas for a gas dryer."
+          : `In ${ventlessBeatsGas.length} ${ventlessBeatsGas.length === 1 ? "place" : "places"}, a ventless electric dryer costs less per load than the gas for a gas dryer.`,
       ],
       table: {
         caption: `Energy cost of one load by state: electricity prices for ${energyPeriod.current}, gas prices for ${energyPeriod.gasYear}`,

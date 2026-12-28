@@ -45,6 +45,12 @@ export const drivesUpTo = (people: number) =>
     ...driveRows.filter((r) => cheaperFor(people, r.total) === "Drive").map((r) => r.oneWay),
   );
 
+/** "up to about 600 miles", or "any distance in the country" when driving wins in every row. */
+export const reach = (people: number) =>
+  drivesUpTo(people) === distances.at(-1)
+    ? "at any distance in the country"
+    : `up to about ${number(drivesUpTo(people), 0)} miles`;
+
 // Interstates end to end: FHWA Route Log, Table 1.
 export const routes = [
   { name: "I-80, San Francisco area to New Jersey", miles: 2891.59 },
@@ -81,9 +87,8 @@ export const driveOrFlyGuide: Guide = {
   tool: "trip",
   title: "Is It Cheaper to Drive or Fly? Costs by Distance & People",
   heading: "Is it cheaper to drive or fly?",
-  description:
-    "Alone, flying wins once the drive needs a hotel night. For four people, driving wins almost coast to coast. See gas, upkeep and hotels by distance.",
-  intro: `It depends on how far you’re going and how many of you there are. The average U.S. round-trip fare is $${roundTripFare} a person, while one car costs the same whoever is in it. Counting gas, upkeep and hotels, driving is cheaper for one person up to about ${number(drivesUpTo(1), 0)} miles each way, for two people up to about ${number(drivesUpTo(2), 0)}, and for four up to about ${number(drivesUpTo(4), 0)}.`,
+  description: `Driving is cheaper for one person ${reach(1)} each way, and for four people ${reach(4)}. See gas, upkeep and hotels by distance.`,
+  intro: `It depends on how far you’re going and how many of you there are. The average U.S. round-trip fare is $${roundTripFare} a person, while one car costs the same whoever is in it. Counting gas, upkeep and hotels, driving is cheaper for one person ${reach(1)} each way, for two people ${reach(2)}, and for four ${reach(4)}.`,
   quickAnswer: [
     `One car, one bill: a 600-mile drive each way costs about ${dollars(driveCost(600).total)} in gas and upkeep, whether one person goes or five.`,
     `Hotels are what turn it around. Past about ${milesPerDay} miles a day you need a room, and each night adds about $${hotelNight}.`,

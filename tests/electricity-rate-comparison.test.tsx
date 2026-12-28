@@ -46,7 +46,8 @@ describe("electricity rate comparison", () => {
     fireEvent.change(screen.getByLabelText("State"), { target: { value: "Hawaii" } });
     fireEvent.submit(screen.getByRole("form", { name: "Compare electricity rates" }));
     // 1,000 kWh at each month's price, in cents.
-    const answer = `${dollars((hawaii.current - hawaii.previous) * 10)} more per month`;
+    const change = (hawaii.current - hawaii.previous) * 10;
+    const answer = `${dollars(change)} ${change < 0 ? "less" : "more"} per month`;
     expect(screen.getByText(answer)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Monthly electricity use (kWh)"), {
       target: { value: "" },

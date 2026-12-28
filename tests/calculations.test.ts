@@ -11,6 +11,7 @@ import {
   commuteDefault as commute,
 } from "../lib/defaults";
 import rates from "../data/eia-residential-electricity-rates.json";
+import energyPrices from "../data/state-energy-prices.json";
 describe("car comparison", () => {
   it("matches every PDF golden value", () => {
     const r = calculateCar(car);
@@ -230,11 +231,12 @@ describe("electricity", () => {
   it("contains complete dated EIA snapshot", () => {
     expect(rates.rates).toHaveLength(52);
     expect(new Set(rates.rates.map((r) => r.code)).size).toBe(52);
-    // EIA Electric Power Monthly Table 5.6.A, October 2026, released and read in December 2026.
-    expect(rates.rates.find((r) => r.code === "US")?.value).toBe(18.64);
-    expect(rates.sourcePeriod).toBe("2026-10");
-    expect(rates.lastUpdated).toBe("2026-12-22");
-    expect(rates.rates.every((r) => Number.isFinite(r.value) && r.value > 0)).toBe(true);
+    // GitHub refreshes this file every month, so check its shape and range, not one month's price.
+    expect(rates.rates.find((r) => r.code === "US")?.value).toBe(energyPrices.us.current);
+    expect(rates.sourcePeriod).toMatch(/^20\d\d-(0[1-9]|1[0-2])$/);
+    expect(rates.sourcePeriod >= "2026-10").toBe(true);
+    expect(rates.lastUpdated > rates.sourcePeriod + "-28").toBe(true);
+    expect(rates.rates.every((r) => r.value > 5 && r.value < 100)).toBe(true);
   });
 });
 describe("commute", () => {

@@ -185,10 +185,12 @@ describe("tool opening values", () => {
     const cents = snapshot.rates.find((r) => r.code === "US")!.value;
     expect(text).toContain(`${cents}¢ per kWh for ${eiaPeriodLabel}`);
     expect(text).toContain(`About ${Math.round(1.5 * cents)} cents an hour`);
+    // In whole ten-thousandths of a dollar, so an exact half rounds up as it does on paper.
+    const hour = Math.round((Math.round(cents * 100) * 15) / 10) / 10000;
+    expect(text).toContain(`1.5 kWh × $${(cents / 100).toFixed(4)} = $${hour.toFixed(4)}`);
     expect(text).toContain(
-      `1.5 kWh × $${(cents / 100).toFixed(4)} = $${((1.5 * cents) / 100).toFixed(4)}`,
+      `uses 225 kWh and costs $${(Math.round(Math.round(cents * 100) * 2.25) / 100).toFixed(2)}.`,
     );
-    expect(text).toContain(`uses 225 kWh and costs $${((225 * cents) / 100).toFixed(2)}.`);
     expect(answer("electricity", "How do you calculate electricity cost?")).not.toMatch(/^Yes/);
   });
 });

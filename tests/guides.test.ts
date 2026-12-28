@@ -196,28 +196,29 @@ describe("state electricity data and guide", () => {
     const ranked = states
       .filter((s) => s.code !== "DC")
       .sort((a, b) => pct(b.current, b.previous) - pct(a.current, a.previous));
-    expect(table(g, "biggest-increases").rows.slice(0, 5)).toEqual(
-      ranked
-        .slice(0, 5)
-        .map((s) => [
-          s.state,
-          s.previous.toFixed(2) + "¢",
-          s.current.toFixed(2) + "¢",
-          signed(pct(s.current, s.previous)),
-          signed(pct(s.ytdCurrent, s.ytdPrevious)),
-          usd((s.current - s.previous) * 10),
-        ]),
+    const rose = ranked.filter((s) => s.current > s.previous).slice(0, 5);
+    expect(table(g, "biggest-increases").rows.slice(0, -1)).toEqual(
+      rose.map((s) => [
+        s.state,
+        s.previous.toFixed(2) + "¢",
+        s.current.toFixed(2) + "¢",
+        signed(pct(s.current, s.previous)),
+        signed(pct(s.ytdCurrent, s.ytdPrevious)),
+        usd((s.current - s.previous) * 10),
+      ]),
     );
+    // Every version of the sentence: none, one, a readable list, or too many to list.
     const fell = ranked.filter((s) => s.current < s.previous).map((s) => s.state);
-    const sentence = g.quickAnswer!.find((q) => q.startsWith("Prices fell"))!;
-    expect(sentence).toContain(`${fell.length} states`);
-    for (const state of fell) expect(sentence).toContain(state);
-    const cheapFast = ranked.slice(0, 5).filter((s) => s.current < rate);
+    const sentence = g.quickAnswer!.find((q) => / fell /.test(q))!;
+    if (fell.length === 0) expect(sentence).toBe("No state’s average price fell over the year.");
+    else expect(sentence).toMatch(new RegExp(`^Prices fell in ${fell.length} states?[:.]`));
+    if (fell.length <= 12) for (const state of fell) expect(sentence).toContain(state);
+    const cheapFast = rose.filter((s) => s.current < rate);
     for (const s of cheapFast) expect(table(g, "biggest-increases").notes[0]).toContain(s.state);
   });
-  it("wording: Hawaii is the most expensive, and imported oil is why", () => {
+  it("says Hawaii is the most expensive only while it is", () => {
     const top = [...states].sort((a, b) => b.current - a.current)[0];
-    expect(top.state).toBe("Hawaii");
+    expect(text(g).includes("keeps its prices the highest")).toBe(top.state === "Hawaii");
   });
   it("adds up the example bill", () => {
     expect(table(g, "read-your-bill").rows.map((r) => r[2])).toEqual([
@@ -258,15 +259,17 @@ describe("space heater guide", () => {
       ]),
     );
   });
-  it("wording: electric heat costs about three times as much as gas heat", () => {
+  it("compares electric heat with gas heat", () => {
     // Per million Btu: 1,000,000 ÷ 3,412 kWh, and EIA's price per 1,000 cu. ft. ÷ 1.036, at 80%.
     const electric = ((1e6 / 3412) * rate) / 100;
     const gasHeat = energy.us.gas / 1.036;
     expect(text(g)).toContain(usd(electric));
     expect(text(g)).toContain(usd(gasHeat));
     expect(text(g)).toContain(usd(gasHeat / 0.8));
-    expect(electric / (gasHeat / 0.8)).toBeGreaterThan(2.75);
-    expect(electric / (gasHeat / 0.8)).toBeLessThan(3.25);
+    const ratio = electric / (gasHeat / 0.8);
+    expect(text(g)).toContain(`costs about ${Math.round(ratio)} times as much as heat from a gas`);
+    // Below this, "a space heater saves money only if…" would no longer hold.
+    expect(ratio).toBeGreaterThan(1.5);
   });
 });
 
@@ -328,18 +331,27 @@ describe("clothes dryer guide", () => {
       }),
     );
   });
-  it("wording: 40 and 12 cents a load, the state spread, and where ventless beats gas", () => {
-    expect(Math.round(vented * rate)).toBe(40);
-    expect(Math.round(therms * perTherm(energy.us.gas) * 100)).toBe(12);
-    expect(g.description).toContain("about 40 cents a load");
+  it("states the cost per load, the state spread, and where ventless beats gas", () => {
+    const electric = Math.round(vented * rate),
+      byGas = Math.round(therms * perTherm(energy.us.gas) * 100);
+    expect(g.description).toContain(`about ${electric} cents a load`);
+    expect(g.description).toContain(`a gas dryer costs about ${byGas}.`);
     const sorted = [...states].sort((a, b) => a.current - b.current);
     const spread = sorted.at(-1)!.current / sorted[0].current;
-    expect(spread).toBeGreaterThan(3.6);
-    expect(spread).toBeLessThan(4); // "almost four times"
+    expect(text(g)).toContain(
+      `Electricity costs ${Math.round(spread * 10) / 10} times as much in ${sorted.at(-1)!.state} as in ${sorted[0].state}`,
+    );
+    expect(text(g).includes("sits in between at")).toBe(
+      (ventless * rate) / 100 > therms * perTherm(energy.us.gas),
+    );
     const wins = states.filter(
       (s) => (ventless * s.current) / 100 < therms * perTherm(s.gas),
     ).length;
-    expect(text(g)).toContain(`In ${wins} places, a ventless electric dryer costs less per load`);
+    expect(text(g)).toMatch(
+      wins === 0
+        ? /In no state does a ventless electric dryer cost less/
+        : new RegExp(`In ${wins} places?, a ventless electric dryer costs less per load`),
+    );
   });
 });
 
@@ -408,12 +420,16 @@ describe("drive or fly guide", () => {
       }),
     );
   });
-  it("wording: the distance where flying takes over for one, two and four people", () => {
-    const furthest = (people: number) => distances.filter((d) => total(d) < people * fare).at(-1);
-    expect([1, 2, 4].map(furthest)).toEqual([600, 1200, 2400]);
-    expect(g.intro).toContain("for one person up to about 600 miles each way");
-    expect(g.intro).toContain("for two people up to about 1,200, and for four up to about 2,400");
-    expect(g.description).toContain("For four people, driving wins almost coast to coast");
+  it("names the distance where flying takes over for one, two and four people", () => {
+    const words = (people: number) => {
+      const furthest = distances.filter((d) => total(d) < people * fare).at(-1)!;
+      return furthest === distances.at(-1)
+        ? "at any distance in the country"
+        : `up to about ${furthest.toLocaleString("en-US")} miles`;
+    };
+    expect(g.intro).toContain(`for one person ${words(1)} each way`);
+    expect(g.intro).toContain(`for two people ${words(2)}, and for four ${words(4)}.`);
+    expect(g.description).toContain(`for four people ${words(4)}`);
   });
   it("prices the Interstates and the gas by region", () => {
     expect(table(g, "across-the-country").rows.map((r) => r.slice(1))).toEqual(
