@@ -1,0 +1,28 @@
+name: Source test
+on:
+  push:
+    branches: ["automation-test/sources"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+      - name: Gas
+        if: always()
+        run: node scripts/update-eia-gasoline.mjs --check
+      - name: Electricity
+        if: always()
+        run: node scripts/update-eia-electricity.mjs --check
+      - name: Others
+        if: always()
+        run: |
+          for u in "https://www.irs.gov/tax-professionals/standard-mileage-rates" "https://api.bls.gov/publicAPI/v1/timeseries/data/LEU0252881500" "https://www.bts.gov/content/national-level-domestic-average-fare-series" "https://newsroom.aaa.com/" "https://realcosttools.online/" "https://www.bing.com/webmasters"; do
+            printf '%s %s\n' "$(curl -s -o /tmp/o -w '%{http_code} %{size_download}' -L -A 'Mozilla/5.0 (RealCostTools data refresh)' --max-time 25 "$u")" "$u"
+            case "$u" in *irs.gov*) grep -o 'July 1 – Dec. 31[^<]*' /tmp/o | head -2;; *bls.gov*) head -c 700 /tmp/o; echo;; esac
+          done
