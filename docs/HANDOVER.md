@@ -34,8 +34,8 @@ fly, longer commute, commuter benefits, space heaters, car repair, dryers and ap
 the homepage. Asking twice for the same page doesn't help. The sitemap is healthy (last read 21 December,
 no errors). A Claude reminder for the same job is set for 29 December, 18:45 Pakistan time.
 
-**The same day, give him the prompts for five pictures** (the five guides in `docs/ROADMAP.md`, last column)
-to paste into an image tool, and ask him to send the results by 5 January.
+**The same day, give him the five picture prompts** in `docs/picture-prompts.md` and ask him to send the
+pictures by 5 January.
 
 ## Decisions of 28 December 2026
 
