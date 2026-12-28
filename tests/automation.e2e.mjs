@@ -68,6 +68,7 @@ function job(script, env = {}, ...args) {
       GITHUB_REPOSITORY_OWNER: "owner",
       GITHUB_OUTPUT: "",
       ACCEPT_BIG_CHANGE: "",
+      REHEARSAL: "",
       ISSUE: "1",
       ...env,
     },
