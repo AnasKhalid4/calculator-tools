@@ -1,4 +1,5 @@
 import type { Guide } from "./guides";
+import { wholeCents } from "./format";
 import { D } from "./calculations/shared";
 import { calculateElectricity } from "./calculations/electricity";
 import { electricityDefault } from "./defaults";
@@ -54,7 +55,7 @@ export const spaceHeaterGuide: Guide = {
   heading: "How much does it cost to run a space heater?",
   description:
     "What a 750, 1,000 or 1,500-watt space heater costs per hour, day and month, in cheap and expensive states, and when it’s cheaper than your furnace.",
-  intro: `A 1,500-watt space heater costs about ${Math.round(perHour(1500) * 100)} cents an hour at the average U.S. electricity price. Run it 8 hours a day for a month and it adds about ${usd(eight.monthlyCost)} to your bill. A 750-watt low setting costs half as much per hour.`,
+  intro: `A 1,500-watt space heater costs about ${wholeCents(perHour(1500))} cents an hour at the average U.S. electricity price. Run it 8 hours a day for a month and it adds about ${usd(eight.monthlyCost)} to your bill. A 750-watt low setting costs half as much per hour.`,
   quickAnswer: [
     `1,500 watts: about ${usd(perHour(1500))} an hour, or ${usd(eight.monthlyCost / 30)} for 8 hours.`,
     `In ${dear[0].state} the same heater costs ${usd(perHour(1500, dear[0].current))} an hour; in ${cheap[0].state}, ${usd(perHour(1500, cheap[0].current))}.`,

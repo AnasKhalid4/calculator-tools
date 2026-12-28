@@ -6,6 +6,7 @@ import { calculateAppliance } from "./calculations/electricity";
 import { carDefault, commuteDefault, defaults, rentDefault } from "./defaults";
 import { eiaPeriodLabel } from "./eia-period";
 import { money, number } from "./results";
+import { wholeCents } from "./format";
 import { calculateTrip } from "./calculations/trip";
 import { tripToolDefault, usGas, gasWeek, perGallon } from "./trip-tool";
 import { calculatePay } from "./calculations/salary";
@@ -227,7 +228,7 @@ export const searchContent: Record<
     faq: [
       {
         q: "How much does a 1,500-watt space heater cost to run?",
-        a: `About ${number(heaterHour.monthlyCost * 100, 0)} cents an hour at EIA’s U.S. average of ${openingRate}¢ per kWh for ${eiaPeriodLabel}: 1.5 kWh × $${(openingRate / 100).toFixed(4)} = ${money(heaterHour.monthlyCost, 4)}. Five hours a day for 30 days uses ${number(heaterMonth.monthlyKwh)} kWh and costs ${money(heaterMonth.monthlyCost, 2)}. Your own price, the thermostat and your hours change that.`,
+        a: `About ${wholeCents(heaterHour.monthlyCost)} cents an hour at EIA’s U.S. average of ${openingRate}¢ per kWh for ${eiaPeriodLabel}: 1.5 kWh × $${(openingRate / 100).toFixed(4)} = ${money(heaterHour.monthlyCost, 4)}. Five hours a day for 30 days uses ${number(heaterMonth.monthlyKwh)} kWh and costs ${money(heaterMonth.monthlyCost, 2)}. Your own price, the thermostat and your hours change that.`,
       },
       {
         q: "How do you calculate electricity cost?",

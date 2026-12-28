@@ -1,4 +1,5 @@
 import type { Guide } from "./guides";
+import { wholeCents } from "./format";
 import {
   aaaUpkeepCents,
   guideGas,
@@ -38,7 +39,7 @@ export const gasMoneyGuide: Guide = {
   intro: `For a 2-hour, 120-mile ride with one driver and one passenger, about ${usd(ride.perPerson)} is fair if you split the gas evenly, or ${usd(ride.fuel)} if you cover all of it. That’s for a car that gets 30 MPG at ${guidePriceText}. For any other ride, use the table or the formula: miles ÷ MPG × price per gallon ÷ people paying.`,
   quickAnswer: [
     `A 30-MPG car burns about ${usd(byHours[0].r.fuel)} of gas for each hour at 60 mph.`,
-    `Per mile, that’s about ${(perMile * 100).toFixed(0)} cents. A 20-MPG car costs about ${(byMpg[0].r.costPerMile * 100).toFixed(0)} cents.`,
+    `Per mile, that’s about ${wholeCents(perMile)} cents. A 20-MPG car costs about ${wholeCents(byMpg[0].r.costPerMile)} cents.`,
     "Agree first on whether the driver pays a share. Letting them ride free is a fair thank-you for the car and the driving.",
     "Add tolls and parking to the gas before you split it.",
   ],
@@ -114,7 +115,7 @@ export const gasMoneyGuide: Guide = {
       id: "beyond-gas",
       heading: "Gas isn’t all the driver pays for",
       paragraphs: [
-        `Every mile also wears the car. AAA’s 2026 average for maintenance, repairs and tires on a new car is ${aaaUpkeepCents} cents a mile, on top of about ${(perMile * 100).toFixed(0)} cents for gas in our example car. You don’t have to pay it, but it’s a good reason to round up.`,
+        `Every mile also wears the car. AAA’s 2026 average for maintenance, repairs and tires on a new car is ${aaaUpkeepCents} cents a mile, on top of about ${wholeCents(perMile)} cents for gas in our example car. You don’t have to pay it, but it’s a good reason to round up.`,
         "The IRS mileage rate isn’t the right number for this. It’s a tax figure for business driving: 76 cents a mile from July 1 through December 31, 2026. The IRS hadn’t announced the 2027 rate when we checked on December 28.",
       ],
       sourceIndexes: [3, 1],

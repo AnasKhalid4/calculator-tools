@@ -60,7 +60,7 @@ describe("trip tool page and result", () => {
     ).toContain("EIA’s Chicago average");
   });
   it("labels a typed price as the visitor's own", () => {
-    const typed = normalizeTrip({ ...tripToolDefault, gas: "3.999" });
+    const typed = normalizeTrip({ ...tripToolDefault, gas: (price + 0.111).toFixed(3) });
     expect(typed.priceArea).toBe("own");
     expect(tripResult(typed).interpretation).toContain("the price you entered");
     expect(tripResult(typed).warnings.join(" ")).not.toContain("EIA’s weekly price");

@@ -9,3 +9,5 @@ export const money = (n: number, digits = 0) =>
   }).format(Object.is(n, -0) ? 0 : n);
 export const number = (n: number, digits = 1) =>
   new Intl.NumberFormat("en-US", { maximumFractionDigits: digits }).format(n);
+/** Whole cents for "about 29 cents". The hair added makes an exact half round up, as it does on paper. */
+export const wholeCents = (dollars: number) => Math.round(dollars * 100 + 1e-7);
