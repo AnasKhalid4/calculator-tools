@@ -157,12 +157,7 @@ describe("EV page", () => {
           ? /^Yes, at average prices in every state/
           : /^Yes, at average prices in most states/,
       );
-    } else
-      expect(text).toContain(
-        `^No, not at today’s average prices. It costs more than gas in ${more.length} of 51`.slice(
-          1,
-        ),
-      );
+    } else expect(text).toContain(`It costs more than gas in ${more.length} of 51 places.`);
   });
   it("shows example tables that plain arithmetic repeats", () => {
     const html = renderToStaticMarkup(CostExamples({ id: "ev" }));
