@@ -1,5 +1,5 @@
 # Runs every automatic job on GitHub's machines without publishing or sending anything. To use it,
-# push a branch named rehearsal/<anything>; delete the branch afterwards. docs/PUBLISHING.md.
+# push to the branch rehearsal/jobs. docs/PUBLISHING.md.
 name: Rehearsal (publishes nothing)
 
 on:

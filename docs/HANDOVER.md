@@ -50,6 +50,10 @@ pictures by 5 January.
 Prices refresh on weekdays, a Monday email asks Anas for one number, and finished pages go live one a week
 once the rule is met. The whole thing is explained in `docs/PUBLISHING.md`, which is written for him too.
 
+Tested for real on 28 December: GitHub fetched both EIA prices and passed every check with them (rehearsal),
+sent the Monday message (issue #1, closed since), read his `pause` and `resume` within a minute, pushed both
+to `main` under his name, and Vercel put them live.
+
 **Look at these first runs and fix what doesn't work:**
 
 - [ ] Tue 29 December, 17:17 UTC: the first automatic gas refresh (the week of 28 December).
@@ -57,7 +61,10 @@ once the rule is met. The whole thing is explained in `docs/PUBLISHING.md`, whic
 - [ ] Mon 25 January, about 17:17 UTC: the first automatic electricity refresh (November 2026). No AI is
       there any more, so rehearse it on 14 January.
 
-`gh run list` or the repository's Actions page shows them.
+The repository's Actions page shows them. For another rehearsal, push to the branch `rehearsal/jobs` again.
+
+Finished branches still on GitHub, because the session wasn't allowed to delete branches: `automation-test/*`,
+`rehearsal/jobs`, `content/week-03-*`, `content/week-04-*` and `fix/*`. Everything in them is in `main`.
 
 ## Where things stand
 

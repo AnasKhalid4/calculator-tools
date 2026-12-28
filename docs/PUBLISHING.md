@@ -65,8 +65,8 @@ emergency.
 - **A price that jumps** more than 20% (gas) or 15% (electricity) for the U.S. waits for a person.
 - **Only the owner's comments count,** and only the digits in the first line are read.
 - **Tests:** `npm run test:automation` plays every case through in a throwaway copy, also late prices, a
-  failed deploy and a wrong live page. To run the jobs on GitHub's machines without publishing, push a
-  branch named `rehearsal/<anything>` and delete it afterwards.
+  failed deploy and a wrong live page. To run the jobs on GitHub's machines without publishing, push to
+  the branch `rehearsal/jobs`.
 
 ## Adding a finished page to the waiting list
 
