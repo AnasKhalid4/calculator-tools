@@ -43,7 +43,8 @@ The dates are the best case. If the rule above isn't met, everything moves back;
 | 10 | Calculator: car affordability | after 9 | Banks and car sites own this search; do it last |
 | 11 | Guide: heat pump or gas furnace, which costs less in your state | September 2027 | We hold both prices for every state; ready before winter |
 
-Calculators can be built on a branch while we wait. They don't go live early.
+Calculators can be built on a branch while we wait. They don't go live early. The first two are built and
+waiting; the steps to publish them are in `docs/HANDOVER.md`.
 
 ## The calculators
 
@@ -54,8 +55,8 @@ launch order, so 07 to 12 changed with the new order.
 |---|---|---|---|---|---|
 | 01 | Trip gas cost | `/tools/trip-gas-cost` | live since 4 Oct 2026 | EIA gasoline, weekly | |
 | 02 | Salary ↔ hourly | `/tools/salary-to-hourly` | live since 4 Oct 2026 | none that changes often | |
-| 03 | Mileage reimbursement (number 07) | `/tools/mileage-reimbursement` | Does your employer's rate cover what the drive really costs you? Shows the payment, the gas and the wear side by side | IRS mileage rate (yearly), EIA gas, AAA upkeep | On 28 Dec 2026 the IRS page still had no 2027 rate. Don't build on a guess. The IRS rate is a tax figure, not your cost; say so |
-| 04 | EV charging cost (08) | `/tools/ev-charging-cost` | Cost per charge, per month and per 1,000 miles at your state's price, next to a gas car | EIA electricity (monthly), EIA gas, FuelEconomy.gov kWh per 100 miles | Public fast charging has no official average price; let people type theirs |
+| 03 | Mileage reimbursement (number 07) | `/tools/mileage-reimbursement` | Does your employer's rate cover what the drive really costs you? Shows the payment, the gas and the wear side by side | IRS mileage rate (yearly), EIA gas, AAA upkeep | **Built 28 Dec 2026, not live:** branch `content/week-03-mileage-reimbursement`. Add the IRS rate for 2027 before publishing; on 28 Dec the IRS hadn't published it. The IRS rate is a tax figure, not your cost; the page says so |
+| 04 | EV charging cost (08) | `/tools/ev-charging-cost` | Cost per charge, per month and per 1,000 miles at your state's price, next to a gas car | EIA electricity (monthly), EIA gas, FuelEconomy.gov kWh per 100 miles | **Built 28 Dec 2026, not live:** branch `content/week-04-ev-charging-cost`, on top of week 03. Public fast charging has no official average price, so people type theirs |
 | 05 | Rent split (09) | `/tools/rent-split` | Fair shares by room size, income or equally, with utilities, so roommates can agree on one | none needed | Show the methods side by side; don't call one "fairest" |
 | 06 | Prorated rent (10) | `/tools/prorated-rent` | Both common methods for the same date, and which one your lease means | none | Reuse `proratedRent()` so it always matches the rent calculator |
 | 07 | 3x rent income check (11) | `/tools/rent-income-requirement` | The rent you'd pass at and the rent you can live with | HUD burden definitions, New York HCR rule | Income tests are landlord policy, not law. No guarantor rules without an official source |

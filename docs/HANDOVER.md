@@ -65,8 +65,28 @@ in a row.** Until then:
 3. When the IRS announces the 2027 mileage rate, update the gas money guide and `lib/sources.ts`.
 4. On 25 January, run the monthly price refresh (`docs/PUBLISHING.md`).
 5. On the first Monday of each month, run the AI check in `docs/AI-SEARCH.md` with him.
-6. In the background, build the mileage and EV charging calculators on a branch.
+6. When the rule in the roadmap is met, publish the two calculators below, one a week.
 7. Week 4 of the recovery plan: his photo and words, links from his own profiles, the outreach list.
+
+## Two calculators are built and waiting (not live)
+
+| Branch | Page | Before it goes live |
+|---|---|---|
+| `content/week-03-mileage-reimbursement` | `/tools/mileage-reimbursement` | Add the IRS rate for 2027 |
+| `content/week-04-ev-charging-cost` | `/tools/ev-charging-cost` (contains week 03) | At least a week after mileage |
+
+To publish one, once indexed pages have risen four weeks in a row and Anas says yes:
+
+1. Switch to the branch and merge `main` into it.
+2. Refresh the prices: `npm run update:gas`, and `npm run update:electricity` if a new month is out.
+3. Mileage only: put the 2027 rate first in `data/irs-mileage-rates.json` and change `sourcePeriod`,
+   `retrievedAt`, `validThrough` and `newRateFrom`. The tests then name the texts that still say 2026
+   (`tests/mileage.test.ts`, `data/seo-automation-policy.json`, `irsMileage` in `lib/sources.ts`).
+   `npm run check:sources` fails from 1 January until this is done, on purpose.
+4. Set the day's date for the pages listed in `docs/releases/week-03.json` or `week-04.json` in
+   `data/public-pages.json`.
+5. Run every check, look at the page on a phone, then merge into `main` and push.
+6. Request indexing for the one new address.
 
 ## Waiting for the owner
 
