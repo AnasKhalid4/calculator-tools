@@ -453,7 +453,7 @@ describe("drive or fly guide", () => {
     const slow = (500 / 30) * price,
       fast = (500 / (30 * 0.73)) * price;
     for (const n of [slow, fast, fast - slow]) expect(text(g)).toContain(usd(n));
-    expect(text(g)).toContain(`${usd(round(fast - slow, 2) / (125 / 60))} for each hour saved`);
+    expect(text(g)).toContain(`${usd((fast - slow) / (125 / 60))} for each hour saved`);
   });
 });
 

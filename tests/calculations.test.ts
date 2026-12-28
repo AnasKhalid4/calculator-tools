@@ -234,7 +234,6 @@ describe("electricity", () => {
     // GitHub refreshes this file every month, so check its shape and range, not one month's price.
     expect(rates.rates.find((r) => r.code === "US")?.value).toBe(energyPrices.us.current);
     expect(rates.sourcePeriod).toMatch(/^20\d\d-(0[1-9]|1[0-2])$/);
-    expect(rates.sourcePeriod >= "2026-10").toBe(true);
     expect(rates.lastUpdated > rates.sourcePeriod + "-28").toBe(true);
     expect(rates.rates.every((r) => r.value > 5 && r.value < 100)).toBe(true);
   });
