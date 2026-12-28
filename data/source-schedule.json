@@ -14,7 +14,8 @@
       "scheduleSource": "https://www.eia.gov/electricity/monthly/ (\"Next Release Date\")",
       "nextReleaseByPeriod": {
         "2026-06": { "nextRelease": "2026-09-24", "checked": "2026-09-26" },
-        "2026-07": { "nextRelease": "2026-10-23", "checked": "2026-09-26" }
+        "2026-07": { "nextRelease": "2026-10-23", "checked": "2026-09-26" },
+        "2026-10": { "nextRelease": "2027-01-25", "checked": "2026-12-28" }
       }
     },
     {

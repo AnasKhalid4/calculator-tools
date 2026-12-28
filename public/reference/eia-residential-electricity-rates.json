@@ -2,9 +2,9 @@
   "source": "U.S. Energy Information Administration, Electric Power Monthly, Table 5.6.A",
   "sourceUrl": "https://www.eia.gov/electricity/monthly/",
   "downloadUrl": "https://www.eia.gov/electricity/monthly/xls/table_5_06_a.xlsx",
-  "sourcePeriod": "2026-07",
-  "lastUpdated": "2026-09-24",
-  "retrievedAt": "2026-09-26",
+  "sourcePeriod": "2026-10",
+  "lastUpdated": "2026-12-22",
+  "retrievedAt": "2026-12-28",
   "sector": "Residential",
   "unit": "cents/kWh",
   "limitations": "Preliminary monthly state averages from Form EIA-861M; not a utility tariff or a forecast. Divide cents by 100 before multiplying kWh. Excludes U.S. territories.",
@@ -12,313 +12,313 @@
     {
       "state": "Alabama",
       "code": "AL",
-      "value": 16.4,
+      "value": 16.8,
       "unit": "cents/kWh"
     },
     {
       "state": "Alaska",
       "code": "AK",
-      "value": 28.83,
+      "value": 28.54,
       "unit": "cents/kWh"
     },
     {
       "state": "Arizona",
       "code": "AZ",
-      "value": 15.38,
+      "value": 15.46,
       "unit": "cents/kWh"
     },
     {
       "state": "Arkansas",
       "code": "AR",
-      "value": 14.33,
+      "value": 13.84,
       "unit": "cents/kWh"
     },
     {
       "state": "California",
       "code": "CA",
-      "value": 33.61,
+      "value": 32.78,
       "unit": "cents/kWh"
     },
     {
       "state": "Colorado",
       "code": "CO",
-      "value": 17,
+      "value": 17.04,
       "unit": "cents/kWh"
     },
     {
       "state": "Connecticut",
       "code": "CT",
-      "value": 24.16,
+      "value": 25.26,
       "unit": "cents/kWh"
     },
     {
       "state": "Delaware",
       "code": "DE",
-      "value": 18.48,
+      "value": 19.9,
       "unit": "cents/kWh"
     },
     {
       "state": "District of Columbia",
       "code": "DC",
-      "value": 25.21,
+      "value": 26.66,
       "unit": "cents/kWh"
     },
     {
       "state": "Florida",
       "code": "FL",
-      "value": 15.03,
+      "value": 15.38,
       "unit": "cents/kWh"
     },
     {
       "state": "Georgia",
       "code": "GA",
-      "value": 16.27,
+      "value": 15.11,
       "unit": "cents/kWh"
     },
     {
       "state": "Hawaii",
       "code": "HI",
-      "value": 48,
+      "value": 49.68,
       "unit": "cents/kWh"
     },
     {
       "state": "Idaho",
       "code": "ID",
-      "value": 13.73,
+      "value": 13.25,
       "unit": "cents/kWh"
     },
     {
       "state": "Illinois",
       "code": "IL",
-      "value": 19.22,
+      "value": 19.95,
       "unit": "cents/kWh"
     },
     {
       "state": "Indiana",
       "code": "IN",
-      "value": 16.73,
+      "value": 18.14,
       "unit": "cents/kWh"
     },
     {
       "state": "Iowa",
       "code": "IA",
-      "value": 15.99,
+      "value": 14.45,
       "unit": "cents/kWh"
     },
     {
       "state": "Kansas",
       "code": "KS",
-      "value": 15.27,
+      "value": 15.45,
       "unit": "cents/kWh"
     },
     {
       "state": "Kentucky",
       "code": "KY",
-      "value": 13.81,
+      "value": 14.17,
       "unit": "cents/kWh"
     },
     {
       "state": "Louisiana",
       "code": "LA",
-      "value": 12.72,
+      "value": 13.5,
       "unit": "cents/kWh"
     },
     {
       "state": "Maine",
       "code": "ME",
-      "value": 32.41,
+      "value": 30.44,
       "unit": "cents/kWh"
     },
     {
       "state": "Maryland",
       "code": "MD",
-      "value": 21.41,
+      "value": 22.2,
       "unit": "cents/kWh"
     },
     {
       "state": "Massachusetts",
       "code": "MA",
-      "value": 30.49,
+      "value": 30.94,
       "unit": "cents/kWh"
     },
     {
       "state": "Michigan",
       "code": "MI",
-      "value": 23.05,
+      "value": 22.84,
       "unit": "cents/kWh"
     },
     {
       "state": "Minnesota",
       "code": "MN",
-      "value": 17.45,
+      "value": 15.8,
       "unit": "cents/kWh"
     },
     {
       "state": "Mississippi",
       "code": "MS",
-      "value": 14.54,
+      "value": 15.34,
       "unit": "cents/kWh"
     },
     {
       "state": "Missouri",
       "code": "MO",
-      "value": 16.09,
+      "value": 13.46,
       "unit": "cents/kWh"
     },
     {
       "state": "Montana",
       "code": "MT",
-      "value": 14.99,
+      "value": 15.12,
       "unit": "cents/kWh"
     },
     {
       "state": "Nebraska",
       "code": "NE",
-      "value": 13.78,
+      "value": 13.73,
       "unit": "cents/kWh"
     },
     {
       "state": "Nevada",
       "code": "NV",
-      "value": 12.77,
+      "value": 13.77,
       "unit": "cents/kWh"
     },
     {
       "state": "New Hampshire",
       "code": "NH",
-      "value": 26.6,
+      "value": 29.24,
       "unit": "cents/kWh"
     },
     {
       "state": "New Jersey",
       "code": "NJ",
-      "value": 25.19,
+      "value": 23.36,
       "unit": "cents/kWh"
     },
     {
       "state": "New Mexico",
       "code": "NM",
-      "value": 16.09,
+      "value": 16.15,
       "unit": "cents/kWh"
     },
     {
       "state": "New York",
       "code": "NY",
-      "value": 29.9,
+      "value": 28.59,
       "unit": "cents/kWh"
     },
     {
       "state": "North Carolina",
       "code": "NC",
-      "value": 15.16,
+      "value": 16.77,
       "unit": "cents/kWh"
     },
     {
       "state": "North Dakota",
       "code": "ND",
-      "value": 13.41,
+      "value": 13.42,
       "unit": "cents/kWh"
     },
     {
       "state": "Ohio",
       "code": "OH",
-      "value": 19.45,
+      "value": 19.77,
       "unit": "cents/kWh"
     },
     {
       "state": "Oklahoma",
       "code": "OK",
-      "value": 14.35,
+      "value": 14.66,
       "unit": "cents/kWh"
     },
     {
       "state": "Oregon",
       "code": "OR",
-      "value": 15.97,
+      "value": 16.37,
       "unit": "cents/kWh"
     },
     {
       "state": "Pennsylvania",
       "code": "PA",
-      "value": 21.72,
+      "value": 22.14,
       "unit": "cents/kWh"
     },
     {
       "state": "Rhode Island",
       "code": "RI",
-      "value": 28.29,
+      "value": 34.22,
       "unit": "cents/kWh"
     },
     {
       "state": "South Carolina",
       "code": "SC",
-      "value": 15.47,
+      "value": 16.95,
       "unit": "cents/kWh"
     },
     {
       "state": "South Dakota",
       "code": "SD",
-      "value": 15.37,
+      "value": 15.75,
       "unit": "cents/kWh"
     },
     {
       "state": "Tennessee",
       "code": "TN",
-      "value": 13.71,
+      "value": 13.21,
       "unit": "cents/kWh"
     },
     {
       "state": "Texas",
       "code": "TX",
-      "value": 15.88,
+      "value": 16.17,
       "unit": "cents/kWh"
     },
     {
       "state": "U.S. Total",
       "code": "US",
-      "value": 18.31,
+      "value": 18.64,
       "unit": "cents/kWh"
     },
     {
       "state": "Utah",
       "code": "UT",
-      "value": 13.12,
+      "value": 12.78,
       "unit": "cents/kWh"
     },
     {
       "state": "Vermont",
       "code": "VT",
-      "value": 23.75,
+      "value": 25.77,
       "unit": "cents/kWh"
     },
     {
       "state": "Virginia",
       "code": "VA",
-      "value": 17.55,
+      "value": 17.89,
       "unit": "cents/kWh"
     },
     {
       "state": "Washington",
       "code": "WA",
-      "value": 14.71,
+      "value": 15.04,
       "unit": "cents/kWh"
     },
     {
       "state": "West Virginia",
       "code": "WV",
-      "value": 15.78,
+      "value": 16.76,
       "unit": "cents/kWh"
     },
     {
       "state": "Wisconsin",
       "code": "WI",
-      "value": 19.06,
+      "value": 18.94,
       "unit": "cents/kWh"
     },
     {
       "state": "Wyoming",
       "code": "WY",
-      "value": 14.36,
+      "value": 15.75,
       "unit": "cents/kWh"
     }
   ]
