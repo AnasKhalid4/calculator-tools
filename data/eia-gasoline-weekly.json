@@ -3,10 +3,10 @@
   "sourceUrl": "https://www.eia.gov/petroleum/gasdiesel/",
   "historyUrl": "https://www.eia.gov/petroleum/gasdiesel/xls/pswrgvwall.xls",
   "series": "Regular gasoline, retail price, all formulations",
-  "sourcePeriod": "2026-12-21",
-  "lastUpdated": "2026-12-22",
-  "nextRelease": "2026-12-29",
-  "retrievedAt": "2026-12-28",
+  "sourcePeriod": "2026-12-28",
+  "lastUpdated": "2026-12-29",
+  "nextRelease": "2027-01-05",
+  "retrievedAt": "2026-12-29",
   "unit": "dollars per gallon",
   "limitations": "Weekly averages of Monday retail prices, all taxes included (EIA). Averages for an area, not the price at any one station. Published around 10:00 a.m. Eastern on Tuesdays, Wednesdays after federal holidays.",
   "prices": [
@@ -14,79 +14,79 @@
       "id": "nus",
       "name": "U.S.",
       "kind": "national",
-      "value": 3.324
+      "value": 3.318
     },
     {
       "id": "r10",
       "name": "East Coast (PADD1)",
       "kind": "region",
-      "value": 3.281
+      "value": 3.261
     },
     {
       "id": "r1x",
       "name": "New England (PADD1A)",
       "kind": "region",
-      "value": 3.326
+      "value": 3.303
     },
     {
       "id": "r1y",
       "name": "Central Atlantic (PADD1B)",
       "kind": "region",
-      "value": 3.518
+      "value": 3.474
     },
     {
       "id": "r1z",
       "name": "Lower Atlantic (PADD1C)",
       "kind": "region",
-      "value": 3.124
+      "value": 3.118
     },
     {
       "id": "r20",
       "name": "Midwest (PADD2)",
       "kind": "region",
-      "value": 3.028
+      "value": 3.046
     },
     {
       "id": "r30",
       "name": "Gulf Coast (PADD3)",
       "kind": "region",
-      "value": 2.92
+      "value": 2.902
     },
     {
       "id": "r40",
       "name": "Rocky Mountain (PADD4)",
       "kind": "region",
-      "value": 2.975
+      "value": 3.042
     },
     {
       "id": "r50",
       "name": "West Coast (PADD5)",
       "kind": "region",
-      "value": 4.439
+      "value": 4.424
     },
     {
       "id": "r5xca",
       "name": "West Coast less California",
       "kind": "region",
-      "value": 3.814
+      "value": 3.784
     },
     {
       "id": "sca",
       "name": "California",
       "kind": "state",
-      "value": 4.988
+      "value": 4.986
     },
     {
       "id": "sco",
       "name": "Colorado",
       "kind": "state",
-      "value": 2.861
+      "value": 2.992
     },
     {
       "id": "sfl",
       "name": "Florida",
       "kind": "state",
-      "value": 3.227
+      "value": 3.242
     },
     {
       "id": "sma",
@@ -98,91 +98,91 @@
       "id": "smn",
       "name": "Minnesota",
       "kind": "state",
-      "value": 2.978
+      "value": 2.988
     },
     {
       "id": "sny",
       "name": "New York",
       "kind": "state",
-      "value": 3.521
+      "value": 3.457
     },
     {
       "id": "soh",
       "name": "Ohio",
       "kind": "state",
-      "value": 2.622
+      "value": 2.782
     },
     {
       "id": "stx",
       "name": "Texas",
       "kind": "state",
-      "value": 2.887
+      "value": 2.848
     },
     {
       "id": "swa",
       "name": "Washington",
       "kind": "state",
-      "value": 4.06
+      "value": 4.034
     },
     {
       "id": "ybos",
       "name": "Boston",
       "kind": "city",
-      "value": 3.301
+      "value": 3.291
     },
     {
       "id": "yord",
       "name": "Chicago",
       "kind": "city",
-      "value": 3.686
+      "value": 3.667
     },
     {
       "id": "ycle",
       "name": "Cleveland",
       "kind": "city",
-      "value": 2.682
+      "value": 2.838
     },
     {
       "id": "yden",
       "name": "Denver",
       "kind": "city",
-      "value": 2.813
+      "value": 2.939
     },
     {
       "id": "y44ho",
       "name": "Houston",
       "kind": "city",
-      "value": 2.873
+      "value": 2.852
     },
     {
       "id": "y05la",
       "name": "Los Angeles",
       "kind": "city",
-      "value": 4.938
+      "value": 4.971
     },
     {
       "id": "ymia",
       "name": "Miami",
       "kind": "city",
-      "value": 3.276
+      "value": 3.28
     },
     {
       "id": "y35ny",
       "name": "New York City",
       "kind": "city",
-      "value": 3.379
+      "value": 3.331
     },
     {
       "id": "y05sf",
       "name": "San Francisco",
       "kind": "city",
-      "value": 5.069
+      "value": 5.026
     },
     {
       "id": "y48se",
       "name": "Seattle",
       "kind": "city",
-      "value": 4.368
+      "value": 4.39
     }
   ]
 }
