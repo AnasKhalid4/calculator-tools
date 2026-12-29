@@ -17,6 +17,8 @@ const html = file
   ? await readFile(file, "utf8")
   : await fetch("https://www.eia.gov/petroleum/gasdiesel/", {
       headers: { "User-Agent": "Mozilla/5.0 (RealCostTools data refresh)" },
+      signal: AbortSignal.timeout(30000),
+      redirect: "error",
     }).then((r) => {
       if (!r.ok) throw new Error(`EIA page answered ${r.status}.`);
       return r.text();
@@ -30,6 +32,8 @@ try {
   /* first run */
 }
 if (current) {
+  if (parsed.week < current.sourcePeriod || parsed.released < current.lastUpdated)
+    throw new Error("EIA's gasoline page is older than the saved release.");
   const before = current.prices.map((p) => p.id).join(",");
   const after = parsed.prices.map((p) => p.id).join(",");
   if (before !== after) {
@@ -43,8 +47,7 @@ const us = parsed.prices[0];
 console.log(
   `EIA regular gasoline, week of ${parsed.week}: U.S. $${us.value.toFixed(3)}/gal (${parsed.prices.length} areas). Released ${parsed.released}; next release ${parsed.nextRelease}.`,
 );
-if (current && current.sourcePeriod === parsed.week)
-  console.log("The snapshot already has this week.");
+if (parsed.released > today) throw new Error("This gasoline release is dated in the future.");
 if (check) process.exit(0);
 if (parsed.nextRelease <= today) {
   console.error(`EIA's next release (${parsed.nextRelease}) is today or past; try again later.`);

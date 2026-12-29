@@ -13,6 +13,7 @@ const page = async (path) => {
   const response = await fetch(base + path, {
     headers: { "User-Agent": "Mozilla/5.0 (RealCostTools data refresh)" },
     signal: AbortSignal.timeout(30000),
+    redirect: "error",
   });
   if (!response.ok) throw new Error(`EIA answered ${response.status} for ${base + path}`);
   return response.text();
@@ -37,6 +38,15 @@ const [rates, prices, schedule] = await Promise.all([
   read(files.schedule),
 ]);
 const info = releaseInfo(home);
+if (info.released < rates.lastUpdated || info.released > todayIn("America/New_York"))
+  throw new Error("Unexpected electricity release date.");
+for (const [html, table] of [
+  [monthHtml, "5.6.A"],
+  [ytdHtml, "5.6.B"],
+]) {
+  if (!html.includes("Table " + table + ".") || !/\(Cents per Kilowatthour\)/i.test(html))
+    throw new Error("Expected EIA table " + table + " priced in cents per kilowatthour.");
+}
 const next = refreshElectricity({
   info,
   month: residentialPrices(monthHtml),
@@ -49,7 +59,6 @@ const next = refreshElectricity({
 console.log(
   `EIA residential electricity, ${info.period}: U.S. ${next.prices.us.current}¢ per kWh (${next.prices.us.previous}¢ a year earlier), ${next.prices.states.length} states and D.C. Released ${info.released}; next release ${info.nextRelease}.`,
 );
-if (info.period === rates.sourcePeriod) console.log("The saved prices already cover this month.");
 if (process.argv.includes("--check")) process.exit(0);
 const json = (value) => JSON.stringify(value, null, 2) + "\n";
 await writeFile(file(files.rates), json(next.rates));

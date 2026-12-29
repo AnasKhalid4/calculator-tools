@@ -50,8 +50,8 @@ The assistant made and checked the five guide pictures on 29 December. The WebP 
 
 ## What runs by itself since 28 December
 
-Prices refresh on weekdays, a Monday email asks Anas for one number, and finished pages go live one a week
-once the rule is met. The whole thing is explained in `docs/PUBLISHING.md`, which is written for him too.
+GitHub checks the price sources daily. A Monday email asks Anas for one number. At most one finished page
+a week can go live once the rule is met. The whole thing is explained in `docs/PUBLISHING.md`, which is written for him too.
 
 Tested for real on 28 December: GitHub fetched both EIA prices and passed every check with them (rehearsal),
 sent the Monday message (issue #1, closed since), read his `pause` and `resume` within a minute, pushed both

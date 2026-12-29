@@ -61,10 +61,11 @@ const electricityAt = (factor: number) => ({
 });
 
 describe("the pages listed for a price", () => {
+  // Each case renders every calculator and guide three times, including waiting pages.
   it.each([
     ["eia-gasoline-weekly", [gasAt(0.8), gasAt(1.3)]],
     ["eia-electricity-monthly", [electricityAt(0.9), electricityAt(1.2)]],
-  ])("%s: exactly the ones that show it", async (id, cases) => {
+  ])("%s: exactly the ones that show it", { timeout: 30_000 }, async (id, cases) => {
     const today = await pagesWith({});
     const changed = new Set<string>();
     for (const data of cases) {

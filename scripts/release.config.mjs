@@ -1,6 +1,10 @@
 // Commands for the jobs GitHub runs (scripts/lib/release.mjs). tests/automation.e2e.mjs swaps this
 // file for stand-ins.
+import { reviews } from "./lib/reviewed-sources.mjs";
+
 const releaseConfig = {
+  reviews,
+  electricityDetails: "data/state-energy-prices.json",
   // Page dates are the calendar date here, because the readers are in the United States.
   timeZone: "America/New_York",
   siteOrigin: "https://realcosttools.online",

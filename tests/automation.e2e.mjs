@@ -144,6 +144,10 @@ beforeEach(() => {
     "scripts/release.config.mjs",
     `export default { timeZone: "America/New_York", siteOrigin: "https://example.test", remote: "origin", branch: "main",
   checks: [{ name: "Tests", command: "node stand-ins/checks.mjs" }],
+  reviews: { "irs-mileage-rate": { name: "IRS mileage rates", url: "https://example.test/irs", async check() {
+    if ((await import("node:fs")).existsSync("../irs-changed")) throw new Error("IRS notice changed");
+    return "IRS verified";
+  } } },
   update: { "eia-gasoline-weekly": "node stand-ins/update.mjs gas", "eia-electricity-monthly": "node stand-ins/update.mjs electricity" },
   announce: "node stand-ins/announce.mjs ", liveCheck: "node stand-ins/live.mjs", pauseBeforeRetry: 0 };\n`,
   );
@@ -153,7 +157,7 @@ beforeEach(() => {
     `import { existsSync, copyFileSync } from "node:fs";
 const from = "../new-" + process.argv[2] + ".json";
 const to = { gas: "data/eia-gasoline-weekly.json", electricity: "data/eia-residential-electricity-rates.json" }[process.argv[2]];
-if (existsSync("../eia-down")) { console.error("EIA answered 503"); process.exit(1); }
+if (existsSync("../eia-down") || existsSync("../" + process.argv[2] + "-down")) { console.error("EIA answered 503"); process.exit(1); }
 if (existsSync(from)) copyFileSync(from, to); console.log("read EIA");\n`,
   );
   // The checks fail when a file they read holds the word given in ../bad.
@@ -252,6 +256,90 @@ test("prices: does nothing while both are current", () => {
   assert.equal(readFileSync(output, "utf8"), "due=false\n");
   job("refresh-prices.mjs");
   assert.deepEqual(log(), ["start"]);
+});
+
+test("daily checks: the same dates with new prices count, a retrieval date alone does not", () => {
+  flag("new-gas.json", JSON.stringify({ ...gasFile(3.3, 2), retrievedAt: today }));
+  flag("new-electricity.json", JSON.stringify({ ...powerFile(18, "2026-10"), retrievedAt: today }));
+  const unchanged = job("refresh-prices.mjs");
+  assert.match(unchanged, /Verified electricity/);
+  assert.match(unchanged, /Verified gas/);
+  assert.match(unchanged, /IRS verified/);
+  assert.deepEqual(log(), ["start"]);
+  flag("new-gas.json", JSON.stringify(gasFile(3.4, 2)));
+  flag("new-electricity.json", JSON.stringify(powerFile(18.1, "2026-10")));
+  job("refresh-prices.mjs");
+  assert.equal(pushed("data/eia-gasoline-weekly.json").prices[0].value, 3.4);
+  assert.equal(pushed("data/eia-residential-electricity-rates.json").rates[0].value, 18.1);
+  assert.equal(log().length, 3);
+  job("refresh-prices.mjs");
+  assert.equal(log().length, 3, "no second deployment for an unchanged check");
+});
+
+test("daily checks: accept early releases but reject older, missing and future data", () => {
+  const missing = gasFile(3.25, 3);
+  missing.prices.pop();
+  for (const invalid of [gasFile(3.25, 1), missing, gasFile(3.25, 10)]) {
+    flag("new-gas.json", JSON.stringify(invalid));
+    job("refresh-prices.mjs");
+    assert.deepEqual(log(), ["start"]);
+  }
+  assert.equal(titled("gas prices could not be updated", "open").length, 1);
+  newGas(3.4);
+  job("refresh-prices.mjs");
+  assert.equal(pushed("data/eia-gasoline-weekly.json").prices[0].value, 3.4);
+  assert.equal(titled("gas prices could not be updated", "closed").length, 1);
+});
+
+test("daily checks: a source outage holds its own pages even before the next release date", () => {
+  start({ "data/index-history.json": history(1, 2, 3, 4) });
+  flag("gas-down");
+  job("monday-check.mjs");
+  reply("5");
+  assert.equal(dates()["/tools/a"], undefined);
+  assert.equal(dates()["/tools/b"], undefined);
+  assert.equal(titled("gas prices could not be updated", "open").length, 1);
+  assert.match(talk(), /No finished page/);
+});
+
+test("daily checks: a large same-week correction waits for review even if the old file is in date", () => {
+  start({ "data/index-history.json": history(1, 2, 3, 4) });
+  flag("new-gas.json", JSON.stringify(gasFile(5, 2)));
+  job("monday-check.mjs");
+  reply("5");
+  assert.equal(dates()["/tools/a"], undefined);
+  assert.equal(titled("price changed a lot", "open").length, 1);
+  assert.equal(pushed("data/eia-gasoline-weekly.json").prices[0].value, 3.3);
+});
+
+test("daily checks: a revised tax notice holds just the dependent page and never edits tax data", () => {
+  const schedule = read("data/source-schedule.json");
+  schedule.sources.push({
+    ...schedule.sources[0],
+    id: "irs-mileage-rate",
+    name: "IRS",
+    file: "data/tax.json",
+  });
+  const tax = { sourcePeriod: "year", lastUpdated: day(-2), nextRelease: day(180) };
+  start({
+    "data/index-history.json": history(1, 2, 3, 4),
+    "data/source-schedule.json": schedule,
+    "data/tax.json": tax,
+    "data/waiting-pages.json": {
+      paused: false,
+      pages: [page("Page A", "a", { sources: ["irs-mileage-rate"] }), page("Page B", "b")],
+    },
+  });
+  flag("irs-changed");
+  job("monday-check.mjs");
+  reply("5");
+  assert.equal(dates()["/tools/a"], undefined);
+  assert.equal(dates()["/tools/b"], today);
+  assert.equal(titled("IRS mileage rates", "open").length, 1);
+  assert.deepEqual(pushed("data/tax.json"), tax);
+  rmSync(join(work, "../irs-changed"));
+  job("refresh-prices.mjs");
+  assert.equal(titled("IRS mileage rates", "closed").length, 1);
 });
 
 test("prices: a new price goes live with new dates on its own pages only", () => {

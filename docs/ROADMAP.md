@@ -71,6 +71,13 @@ One a week once the rule is met. The order is the order in `data/waiting-pages.j
 | 10 | Calculator: car affordability | 9 Jan | Banks and car sites own this search; do it last |
 | 11 | Guide: heat pump or gas furnace, which costs less in your state | 10 Jan | We hold both prices for every state |
 
+## Six months of possible topics
+
+Anas confirmed daily source checks and weekly publishing on 29 December. The 11 pages above are the build
+plan. [The 2027 research list](RESEARCH-2027.md) holds 15 more questions to investigate. None of them
+is a completed page or an instruction to change the calendar. Keep the existing recovery rule, review
+days and January deadline. A week can pass without a new page.
+
 ## The calculators
 
 Each keeps its number for good. 01 to 06 are live.
@@ -126,8 +133,9 @@ and Seattle bring visitors, and more "$X an hour" pages (the pay guide has them 
 
 ## Keeping the numbers current
 
-Gas and electricity prices refresh by themselves (`docs/PUBLISHING.md`). The rest changes once a year or
-less. GitHub sends Anas a reminder with the exact steps on the dates in `data/reminders.json`:
+GitHub checks gasoline, electricity, annual natural gas and IRS mileage data every day. It updates
+gasoline and electricity automatically. See `docs/PUBLISHING.md` for the review rules.
+GitHub sends reminders on the dates in `data/reminders.json`.
 
 | What changes | When | Who |
 |---|---|---|

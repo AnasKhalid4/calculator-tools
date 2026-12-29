@@ -73,6 +73,9 @@ describe("EIA monthly electricity refresh", () => {
     expect(() =>
       run({ info: { period: "2026-11", released: "2027-01-25", nextRelease: "2027-02-24" } }),
     ).toThrow(/different months/);
+    expect(() => residentialPrices(pages.month.replace("Residential", "Commercial"))).toThrow(
+      /residential/,
+    );
     const short = residentialPrices(pages.month);
     short.rows.delete("Utah");
     expect(() => run({ month: short })).toThrow(/Utah/);

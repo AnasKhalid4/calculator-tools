@@ -49,6 +49,9 @@ describe("EIA weekly gasoline parser", () => {
     );
     expect(() => parseGasolinePage(page.replace(">4.478<", ">44.78<"))).toThrow(/Implausible/);
     expect(() =>
+      parseGasolinePage(page.replaceAll("dollars per gallon", "cents per gallon")),
+    ).toThrow(/units/);
+    expect(() =>
       parseGasolinePage(page.replace("September 29, 2026", "September 22, 2026")),
     ).toThrow(/Next release/);
   });

@@ -80,6 +80,8 @@ export function parseGasolinePage(html) {
   if (caption < 0 || start < 0 || end < 0 || end < start)
     throw new Error("Regular gasoline tables not found on the EIA page.");
   const section = html.slice(start, end);
+  if (!/U\.S\. Regular Gasoline Prices\*?\s*\(dollars per gallon\)/i.test(section))
+    throw new Error("EIA gasoline units must be dollars per gallon.");
   const tables = [...section.matchAll(/<table[\s\S]*?<\/table>/g)].map((m) => m[0]);
   if (tables.length === 0) throw new Error("No gasoline table found.");
   const prices = [];

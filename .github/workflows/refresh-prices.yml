@@ -1,13 +1,12 @@
-# Puts EIA's new gas and electricity prices on the site by itself. It looks every weekday and stops
-# at once when no new price is due. Nothing is pushed unless every check passes, and a release is
-# taken back if the live site is wrong afterwards. Steps: scripts/refresh-prices.mjs.
+# Read the official sources even between scheduled releases. Corrections can arrive at any time.
+# Unchanged figures stay put. The publishing calendar is separate, in monday-reply.mjs.
 name: Refresh gas and electricity prices
 
 on:
   schedule:
     # 12:17 p.m. in New York in winter, 1:17 p.m. in summer. EIA publishes gas prices on Tuesdays at
     # about 10 a.m. (Wednesdays after a holiday) and electricity prices around the 25th.
-    - cron: "17 17 * * 1-5"
+    - cron: "17 17 * * *"
   workflow_dispatch:
     inputs:
       accept_big_change:
@@ -40,14 +39,9 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-      - name: Is a new price due?
-        id: prices
-        run: node scripts/refresh-prices.mjs --due
       - name: Install
-        if: steps.prices.outputs.due == 'true'
         run: npm ci
-      - name: Fetch, check and publish
-        if: steps.prices.outputs.due == 'true'
+      - name: Check official sources and publish verified price changes
         env:
           OWNER: ${{ github.repository_owner }}
           OWNER_ID: ${{ github.repository_owner_id }}

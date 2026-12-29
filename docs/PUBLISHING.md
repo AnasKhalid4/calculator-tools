@@ -4,15 +4,36 @@ Since 28 December 2026 GitHub does the regular work. No AI and no computer has t
 
 | When | What GitHub does | What Anas does |
 |---|---|---|
-| Every weekday, 10:17 p.m. in Pakistan | Looks whether new gas or electricity prices are due. If they are, it fetches them, checks the whole site with them and puts them live | Nothing |
+| Every day, 10:17 p.m. in Pakistan | Compares U.S. gasoline, residential electricity, annual natural gas and IRS mileage figures with the official sources. It tests and publishes verified gasoline and electricity changes | Check a warning if one arrives |
 | Monday, 9:43 a.m. in Pakistan | Checks every live page and sends one email with one question | Replies with one number (one minute) |
 | Right after his reply | Saves the number. When the rule in `docs/ROADMAP.md` is met, it puts the next finished page live, one a week | Requests indexing for that page (the email has the steps) |
 | On the dates in `data/reminders.json` | Sends an email about something that needs a person, such as renewing the domain | Follows the steps in the email |
 
 GitHub starts these jobs up to an hour late when it is busy. That is normal.
 
-It is free. The repository can be made private again at any time and everything keeps working: a private one
-gets 2,000 free minutes a month, and these jobs need about 200.
+## What gets checked every day
+
+- GitHub reads EIA's weekly [gasoline table](https://www.eia.gov/petroleum/gasdiesel/) and
+  [monthly electricity tables](https://www.eia.gov/electricity/monthly/) every day, including weekends.
+  It checks corrections for the same week or month too. An identical reading leaves the site alone.
+- A new price must pass the date, unit, area, size and site checks. If a release arrives late,
+  the last saved price keeps its date. GitHub tries again the next day. If EIA is still late after
+  four days for gasoline or fourteen for electricity, GitHub opens a warning. An unexpected failed
+  price check between releases also opens a warning.
+- GitHub compares the [IRS notice](https://www.irs.gov/pub/irs-drop/n-27-02.pdf) and
+  [rate history](https://www.irs.gov/tax-professionals/standard-mileage-rates) with the saved 2027
+  mileage rates. The history may still show 2026 in December. From January it must agree too.
+  It also compares all the saved [annual residential natural gas prices](https://www.eia.gov/dnav/ng/ng_pri_sum_a_EPG0_PRS_DMcf_a.htm).
+  If either check fails, it asks for a review. Never approve a tax change just because a file changed.
+  Review dates, categories and units first, then update the verified reference and tests together in
+  `scripts/lib/reviewed-sources.mjs` and `tests/reviewed-sources.test.ts`.
+- Before a weekly release, GitHub checks sources again. A waiting page needs a successful check for each
+  source listed in its `sources` field, even if the stored date looks current. An unrelated page can
+  still qualify. Annual natural gas is an extra alert. Before a new guide relies on it, register its
+  source and expiry in `data/source-schedule.json` and include it in the guide's waiting entry.
+- Laws, fares, benefits, appliance specifications and other figures outside these checks still need
+  their own dated review. Use the reminders and each page's last safe publication date. A scheduled
+  run can finish while holding a price for review, so read open warnings as well as Actions.
 
 ## The Monday email (one minute)
 
@@ -32,8 +53,8 @@ https://github.com/settings/notifications ("Participating, @mentions and custom"
 
 ## If an email says something needs attention
 
-Nothing broken is ever left on the site: a page or price that fails a check isn't published, and one that
-turns out wrong after publishing is taken back. So there is no hurry.
+A failed check stops that release. If a site check fails after a push, GitHub tries to undo that push.
+Read the warning to see whether the live site needs attention.
 
 1. Read the first lines. Often it says you don't have to do anything.
 2. Otherwise copy the grey box in the message into an AI assistant that can open GitHub.

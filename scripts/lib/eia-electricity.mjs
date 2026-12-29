@@ -32,6 +32,10 @@ export function releaseInfo(html) {
 /** Residential prices by row name for the page's month and the same month a year earlier. */
 export function residentialPrices(html, { yearToDate = false } = {}) {
   const suffix = yearToDate ? " YTD" : "";
+  const sector = [...html.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)]
+    .map((m) => plain(m[1]))
+    .find(Boolean);
+  if (sector !== "Residential") throw new Error("Expected the residential columns first.");
   const heads = [...html.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)]
     .map((m) => plain(m[1]))
     .filter((t) => new RegExp(`^(${months}) \\d{4}${suffix}$`).test(t))

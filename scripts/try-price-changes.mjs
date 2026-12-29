@@ -3,7 +3,7 @@
 // puts the files back. Run it for every new page that shows a gas or electricity price, because
 // after January 2027 GitHub refreshes prices alone:  npm run test:prices   (about 4 minutes)
 import { spawnSync } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, rmSync } from "node:fs";
 import { git, readJson, undoLocalChanges, writeJson } from "./lib/release.mjs";
 import { todayIn } from "./lib/source-freshness.mjs";
 
@@ -97,13 +97,21 @@ if (git("status", "--porcelain", "--", ...Object.values(files))) {
 mkdirSync("reports", { recursive: true });
 let broken = 0;
 for (const [name, change] of Object.entries(cases)) {
-  change();
   const report = "reports/price-changes.json";
-  spawnSync("npx", ["vitest", "run", "--reporter=json", `--outputFile=${report}`], {
-    encoding: "utf8",
-  });
-  undoLocalChanges();
-  const failed = readJson(report).testResults.flatMap((file) =>
+  // A crashed test runner must never be mistaken for the previous simulation passing.
+  rmSync(report, { force: true });
+  let result;
+  try {
+    change();
+    result = spawnSync("npx", ["vitest", "run", "--reporter=json", `--outputFile=${report}`], {
+      encoding: "utf8",
+    });
+  } finally {
+    undoLocalChanges();
+  }
+  if (result.error) throw result.error;
+  const summary = readJson(report);
+  const failed = summary.testResults.flatMap((file) =>
     file.assertionResults
       .filter((t) => t.status === "failed")
       .map(
@@ -111,6 +119,17 @@ for (const [name, change] of Object.entries(cases)) {
           `${file.name.split("/").at(-1)} › ${t.title}\n      ${t.failureMessages[0]?.split("\n")[0]}`,
       ),
   );
+  if (
+    !failed.length &&
+    (result.status !== 0 ||
+      !summary.success ||
+      !summary.numPassedTests ||
+      summary.numPassedTests !== summary.numTotalTests)
+  ) {
+    failed.push(
+      "The test runner did not finish all tests successfully. " + (result.stderr ?? "").slice(-500),
+    );
+  }
   broken += failed.length;
   console.log(`${failed.length ? "BREAKS" : "ok    "} ${name}`);
   for (const f of failed) console.log(`    ${f}`);

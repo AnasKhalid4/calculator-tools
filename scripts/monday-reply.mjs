@@ -1,7 +1,7 @@
 // Reads Anas's answer to the Monday question, saves the number and, when the rule allows it,
 // publishes the next waiting page. Workflow: .github/workflows/monday-reply.yml, which starts only
 // on comments he writes himself. REPLY holds the comment, ISSUE the conversation's number.
-import { readFile } from "node:fs/promises";
+import { checkSources } from "./refresh-prices.mjs";
 import config from "./release.config.mjs";
 import { comment, forHelp, report } from "./lib/issues.mjs";
 import * as words from "./lib/monday.mjs";
@@ -11,11 +11,10 @@ import {
   push,
   readJson,
   release,
-  run,
   undoLocalChanges,
   writeJson,
 } from "./lib/release.mjs";
-import { evaluateSchedule, todayIn } from "./lib/source-freshness.mjs";
+import { todayIn } from "./lib/source-freshness.mjs";
 
 const files = {
   history: "data/index-history.json",
@@ -41,14 +40,13 @@ async function publishNext() {
     .at(-1);
   if (newest && daysBetween(newest, today) < 6)
     return ["A page went live less than a week ago, so the next one follows next Monday."];
-  // On a Tuesday or later a newer price may be out. This does nothing when the prices are current.
-  console.log(run("node scripts/refresh-prices.mjs").tail);
+  // Recheck official sources just before publishing, even on a non-release day.
+  const fresh = await checkSources();
   livePages = readJson(files.live);
-  const { results } = await evaluateSchedule({ readText: (path) => readFile(path, "utf8") });
   const { ready } = readyPages(waiting.pages, {
     today,
     live: new Set(livePages.map((p) => p.path)),
-    fresh: new Set(results.filter((r) => r.ok).map((r) => r.id)),
+    fresh,
   });
   if (!ready.length) return ["No finished page is ready, so nothing new goes live this week."];
   if (await liveProblem())
