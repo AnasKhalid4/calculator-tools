@@ -56,6 +56,7 @@ const readText = (path) => readFile(path, "utf8");
 const freshness = async (ids) => (await evaluateSchedule({ readText, ids })).results;
 const today = (await evaluateSchedule({ readText, ids: [] })).today;
 const problemTitle = (source) => `The ${source.name} prices could not be updated`;
+const sourceTitle = (source) => problemTitle(source) + " (source check)";
 
 /** Prices that moved more than the limits, as "Hawaii: 49.68 → 71.20". */
 function bigChanges(before, after, limits) {
@@ -113,7 +114,7 @@ async function refresh(source, status) {
     // between releases deserves immediate attention, even if the old dates still pass.
     if (status.status !== "newer-release-due" || late > source.patience)
       report(
-        problemTitle(source),
+        sourceTitle(source),
         [
           late > 0
             ? `New ${source.name} prices were due ${late} days ago.`
@@ -136,7 +137,7 @@ async function refresh(source, status) {
     before.prices.every(([, value], i) => after[i][1] === value);
   if (status.ok && sameFigures && now.nextRelease === status.nextRelease) {
     restore();
-    solved(problemTitle(source), "The official table matches the saved figures again.");
+    solved(sourceTitle(source), "The official table matches the saved figures again.");
     solved(
       `Please look: the ${source.name} price changed a lot`,
       "The official table matches the saved figures again.",
@@ -173,6 +174,7 @@ async function refresh(source, status) {
     writeJson("data/public-pages.json", redate(readJson("data/public-pages.json"), pages, today));
   const result = await release(`Refresh ${source.name} prices: ${source.label()}`);
   if (result.status === "live") {
+    solved(sourceTitle(source), "The official figures have been verified and published.");
     solved(
       problemTitle(source),
       `Solved: the site now shows the ${source.name} prices for the ${source.label()}.`,
@@ -184,7 +186,10 @@ async function refresh(source, status) {
     console.log(`The new ${source.name} prices are live.`);
     return true;
   }
-  restore();
+  // A delayed deployment can leave a new commit on main. Restoring pre-push
+  // files here would roll it back inside the next source's commit. Only a failed
+  // preflight has uncommitted changes at this point (push resets a refused push).
+  if (result.status === "checks-failed") restore();
   // Someone else pushed at the same moment: tomorrow's run does it.
   if (result.status === "not-pushed")
     return console.log("The push was refused. Trying again tomorrow.");

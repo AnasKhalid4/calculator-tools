@@ -429,6 +429,11 @@ test("prices: says so when the website doesn't pick the release up", () => {
   flag("deploy-fails");
   job("refresh-prices.mjs");
   assert.match(titled("could not be updated", "open")[0].body, /Open vercel\.com/);
+  assert.equal(pushed("data/eia-gasoline-weekly.json").prices[0].value, 3.4);
+  // Rereading the same price cannot prove the website deployed it.
+  job("refresh-prices.mjs");
+  assert.equal(titled("gas prices could not be updated", "open").length, 1);
+  assert.equal(pushed("data/eia-gasoline-weekly.json").prices[0].value, 3.4);
 });
 
 test("prices: leaves a site that already has a problem alone", () => {
