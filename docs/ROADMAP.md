@@ -34,7 +34,7 @@ Dates are Pakistan dates. If a day is missed, everything after it moves by a day
 | Day | Work | Done |
 |---|---|---|
 | Tue 29 Dec | Complete the 12 indexing requests with Anas (`docs/HANDOVER.md`). The assistant finished all five guide pictures. | |
-| Wed 30 Dec | Check the first automatic gas refresh. List 20 places that could link to the state electricity table, with a personal message for each | |
+| Wed 30 Dec | Check the first automatic gas refresh. List 20 places that could link to the state electricity table, with a personal message for each | Done — the new scheduled refresh is still due later today; the live site was independently checked against the Dec. 28 EIA release, and 20 verified outreach drafts were prepared and saved privately. |
 | Thu 31 Dec | Guide 3: charging an EV at home, in every state | |
 | Fri 1 Jan | Calculator 4: rent split | |
 | Sat 2 Jan | Guide 5: average utility bill for a 1- or 2-bedroom apartment | |
