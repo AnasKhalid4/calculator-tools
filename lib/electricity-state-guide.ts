@@ -208,6 +208,10 @@ export const electricityStateGuide: Guide = {
       sourceIndexes: [3],
       links: [
         {
+          href: "/guides/ev-charging-cost-by-state",
+          label: "See what 1,000 miles of EV driving cost in your state",
+        },
+        {
           href: "/guides/energyguide-appliance-cost",
           label: "See which appliances use the most",
         },

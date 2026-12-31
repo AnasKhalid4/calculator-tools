@@ -156,6 +156,10 @@ export const applianceCostGuide: Guide = {
       sourceIndexes: [3],
       links: [
         {
+          href: "/guides/ev-charging-cost-by-state",
+          label: "Compare EV charging with gas at your home electricity price",
+        },
+        {
           href: "/guides/electricity-rates-by-state-2026",
           label: "Find the price per kWh on your bill, or your state’s average",
         },

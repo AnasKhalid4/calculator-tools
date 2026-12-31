@@ -35,7 +35,7 @@ Dates are Pakistan dates. If a day is missed, everything after it moves by a day
 |---|---|---|
 | Tue 29 Dec | Complete the 12 indexing requests with Anas (`docs/HANDOVER.md`). The assistant finished all five guide pictures. | |
 | Wed 30 Dec | Check the first automatic gas refresh. List 20 places that could link to the state electricity table, with a personal message for each | Done — the new scheduled refresh is still due later today; the live site was independently checked against the Dec. 28 EIA release, and 20 verified outreach drafts were prepared and saved privately. |
-| Thu 31 Dec | Guide 3: charging an EV at home, in every state | |
+| Thu 31 Dec | Guide 3: charging an EV at home, in every state | Done — 51 places, waiting behind the EV calculator. |
 | Fri 1 Jan | Calculator 4: rent split | |
 | Sat 2 Jan | Guide 5: average utility bill for a 1- or 2-bedroom apartment | |
 | Sun 3 Jan | Guide 6: what an air conditioner costs to run, in every state | |
@@ -61,7 +61,7 @@ One a week once the rule is met. The order is the order in `data/waiting-pages.j
 |---|---|---|---|
 | 1 | Calculator: mileage reimbursement | Finished with 2027 rates, waiting | Tax season, and the new IRS rate |
 | 2 | Calculator: EV charging cost | Finished | Uses electricity prices we already keep for every state |
-| 3 | Guide: what it costs to charge an EV at home, in every state | 31 Dec | A 51-row table others can link to |
+| 3 | Guide: what it costs to charge an EV at home, in every state | Finished, waiting | A 51-row table others can link to |
 | 4 | Calculator: rent split | 1 Jan | Roommates plan summer moves in spring |
 | 5 | Guide: average utility bill for a 1- or 2-bedroom apartment | 2 Jan | Goes with rent split |
 | 6 | Guide: what an air conditioner costs to run, in every state | 3 Jan | People look for it from March on |
@@ -70,6 +70,20 @@ One a week once the rule is met. The order is the order in `data/waiting-pages.j
 | 9 | Calculator: 3x rent income check | 8 Jan | Goes with the 40x and hourly-wage guides |
 | 10 | Calculator: car affordability | 9 Jan | Banks and car sites own this search; do it last |
 | 11 | Guide: heat pump or gas furnace, which costs less in your state | 10 Jan | We hold both prices for every state |
+
+### EV guide evidence, 31 December 2026
+
+- [AUTOCOMPLETE] Google suggestions (en, US) for “how much does it cost to charge an EV at home”
+  included per month, overnight, California and versus a station. [SEARCH] [Drivers ask about
+  public charging](https://www.reddit.com/r/electricvehicles/comments/1tk19au/).
+  No search volume or Google position inferred.
+- [Solar.com](https://www.solar.com/learn/cost-to-charge-an-electric-car/) covers state costs.
+  [Wattsworthit](https://wattsworthit.com/ev-vs-gas-cost/) also shows all-home break-even rates.
+  Our question is how much a driver can pay at home if half the energy comes from a station.
+  Keep personal inputs in the EV calculator and general appliance costs in the electricity guide.
+- [VERIFIED] EIA prices and geography, EPA charging losses, Massachusetts bill, DOE, Electrify
+  America and RECS sources are linked in the guide. FuelEconomy.gov returned 503, so we use
+  illustrative vehicles and EPA directly. Recheck before the June 21 survey review if still waiting.
 
 ## Six months of possible topics
 

@@ -16,6 +16,7 @@ import { allGuides, guideForTool, guides, moreGuidesForTool, type Guide } from "
 import { mergedGuides } from "../lib/merged-guides.mjs";
 import { waitingPages } from "./waiting";
 import { stateCsv } from "../lib/electricity-state-guide";
+import { homeTie } from "../lib/ev-charging-cost-by-state-guide";
 
 const guide = (slug: string) => allGuides.find((g) => g.slug === slug)!;
 const table = (g: Guide, id: string) => g.sections.find((s) => s.id === id)!.table!;
@@ -772,5 +773,105 @@ describe("rent guides", () => {
     expect(2400 + 4800 / 6 + 700).toBe(3900);
     expect(5000 - 2400 - 1975 - 4800 / 6).toBe(-175);
     expect(table(g, "year-ahead").notes[0]).toContain("$175 gap");
+  });
+});
+
+describe("EV charging at home by state", () => {
+  const page = guide("ev-charging-cost-by-state");
+  const places = electricitySnapshot.rates.filter((r) => r.code !== "US");
+  const ma = places.find((r) => r.code === "MA")!.value;
+  const cents = (v: number) => round(v, 2).toFixed(2) + "¢";
+  const gasBill = (1000 * price) / 30;
+  // Independent of the EV engine. After public charging, how many dollars
+  // could still be spent on the remaining home kWh?
+  function threshold(budget: number, publicKwh: number) {
+    if (publicKwh === 300) return "No home use";
+    const remaining = budget - publicKwh * 0.6;
+    return remaining < -1e-8 ? "No tie" : cents((remaining * 100) / (300 - publicKwh));
+  }
+  it("rebuilds 51 rows using state observations or named PADD benchmarks", () => {
+    const regions: Record<string, string> = {
+      r1x: "CT ME NH RI VT",
+      r1y: "DC DE MD NJ PA",
+      r1z: "GA NC SC VA WV",
+      r20: "IA IL IN KS KY MI MO ND NE OK SD TN WI",
+      r30: "AL AR LA MS NM",
+      r40: "ID MT UT WY",
+      r5xca: "AK AZ HI NV OR",
+    };
+    const rows = table(page, "states").rows;
+    expect(rows).toHaveLength(51);
+    expect(rows).toEqual(
+      places.map(({ state, code, value }) => {
+        const id = Object.keys(regions).find((k) => regions[k].split(" ").includes(code));
+        const area = gas.prices.find((p) =>
+          id ? p.id === id : p.kind === "state" && p.name === state,
+        )!;
+        const label = !id
+          ? "State"
+          : id === "r5xca"
+            ? "West Coast ex. CA"
+            : area.name.split(" (")[0];
+        const budget = (1000 * area.value) / 30;
+        return [
+          code === "DC" ? "D.C." : state,
+          cents(value),
+          usd(3 * value),
+          usd(budget),
+          threshold(budget, 0),
+          threshold(budget, 150),
+          label + " " + usd(area.value, 3),
+        ];
+      }),
+    );
+    expect(text(page)).toContain(
+      "Alaska and Hawaii use the West Coast excluding California as a comparison only",
+    );
+  });
+  it("recomputes every mixed charging example before rounding", () => {
+    expect(table(page, "public").rows).toEqual(
+      [0, 75, 150, 225, 300].map((kwh) => {
+        const home = ((300 - kwh) * ma) / 100,
+          away = kwh * 0.6;
+        return [kwh / 3 + "%", usd(home), usd(away), usd(home + away), threshold(gasBill, kwh)];
+      }),
+    );
+    expect(homeTie(30, 60, 50)).toBe("0.00¢");
+    expect(homeTie(29.99, 60, 50)).toBe("No tie");
+    expect(homeTie(36.86666666667, 60, 50)).toBe("13.73¢");
+    expect(homeTie(60, 60, 100)).toBe("No home use");
+    expect(homeTie(30, 0, 50)).toBe("60.00¢");
+  });
+  it("wording follows both price series and the cost of public charging", () => {
+    const us = electricitySnapshot.rates.find((r) => r.code === "US")!.value;
+    const date = (value: string, day: boolean) =>
+      new Date(value + "T12:00:00Z").toLocaleDateString("en-US", {
+        timeZone: "UTC",
+        year: "numeric",
+        month: "long",
+        ...(day ? { day: "numeric" } : {}),
+      });
+    for (const s of [
+      usd(3 * us),
+      cents(us),
+      usd(gasBill),
+      usd(price, 3),
+      date(gas.sourcePeriod, true),
+      date(electricitySnapshot.sourcePeriod + "-01", false),
+    ])
+      expect(page.intro).toContain(s);
+    expect(page.quickAnswer![0]).toContain(usd(300 / 100));
+    expect(page.quickAnswer![1]).toContain(threshold(gasBill, 0));
+    expect(page.quickAnswer![2]).toContain(
+      gasBill < 90 - 1e-8 ? "even if home charging is free" : threshold(gasBill, 150),
+    );
+    const paragraphs = (id: string) => page.sections.find((s) => s.id === id)!.paragraphs.join(" ");
+    for (const s of [usd(3 * ma), usd(1.5 * ma + 90), usd(gasBill)])
+      expect(paragraphs("public")).toContain(s);
+    expect(paragraphs("math")).toContain(usd((100 * price) / 30));
+    expect(paragraphs("math")).toContain(usd(150 * 0.6));
+    expect(paragraphs("bill")).toContain(usd(3 * (12 + 8)));
+    expect(paragraphs("bill")).toContain(usd(3 * 8));
+    expect(paragraphs("annual")).toContain("2,363 kWh for charging in 2020");
   });
 });

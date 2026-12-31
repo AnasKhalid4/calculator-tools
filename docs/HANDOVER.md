@@ -59,7 +59,10 @@ to `main` under his name, and Vercel put them live.
 
 **Look at these first runs and fix what doesn't work:**
 
-- [ ] Tue 29 December, 17:17 UTC: the first automatic gas refresh (the week of 28 December).
+- [x] Gas refresh checked 31 December. The original job predated the release. Commit 965dc65
+      applied the Dec 28 price separately. [Scheduled run 52855831995](https://github.com/AnasKhalid4/calculator-tools/actions/runs/52855831995)
+      on c754c62 verified all four sources with no change. Live trip prices matched EIA.
+      The first automatic publication of a new price still needs a new release (next due Jan 5).
 - [ ] Mon 4 January, 04:43 UTC: the first Monday email, and what happens after he replies.
 - [ ] Mon 25 January, about 17:17 UTC: the first automatic electricity refresh (November 2026). No AI is
       there any more, so rehearse it on 14 January.
@@ -84,7 +87,7 @@ no technical fault. The pages were read and not kept. Three releases on 28 Decem
 3. **Runs without AI:** sentences and tests follow the prices, finished pages wait hidden in the main code,
    and GitHub does the regular work.
 
-40 pages are live. Two calculators are finished and waiting (`npm run waiting` shows the list).
+40 pages are live. Two calculators and one guide are waiting (`npm run waiting` shows the list).
 Mileage reimbursement includes the 2027 rates from IRS Notice 2027-2. Both it and EV charging cost
 remain subject to the publishing rule and fresh prices.
 

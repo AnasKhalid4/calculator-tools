@@ -29,6 +29,7 @@
       "pages": [
         "/tools/appliance-electricity-cost",
         "/tools/ev-charging-cost",
+        "/guides/ev-charging-cost-by-state",
         "/guides/electricity-rates-by-state-2026",
         "/guides/energyguide-appliance-cost",
         "/guides/clothes-dryer-electricity-cost",
@@ -49,6 +50,7 @@
         "/tools/trip-gas-cost",
         "/tools/mileage-reimbursement",
         "/tools/ev-charging-cost",
+        "/guides/ev-charging-cost-by-state",
         "/guides/how-much-gas-money-to-give",
         "/guides/drive-or-fly-cost",
         "/guides/salary-increase-vs-longer-commute"

@@ -56,4 +56,4 @@ url,primary_keyword,secondary_keywords,intent,status,cluster,notes
 (deferred) first and last month rent,how does last month rent work,,informational,deferred,housing,guides-plan #14.
 (tool-page) car maintenance cost calculator,car maintenance cost calculator,,transactional,tool-page idea,car,guides-plan #7; untouched.
 (dropped),chicago / los angeles apartment move in costs; average cost of commuting to work; how much does an hour commute cost; commute cost per mile; fix car before selling; ev vs gas maintenance,,,dropped,-,Measured ~0 volume or giant incumbents (guides-plan.csv). Do not resurrect without new evidence.
-(planned guide) cost to charge an EV at home by state,cost to charge an electric car at home,ev charging cost by state; cost to charge a car at home per month,informational,planned (order 3),energy,51-place table from EIA prices. Goes with the EV charging tool.
+/guides/ev-charging-cost-by-state,cost to charge an electric car at home,ev charging cost by state; cost to charge a car at home per month,informational,waiting (order 3),energy,Home price that ties gas with all home or half public charging. Requires EV calculator.

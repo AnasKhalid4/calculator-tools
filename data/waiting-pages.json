@@ -15,6 +15,14 @@
       "finished": "2026-12-28",
       "sources": ["eia-gasoline-weekly", "eia-electricity-monthly"],
       "publishBy": "2027-12-31"
+    },
+    {
+      "name": "Home EV charging cost by state",
+      "paths": ["/guides/ev-charging-cost-by-state"],
+      "finished": "2026-12-31",
+      "sources": ["eia-gasoline-weekly", "eia-electricity-monthly"],
+      "needs": ["/tools/ev-charging-cost"],
+      "publishBy": "2027-06-20"
     }
   ]
 }

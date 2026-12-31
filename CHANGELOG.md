@@ -2,6 +2,11 @@
 
 Public-facing changes, newest first. Dates are U.S. (America/New_York) calendar dates.
 
+## Home EV charging guide — 31 December 2026
+
+- Waiting behind the EV calculator. Compares 1,000 miles at home with gasoline across all
+  50 states and D.C., including how the break-even home rate changes with public charging.
+
 ## IRS mileage rates — 28 December 2026
 
 - The gas money guide explains why the 2027 IRS business rate includes more than fuel.

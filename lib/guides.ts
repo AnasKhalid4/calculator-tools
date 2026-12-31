@@ -1,3 +1,4 @@
+import { evStateGuide } from "./ev-charging-cost-by-state-guide";
 import { salaryHourlyGuide } from "./salary-hourly-guide";
 import { gasMoneyGuide } from "./gas-money-guide";
 import { driveOrFlyGuide } from "./drive-or-fly-guide";
@@ -90,6 +91,7 @@ export const allGuides: Guide[] = [
   nycRentGuide,
   bostonMoveInGuide,
   seattleMoveInGuide,
+  evStateGuide,
 ];
 
 /** The live guides. */
@@ -104,7 +106,7 @@ const primaryGuides: Record<ToolId, string[]> = {
   trip: ["how-much-gas-money-to-give"],
   salary: ["60000-a-year-is-how-much-an-hour"],
   mileage: ["how-much-gas-money-to-give"],
-  ev: ["electricity-rates-by-state-2026"],
+  ev: ["ev-charging-cost-by-state", "electricity-rates-by-state-2026"],
 };
 export const guideForTool = (id: ToolId) =>
   primaryGuides[id].map((slug) => guides.find((g) => g.slug === slug)).find(Boolean)!;
