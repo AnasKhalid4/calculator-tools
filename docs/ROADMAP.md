@@ -36,7 +36,7 @@ Dates are Pakistan dates. If a day is missed, everything after it moves by a day
 | Tue 29 Dec | Complete the 12 indexing requests with Anas (`docs/HANDOVER.md`). The assistant finished all five guide pictures. | |
 | Wed 30 Dec | Check the first automatic gas refresh. List 20 places that could link to the state electricity table, with a personal message for each | Done — the new scheduled refresh is still due later today; the live site was independently checked against the Dec. 28 EIA release, and 20 verified outreach drafts were prepared and saved privately. |
 | Thu 31 Dec | Guide 3: charging an EV at home, in every state | Done — 51 places, waiting behind the EV calculator. |
-| Fri 1 Jan | Calculator 4: rent split | |
+| Fri 1 Jan | Calculator 4: rent split | Done on 2 Jan after the missed day. Waiting fourth. |
 | Sat 2 Jan | Guide 5: average utility bill for a 1- or 2-bedroom apartment | |
 | Sun 3 Jan | Guide 6: what an air conditioner costs to run, in every state | |
 | Mon 4 Jan | See that the first Monday email and his reply work. The ten AI questions (`docs/AI-SEARCH.md`). Calculator 7: prorated rent | |
@@ -62,7 +62,7 @@ One a week once the rule is met. The order is the order in `data/waiting-pages.j
 | 1 | Calculator: mileage reimbursement | Finished with 2027 rates, waiting | Tax season, and the new IRS rate |
 | 2 | Calculator: EV charging cost | Finished | Uses electricity prices we already keep for every state |
 | 3 | Guide: what it costs to charge an EV at home, in every state | Finished, waiting | A 51-row table others can link to |
-| 4 | Calculator: rent split | 1 Jan | Roommates plan summer moves in spring |
+| 4 | Calculator: rent split | Finished 2 Jan, waiting | Roommates plan summer moves in spring |
 | 5 | Guide: average utility bill for a 1- or 2-bedroom apartment | 2 Jan | Goes with rent split |
 | 6 | Guide: what an air conditioner costs to run, in every state | 3 Jan | People look for it from March on |
 | 7 | Calculator: prorated rent | 4 Jan | Simple, exact question; the math is already built |
@@ -70,6 +70,28 @@ One a week once the rule is met. The order is the order in `data/waiting-pages.j
 | 9 | Calculator: 3x rent income check | 8 Jan | Goes with the 40x and hourly-wage guides |
 | 10 | Calculator: car affordability | 9 Jan | Banks and car sites own this search; do it last |
 | 11 | Guide: heat pump or gas furnace, which costs less in your state | 10 Jan | We hold both prices for every state |
+
+### Rent split evidence, 2 January 2027
+
+- [AUTOCOMPLETE] Google (US, English) suggested “how to split rent by income” and “how to split rent
+  by square footage calculator”. [SEARCH] [Roommates ask about unequal bedrooms](https://www.reddit.com/r/roommates/comments/1y8zknd/).
+  These are questions, not volume estimates or rankings.
+- [Splitwise](https://www.splitwise.com/calculators/rent/) considers amenities.
+  [Splitwiser](https://www.joinsplitwiser.com/rent-split-calculator) offers the three methods.
+  Our comparison holds shared utilities and personal charges fixed, shows the change for each
+  person and illustrates how choosing individual minimums would underpay the bill.
+  The existing rent calculator answers a different question about affordability and upfront cash.
+- [VERIFIED] [Winthrop’s template](https://www.winthrop.edu/uploadedFiles/off-campus-transition/roommate-agreement-template.pdf)
+  separates rent and utilities. Our examples use hypothetical inputs and tested arithmetic.
+  No price feed or release dependency. Review by year-end if still waiting.
+
+### Calendar adjustment, 2 January
+
+Keep the planned dates above as the record. Build apartment utilities on Jan 3, AC on Jan 4,
+proration on Jan 5, and finish the deposit guide on Jan 8 after checking the 51 laws Jan 5–7.
+Then build the income test Jan 9, car affordability Jan 10 and heating Jan 11. One page per day
+at most. Keep Jan 4 and 11 Monday work, Jan 4 AI checks, Jan 8 fares and Jan 12–16 milestones
+on their original dates.
 
 ### EV guide evidence, 31 December 2026
 

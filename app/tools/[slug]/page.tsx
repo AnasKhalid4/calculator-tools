@@ -17,6 +17,8 @@ import { SalaryCalculator } from "@/components/calculator/salary-calculator";
 import { payResult, payToolDefault } from "@/lib/salary-tool";
 import { MileageCalculator } from "@/components/calculator/mileage-calculator";
 import { mileageResult, mileageToolDefault } from "@/lib/mileage-tool";
+import { SplitCalculator } from "@/components/calculator/split-calculator";
+import { splitDefault, splitResult } from "@/lib/split-tool";
 import { EvCalculator } from "@/components/calculator/ev-calculator";
 import { evResult, evToolDefault } from "@/lib/ev-tool";
 import { TrustRow, ToolIcon, Arrow } from "@/components/brand";
@@ -28,6 +30,7 @@ const ownModules = {
   trip: { Calculator: TripCalculator, example: () => tripResult(tripToolDefault) },
   salary: { Calculator: SalaryCalculator, example: () => payResult(payToolDefault) },
   mileage: { Calculator: MileageCalculator, example: () => mileageResult(mileageToolDefault) },
+  split: { Calculator: SplitCalculator, example: () => splitResult(splitDefault) },
   ev: { Calculator: EvCalculator, example: () => evResult(evToolDefault) },
 };
 // One-line links to a neighbouring calculator. A calculator that isn't live yet gets no link.
@@ -38,6 +41,7 @@ const alsoUseful: { on: ToolId[]; to: ToolId; text: string }[] = [
     text: "Paid by the hour or on salary? Convert your pay first",
   },
   { on: ["trip", "commute"], to: "mileage", text: "Driving for work? Check your mileage pay" },
+  { on: ["rent"], to: "split", text: "Moving in together? Compare each roommate’s monthly share" },
   { on: ["trip", "electricity"], to: "ev", text: "Drive an electric car? Price the charging" },
   {
     on: ["commute", "car"],

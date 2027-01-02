@@ -140,13 +140,28 @@ export const allTools = [
     methodologyVersion: "1.0",
     methodologyReviewed: "2026-12-28",
   },
+  {
+    id: "split",
+    slug: "rent-split",
+    number: "09",
+    category: "YOUR RENT",
+    title: "Rent split",
+    question: "How much should each roommate pay?",
+    description: "Compare equal rent, bedroom size and income side by side. Include shared bills and individual costs like parking.",
+    action: "Split my rent",
+    unit: "Per person per month",
+    methodology: "rent-split",
+    group: "housing-rent",
+    methodologyVersion: "1.0",
+    methodologyReviewed: "2027-01-02",
+  },
 ] as const;
 export type ToolId = (typeof allTools)[number]["id"];
 /** The live calculators. */
 export const tools = allTools.filter((t) => isLive("/tools/" + t.slug));
 // The four calculators that share lib/results.ts, lib/defaults.ts and lib/validation/schemas.ts.
 // Tools added from week 01 on bring their own engine, defaults and schema, loaded only on their page.
-export type CoreToolId = Exclude<ToolId, "trip" | "salary" | "mileage" | "ev">;
+export type CoreToolId = Exclude<ToolId, "trip" | "salary" | "mileage" | "ev" | "split">;
 export const toolsInGroup = (group: ToolGroupId) => tools.filter((t) => t.group === group);
 export const longDate = (iso: string) =>
   new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(

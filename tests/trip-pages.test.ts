@@ -107,6 +107,7 @@ describe("12-tool layout", () => {
       "06 salary",
       "07 mileage",
       "08 ev",
+      "09 split",
     ]);
     expect(toolGroups.map((g) => g.title)).toEqual([
       "Car & driving",
@@ -116,6 +117,7 @@ describe("12-tool layout", () => {
     ]);
     const group = (id: string) => allTools.filter((t) => t.group === id).map((t) => t.id);
     expect(group("car-driving")).toEqual(["car", "trip", "mileage"]);
+    expect(group("housing-rent")).toEqual(["rent", "split"]);
     expect(group("home-energy")).toEqual(["electricity", "ev"]);
     expect(group("work-pay")).toEqual(["commute", "salary"]);
     expect(toolGroups.flatMap((g) => toolsInGroup(g.id)).length).toBe(tools.length);

@@ -76,7 +76,7 @@ export const ResultPanel = forwardRef<
       </div>
       {r.table && (
         <div className="result-table">
-          <Table>
+          <Table scrollLabel={id === "split" ? "Monthly shares by method" : undefined}>
             <TableCaption>{r.table.caption}</TableCaption>
             <TableHeader>
               <TableRow>
@@ -88,7 +88,9 @@ export const ResultPanel = forwardRef<
             <TableBody>
               {r.table.rows.map((row, i) => (
                 <TableRow key={i} className={r.table?.selected === i ? "selected-row" : ""}>
-                  {row.map((v, j) => (
+                  {row.map((v, j) => id === "split" && j === 0 ? (
+                    <th scope="row" key={j}>{v}</th>
+                  ) : (
                     <TableCell key={j}>
                       {v}
                       {j === 0 && r.table?.selected === i

@@ -1,3 +1,5 @@
+import { calculateSplit } from "./calculations/split";
+import { splitDefault } from "./split-tool";
 import type { ToolId } from "./catalog";
 import { calculateCar } from "./calculations/car";
 import { calculateCommute } from "./calculations/commute";
@@ -116,6 +118,8 @@ function evBeatsGas(places: string[]) {
 }
 
 // These phrases describe supported tasks; search volume and ranking difficulty are unverified.
+const pair = calculateSplit(splitDefault);
+const thirds = calculateSplit({ ...splitDefault, count: 3, rent: 1000, extraA: 0, utilities: 0 });
 export const searchContent: Record<
   ToolId,
   {
@@ -378,6 +382,40 @@ export const searchContent: Record<
       {
         q: "Can I deduct the difference if my employer pays less than the IRS rate?",
         a: "No, most employees can’t deduct the shortfall on a federal return. Special rules apply to some workers, including eligible educators, Armed Forces reservists, qualified performing artists and certain state or local officials paid by fees. A lower reimbursement alone doesn’t qualify you.",
+      },
+    ],
+  },
+  split: {
+    title: "Rent Split Calculator | Room Size, Income or Equal",
+    heading: "Rent split calculator for roommates",
+    description:
+      "Split rent for 2 to 6 roommates. Compare monthly costs by bedroom size, take-home pay and equal shares, including shared utilities and individual parking.",
+    intro: `Split $1,800 monthly rent equally between two roommates and each pays ${money(pair.rent[0])} in rent. In our January 2, 2027 example, $100 in shared bills and $75 for A’s parking bring A to ${money(pair.equal[0])} and B to ${money(pair.equal[1])} per month.`,
+    steps: [
+      "Choose how many people pay rent. Enter the whole apartment’s monthly rent and only the shared bills you pay separately.",
+      "Use one letter per person. Replace every example. Leave pay or bedroom area blank to skip that method.",
+      "Add charges paid by just one person, then compare each row across the three methods. Read down one column for the household’s plan.",
+    ],
+    faq: [
+      {
+        q: "How do you split rent by bedroom size?",
+        a: `Divide each bedroom’s area by the total bedroom area and multiply by rent. For 150 and 100 square feet, A pays ${money(pair.area![0] - pair.bills[0] - pair.extras[0])} of $1,800 rent. With $50 for shared bills and $75 for parking, A pays ${money(pair.area![0])} per month. This gives no separate value to shared space.`,
+      },
+      {
+        q: "How do you split rent by income?",
+        a: `Multiply rent by each person’s share of combined monthly take-home pay. With $3,000 and $4,500, A pays ${money(pair.income![0] - pair.bills[0] - pair.extras[0])} of $1,800 in rent. B pays ${money(pair.income![1] - pair.bills[1])}. Shared bills still split equally.`,
+      },
+      {
+        q: "How do three roommates divide $1,000 without losing a cent?",
+        a: `For rent alone, A pays ${money(thirds.equal[0], 2)}, B pays ${money(thirds.equal[1], 2)} and C pays ${money(thirds.equal[2], 2)}. All three shares have the same fractional remainder, so letter order decides who pays the extra cent.`,
+      },
+      {
+        q: "What if only one roommate pays for parking?",
+        a: `Put separately billed parking under that person’s charges. With $1,800 equal rent between two people, $100 in shared bills and $75 parking for A, B still pays ${money(pair.equal[1])}. Leave parking out if it’s already in the rent.`,
+      },
+      {
+        q: "Can two people share one bedroom?",
+        a: "Yes. Enter each person separately and divide their room’s square footage between them. Counting the full room twice would inflate their combined share. Shared bills are per person.",
       },
     ],
   },

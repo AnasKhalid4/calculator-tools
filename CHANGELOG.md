@@ -2,6 +2,11 @@
 
 Public-facing changes, newest first. Dates are U.S. (America/New_York) calendar dates.
 
+## Rent split calculator — 2 January 2027
+
+- Waiting fourth. Compares monthly totals for roommates by equal rent, bedroom area and take-home
+  pay. Shared bills split evenly and individual charges stay with the person who owes them.
+
 ## Home EV charging guide — 31 December 2026
 
 - Waiting behind the EV calculator. Compares 1,000 miles at home with gasoline across all

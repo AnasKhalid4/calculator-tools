@@ -1,5 +1,6 @@
 /* eslint-disable next/no-img-element -- Pre-optimized responsive WebP assets are served directly by Nitro. */
 import {
+  Users,
   CarFront,
   Clock,
   EvCharger,
@@ -35,6 +36,7 @@ export function ToolIcon({ id, size = 28 }: { id: ToolId; size?: number }) {
     trip: Fuel,
     salary: Clock,
     mileage: Receipt,
+    split: Users,
     ev: EvCharger,
   }[id];
   return <Icon size={size} strokeWidth={1.4} aria-hidden="true" />;

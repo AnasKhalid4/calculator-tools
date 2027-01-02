@@ -288,6 +288,36 @@ export const toolContent: Record<
     related: "commute",
     relatedCopy: "Driving to your own workplace? See what the commute costs in a year",
   },
+  split: {
+    intro: "Compare monthly rent shares for roommates paying one household bill in U.S. dollars.",
+    guideTitle: "What changes when one bedroom is larger?",
+    guide: [
+      "Read across your row before you agree. A larger room can raise your share by size while a smaller paycheck lowers it by income. Decide together whether a private bathroom, a quieter room or more storage changes what you would accept.",
+      "The bedroom method gives all the rent to bedrooms. If most of the space is shared, compare that result with equal rent before picking a number. For one shared bedroom, divide its area among its occupants first.",
+      "Write down who pays which bills, when each payment is due and how you’ll handle a bill that changes. Winthrop University’s roommate template has separate lines for rent and utilities. The three formulas here are our comparisons.",
+    ],
+    formula: [
+      "Equal rent = monthly rent divided by people paying.",
+      "Bedroom rent = rent × assigned bedroom area ÷ total assigned bedroom area.",
+      "Income rent = rent × individual monthly take-home pay ÷ combined monthly take-home pay.",
+      "Each monthly total = allocated rent + equal share of shared bills + that person’s separate charges.",
+      "For rent and shared bills separately, round shares down to cents, then give one cent at a time to the largest fractional remainders. Break ties in letter order.",
+    ],
+    assumptions: [
+      "The worked amounts are hypothetical. Use the same month for all inputs. Count each charge once.",
+      "Every person needs positive area for the size method. For income, zero pay gives zero rent if someone else earns money. A blank means unknown. Shared bills and personal charges still apply.",
+      "This comparison leaves out deposits, moving costs and one-time fees. It does not decide what the lease requires or what you can afford.",
+    ],
+    faq: [
+      {
+        q: "Which split should we use?",
+        a: "Choose one column together. Mixing each person’s lowest amount can leave part of the rent unpaid.",
+      },
+    ],
+    sources: ["roommateAgreement"],
+    related: "rent",
+    relatedCopy: "Check whether your share fits your monthly budget and move-in cash",
+  },
   ev: {
     intro:
       "Price the electricity for a month of driving, and compare it with the gas for the same miles.",

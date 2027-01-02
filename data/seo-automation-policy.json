@@ -123,6 +123,22 @@
       }
     },
     {
+      "path": "/tools/rent-split",
+      "variantId": "roommate-rent-split-v1",
+      "queryPattern": "\\b(split|divide|share)\\b.*\\brent\\b",
+      "before": {
+        "title": "Rent Split Calculator | Room Size, Income or Equal",
+        "description": "Split rent for 2 to 6 roommates. Compare monthly costs by bedroom size, take-home pay and equal shares, including shared utilities and individual parking."
+      },
+      "after": {
+        "title": "Roommate Rent Calculator | Split Rent and Utilities",
+        "description": "Compare 3 ways to split rent. See how much each roommate pays with utilities divided equally and parking charged only to the person who uses it."
+      }
+    },
+    {
+      "path": "/methodology/rent-split"
+    },
+    {
       "path": "/methodology"
     },
     {

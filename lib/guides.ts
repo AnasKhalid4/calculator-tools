@@ -106,6 +106,7 @@ const primaryGuides: Record<ToolId, string[]> = {
   trip: ["how-much-gas-money-to-give"],
   salary: ["60000-a-year-is-how-much-an-hour"],
   mileage: ["how-much-gas-money-to-give"],
+  split: ["apartment-move-in-costs"],
   ev: ["ev-charging-cost-by-state", "electricity-rates-by-state-2026"],
 };
 export const guideForTool = (id: ToolId) =>

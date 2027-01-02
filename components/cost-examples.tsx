@@ -1,3 +1,5 @@
+import { calculateSplit } from "@/lib/calculations/split";
+import { splitDefault, dollars } from "@/lib/split-tool";
 import type { ToolId } from "@/lib/catalog";
 import { carDefault, rentDefault, commuteDefault, defaults } from "@/lib/defaults";
 import { eiaPeriodLabel } from "@/lib/eia-period";
@@ -111,6 +113,32 @@ export function CostExamples({ id }: { id: ToolId }) {
         <p>
           In this car, a rate below {perMile(thousand.breakEvenCents, 1)} a mile doesn’t even cover
           gas and upkeep.
+        </p>
+      </section>
+    );
+  }
+  if (id === "split") {
+    const r = calculateSplit(splitDefault);
+    return (
+      <section className="cost-examples">
+        <h3>How much more does the larger room cost?</h3>
+        <p>
+          Suppose A has 150 square feet and takes home $3,000 a month. B has 100 square feet and
+          takes home $4,500. They split $100 in utilities equally. Only A pays $75 for parking.
+        </p>
+        <ExampleTable
+          caption="Monthly totals with $1,800 rent, utilities and parking"
+          headers={["Rent split", "A pays", "B pays"]}
+          rows={[r.equal, r.area!, r.income!].map((values, i) => [
+            ["Equal", "Bedroom area", "Take-home pay"][i],
+            ...values.map(dollars),
+          ])}
+        />
+        <p>
+          By size, A pays {dollars(r.area![0] - r.equal[0])} more than an equal split. By pay, A
+          pays {dollars(r.equal[0] - r.income![0])} less. Each row covers {dollars(r.total)}.
+          Picking the lower amount for each person would leave{" "}
+          {dollars(r.total - r.income![0] - r.area![1])} unpaid.
         </p>
       </section>
     );

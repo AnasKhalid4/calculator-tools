@@ -181,6 +181,15 @@ export const toolSources = {
     why: "Exemption depends on job duties as well as pay, and job titles don’t decide it.",
     checked: "2026-10-04",
   },
+  roommateAgreement: {
+    org: "Winthrop University",
+    title: "Roommate agreement template",
+    url: "https://www.winthrop.edu/uploadedFiles/off-campus-transition/roommate-agreement-template.pdf",
+    used: "Separate agreements for rent and utilities",
+    period: "Undated template",
+    why: "The form asks how to divide rent and utilities separately. The calculations and sample amounts are ours.",
+    checked: "2027-01-02",
+  },
   opmDivisor: {
     org: "U.S. Office of Personnel Management",
     title: "Computing Hourly Rates of Pay Using the 2,087-Hour Divisor",

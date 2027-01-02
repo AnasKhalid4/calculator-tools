@@ -162,6 +162,10 @@ export const hourlyRentGuide: Guide = {
       ],
       links: [
         {
+          href: "/tools/rent-split#calculator",
+          label: "Compare your share of rent and bills with a roommate",
+        },
+        {
           href: "/guides/apartment-move-in-costs",
           label: "See how much cash you need to move in",
         },

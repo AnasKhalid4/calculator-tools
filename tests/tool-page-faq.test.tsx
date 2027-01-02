@@ -13,6 +13,7 @@ import { Calculator } from "../components/calculator/calculator";
 import { TripCalculator } from "../components/calculator/trip-calculator";
 import { SalaryCalculator } from "../components/calculator/salary-calculator";
 import { MileageCalculator } from "../components/calculator/mileage-calculator";
+import { SplitCalculator } from "../components/calculator/split-calculator";
 import { EvCalculator } from "../components/calculator/ev-calculator";
 import { mileageForm, mileageToolDefault } from "../lib/mileage-tool";
 import { evForm, evToolDefault } from "../lib/ev-tool";
@@ -108,6 +109,7 @@ describe("calculator layout", () => {
     trip: <TripCalculator />,
     salary: <SalaryCalculator />,
     mileage: <MileageCalculator />,
+    split: <SplitCalculator />,
     ev: <EvCalculator />,
   };
   const follows = (a: Node, b: Node) =>

@@ -87,9 +87,14 @@ no technical fault. The pages were read and not kept. Three releases on 28 Decem
 3. **Runs without AI:** sentences and tests follow the prices, finished pages wait hidden in the main code,
    and GitHub does the regular work.
 
-40 pages are live. Two calculators and one guide are waiting (`npm run waiting` shows the list).
+40 pages are live. Three calculators and one guide are waiting (`npm run waiting` shows the list).
 Mileage reimbursement includes the 2027 rates from IRS Notice 2027-2. Both it and EV charging cost
 remain subject to the publishing rule and fresh prices.
+
+On Jan 2 the [scheduled check](https://github.com/AnasKhalid4/calculator-tools/actions/runs/53211295789)
+verified unchanged EIA prices. [Warning #2](https://github.com/AnasKhalid4/calculator-tools/issues/2)
+is valid. Notice 2027-2 still matches all saved rates, but the IRS history table still ends in
+2026. Keep the mileage source check in place and let GitHub retry.
 
 ## Next
 

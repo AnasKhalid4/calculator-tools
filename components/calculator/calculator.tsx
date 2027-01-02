@@ -388,7 +388,7 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
           {
             name: `calculate_${id}`,
             title: `${catalogEntry.title} calculator`,
-            description: `${catalogEntry.question} ${catalogEntry.description} U.S. dollars, miles and gallons. Send every input; the result is returned and shown on the page. Nothing is saved or sent to a server.`,
+            description: `${catalogEntry.question} ${catalogEntry.description} ${id === "split" ? "Monthly U.S. dollars and bedroom square feet. Use null for omitted areas or incomes and zero for unused charges." : "U.S. dollars, miles and gallons."} Send every input; the result is returned and shown on the page. Nothing is saved or sent to a server.`,
             inputSchema: z.toJSONSchema(tool.schema, { unrepresentable: "any" }),
             annotations: { readOnlyHint: false },
             execute: (input: unknown) => {
@@ -554,6 +554,7 @@ export function Calculator({ id, module }: { id: ToolId; module?: CalculatorModu
             device.
           </p>
         </div>
+        {id === "split" && <p className="muted">The summary gives equal shares only. Printing or saving can include pay. Use a private device and a label without names.</p>}
         <div className="actions">
           <button className="button secondary" onClick={copy}>
             <Copy size={17} />

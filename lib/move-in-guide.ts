@@ -163,6 +163,7 @@ export const moveInGuide: Guide = {
         "Which law or lease clause covers any fee I don’t recognize?",
       ],
       links: [
+        { href: "/tools/rent-split#calculator", label: "Split the monthly bills after you move in" },
         { href: "/tools/rent-affordability-move-in#calculator", label: "Add up my move-in cash" },
       ],
     },

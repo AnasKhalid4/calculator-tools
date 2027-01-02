@@ -23,6 +23,7 @@ const expectedHeadings = {
   "/tools/salary-to-hourly": "Salary to hourly calculator: convert your pay both ways",
   "/tools/mileage-reimbursement":
     "Mileage reimbursement calculator: does your rate cover the drive?",
+  "/tools/rent-split": "Rent split calculator for roommates",
   "/tools/ev-charging-cost": "EV charging cost calculator: what a month of driving costs",
 };
 const reports = [],
